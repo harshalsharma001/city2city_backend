@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>SwiftVan Email Verification</title>
+</head>
+
+<body style="font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f5f5f5;">
+    <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%"
+        style="max-width: 600px; margin: auto; background-color: #ffffff; border-collapse: collapse; margin-top: 20px; margin-bottom: 20px; box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);">
+        <tr>
+            <td align="center" bgcolor="#ff4e3e" style="padding: 20px;">
+                <h1 style="color: #ffffff; margin: 0;">SwiftVan Email Verification</h1>
+            </td>
+        </tr>
+        <tr>
+            <td bgcolor="#ffffff" style="padding: 40px 40px 20px;">
+                <h2 style="color: #333333; margin-bottom: 15px;">Hello {{name}},</h2>
+                <p style="color: #777777; line-height: 1.6;">Welcome to SwiftVan! To gain access as a subadmin, please verify your email address.</p>
+                <p style="color: #777777; line-height: 1.6;">An email with a verification link has been sent to your inbox. Click the link below to verify your
+                    email and access SwiftVan as a subadmin.</p>
+                <p style="text-align: center; margin-top: 30px; margin-bottom: 30px;"><a href="{{link}}" target="_blank"
+                        style="display: inline-block; padding: 10px 20px; background-color: #ff4e3e; color: #ffffff; text-decoration: none; border-radius: 5px; font-weight: bold; box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);">Verify
+                        Email and Access SwiftVan</a></p>
+            </td>
+        </tr>
+        <tr>
+            <td bgcolor="#ff4e3e" style="padding: 20px; text-align: center; color: #ffffff;">
+                <p style="margin: 0;">&copy; {{currentYear}} SwiftVan. All rights reserved.</p>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>
