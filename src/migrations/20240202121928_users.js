@@ -12,7 +12,7 @@ exports.up = function (knex) {
             table.string('password', 100);
             table.enum('user_role', ['driver', 'customer']).defaultTo('customer').notNullable().comment('driver, customer');
             table.string('image', 100);
-            table.tinyint('pass_code',4);
+            table.smallint('pass_code',4);
             table.string('dial_code', 10);
             table.string('phone_number', 20);
             table.string('country_code', 10);

@@ -57,9 +57,6 @@ class masterApiService {
      */
 
     async categoriesList(requestData) {
-
-        console.log('requestData', requestData);
-
         try {
 
             // get parent id 
@@ -74,6 +71,7 @@ class masterApiService {
             if (category_list.length > 0) { // check category length 
                 
                 // if(requestData.query.is_level == 1){
+
                     await Promise.all(category_list.map(async (obj, index) => {
                     
                         let allSubCatList = await this.subCatList(obj.id); // function for get subcategory  level
@@ -131,13 +129,20 @@ class masterApiService {
     }
 
 
-
-    async masterDataList(requestData) {
+    /*
+     master data List 
+     @requestData request query params
+     @refkey : colours, helpers, fools, etc
+     @requestHeader request header data
+     */
+    
+     async masterDataList(requestData) {
 
         try {
             const str = requestData.ref_key.replace(", ",",");
             const refKey = str.split(',');
             console.log('refKey', refKey);
+            // get data from baseModel
             var masterData = await this.baseModel.fetchObjWhereIn({ 'is_active': this.commonConstants.STATUS.ACTIVE }, 'data_ref_key', refKey, this.tableConstants.SV_MASTER_DATA);
 
             const groupedObjects = {};
@@ -149,11 +154,12 @@ class masterApiService {
                     groupedObjects[key] = [];
                 }
                 const { data_ref_key, ...updatedObj } = obj;
-                groupedObjects[key].push(updatedObj);
+                groupedObjects[key].push(updatedObj); // push data according to key
             });
 
             const resultObject = groupedObjects;
 
+            // return success response
             return {
                 status_code: StatusCodes.OK,
                 code: await this.commonHelpers.getResponseCode('SUCCESS'),
@@ -161,7 +167,7 @@ class masterApiService {
             };
 
 
-        } catch (error) {
+        } catch (error) { // return error response
             this.logger.error(error);
             return error;
         }
