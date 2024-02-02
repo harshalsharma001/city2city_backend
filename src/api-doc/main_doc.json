@@ -1,0 +1,92 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "SwiftVan",
+        "description": "<strong>This is an api doc for SwiftVans API's.</strong>",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:3500/",
+            "description": "Local server"
+        }
+    ],
+    "security": [
+        {
+            "ApiKeyAuth": []
+        },
+        {
+            "DeviceId": []
+        },
+        {
+            "DeviceType": []
+        },
+        {
+            "DeviceToken": []
+        },
+        {
+            "AccessToken": []
+        }
+    ],
+    "paths": {
+       
+        "/customer-api/v1/vehicle-info-list": {
+            "get": {
+                "$ref": "././customer_api/master_api/masterApiPath.json#/components/vehicle-info-list"
+            }
+        },
+
+      
+
+        "/customer-api/v1/category-list": {
+            "get": {
+                "$ref": "././customer_api/master_api/masterApiPath.json#/components/category-list"
+            }
+        },
+
+
+
+        "/customer-api/v1/master-data-list": {
+            "get": {
+                "$ref": "././customer_api/master_api/masterApiPath.json#/components/master-data-list"
+            }
+        }
+    },
+    "tags": {
+        "$ref": "././global_common_components.json"
+    },
+    "components": {
+        "securitySchemes": {
+            "ApiKeyAuth": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "api-key",
+                "description": "Example value: lksjois!1HixQho9eO8ga=AUdfgdfgdfg0WU/q3?Z"
+            },
+            "DeviceId": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "device-id",
+                "description": "Example value: 12345"
+            },
+            "DeviceType": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "device-type",
+                "description": "Example value: (android, ios, web)"
+            },
+            "DeviceToken": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "device-token",
+                "description": "Example value: abcxyz"
+            },
+            "AccessToken": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "access-token",
+                "description": "Example value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoicGVuUmU3IiwidXNlcl90eXBlIjoxLCJkZXZpY2VfaWQiOiIxMjM0NSIsImlhdCI6MTY5Mjk1NzU0OSwiZXhwIjoxNzAwNzMzNTQ5fQ.DRAjAPv6V0VpNJav78IvoBZb8uhIklyoRcgXSQnx06o"
+            }
+        }
+    }
+}

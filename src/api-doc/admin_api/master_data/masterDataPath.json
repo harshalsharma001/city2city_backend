@@ -1,0 +1,181 @@
+{
+    "components": {
+        "master-data-list": {
+            "summary": "Master data list",
+            "description": "This API used to display master data list.",
+            "tags": [
+                "Admin- MasterData"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "ref_key",
+                    "required": true,
+                    "description": "<b>ref_key</b>: colours,health_issues,blood_types,security_questions",
+                    "schema": {
+                        "type": "string",
+                        "example": "colours,blood_types"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "for_admin",
+                    "description": "<b>for_admin</b>:true (List for super admin)",
+                    "schema": {
+                        "type": "string",
+                        "example": "true"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When master data list displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "blood_types": [
+                                                        {
+                                                            "id": "mep2bM",
+                                                            "value_name": "AB-",
+                                                            "value_code": null
+                                                        },
+                                                        {
+                                                            "id": "xbojag",
+                                                            "value_name": "AB+",
+                                                            "value_code": null
+                                                        },
+                                                        {
+                                                            "id": "penRe7",
+                                                            "value_name": "B+",
+                                                            "value_code": null
+                                                        },
+                                                        {
+                                                            "id": "vbmOeY",
+                                                            "value_name": "A+",
+                                                            "value_code": null
+                                                        }
+                                                    ],
+                                                    "colours": [
+                                                        {
+                                                            "id": "nel5aK",
+                                                            "value_name": "Black",
+                                                            "value_code": "B1234"
+                                                        },
+                                                        {
+                                                            "id": "mbk5ez",
+                                                            "value_name": "Blue",
+                                                            "value_code": "B1234"
+                                                        },
+                                                        {
+                                                            "id": "lejRej",
+                                                            "value_name": "Red",
+                                                            "value_code": "R1234"
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 105
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Must have required property 'ref_key'"
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "fields": {
+                                                        "": [
+                                                            "Must have required property 'ref_key'"
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 102
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

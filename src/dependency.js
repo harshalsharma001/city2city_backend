@@ -1,0 +1,51 @@
+require('dotenv').config();
+const { createContainer, asClass, asValue, asFunction } = require('awilix');
+var container = createContainer();
+
+// master data module related classes
+container.register({
+  masterDataController: asClass(require('./modules/admin_api/masterData/controllers/masterDataController')).singleton(),
+  masterDataService: asClass(require('./modules/admin_api/masterData/services/masterDataService')).singleton(),
+  masterDataModel: asClass(require('./modules/admin_api/masterData/models/masterDataModel')).singleton()
+});
+
+// cutomer master api related classes 
+
+
+// master data module related classes
+container.register({
+  masterApiController: asClass(require('./modules/customer_api/v1/master_data/controllers/masterApiControler')).singleton(),
+  masterApiService: asClass(require('./modules/customer_api/v1/master_data/services/masterApiService')).singleton(),
+  masterApiModel: asClass(require('./modules/customer_api/v1/master_data/models/masterApiModel')).singleton()
+});
+
+
+
+// global files
+container.register({
+  db: asValue(require("~/config/knexfile")),
+  logger: asValue(require("~/utils/logger").default),
+  DateTimeUtil: asClass(require('~/utils/DateTimeUtil')).singleton(),
+  passwordHash: asValue(require("~/utils/passwordHash").default),
+  checkApiHeaders: asValue(require("~/middlewares/checkApiHeaders")),
+  jwtVerifyToken: asValue(require("~/middlewares/jwtVerifyToken")),
+  JwtAuthSecurity: asClass(require('~/libraries/JwtAuthSecurity')).singleton(),
+  Email: asClass(require('~/libraries/Email')).singleton(),
+  FileUpload: asClass(require('~/libraries/FileUpload')).singleton(),
+  commonHelpers: asValue(require("~/helpers/commonHelpers").default),
+  verifyAccess: asValue(require("~/middlewares/verifyAccess")),
+  commonConstants: asValue(require('./constants/commonConstants').default),
+  folderConstants: asValue(require('./constants/folderConstants').default),
+  tableConstants: asValue(require('./constants/tableConstants').default),
+  BaseModel: asClass(require('~/models/BaseModel').default), // add base model 
+
+});
+
+// response handler file
+container.register({
+  responseHandler: asClass(require('~/middlewares/responseHandler')).singleton()
+});
+
+
+// Make the container available for other parts of your application
+module.exports = container;
