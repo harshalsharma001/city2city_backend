@@ -1,0 +1,478 @@
+{
+    "components": {
+        "vehicle-info-list": {
+            "summary": "Vehicle data list",
+            "description": "This API used to display vehicle data list.",
+            "tags": [
+                "Customer- MasterData"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+           
+            "responses": {
+                "200": {
+                    "description": "When vehicle data list displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": [
+                                                    {
+                                                        "id": "mbk5ez",
+                                                        "vehicle_image": "null",
+                                                        "vehicle_name": "sasq",
+                                                        "created_at": "2024-01-31T18:38:23.000Z"
+                                                    },
+                                                    {
+                                                        "id": "lejRej",
+                                                        "vehicle_image": "null",
+                                                        "vehicle_name": "test",
+                                                        "created_at": "2024-01-31T18:12:06.000Z"
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                   
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 102
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+
+
+        "category-list": {
+            "summary": "Category data list",
+            "description": "This API used to display category data list.",
+            "tags": [
+                "Customer- MasterData"
+
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                  "in": "query",
+                  "name": "id",
+                  "required": true,
+                  "description": "id (encrypted)",
+                  "schema": {
+                    "type": "string",
+                    "example": "lejRej"
+                  }
+                }
+              ],
+            "responses": {
+                "200": {
+                    "description": "When category list data list displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example":   {
+                                                    "id": "lejRej",
+                                                    "parent_id": 0,
+                                                    "name": "Home removal",
+                                                    "icon": null,
+                                                    "created_at": "2024-02-01T12:39:01.000Z",
+                                                    "subcategory": [
+                                                        {
+                                                            "id": "mbk5ez",
+                                                            "parent_id": 1,
+                                                            "name": "Sofas",
+                                                            "icon": null,
+                                                            "created_at": "2024-02-01T12:39:16.000Z",
+                                                            "subcategory": [
+                                                                {
+                                                                    "id": "vbmOeY",
+                                                                    "parent_id": 2,
+                                                                    "name": "Two Seater Sofa",
+                                                                    "icon": null,
+                                                                    "created_at": "2024-02-01T12:39:16.000Z",
+                                                                    "subcategory": [
+                                                                        {
+                                                                            "id": "penRe7",
+                                                                            "parent_id": 4,
+                                                                            "name": "test",
+                                                                            "icon": null,
+                                                                            "created_at": "2024-02-01T12:39:16.000Z",
+                                                                            "subcategory": [
+                                                                                {
+                                                                                    "id": "xbojag",
+                                                                                    "parent_id": 5,
+                                                                                    "name": "sub-test",
+                                                                                    "icon": null,
+                                                                                    "created_at": "2024-02-01T12:39:16.000Z",
+                                                                                    "subcategory": []
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "id": "mep2bM",
+                                                            "parent_id": 1,
+                                                            "name": "Box",
+                                                            "icon": null,
+                                                            "created_at": "2024-02-01T12:39:16.000Z",
+                                                            "subcategory": []
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 105
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Must have required property 'ref_key'"
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "fields": {
+                                                        "": [
+                                                            "Must have required property 'ref_key'"
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 102
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+
+        
+        "master-data-list": {
+            "summary": "Master data list",
+            "description": "This API used to display master data list.",
+            "tags": [
+                "Customer- MasterData"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "ref_key",
+                    "required": true,
+                    "description": "<b>ref_key</b>: colours,property_types,helpers,floors,B2B",
+                    "schema": {
+                        "type": "string",
+                        "example": "colours,property_types"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When master data list displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "code": 200,
+                                                    "data": {
+                                                        "colours": [
+                                                            {
+                                                                "id": "lejRej",
+                                                                "value_name": "red",
+                                                                "value_code": "#FF0000",
+                                                                "is_active": 1,
+                                                                "created_at": "2024-02-02T11:38:32.000Z",
+                                                                "updated_at": "0000-00-00 00:00:00"
+                                                            }
+                                                        ],
+                                                        "property_types": [
+                                                            {
+                                                                "id": "mbk5ez",
+                                                                "value_name": "flat",
+                                                                "value_code": null,
+                                                                "is_active": 1,
+                                                                "created_at": "2024-02-02T11:38:32.000Z",
+                                                                "updated_at": "0000-00-00 00:00:00"
+                                                            }
+                                                        ],
+                                                        "helpers": [
+                                                            {
+                                                                "id": "nel5aK",
+                                                                "value_name": "no helper",
+                                                                "value_code": null,
+                                                                "is_active": 1,
+                                                                "created_at": "2024-02-02T11:38:59.000Z",
+                                                                "updated_at": "0000-00-00 00:00:00"
+                                                            }
+                                                        ],
+                                                        "floors": [
+                                                            {
+                                                                "id": "vbmOeY",
+                                                                "value_name": "1st",
+                                                                "value_code": null,
+                                                                "is_active": 1,
+                                                                "created_at": "2024-02-02T11:38:59.000Z",
+                                                                "updated_at": "0000-00-00 00:00:00"
+                                                            }
+                                                        ],
+                                                        "B2B": [
+                                                            {
+                                                                "id": "penRe7",
+                                                                "value_name": "B2B test",
+                                                                "value_code": null,
+                                                                "is_active": 1,
+                                                                "created_at": "2024-02-02T13:54:08.000Z",
+                                                                "updated_at": "0000-00-00 00:00:00"
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 105
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Must have required property 'ref_key'"
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "fields": {
+                                                        "": [
+                                                            "Must have required property 'ref_key'"
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 102
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
