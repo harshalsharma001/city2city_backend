@@ -33,7 +33,7 @@
                                     "type": "string",
                                     "description": "Enter first name",
                                     "example": "Neha",
-                                    "minLength": 1,
+                                    "minLength": 2,
                                     "maxLength": 50,
                                     "errorMessage": {
                                         "type": "The name field must be a string",
@@ -46,7 +46,7 @@
                                     "type": "string",
                                     "description": "Enter last name",
                                     "example": "sharma",
-                                    "minLength": 1,
+                                    "minLength": 2,
                                     "maxLength": 50,
                                     "errorMessage": {
                                         "type": "The name field must be a string",
@@ -84,7 +84,7 @@
                                 },
                                 "cnf_password": {
                                     "const": {
-                                        "$data": "1/d_password"
+                                        "$data": "1/password"
                                     },
                                     "type": "string",
                                     "description": "Enter confirm password",
@@ -104,7 +104,7 @@
                                     "type": "string",
                                     "description": "Enter dial code",
                                     "example": "+91",
-                                    "minLength": 1,
+                                    "minLength": 2,
                                     "maxLength": 4,
                                     "errorMessage": {
                                         "type": "The dial code field must be a string",
@@ -116,7 +116,7 @@
                                     "type": "string",
                                     "description": "Enter country code",
                                     "example": "IN",
-                                    "minLength": 1,
+                                    "minLength": 2,
                                     "maxLength": 4,
                                     "errorMessage": {
                                         "type": "The phone country code field must be a string",
@@ -190,7 +190,7 @@
                                                 "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiN2F4OWJ5IiwiZGV2aWNlX2lkIjoiREVWSUNFLUlEQ0pMTExMTCIsImlhdCI6MTcwNzIwMjkxNSwiZXhwIjoxODY0OTkwOTE1fQ.J_chbLExwQ2tYQK9TYObAmjYgQBalWDQNKD5wqLmWo8"
                                             }
                                         }
-                                        
+
                                     }
                                 }
                             }
