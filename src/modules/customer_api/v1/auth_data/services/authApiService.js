@@ -46,14 +46,14 @@ class authApiService {
             fetchExistingUser = await this.baseModel.fetchFirstObj({ "social_id": social_id }, this.tableConstants.SV_USERS);
 
 
-            if(fetchExistingUser && fetchExistingUser.social_id == social_id){
+            if (fetchExistingUser && fetchExistingUser.social_id == social_id) {
                 return {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('SOCIAL_ID_EXIST'),
                 };
             }
 
-            
+
         } else { // normal signup validation for email and phone number 
 
             // check email and phone number 
@@ -76,33 +76,32 @@ class authApiService {
         // password crypt 
         let cryptPassword = await this.passwordHash.cryptPassword(password)
 
-        
+
         // data for insert  
-       
-            
-                var insertData = {
-                    'first_name': first_name,
-                    'last_name': last_name,
-                    'email': email,
-                    'dial_code': dial_code,
-                    'phone_number': phone_num,
-                    'country_code': phone_country_code,
-                    'signup_type': signup_type,
-                    'created_at': currentTime,
-                };
 
-            if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
-                insertData.social_id = social_id;
-                insertData.social_type = social_type;
+        var insertData = {
+            'first_name': first_name,
+            'last_name': last_name,
+            'email': email,
+            'dial_code': dial_code,
+            'phone_number': phone_num,
+            'country_code': phone_country_code,
+            'signup_type': signup_type,
+            'created_at': currentTime,
+        };
 
-            
-            }else{
-                insertData.password= cryptPassword;
+        if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
-            }
-            console.log('insertData', insertData);
-            // return false;
+            insertData.social_id = social_id;
+            insertData.social_type = social_type;
+
+
+        } else {
+            insertData.password = cryptPassword;
+
+        }
+        // return false;
 
         var userId = await this.baseModel.createObj(insertData, this.tableConstants.SV_USERS);
 
