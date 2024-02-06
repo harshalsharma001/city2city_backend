@@ -13,6 +13,8 @@ const responseCodeConstant = {
 	"USER_ACCOUNT_DELETED": 114,
 	"OLD_PASSWORD_NOT_MATCH": 115,
 	"EMAIL_EXIST": 117,
-	"EMAIL_SEND_FAIL": 123
+	"EMAIL_SEND_FAIL": 123,
+	"PHONE_NUMBER_EXIST": 124,
+	
 }
 export default responseCodeConstant;

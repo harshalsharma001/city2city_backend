@@ -17,8 +17,8 @@ const commonConstants = {
         SOCIAL: 2,
     },
     USER_TYPE: {
-        COMPANY_ADMIN: 1,
-        STAFF: 2
+        CUSTOMER: 'customer',
+        DRIVER: 'driver'
     },
     STATUS: {
         INACTIVE: 0,
@@ -46,9 +46,9 @@ const commonConstants = {
         MAX_LIMIT: 5,
     },
     SOCIAL_TYPE: {
-        GOOGLE: 1,
-        FACEBOOK: 2,
-        APPLE: 3
+        GOOGLE: 'google',
+        FACEBOOK: 'facebook',
+        APPLE: 'ios'
     },
     
     FETCH_TYPE: {

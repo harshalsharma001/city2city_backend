@@ -9,6 +9,10 @@
         {
             "url": "http://localhost:3500/",
             "description": "Local server"
+        },
+        {
+            "url": "https://api.city2city.co.uk/",
+            "description": "server"
         }
     ],
     "security": [
@@ -50,6 +54,15 @@
             "get": {
                 "$ref": "././customer_api/master_api/masterApiPath.json#/components/master-data-list"
             }
+        },
+
+
+
+
+        "/customer-api/v1/signup": {
+            "post": {
+                "$ref": "././customer_api/auth_api/authApiPath.json#/components/signup"
+            }
         }
     },
     "tags": {
@@ -61,7 +74,7 @@
                 "type": "apiKey",
                 "in": "header",
                 "name": "api-key",
-                "description": "Example value: lksjois!1HixQho9eO8ga=AUdfgdfgdfg0WU/q3?Z"
+                "description": "Example value: ZeWRpWUPSWMA3psnbJsGN33AF0I8R4HL"
             },
             "DeviceId": {
                 "type": "apiKey",
@@ -85,7 +98,7 @@
                 "type": "apiKey",
                 "in": "header",
                 "name": "access-token",
-                "description": "Example value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoicGVuUmU3IiwidXNlcl90eXBlIjoxLCJkZXZpY2VfaWQiOiIxMjM0NSIsImlhdCI6MTY5Mjk1NzU0OSwiZXhwIjoxNzAwNzMzNTQ5fQ.DRAjAPv6V0VpNJav78IvoBZb8uhIklyoRcgXSQnx06o"
+                "description": "Example value: Get {token} from Login & Signup API"
             }
         }
     }
