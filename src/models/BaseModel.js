@@ -49,7 +49,9 @@ class BaseModel {
             .select(db.raw(`*`))
             .join(joinTable, `${tableName}.${tableKey}`, `${joinTable}.${joinKey}`)
             .where(query)
-            .map((res) => {
+            .first()
+
+            .then((res) => {
                 return res;
             });
 
@@ -64,13 +66,47 @@ class BaseModel {
      * @param {String} tableName The query to match against.
      * @returns {Array} An array holding resultant models.
      */
-    fetchFirstObj(query = {}, tableName = this.table, queryNot = {}) {
-        return db(tableName)
-            .select()
-            .where(query)
-            .whereNot(queryNot)
-            .first();
+    // fetchFirstObj(query = {}, tableName = this.table, queryNot = {}) {
+    //     // let prepareQuery = db(tableName)
+
+    //         let prepareQuery = db(tableName)
+    //         prepareQuery.select()
+    //         prepareQuery.where(query)
+    //         prepareQuery.whereNot(queryNot)
+    //         prepareQuery.first()
+    //          // console.log(prepareQuery.toString());
+    //          prepareQuery.then((res) => {
+    //         return res;
+    //     });
+    //     return prepareQuery;
+
+    // }
+
+
+
+
+    /**
+     * Get a collection of models matching a given query.
+    *
+    * @param {Object} query The query to match against.
+    * @param {String} tableName The query to match against.
+    * @returns {Array} An array holding resultant models.
+    */
+    fetchFirstObj(query = {}, tableName = this.table, orQuery = {}, queryNot = {}) {
+        let prepareQuery = db(tableName)
+        prepareQuery.select()
+        prepareQuery.where(query)
+        prepareQuery.orWhere(orQuery)
+        prepareQuery.whereNot(queryNot)
+        prepareQuery .first();
+        console.log(prepareQuery.toString());
+
+        // prepareQuery.then((res) => {
+        //     return res;
+        // });
+        return prepareQuery;
     }
+
 
     /**
      * Get a collection of models matching a given query.
@@ -178,9 +214,7 @@ class BaseModel {
         return db(tableName)
             .insert(prepareQuery);
 
-        prepareQuery.spread((res) => {
-            return res;
-        });
+
     }
 
     /**

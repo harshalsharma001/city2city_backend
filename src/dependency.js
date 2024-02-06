@@ -21,6 +21,16 @@ container.register({
 
 
 
+// auth data module related classes
+container.register({
+  authApiController: asClass(require('./modules/customer_api/v1/auth_data/controllers/authApiController')).singleton(),
+  authApiService: asClass(require('./modules/customer_api/v1/auth_data/services/authApiService')).singleton(),
+  authApiModel: asClass(require('./modules/customer_api/v1/auth_data/models/authApiModel')).singleton()
+});
+
+
+
+
 // global files
 container.register({
   db: asValue(require("~/config/knexfile")),

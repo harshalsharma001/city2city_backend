@@ -39,33 +39,27 @@ const getOtp = function () {
  * @returns login response
  */
 async function getLoginResponse(userData) {
+
     let tokenData;
     // encrypt the user id
-    const encryptUserId = encrypt(userData.user_id),
-        encryptCompanyId = encrypt(userData.company_id);
-
-    let response = {
-        'company_name': userData.company_name,
-        'user_name': userData.user_name,
-        'email': userData.email,
-        'dial_code': userData.company_dial_code,
-        'phone_number': userData.company_phone,
-        'address': userData.address,
-        'user_type': userData.user_type
-    };
+    const encryptUserId = encrypt(userData.id);
 
     tokenData = {
         "user_id": encryptUserId,
-        "company_id": encryptCompanyId,
-        "device_id": userData.device_id,
-        'user_type': userData.user_type
+        "device_id": userData.device_id
     };
 
-    // genrate access token using jwt token liabrary
-    response.token = await JwtAuthSecurityObj.generateJwtToken(tokenData);
-    return response;
-}
+    
 
+    userData.id = encryptUserId;
+
+    delete userData.password;
+    delete userData.pin_number;
+
+    // genrate access token using jwt token liabrary
+    userData.token = await JwtAuthSecurityObj.generateJwtToken(tokenData);
+    return userData;
+}
 // Generate a unique ID
 function generateUniqueID() {
     const randomUUID = uuidv4();
