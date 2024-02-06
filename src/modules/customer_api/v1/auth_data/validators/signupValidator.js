@@ -1,13 +1,25 @@
 import validateSchema from '~/utils/validate'
 import commonHelpers from '~/helpers/commonHelpers';
+import commonConstants from '~/constants/commonConstants';
 
-// create schema for App signup api
-const schema = {
+
+// common signup validation
+const signupCommon = {
     type: 'object',
     properties: {
+        signup_type: {
+            type: "string",
+            minLength: 2,
+            maxLength: 50,
+            errorMessage: {
+                type: 'The name field must be a string',
+                minLength: 'Must have required property signup_type',
+                maxLength: 'Name may have maximum 50 characters.'
+            },
+        },
         first_name: {
             type: "string",
-            minLength: 1,
+            minLength: 2,
             maxLength: 50,
             errorMessage: {
                 type: 'The name field must be a string',
@@ -18,7 +30,7 @@ const schema = {
 
         last_name: {
             type: "string",
-            minLength: 1,
+            minLength: 2,
             maxLength: 50,
             errorMessage: {
                 type: 'The name field must be a string',
@@ -26,6 +38,17 @@ const schema = {
                 maxLength: 'Name may have maximum 50 characters.'
             },
         },
+    },
+
+    required: ["signup_type","first_name","last_name"], //set required paramenter
+    additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
+}
+
+// validation for normal signup
+const noramSignup = {
+    type: 'object',
+    properties: {
+        
         email: {
             type: "string",
             minLength: 5,
@@ -78,7 +101,7 @@ const schema = {
         },
         phone_country_code: {
             type: "string",
-            minLength: 1,
+            minLength: 2,
             maxLength: 4,
             errorMessage: {
                 type: 'The phone country code field must be a string',
@@ -98,22 +121,73 @@ const schema = {
         },
     },
 
-    required: ["first_name","last_name", "email", "cnf_password", "password", "dial_code", "phone_country_code", "phone_num"], //set required paramenter
+    required: ["email", "cnf_password", "password", "dial_code", "phone_country_code", "phone_num"], //set required paramenter
+    additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
+}
+
+// validation for socialSignup
+const socialSignup = {
+    type: 'object',
+    properties: {
+        social_id: {
+            type: "string",
+            minLength: 2,
+            errorMessage: {
+                type: 'The name field must be a string',
+                minLength: 'Must have required property social_id',
+                maxLength: 'Name may have maximum 50 characters.'
+            },
+        },
+
+        social_type: {
+            type: "string",
+            minLength: 2,
+            maxLength: 50,
+            errorMessage: {
+                type: 'The name field must be a string',
+                minLength: 'Must have required property social_type',
+                maxLength: 'Name may have maximum 50 characters.'
+            },
+        },
+         
+    },
+
+    required: ["social_id","social_type"], //set required paramenter
     additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
 }
 
 
 // App signup field validation 
-export const authApiValidator = function (req, res, next) {
+export const signupValidator = function (req, res, next) {
 
 
-    const isValid = validateSchema(req, schema);
+    const isValid = validateSchema(req, signupCommon);
+    
     //check if isvalid status false return validation response
     if (!isValid.status) {
         // return response 
         return res.status(isValid.status_code).json(isValid.error);
     }
-    req.body.d_scanner_json = JSON.stringify(req.body.d_scanner_json)
+
+    if(req.body.signup_type === commonConstants.SIGNUP_TYPE.SOCIAL){
+        
+        const isValid = validateSchema(req, socialSignup);
+        if (!isValid.status) {
+            // return response 
+            return res.status(isValid.status_code).json(isValid.error);
+        }
+
+
+    }else{
+        const isValid = validateSchema(req, noramSignup);
+        if (!isValid.status) {
+            // return response 
+            return res.status(isValid.status_code).json(isValid.error);
+        }
+
+  
+    }
+
 
     next();
 }

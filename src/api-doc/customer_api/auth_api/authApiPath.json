@@ -1,10 +1,10 @@
 {
     "components": {
         "signup": {
-            "summary": "signup.",
+            "summary": "Signup API.",
             "description": "Register a user and returns an access token",
             "tags": [
-                "Auth"
+                "Customer- Auth"
             ],
             "consumes": [
                 "application/json"
@@ -25,10 +25,24 @@
                                 "password",
                                 "dial_code",
                                 "phone_country_code",
-                                "phone_num"
+                                "phone_num",
+                                "signup_type"
                                 
                             ],
                             "properties": {
+                                "signup_type": {
+                                    "type": "string",
+                                    "description": "Enter signup type",
+                                    "example": "normal",
+                                    "minLength": 2,
+                                    "maxLength": 50,
+                                    "errorMessage": {
+                                        "type": "The signup type field must be a string",
+                                        "minLength": "Must have required property name",
+                                        "maxLength": "Name may have maximum 50 characters."
+                                    }
+                                },
+
                                 "first_name": {
                                     "type": "string",
                                     "description": "Enter first name",
@@ -137,7 +151,142 @@
                                     }
                                 }
                                 
+                                
                               
+                            }
+                        },
+                        
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "first_name",
+                                    "last_name",
+                                    "socail_id",
+                                    "socail_type"
+                                    
+                                    
+                                ],
+                                "properties": {
+                                    "signup_type": {
+                                        "type": "string",
+                                        "description": "Enter  signup type",
+                                        "example": "socail",
+                                        "minLength": 2,
+                                        "maxLength": 50,
+                                        "errorMessage": {
+                                            "type": "The signup type field must be a string",
+                                            "minLength": "Must have required property signup type",
+                                            "maxLength": "Name may have maximum 50 characters."
+                                        }
+                                    },
+                                    
+                                    "first_name": {
+                                        "type": "string",
+                                        "description": "Enter first name",
+                                        "example": "Neha",
+                                        "minLength": 2,
+                                        "maxLength": 50,
+                                        "errorMessage": {
+                                            "type": "The name field must be a string",
+                                            "minLength": "Must have required property name",
+                                            "maxLength": "Name may have maximum 50 characters."
+                                        }
+                                    },
+    
+                                    "last_name": {
+                                        "type": "string",
+                                        "description": "Enter last name",
+                                        "example": "sharma",
+                                        "minLength": 2,
+                                        "maxLength": 50,
+                                        "errorMessage": {
+                                            "type": "The name field must be a string",
+                                            "minLength": "Must have required property name",
+                                            "maxLength": "Name may have maximum 50 characters."
+                                        }
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "description": "Enter email",
+                                        "example": "neha@mailinator.com",
+                                        "minLength": 5,
+                                        "maxLength": 100,
+                                        "format": "email",
+                                        "errorMessage": {
+                                            "type": "The email field must be a string",
+                                            "minLength": "Email should have minimum 5 characters.",
+                                            "maxLength": "Email may have maximum 100 characters.",
+                                            "format": "Invalid email format."
+                                        }
+                                    },
+                                   
+                                  
+                                    "dial_code": {
+                                        "type": "string",
+                                        "description": "Enter dial code",
+                                        "example": "+91",
+                                        "minLength": 2,
+                                        "maxLength": 4,
+                                        "errorMessage": {
+                                            "type": "The dial code field must be a string",
+                                            "minLength": "Must have required property dial code",
+                                            "maxLength": "dial code may have maximum 4 characters."
+                                        }
+                                    },
+
+                                    "phone_country_code": {
+                                        "type": "string",
+                                        "description": "Enter country code",
+                                        "example": "IN",
+                                        "minLength": 2,
+                                        "maxLength": 4,
+                                        "errorMessage": {
+                                            "type": "The phone country code field must be a string",
+                                            "minLength": "Must have required property phone country code",
+                                            "maxLength": "phone country code may have maximum 4 characters."
+                                        }
+                                    },
+                                    "phone_num": {
+                                        "type": "string",
+                                        "description": "Enter phone number",
+                                        "example": "997702134",
+                                        "minLength": 5,
+                                        "maxLength": 15,
+                                        "errorMessage": {
+                                            "type": "The phone number field must be a string",
+                                            "minLength": "Phone number should have minimum 5 characters.",
+                                            "maxLength": "Phone number may have maximum 15 characters."
+                                        }
+                                    },
+                                    "social_id": {
+                                        "type": "string",
+                                        "description": "Enter social id",
+                                        "example": "abcxyz",
+                                        "minLength": 2,
+                                        "maxLength": 50,
+                                        "errorMessage": {
+                                            "type": "The signup type field must be a string",
+                                            "minLength": "Must have required property social id",
+                                            "maxLength": "Name may have maximum 50 characters."
+                                        }
+                                    },
+                                    "social_type": {
+                                        "type": "string",
+                                        "description": "Enter social type (google, facebook, apple)",
+                                        "example": "google",
+                                        "minLength": 2,
+                                        "maxLength": 50,
+                                        "errorMessage": {
+                                            "type": "The social type field must be a string",
+                                            "minLength": "Must have required property social type",
+                                            "maxLength": "Name may have maximum 50 characters."
+                                        }
+                                    }
+                                    
+    
+                                   
+                                }
                             }
                         }
                     }
@@ -168,7 +317,7 @@
                                                 "user_role": "customer",
                                                 "image": null,
                                                 "pass_code": null,
-                                                "dial_code": "91",
+                                                "dial_code": "+91",
                                                 "phone_number": "1236541",
                                                 "country_code": "in",
                                                 "is_block": 0,
@@ -293,10 +442,10 @@
 
         
         "login": {
-            "summary": "App Login API.",
+            "summary": "Login API.",
             "description": "Authenticates a user and returns an access token",
             "tags": [
-                "App- Auth"
+                "Customer- Auth"
             ],
             "consumes": [
                 "application/json"
@@ -345,39 +494,36 @@
                                     "data": {
                                         "type": "object",
                                         "example": {
-                                            "id": "QdJ2dO",
-                                            "name": "Raj choudhary",
-                                            "email": "raj.mindii@gmail.com",
-                                            "register_type": "self",
-                                            "company_id": null,
-                                            "dial_code": "+91",
-                                            "phone_number": "98651468764",
-                                            "country_code": "IN",
-                                            "birthday": "2000-05-05T00:00:00.000Z",
-                                            "address": "Pipliyahana,indore",
-                                            "national_id": "BS454SS5",
-                                            "home_dial_code": "+91",
-                                            "home_phone_number": "457978",
-                                            "home_country_code": "IN",
-                                            "company_name": "Raj bike service",
-                                            "blood_type_id": 6,
-                                            "health_issue_id": "4,3",
-                                            "is_block": 0,
-                                            "block_reason": null,
-                                            "is_active": 1,
-                                            "signup_type": "normal",
-                                            "social_id": null,
-                                            "social_type": null,
-                                            "notification_enable": 1,
-                                            "device_type": "ios",
-                                            "device_id": "mydevideid",
-                                            "device_token": "mydevicetoken",
-                                            "created_at": "2024-02-02T08:35:33.000Z",
-                                            "updated_at": null,
-                                            "is_deleted": 0,
-                                            "deleted_at": null,
-                                            "last_login": null,
-                                            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiUWRKMmRPIiwiZGV2aWNlX2lkIjoibXlkZXZpZGVpZCIsImlhdCI6MTcwNjg2NDkxNywiZXhwIjoxODY0NjUyOTE3fQ.M0-1dn852CTHmPjWWjAEQ_e--cJaNMwrFJvUN2ghj1A"
+                                            "code": 200,
+                                            "data": {
+                                                "id": "Pdy7aQ",
+                                                "first_name": "Neha",
+                                                "last_name": "Sharma",
+                                                "email": "neha@mailinator.com",
+                                                "user_role": "customer",
+                                                "image": null,
+                                                "pass_code": null,
+                                                "dial_code": "+91",
+                                                "phone_number": "1236548",
+                                                "country_code": "in",
+                                                "is_block": 0,
+                                                "block_reason": null,
+                                                "is_active": 1,
+                                                "signup_type": "normal",
+                                                "social_id": null,
+                                                "social_type": null,
+                                                "notification_enable": 1,
+                                                "created_at": "2024-02-06T08:56:12.000Z",
+                                                "updated_at": null,
+                                                "is_deleted": 0,
+                                                "deleted_at": null,
+                                                "last_login": null,
+                                                "user_id": 13,
+                                                "device_id": "DEVICE-IDCJLLLLL",
+                                                "device_token": "dwedddddddddddddd",
+                                                "device_type": "web",
+                                                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiUGR5N2FRIiwiZGV2aWNlX2lkIjoiREVWSUNFLUlEQ0pMTExMTCIsImlhdCI6MTcwNzIwOTc5MCwiZXhwIjoxODY0OTk3NzkwfQ.-fVLBvlNvdzaVRP8bSfEAEIpuTk87a2i61YG86b84Ok"
+                                            }
                                         }
                                     }
                                 }

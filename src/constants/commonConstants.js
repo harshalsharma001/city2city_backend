@@ -13,16 +13,16 @@ const commonConstants = {
     EMAIL_TEMPLATE_URL: process.env.EMAIL_TEMPLATES || "./src/emails/", // Dynamic email templates path
     PASSWORD_SALT_ROUNDS: 10, // Ensure secure handling
     SIGNUP_TYPE: {
-        NORMAL: 1,
-        SOCIAL: 2,
+        NORMAL: 'normal',
+        SOCIAL: 'social',
     },
     USER_TYPE: {
         CUSTOMER: 'customer',
         DRIVER: 'driver'
     },
     STATUS: {
-        INACTIVE: 0,
-        ACTIVE: 1,
+        NO: 0,
+        YES: 1,
         NOT_DELETED: 0,
         DELETED: 1,
         LOGGED_IN: 1
@@ -50,6 +50,9 @@ const commonConstants = {
         FACEBOOK: 'facebook',
         APPLE: 'ios'
     },
+
+   
+    
     
     FETCH_TYPE: {
         COUNT: 1,

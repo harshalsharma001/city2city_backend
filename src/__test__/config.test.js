@@ -16,14 +16,27 @@ describe('Initial test configuration', () => {
                 'device-id': '12345',
                 'device-type': '1',
                 'device-token': 'abcxyz',
-                'api-key': 'lksjois!1HixQho9eO8ga=AUdfgdfgdfg0WU/q3?Z',
+                'api-key': 'ZeWRpWUPSWMA3psnbJsGN33AF0I8R4HL',
                 'access-token': ''
             }
         ));
 
         localStorage.setItem('masterData', JSON.stringify(
             {
-                "refKeys": "colours,health_issues,blood_types,security_questions"
+                "refKeys": "colours,helpers,floors,B2B,property_types"
+            }
+        ));
+
+        localStorage.setItem('customerUserDetail', JSON.stringify(
+            {
+                'first_name':'neha',
+                'last_name':'sharma',
+                'email':'neha@mailinator.com',
+                'password':'Neha@1',
+                'cnf_password':'Neha@1',
+                'dial_code':'91',
+                'phone_country_code':'in',
+                'phone_num':'1236548',
             }
         ));
 
