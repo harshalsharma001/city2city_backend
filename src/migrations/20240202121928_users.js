@@ -21,12 +21,11 @@ exports.up = function (knex) {
             table.boolean('is_active').defaultTo('1').comment("0:no, 1:yes");
             table.enum('signup_type', ['normal', 'social']).defaultTo('normal').notNullable().comment('normal, social');
             table.string('social_id', 250).defaultTo(null);
-            table.enum('social_type', ['google', 'facebook', 'apple']).defaultTo(null).notNullable().comment('google, facebook, apple');
+            table.enum('social_type', ['google', 'facebook', 'apple']).defaultTo(null).comment('google, facebook, apple');
             table.boolean('notification_enable').defaultTo('1').comment("0:no, 1:yes");
-           
             table.datetime('created_at').notNullable().defaultTo(knex.fn.now());
             table.datetime('updated_at').defaultTo(null);
-            table.boolean('is_deleted').defaultTo('0').comment("0:no, 1:yes");
+            table.boolean('is_deleted').defaultTo(0).comment("0:no, 1:yes");
             table.datetime('deleted_at').defaultTo(null);
             table.datetime('last_login').defaultTo(null);
         }).then(() => {
