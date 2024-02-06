@@ -508,10 +508,10 @@
     },
     "/customer-api/v1/signup": {
       "post": {
-        "summary": "signup.",
+        "summary": "Signup API.",
         "description": "Register a user and returns an access token",
         "tags": [
-          "Auth"
+          "Customer- Auth"
         ],
         "consumes": [
           "application/json"
@@ -539,7 +539,7 @@
                     "type": "string",
                     "description": "Enter first name",
                     "example": "Neha",
-                    "minLength": 1,
+                    "minLength": 2,
                     "maxLength": 50,
                     "errorMessage": {
                       "type": "The name field must be a string",
@@ -551,7 +551,7 @@
                     "type": "string",
                     "description": "Enter last name",
                     "example": "sharma",
-                    "minLength": 1,
+                    "minLength": 2,
                     "maxLength": 50,
                     "errorMessage": {
                       "type": "The name field must be a string",
@@ -589,7 +589,7 @@
                   },
                   "cnf_password": {
                     "const": {
-                      "$data": "1/d_password"
+                      "$data": "1/password"
                     },
                     "type": "string",
                     "description": "Enter confirm password",
@@ -609,7 +609,7 @@
                     "type": "string",
                     "description": "Enter dial code",
                     "example": "+91",
-                    "minLength": 1,
+                    "minLength": 2,
                     "maxLength": 4,
                     "errorMessage": {
                       "type": "The dial code field must be a string",
@@ -621,7 +621,7 @@
                     "type": "string",
                     "description": "Enter country code",
                     "example": "IN",
-                    "minLength": 1,
+                    "minLength": 2,
                     "maxLength": 4,
                     "errorMessage": {
                       "type": "The phone country code field must be a string",
@@ -671,7 +671,7 @@
                           "user_role": "customer",
                           "image": null,
                           "pass_code": null,
-                          "dial_code": "91",
+                          "dial_code": "+91",
                           "phone_number": "1236541",
                           "country_code": "in",
                           "is_block": 0,
@@ -791,6 +791,201 @@
           }
         }
       }
+    },
+    "/customer-api/v1/login": {
+      "post": {
+        "summary": "Login API.",
+        "description": "Authenticates a user and returns an access token",
+        "tags": [
+          "Customer- Auth"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "description": "Enter unique email of user.",
+                    "example": "user@gmail.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "Enter password that contain at least one uppercase, lowercase, number, and a special character.",
+                    "example": "Anything#12"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When user login successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {
+                        "code": 200,
+                        "data": {
+                          "id": "Pdy7aQ",
+                          "first_name": "Neha",
+                          "last_name": "Sharma",
+                          "email": "neha@mailinator.com",
+                          "user_role": "customer",
+                          "image": null,
+                          "pass_code": null,
+                          "dial_code": "+91",
+                          "phone_number": "1236548",
+                          "country_code": "in",
+                          "is_block": 0,
+                          "block_reason": null,
+                          "is_active": 1,
+                          "signup_type": "normal",
+                          "social_id": null,
+                          "social_type": null,
+                          "notification_enable": 1,
+                          "created_at": "2024-02-06T08:56:12.000Z",
+                          "updated_at": null,
+                          "is_deleted": 0,
+                          "deleted_at": null,
+                          "last_login": null,
+                          "user_id": 13,
+                          "device_id": "DEVICE-IDCJLLLLL",
+                          "device_token": "dwedddddddddddddd",
+                          "device_type": "web",
+                          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiUGR5N2FRIiwiZGV2aWNlX2lkIjoiREVWSUNFLUlEQ0pMTExMTCIsImlhdCI6MTcwNzIwOTc5MCwiZXhwIjoxODY0OTk3NzkwfQ.-fVLBvlNvdzaVRP8bSfEAEIpuTk87a2i61YG86b84Ok"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "device id is missing.",
+                            "device type is missing.",
+                            "device token is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Validation errors.",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 105
+                        },
+                        "message": {
+                          "type": "string",
+                          "example": "Invalid email format."
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "fields": {
+                              "email": [
+                                "Invalid email format."
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "description": "When entered email & password not match.",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 111
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "When user account inactive",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 113
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "When user account deleted",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 114
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "tags": {
@@ -800,7 +995,7 @@
         "description": "This is Customer meta data module."
       },
       {
-        "name": "Auth",
+        "name": "Customer- Auth",
         "description": "This is Customer meta data module."
       }
     ]

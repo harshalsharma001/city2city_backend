@@ -63,6 +63,12 @@
             "post": {
                 "$ref": "././customer_api/auth_api/authApiPath.json#/components/signup"
             }
+        },
+
+        "/customer-api/v1/login": {
+            "post": {
+                "$ref": "././customer_api/auth_api/authApiPath.json#/components/login"
+            }
         }
     },
     "tags": {

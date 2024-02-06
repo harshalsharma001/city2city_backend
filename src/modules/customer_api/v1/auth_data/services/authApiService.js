@@ -24,6 +24,8 @@ class authApiService {
     @req request 
    */
     async signup(req) {
+
+        var fetchExistingUser = ""
         var first_name = req.body.first_name,
             last_name = req.body.last_name,
             email = req.body.email,
@@ -32,42 +34,75 @@ class authApiService {
             dial_code = req.body.dial_code,
             phone_country_code = req.body.phone_country_code,
             phone_num = req.body.phone_num,
+            signup_type = req.body.signup_type,
+            social_id = req.body.social_id,
+            social_type = req.body.social_type,
             currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
 
-        // check email and phone number 
-        var fetchExistingUser = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.SV_USERS, { "dial_code": dial_code, "phone_number": phone_num });
+
+        // social signup validation for social id 
+        if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
+
+            fetchExistingUser = await this.baseModel.fetchFirstObj({ "social_id": social_id }, this.tableConstants.SV_USERS);
 
 
+            if(fetchExistingUser && fetchExistingUser.social_id == social_id){
+                return {
+                    status_code: StatusCodes.BAD_REQUEST,
+                    code: await this.commonHelpers.getResponseCode('SOCIAL_ID_EXIST'),
+                };
+            }
 
-        if (fetchExistingUser && fetchExistingUser.email == email) {
-            console.log('conditionCheck');
-            return {
-                status_code: StatusCodes.BAD_REQUEST,
-                code: await this.commonHelpers.getResponseCode('EMAIL_EXIST'),
-            };
-        } else if (fetchExistingUser && (fetchExistingUser.phone_number == phone_num && fetchExistingUser.dial_code == dial_code)) {
-            return {
-                status_code: StatusCodes.BAD_REQUEST,
-                code: await this.commonHelpers.getResponseCode('PHONE_NUMBER_EXIST'),
-            };
+            
+        } else { // normal signup validation for email and phone number 
+
+            // check email and phone number 
+            fetchExistingUser = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.SV_USERS, { "dial_code": dial_code, "phone_number": phone_num });
+
+            if (fetchExistingUser && fetchExistingUser.email == email) {
+                return {
+                    status_code: StatusCodes.BAD_REQUEST,
+                    code: await this.commonHelpers.getResponseCode('EMAIL_EXIST'),
+                };
+            } else if (fetchExistingUser && (fetchExistingUser.phone_number == phone_num && fetchExistingUser.dial_code == dial_code)) {
+                return {
+                    status_code: StatusCodes.BAD_REQUEST,
+                    code: await this.commonHelpers.getResponseCode('PHONE_NUMBER_EXIST'),
+                };
+            }
+
         }
 
-
+        // password crypt 
         let cryptPassword = await this.passwordHash.cryptPassword(password)
 
+        
         // data for insert  
-        var insertData = {
-            'first_name': first_name,
-            'last_name': last_name,
-            'email': email,
-            'password': cryptPassword,
-            'dial_code': dial_code,
-            'phone_number': phone_num,
-            'country_code': phone_country_code,
-            'created_at': currentTime,
+       
+            
+                var insertData = {
+                    'first_name': first_name,
+                    'last_name': last_name,
+                    'email': email,
+                    'dial_code': dial_code,
+                    'phone_number': phone_num,
+                    'country_code': phone_country_code,
+                    'signup_type': signup_type,
+                    'created_at': currentTime,
+                };
 
-        };
+            if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
+                insertData.social_id = social_id;
+                insertData.social_type = social_type;
+
+            
+            }else{
+                insertData.password= cryptPassword;
+
+            }
+            console.log('insertData', insertData);
+            // return false;
 
         var userId = await this.baseModel.createObj(insertData, this.tableConstants.SV_USERS);
 
@@ -85,8 +120,13 @@ class authApiService {
             var userID = await this.baseModel.createObj(deviceDataInsert, this.tableConstants.SV_USER_DEVICES);
 
         }
+
+
         var userData = await this.baseModel.fetchJoinObj({ 'swiftvan_users.id': userId[0] }, 'user_id', this.tableConstants.SV_USER_DEVICES, 'id', this.tableConstants.SV_USERS);
         var response = await this.commonHelpers.getLoginResponse(userData);
+
+
+
         return {
             status_code: StatusCodes.OK,
             code: await this.commonHelpers.getResponseCode('SUCCESS'),
@@ -97,6 +137,105 @@ class authApiService {
         this.logger.error(error);
         return error;
 
+    }
+    /**
+     * App login
+     * @param {*} req 
+     */
+    async login(req) {
+
+        try {
+            // fetch the combination of email
+            let userData = await this.baseModel.fetchFirstObj({ 'email': req.body.email }, this.tableConstants.SV_USERS);
+
+            if (!userData) {
+                // user not found response
+                return {
+                    status_code: StatusCodes.BAD_REQUEST,
+                    code: await this.commonHelpers.getResponseCode('USER_NOT_FOUND')
+                };
+            }
+
+            // match hash password and request body password
+            const isMatch = this.passwordHash.compareSync(req.body.password, userData.password);
+            if (!isMatch) {
+                // return response is password not match
+                return {
+                    status_code: StatusCodes.BAD_REQUEST,
+                    code: await this.commonHelpers.getResponseCode('INVALID_LOGIN_CREDENTIALS')
+                };
+            }
+
+
+
+            //return response if user account inactive 
+            if (userData.is_active !== this.commonConstants.STATUS.YES) {
+                return {
+                    status_code: StatusCodes.BAD_REQUEST,
+                    code: await this.commonHelpers.getResponseCode('INACTIVE_USER')
+                };
+            }
+
+            //return response if user account deleted 
+            if (userData.is_deleted === this.commonConstants.STATUS.DELETED) {
+                return {
+                    status_code: StatusCodes.BAD_REQUEST,
+                    code: await this.commonHelpers.getResponseCode('USER_ACCOUNT_DELETED')
+                };
+            }
+
+            //return response if user account block 
+            if (userData.is_block === this.commonConstants.STATUS.YES) {
+                return {
+                    status_code: StatusCodes.BAD_REQUEST,
+                    code: await this.commonHelpers.getResponseCode('USER_ACCOUNT_BLOCKED')
+                };
+            }
+
+            let userQuery = {
+                'id': userData.id
+            };
+
+            let updateHeaderData = {
+                'device_token': '',
+                'device_id': ''
+            },
+                whereQuery = {
+                    'device_id': req.headers["device-id"]
+                },
+                orWhereQuery = {
+                    'device_token': req.headers["device-token"]
+                };
+
+            // update device id and token if already used
+            const updateResult = await this.baseModel.updateObj(updateHeaderData, whereQuery, this.tableConstants.SV_USER_DEVICES, orWhereQuery);
+
+            let saveData = {
+                'device_token': req.headers["device-token"],
+                'device_id': req.headers["device-id"],
+                'device_type': req.headers["device-type"]
+            }
+
+            // update device id and token in login user detail
+            await this.baseModel.updateObj(saveData, userQuery, this.tableConstants.SV_USER_DEVICES);
+
+            // get user details
+            var userDetails = await this.baseModel.fetchJoinObj({ 'swiftvan_users.id': userData.id }, 'user_id', this.tableConstants.SV_USER_DEVICES, 'id', this.tableConstants.SV_USERS);
+
+            // call helper function to get prepare login response
+            const responseData = await this.commonHelpers.getLoginResponse(userDetails);
+
+            // return login success response
+            return {
+                status_code: StatusCodes.OK,
+                code: await this.commonHelpers.getResponseCode('SUCCESS'),
+                response: responseData
+            };
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
     }
 }
 

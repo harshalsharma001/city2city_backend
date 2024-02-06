@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { authApiValidator } from "../validators/authApiValidator";
+import { signupValidator } from "../validators/signupValidator";
+import { loginValidator } from "../validators/loginValidator";
 
 // create object for auth controller routes
 const auth = new Router();
@@ -12,8 +13,16 @@ const container = require('~/dependency'),
 /*
 * Create routes for sign up method in authController
 */
-auth.post('/signup',checkApiHeaders,authApiValidator, (req, res, next) => { authApiController.signup(req, res, next); });
 
+
+auth.post('/signup',checkApiHeaders,signupValidator, (req, res, next) => { authApiController.signup(req, res, next); });
+
+
+
+/**
+ * Create route for login method in authController
+ */
+auth.post('/login', checkApiHeaders, loginValidator, (req, res, next) => { authApiController.login(req, res, next); });
 
 
 export { auth };
