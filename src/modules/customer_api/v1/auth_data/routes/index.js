@@ -1,6 +1,8 @@
 import { Router } from "express";
 import { signupValidator } from "../validators/signupValidator";
 import { loginValidator } from "../validators/loginValidator";
+import { forgotPasswordValidator } from "../validators/forgotPasswordValidator";
+import { updatePasswordValidator } from "../validators/updatePasswordValidator";
 
 // create object for auth controller routes
 const auth = new Router();
@@ -24,5 +26,14 @@ auth.post('/signup',checkApiHeaders,signupValidator, (req, res, next) => { authA
  */
 auth.post('/login', checkApiHeaders, loginValidator, (req, res, next) => { authApiController.login(req, res, next); });
 
+/**
+ * Create route for send forgot password mail method in authController
+ */
+auth.patch('/forgot-password', checkApiHeaders, forgotPasswordValidator, (req, res, next) => { authApiController.forgotPassword(req, res, next); });
+
+/**
+ * Create route for send forgot password mail method in authController
+ */
+auth.patch('/update-password', checkApiHeaders, updatePasswordValidator, (req, res, next) => { authApiController.updatePassword(req, res, next); });
 
 export { auth };

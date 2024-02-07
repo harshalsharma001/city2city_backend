@@ -270,6 +270,118 @@ class authApiService {
             return error;
         }
     }
+
+    /**
+     * App forgot password
+     * @param {*} req 
+     */
+    async forgotPassword(req) {
+        try {
+            const email = req.body.email,
+                code = await this.commonHelpers.getOtp(),
+                checkEmail = await this.baseModel.fetchFirstObj({ 'email': email, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED, 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.SV_USERS),
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
+
+            // Check if email not exist
+            if (!checkEmail) {
+                return {
+                    status_code: StatusCodes.BAD_REQUEST,
+                    code: await this.commonHelpers.getResponseCode('USER_NOT_FOUND')
+                };
+            }
+
+            const mailOptions = {
+                from: process.env.SMTP_FROM_MAIL, // sender address 
+                to: email, // receiver email
+                subject:  'Reset Password - ' + process.env.APP_NAME,
+                template: 'forgotpassword', // the name of the template file i.e forgotpassword.handlebars
+                context: {
+                    code: code,
+                    email: email,
+                    admin_base_url: process.env.ASSETS_URL_BASE,
+                    app_name: process.env.APP_NAME
+                }
+            };
+
+            return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+
+                if (emailReturn.status) {
+
+                    await this.baseModel.updateObj({ 'pass_code': code }, { 'email': email }, this.tableConstants.SV_USERS);
+
+                    return {
+                        status_code: StatusCodes.OK,
+                        code: await this.commonHelpers.getResponseCode('SUCCESS')
+                    };
+                } else {
+                    return {
+                        status_code: StatusCodes.BAD_REQUEST,
+                        code: await this.commonHelpers.getResponseCode('EMAIL_SEND_FAIL')
+                    };
+                }
+            })
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+
+    }
+
+    /**
+     * Update password
+     * @param {*} req 
+     */
+    async updatePassword(req) {
+        try {
+
+            const email = req.body.email,
+                password = req.body.password,
+                cnf_password = req.body.cnf_password,
+                code = req.body.code,
+                oldVerificationCode = await this.baseModel.fetchObjWithSingleRecord({ "email": email, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED, 'is_active': this.commonConstants.STATUS.YES }, ["pass_code"], this.tableConstants.SV_USERS),
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
+
+            //If code is already used
+            if (oldVerificationCode.pass_code == null) {
+                return {
+                    status_code: StatusCodes.BAD_REQUEST,
+                    code: await this.commonHelpers.getResponseCode('CODE_ALREADY_USED')
+                };
+            }
+
+            //Check forgot pass code match or not
+            if (oldVerificationCode.pass_code != code) {
+                return {
+                    status_code: StatusCodes.BAD_REQUEST,
+                    code: await this.commonHelpers.getResponseCode('CODE_DOESNT_MATCHED')
+                };
+            }
+
+            // encrypt password
+            const hashPassword = await this.passwordHash.cryptPassword(password),
+
+                // prepare data to be updated
+                updateData = {
+                    "password": hashPassword,
+                    "updated_at": currentTime,
+                    "pass_code": null
+                };
+
+            // update new password
+            await this.baseModel.updateObj(updateData, { "email": email }, this.tableConstants.SV_USERS);
+
+            return {
+                status_code: StatusCodes.OK,
+                code: await this.commonHelpers.getResponseCode('SUCCESS')
+            };
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+    }
 }
+
+
 
 module.exports = authApiService; // export module 

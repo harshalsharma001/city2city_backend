@@ -34,14 +34,14 @@ app.use(express.static(Path.join(__dirname, 'public')));
 
 //To allow multiple domain
 
-// var allowedDomains = process.env.CORS_ALLOW_DOMAIN;
-// allowedDomains = allowedDomains.split(',');
-// app.use(
-//     cors({
-//         origin: allowedDomains,
-//         credentials: true
-//     })
-// )
+var allowedDomains = process.env.CORS_ALLOW_DOMAIN;
+allowedDomains = allowedDomains.split(',');
+app.use(
+    cors({
+        origin: allowedDomains,
+        credentials: true
+    })
+)
 
 /**
  * router managment for different modules
@@ -70,5 +70,7 @@ process.on('unhandledRejection', reason => {
     logger.error("unhandledRejection: " + reason)
     process.exit(1);
 })
+
+
 
 export default app;
