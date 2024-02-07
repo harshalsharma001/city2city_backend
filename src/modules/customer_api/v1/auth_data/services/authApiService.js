@@ -54,23 +54,29 @@ class authApiService {
             }
 
 
-        } else { // normal signup validation for email and phone number 
+        } 
 
-            // check email and phone number 
-            fetchExistingUser = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.SV_USERS, { "dial_code": dial_code, "phone_number": phone_num });
+        // if email not empty then check email 
+        if (email) {
+            var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.SV_USERS);
 
-            if (fetchExistingUser && fetchExistingUser.email == email) {
+            if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email) {
                 return {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('EMAIL_EXIST'),
                 };
-            } else if (fetchExistingUser && (fetchExistingUser.phone_number == phone_num && fetchExistingUser.dial_code == dial_code)) {
+            }
+        }
+        // if phone _number not empty then check phone number 
+        if (phone_num && dial_code) {
+            var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_num }, this.tableConstants.SV_USERS);
+
+            if (fetchExistingUserByPhoneNum && (fetchExistingUserByPhoneNum.phone_number == phone_num && fetchExistingUserByPhoneNum.dial_code == dial_code)) {
                 return {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('PHONE_NUMBER_EXIST'),
                 };
             }
-
         }
 
         // password crypt 

@@ -31,46 +31,47 @@
                             ],
                             "properties": {
                                 "signup_type": {
-                                    "type": "string",
-                                    "description": "Enter signup type",
+                                    "type": "enum",
+                                    "enum": ["normal","social"],
+                                    "description": "Enter signup type (normal, social)",
                                     "example": "normal",
                                     "minLength": 2,
                                     "maxLength": 50,
                                     "errorMessage": {
                                         "type": "The signup type field must be a string",
-                                        "minLength": "Must have required property name",
-                                        "maxLength": "Name may have maximum 50 characters."
+                                        "minLength": "Signup type should have minimum 2 characters",
+                                        "maxLength": "Social type may have maximum 50 characters."
                                     }
                                 },
 
                                 "first_name": {
                                     "type": "string",
-                                    "description": "Enter first name",
+                                    "description": "Enter first name (minLength : 2, maxLength : 50 )",
                                     "example": "Neha",
                                     "minLength": 2,
                                     "maxLength": 50,
                                     "errorMessage": {
                                         "type": "The name field must be a string",
-                                        "minLength": "Must have required property name",
+                                        "minLength": "First name should have minimum 2 characters",
                                         "maxLength": "Name may have maximum 50 characters."
                                     }
                                 },
 
                                 "last_name": {
                                     "type": "string",
-                                    "description": "Enter last name",
+                                    "description": "Enter last name (minLength : 2, maxLength : 50 )",
                                     "example": "sharma",
                                     "minLength": 2,
                                     "maxLength": 50,
                                     "errorMessage": {
                                         "type": "The name field must be a string",
-                                        "minLength": "Must have required property name",
+                                        "minLength": "Last name should have minimum 2 characters",
                                         "maxLength": "Name may have maximum 50 characters."
                                     }
                                 },
                                 "email": {
                                     "type": "string",
-                                    "description": "Enter email",
+                                    "description": "Enter email (minLength : 50, maxLength : 100 )",
                                     "example": "neha@mailinator.com",
                                     "minLength": 5,
                                     "maxLength": 100,
@@ -84,7 +85,7 @@
                                 },
                                 "password": {
                                     "type": "string",
-                                    "description": "Enter password",
+                                    "description": "Enter password (minLength : 6, maxLength : 12 )",
                                     "example": "Mindiii@123",
                                     "minLength": 6,
                                     "maxLength": 12,
@@ -101,7 +102,7 @@
                                         "$data": "1/password"
                                     },
                                     "type": "string",
-                                    "description": "Enter confirm password",
+                                    "description": "Enter confirm password (minLength : 6, maxLength : 12 )",
                                     "example": "Mindiii@123",
                                     "minLength": 6,
                                     "maxLength": 12,
@@ -116,38 +117,38 @@
                                 },
                                 "dial_code": {
                                     "type": "string",
-                                    "description": "Enter dial code",
+                                    "description": "Enter dial code (minLength : 2, maxLength : 4 )",
                                     "example": "+91",
                                     "minLength": 2,
                                     "maxLength": 4,
                                     "errorMessage": {
                                         "type": "The dial code field must be a string",
-                                        "minLength": "Must have required property dial code",
-                                        "maxLength": "dial code may have maximum 4 characters."
+                                        "minLength": "Dial code should have minimum 2 digits",
+                                        "maxLength": "Dial code may have maximum 4 digits."
                                     }
                                 },
                                 "phone_country_code": {
                                     "type": "string",
-                                    "description": "Enter country code",
+                                    "description": "Enter country code (minLength : 2, maxLength : 4 )",
                                     "example": "IN",
                                     "minLength": 2,
                                     "maxLength": 4,
                                     "errorMessage": {
                                         "type": "The phone country code field must be a string",
-                                        "minLength": "Must have required property phone country code",
-                                        "maxLength": "phone country code may have maximum 4 characters."
+                                        "minLength": "Phone country code should have minimum 2 characters",
+                                        "maxLength": "Phone country code may have maximum 4 characters."
                                     }
                                 },
                                 "phone_num": {
                                     "type": "string",
-                                    "description": "Enter phone number",
+                                    "description": "Enter phone number (minLength : 5, maxLength : 15 )",
                                     "example": "997702134",
                                     "minLength": 5,
                                     "maxLength": 15,
                                     "errorMessage": {
                                         "type": "The phone number field must be a string",
-                                        "minLength": "Phone number should have minimum 5 characters.",
-                                        "maxLength": "Phone number may have maximum 15 characters."
+                                        "minLength": "Phone number should have minimum 5 digits.",
+                                        "maxLength": "Phone number may have maximum 15 digits."
                                     }
                                 }
                                 
@@ -155,7 +156,7 @@
                               
                             }
                         },
-                        
+
                         "application/x-www-form-urlencoded": {
                             "schema": {
                                 "type": "object",
@@ -169,46 +170,47 @@
                                 ],
                                 "properties": {
                                     "signup_type": {
-                                        "type": "string",
-                                        "description": "Enter  signup type",
-                                        "example": "socail",
+                                        "type": "enum",
+                                        "enum": ["normal","social"],
+                                        "description": "Enter signup type (normal, social)",
+                                        "example": "normal",
                                         "minLength": 2,
                                         "maxLength": 50,
                                         "errorMessage": {
                                             "type": "The signup type field must be a string",
-                                            "minLength": "Must have required property signup type",
-                                            "maxLength": "Name may have maximum 50 characters."
+                                            "minLength": "Signup type should have minimum 2 characters",
+                                            "maxLength": "Social type may have maximum 50 characters."
                                         }
                                     },
                                     
                                     "first_name": {
                                         "type": "string",
-                                        "description": "Enter first name",
+                                        "description": "Enter first name (minLength : 2, maxLength : 50 )",
                                         "example": "Neha",
                                         "minLength": 2,
                                         "maxLength": 50,
                                         "errorMessage": {
                                             "type": "The name field must be a string",
-                                            "minLength": "Must have required property name",
-                                            "maxLength": "Name may have maximum 50 characters."
+                                            "minLength": "First name should have minimum 2 characters",
+                                            "maxLength": "First name may have maximum 50 characters."
                                         }
                                     },
     
                                     "last_name": {
                                         "type": "string",
-                                        "description": "Enter last name",
+                                        "description": "Enter last name (minLength : 2, maxLength : 50 )",
                                         "example": "sharma",
                                         "minLength": 2,
                                         "maxLength": 50,
                                         "errorMessage": {
                                             "type": "The name field must be a string",
-                                            "minLength": "Must have required property name",
-                                            "maxLength": "Name may have maximum 50 characters."
+                                            "minLength": "Last name should have minimum 2 characters",
+                                            "maxLength": "Last name may have maximum 50 characters."
                                         }
                                     },
                                     "email": {
                                         "type": "string",
-                                        "description": "Enter email",
+                                        "description": "Enter email (minLength : 50, maxLength : 100 )",
                                         "example": "neha@mailinator.com",
                                         "minLength": 5,
                                         "maxLength": 100,
@@ -224,63 +226,66 @@
                                   
                                     "dial_code": {
                                         "type": "string",
-                                        "description": "Enter dial code",
+                                        "description": "Enter dial code (minLength : 2, maxLength : 4 )",
                                         "example": "+91",
                                         "minLength": 2,
                                         "maxLength": 4,
                                         "errorMessage": {
                                             "type": "The dial code field must be a string",
-                                            "minLength": "Must have required property dial code",
-                                            "maxLength": "dial code may have maximum 4 characters."
+                                            "minLength": "Dial code should have minimum 2 digits",
+                                            "maxLength": "Dial code may have maximum 4 digits."
                                         }
                                     },
-
                                     "phone_country_code": {
                                         "type": "string",
-                                        "description": "Enter country code",
+                                        "description": "Enter country code (minLength : 2, maxLength : 4 )",
                                         "example": "IN",
                                         "minLength": 2,
                                         "maxLength": 4,
                                         "errorMessage": {
                                             "type": "The phone country code field must be a string",
-                                            "minLength": "Must have required property phone country code",
-                                            "maxLength": "phone country code may have maximum 4 characters."
+                                            "minLength": "Phone country code should have minimum 2 characters",
+                                            "maxLength": "Phone country code may have maximum 4 characters."
                                         }
                                     },
                                     "phone_num": {
                                         "type": "string",
-                                        "description": "Enter phone number",
+                                        "description": "Enter phone number (minLength : 5, maxLength : 15 )",
                                         "example": "997702134",
                                         "minLength": 5,
                                         "maxLength": 15,
                                         "errorMessage": {
                                             "type": "The phone number field must be a string",
-                                            "minLength": "Phone number should have minimum 5 characters.",
-                                            "maxLength": "Phone number may have maximum 15 characters."
+                                            "minLength": "Phone number should have minimum 5 digits.",
+                                            "maxLength": "Phone number may have maximum 15 digits."
                                         }
                                     },
+                                    
+                                    
+                                 
                                     "social_id": {
                                         "type": "string",
-                                        "description": "Enter social id",
+                                        "description": "Enter social id (minLength : 5, maxLength : 50 )",
                                         "example": "abcxyz",
                                         "minLength": 2,
                                         "maxLength": 50,
                                         "errorMessage": {
                                             "type": "The signup type field must be a string",
-                                            "minLength": "Must have required property social id",
-                                            "maxLength": "Name may have maximum 50 characters."
+                                            "minLength": "Social id should have minimum 2 characters.",
+                                            "maxLength": "Social id  may have maximum 50 characters."
                                         }
                                     },
                                     "social_type": {
-                                        "type": "string",
+                                        "type": "enum",
                                         "description": "Enter social type (google, facebook, apple)",
+                                        "enum" :["google","facebook", "apple"],
                                         "example": "google",
                                         "minLength": 2,
                                         "maxLength": 50,
                                         "errorMessage": {
                                             "type": "The social type field must be a string",
-                                            "minLength": "Must have required property social type",
-                                            "maxLength": "Name may have maximum 50 characters."
+                                            "minLength": "Social type should have minimum 2 characters.",
+                                            "maxLength": "Social type  may have maximum 50 characters."
                                         }
                                     }
                                     
@@ -295,7 +300,7 @@
             },
             "responses": {
                 "200": {
-                    "description": "When  signup successfully.",
+                    "description": "When signup successfully.",
                     "content": {
                         "application/json": {
                             "schema": {

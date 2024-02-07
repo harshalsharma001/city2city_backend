@@ -12,9 +12,9 @@ const signupCommon = {
             minLength: 2,
             maxLength: 50,
             errorMessage: {
-                type: 'The name field must be a string',
-                minLength: 'Must have required property signup_type',
-                maxLength: 'Name may have maximum 50 characters.'
+                type: 'The signup type field must be a string',
+                minLength: 'Signup type should have minimum 2 characters',
+                maxLength: 'Social type may have maximum 50 characters.'
             },
         },
         first_name: {
@@ -22,9 +22,9 @@ const signupCommon = {
             minLength: 2,
             maxLength: 50,
             errorMessage: {
-                type: 'The name field must be a string',
-                minLength: 'Must have required property first_name',
-                maxLength: 'Name may have maximum 50 characters.'
+                type: 'The first name field must be a string',
+                minLength: 'First name should have minimum 2 characters.',
+                maxLength: 'First name may have maximum 50 characters.'
             },
         },
 
@@ -33,9 +33,9 @@ const signupCommon = {
             minLength: 2,
             maxLength: 50,
             errorMessage: {
-                type: 'The name field must be a string',
-                minLength: 'Must have required property last_name',
-                maxLength: 'Name may have maximum 50 characters.'
+                type: 'The last name field must be a string',
+                minLength: 'Last name should have minimum 2 characters.',
+                maxLength: 'Last name may have maximum 50 characters.'
             },
         },
     },
@@ -95,8 +95,8 @@ const noramSignup = {
             maxLength: 4,
             errorMessage: {
                 type: 'The dial code field must be a string',
-                minLength: 'Must have required property dial code',
-                maxLength: 'dial code may have maximum 4 characters.'
+                minLength: 'Dial code should have minimum 2 digits',
+                maxLength: 'Dial code may have maximum 4 digits.'
             },
         },
         phone_country_code: {
@@ -105,8 +105,8 @@ const noramSignup = {
             maxLength: 4,
             errorMessage: {
                 type: 'The phone country code field must be a string',
-                minLength: 'Must have required property phone country code',
-                maxLength: 'phone country code may have maximum 4 characters.'
+                minLength: 'Phone country code should have minimum 2 characters',
+                maxLength: 'Phone country code may have maximum 4 characters.'
             },
         },
         phone_num: {
@@ -115,8 +115,8 @@ const noramSignup = {
             maxLength: 15,
             errorMessage: {
                 type: 'The phone number field must be a string',
-                minLength: 'Phone number should have minimum 5 characters.',
-                maxLength: 'Phone number may have maximum 15 characters.'
+                minLength: 'Phone number should have minimum 5 digits.',
+                maxLength: 'Phone number may have maximum 15 digits.'
             },
         },
     },
@@ -133,9 +133,9 @@ const socialSignup = {
             type: "string",
             minLength: 2,
             errorMessage: {
-                type: 'The name field must be a string',
-                minLength: 'Must have required property social_id',
-                maxLength: 'Name may have maximum 50 characters.'
+                type: 'The social id field must be a string',
+                minLength: 'Social id should have minimum 2 characters.',
+                maxLength: 'Social id may have maximum 50 characters.'
             },
         },
 
@@ -144,9 +144,9 @@ const socialSignup = {
             minLength: 2,
             maxLength: 50,
             errorMessage: {
-                type: 'The name field must be a string',
-                minLength: 'Must have required property social_type',
-                maxLength: 'Name may have maximum 50 characters.'
+                type: 'The social type field must be a string',
+                minLength: 'Social type should have minimum 2 characters.',
+                maxLength: 'Social type may have maximum 50 characters.'
             },
         },
          
