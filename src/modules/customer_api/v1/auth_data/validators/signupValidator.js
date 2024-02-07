@@ -9,6 +9,7 @@ const signupCommon = {
     properties: {
         signup_type: {
             type: "string",
+            enum:["normal", "social"],
             minLength: 2,
             maxLength: 50,
             errorMessage: {
@@ -142,6 +143,7 @@ const socialSignup = {
         social_type: {
             type: "string",
             minLength: 2,
+            enum:["google", "facebook", "apple"],
             maxLength: 50,
             errorMessage: {
                 type: 'The social type field must be a string',

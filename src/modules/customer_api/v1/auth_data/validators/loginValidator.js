@@ -8,6 +8,7 @@ const loginCommon = {
     properties: {
         social_type: {
             type: "string",
+            enum:["normal", "social"],
             minLength: 2,
             maxLength: 50,
             errorMessage: {
