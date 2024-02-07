@@ -91,7 +91,7 @@ const noramSignup = {
         },
         dial_code: {
             type: "string",
-            minLength: 1,
+            minLength: 2,
             maxLength: 4,
             errorMessage: {
                 type: 'The dial code field must be a string',

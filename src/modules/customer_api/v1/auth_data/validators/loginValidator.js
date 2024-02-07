@@ -11,7 +11,7 @@ const schema = {
                 format: 'Invalid email format.'
             },
         },
-        d_password: {
+        password: {
             type: "string",
             minLength: 6,
             maxLength: 12,
