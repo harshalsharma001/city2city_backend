@@ -55,6 +55,7 @@ async function getLoginResponse(userData) {
 
     delete userData.password;
     delete userData.pin_number;
+    delete userData.user_id;
 
     // genrate access token using jwt token liabrary
     userData.token = await JwtAuthSecurityObj.generateJwtToken(tokenData);
