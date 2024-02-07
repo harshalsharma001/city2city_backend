@@ -14,7 +14,7 @@ const signupCommon = {
             errorMessage: {
                 type: 'The signup type field must be a string',
                 minLength: 'Signup type should have minimum 2 characters',
-                maxLength: 'Social type may have maximum 50 characters.'
+                maxLength: 'Signup type may have maximum 50 characters.'
             },
         },
         first_name: {
@@ -45,7 +45,7 @@ const signupCommon = {
 }
 
 // validation for normal signup
-const noramSignup = {
+const noramlSignup = {
     type: 'object',
     properties: {
         
@@ -160,7 +160,6 @@ const socialSignup = {
 // App signup field validation 
 export const signupValidator = function (req, res, next) {
 
-
     const isValid = validateSchema(req, signupCommon);
     
     //check if isvalid status false return validation response
@@ -179,7 +178,7 @@ export const signupValidator = function (req, res, next) {
 
 
     }else{
-        const isValid = validateSchema(req, noramSignup);
+        const isValid = validateSchema(req, noramlSignup);
         if (!isValid.status) {
             // return response 
             return res.status(isValid.status_code).json(isValid.error);
@@ -187,7 +186,5 @@ export const signupValidator = function (req, res, next) {
 
   
     }
-
-
     next();
 }

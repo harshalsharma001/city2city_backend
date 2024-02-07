@@ -54,7 +54,7 @@ class authApiService {
             }
 
 
-        } 
+        }
 
         // if email not empty then check email 
         if (email) {
@@ -151,25 +151,53 @@ class authApiService {
 
         try {
             // fetch the combination of email
-            let userData = await this.baseModel.fetchFirstObj({ 'email': req.body.email }, this.tableConstants.SV_USERS);
+            
+            var userData = "";
+            var signup_type = req.body.signup_type;
 
-            if (!userData) {
-                // user not found response
-                return {
-                    status_code: StatusCodes.BAD_REQUEST,
-                    code: await this.commonHelpers.getResponseCode('USER_NOT_FOUND')
-                };
+            // check signup type 
+            if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
+                
+                // check user data 
+                userData = await this.baseModel.fetchFirstObj({ 'social_id': req.body.social_id }, this.tableConstants.SV_USERS);
+
+                // if data not found then return error social user not found
+
+                if (!userData) {
+
+                    return {
+                        status_code: StatusCodes.BAD_REQUEST,
+                        code: await this.commonHelpers.getResponseCode('SOCIAL_USER_NOT_FOUND')
+                    };
+
+                }
+
+
+
+            } else { // normal login 
+
+                userData = await this.baseModel.fetchFirstObj({ 'email': req.body.email }, this.tableConstants.SV_USERS);
+
+                if (!userData) {
+                    return {
+                        status_code: StatusCodes.BAD_REQUEST,
+                        code: await this.commonHelpers.getResponseCode('USER_NOT_FOUND')
+                    };
+
+                }
+
+
+                // match hash password and request body password
+                const isMatch = this.passwordHash.compareSync(req.body.password, userData.password);
+                if (!isMatch) {
+                    // return response is password not match
+                    return {
+                        status_code: StatusCodes.BAD_REQUEST,
+                        code: await this.commonHelpers.getResponseCode('INVALID_LOGIN_CREDENTIALS')
+                    };
+                }
             }
 
-            // match hash password and request body password
-            const isMatch = this.passwordHash.compareSync(req.body.password, userData.password);
-            if (!isMatch) {
-                // return response is password not match
-                return {
-                    status_code: StatusCodes.BAD_REQUEST,
-                    code: await this.commonHelpers.getResponseCode('INVALID_LOGIN_CREDENTIALS')
-                };
-            }
 
 
 
