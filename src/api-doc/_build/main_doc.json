@@ -7,12 +7,12 @@
   },
   "servers": [
     {
-      "url": "http://localhost:3500/",
-      "description": "Local server"
-    },
-    {
       "url": "https://api.city2city.co.uk/",
       "description": "server"
+    },
+    {
+      "url": "http://localhost:3500/",
+      "description": "Local server"
     }
   ],
   "security": [
@@ -539,8 +539,7 @@
                   "signup_type": {
                     "type": "enum",
                     "enum": [
-                      "normal",
-                      "social"
+                      "normal"
                     ],
                     "description": "Enter signup type (normal, social)",
                     "example": "normal",
@@ -675,11 +674,10 @@
                   "signup_type": {
                     "type": "enum",
                     "enum": [
-                      "normal",
                       "social"
                     ],
                     "description": "Enter signup type (normal, social)",
-                    "example": "normal",
+                    "example": "social",
                     "minLength": 2,
                     "maxLength": 50,
                     "errorMessage": {
@@ -962,9 +960,25 @@
                 "type": "object",
                 "required": [
                   "email",
-                  "password"
+                  "password",
+                  "signup_type"
                 ],
                 "properties": {
+                  "signup_type": {
+                    "type": "enum",
+                    "enum": [
+                      "normal"
+                    ],
+                    "description": "Enter signup type (normal, social)",
+                    "example": "normal",
+                    "minLength": 2,
+                    "maxLength": 50,
+                    "errorMessage": {
+                      "type": "The signup type field must be a string",
+                      "minLength": "Signup type should have minimum 2 characters",
+                      "maxLength": "Social type may have maximum 50 characters."
+                    }
+                  },
                   "email": {
                     "type": "string",
                     "description": "Enter unique email of user.",

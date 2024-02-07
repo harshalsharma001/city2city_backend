@@ -6,13 +6,14 @@
         "version": "1.0.0"
     },
     "servers": [
-        {
-            "url": "http://localhost:3500/",
-            "description": "Local server"
-        },
+      
         {
             "url": "https://api.city2city.co.uk/",
             "description": "server"
+        },
+        {
+            "url": "http://localhost:3500/",
+            "description": "Local server"
         }
     ],
     "security": [
