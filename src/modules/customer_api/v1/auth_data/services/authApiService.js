@@ -24,8 +24,9 @@ class authApiService {
     @req request 
    */
     async signup(req) {
-
+        
         var fetchExistingUser = ""
+        // get data from request body
         var first_name = req.body.first_name,
             last_name = req.body.last_name,
             email = req.body.email,
@@ -46,6 +47,7 @@ class authApiService {
             fetchExistingUser = await this.baseModel.fetchFirstObj({ "social_id": social_id }, this.tableConstants.SV_USERS);
 
 
+            //check social id exists or not
             if (fetchExistingUser && fetchExistingUser.social_id == social_id) {
                 return {
                     status_code: StatusCodes.BAD_REQUEST,
@@ -151,13 +153,13 @@ class authApiService {
 
         try {
             // fetch the combination of email
-            
+
             var userData = "";
             var signup_type = req.body.signup_type;
 
             // check signup type 
             if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
-                
+
                 // check user data 
                 userData = await this.baseModel.fetchFirstObj({ 'social_id': req.body.social_id }, this.tableConstants.SV_USERS);
 
@@ -279,7 +281,7 @@ class authApiService {
         try {
             const email = req.body.email,
                 code = await this.commonHelpers.getOtp(),
-                checkEmail = await this.baseModel.fetchFirstObj({ 'email': email, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED, 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.SV_USERS),
+                checkEmail = await this.baseModel.fetchFirstObj({ 'email': email, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED, 'is_block': this.commonConstants.STATUS.UNBLOCK, 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.SV_USERS),
                 currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
 
             // Check if email not exist
@@ -293,7 +295,7 @@ class authApiService {
             const mailOptions = {
                 from: process.env.SMTP_FROM_MAIL, // sender address 
                 to: email, // receiver email
-                subject:  'Reset Password - ' + process.env.APP_NAME,
+                subject: 'Reset Password - ' + process.env.APP_NAME,
                 template: 'forgotpassword', // the name of the template file i.e forgotpassword.handlebars
                 context: {
                     code: code,
@@ -302,7 +304,7 @@ class authApiService {
                     app_name: process.env.APP_NAME
                 }
             };
-
+            // send mail code
             return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
 
                 if (emailReturn.status) {
@@ -338,7 +340,7 @@ class authApiService {
                 password = req.body.password,
                 cnf_password = req.body.cnf_password,
                 code = req.body.code,
-                oldVerificationCode = await this.baseModel.fetchObjWithSingleRecord({ "email": email, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED, 'is_active': this.commonConstants.STATUS.YES }, ["pass_code"], this.tableConstants.SV_USERS),
+                oldVerificationCode = await this.baseModel.fetchObjWithSingleRecord({ "email": email, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED, 'is_block': this.commonConstants.STATUS.UNBLOCK, 'is_active': this.commonConstants.STATUS.YES }, ["pass_code"], this.tableConstants.SV_USERS),
                 currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
 
             //If code is already used

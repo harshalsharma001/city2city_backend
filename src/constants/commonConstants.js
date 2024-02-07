@@ -25,7 +25,9 @@ const commonConstants = {
         YES: 1,
         NOT_DELETED: 0,
         DELETED: 1,
-        LOGGED_IN: 1
+        LOGGED_IN: 1,
+        UNBLOCK: 0,
+        BLOCKED: 1,
     },
     ORDER_STATUS: {
         CREATED: 0,
