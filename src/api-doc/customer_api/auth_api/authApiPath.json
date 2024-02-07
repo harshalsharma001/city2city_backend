@@ -175,7 +175,7 @@
                             "properties": {
                                 "signup_type": {
                                     "type": "enum",
-                                    "enum": ["social"],
+                                    "enum": ["social", "normal"],
                                     "description": "Enter signup type (normal, social)",
                                     "example": "social",
                                     "minLength": 2,
@@ -475,7 +475,7 @@
                                 "signup_type": {
 
                                     "type": "enum",
-                                    "enum": ["normal"],
+                                    "enum": ["normal","social"],
                                     "description": "Enter signup type (normal, social)",
                                     "example": "normal",
                                     "minLength": 2,
