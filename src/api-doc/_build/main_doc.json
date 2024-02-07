@@ -539,7 +539,8 @@
                   "signup_type": {
                     "type": "enum",
                     "enum": [
-                      "normal"
+                      "normal",
+                      "social"
                     ],
                     "description": "Enter signup type (normal, social)",
                     "example": "normal",
@@ -988,6 +989,45 @@
                     "type": "string",
                     "description": "Enter password that contain at least one uppercase, lowercase, number, and a special character.",
                     "example": "Anything#12"
+                  }
+                }
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "signup_type",
+                  "social_id"
+                ],
+                "properties": {
+                  "signup_type": {
+                    "type": "enum",
+                    "enum": [
+                      "social",
+                      "normal"
+                    ],
+                    "description": "Enter signup type (normal, social)",
+                    "example": "social",
+                    "minLength": 2,
+                    "maxLength": 50,
+                    "errorMessage": {
+                      "type": "The signup type field must be a string",
+                      "minLength": "Signup type should have minimum 2 characters",
+                      "maxLength": "Social type may have maximum 50 characters."
+                    }
+                  },
+                  "social_id": {
+                    "type": "string",
+                    "description": "Enter social id (minLength : 5, maxLength : 50 )",
+                    "example": "abcxyz",
+                    "minLength": 2,
+                    "maxLength": 50,
+                    "errorMessage": {
+                      "type": "The signup type field must be a string",
+                      "minLength": "Social id should have minimum 2 characters.",
+                      "maxLength": "Social id  may have maximum 50 characters."
+                    }
                   }
                 }
               }
