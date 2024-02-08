@@ -19,7 +19,9 @@ const responseCodeConstant = {
 	"PHONE_NUMBER_EXIST": 118,
 	"SOCIAL_ID_EXIST": 119,
 	"CODE_ALREADY_USED": 133,
-	"CODE_DOESNT_MATCHED": 134
+	"CODE_DOESNT_MATCHED": 134,
+	"EMAIL_SEND_FAIL": 123,
+
 
 }
 export default responseCodeConstant;

@@ -83,7 +83,7 @@ describe('Customer auth test cases', () => {
     });
 
 
-    // Test cases for app/login API
+    // Test cases for customer normal login API
     test('test endpoint /customer-api/v1/login when any header missing or entered wrong', async () => {
         const response = await request(app).post('/customer-api/v1/login').set({});
         expect(response.body.code).toBe(100);
@@ -124,4 +124,32 @@ describe('Customer auth test cases', () => {
         expect(resBody.code).toBe(200);
     });
 
-});
+
+    // test cases for social login api 
+
+        test('test endpoint /customer-api/v1/login when any header missing or entered wrong', async () => {
+            const response = await request(app).post('/customer-api/v1/login').set({});
+            expect(response.body.code).toBe(100);
+        });
+    
+
+        test('test endpoint /customer-api/v1/login when entered invalid email format', async () => {
+            let sendData = {signup_type:'normal',email: 'username@gmail', password: 'Mindiii@123' };
+            const response = await request(app).post('/customer-api/v1/login').set(apiHeader).send(sendData),
+                resBody = response.body;
+            expect(response.body.code).toBe(105);
+        });
+
+        test('test endpoint /customer-api/v1/login when entered wrong social id', async () => {
+            var data = {...socialUserDetail}
+            let sendData = {signup_type : data.signup_type,social_id: 'neha123'};
+            const response = await request(app).post('/customer-api/v1/login').set(apiHeader).send(sendData),
+            resBody = response.body;
+            expect(response.body.code).toBe(109);
+        });
+
+
+        // Test cases for forgot
+
+
+    });

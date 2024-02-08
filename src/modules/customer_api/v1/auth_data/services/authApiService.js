@@ -357,6 +357,7 @@ class authApiService {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('CODE_DOESNT_MATCHED')
                 };
+                
             }
 
             // encrypt password
