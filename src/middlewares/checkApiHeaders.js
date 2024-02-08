@@ -56,7 +56,6 @@ const checkApiHeaders = async (req, res, next) => {
 
         // Check device type
         if (deviceType !== commonConstants.DEVICE_TYPE.ANDROID && deviceType !== commonConstants.DEVICE_TYPE.IOS && deviceType !== commonConstants.DEVICE_TYPE.WEBSITE) {
-            console.log('INVALID_DIVICE_TYPE');
             const responseObj = {"code": commonHelpers.getResponseCode('INVALID_DIVICE_TYPE')};
             return res.status(400).json(responseObj);
         }

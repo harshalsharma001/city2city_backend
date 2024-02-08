@@ -675,7 +675,8 @@
                   "signup_type": {
                     "type": "enum",
                     "enum": [
-                      "social"
+                      "social",
+                      "normal"
                     ],
                     "description": "Enter signup type (normal, social)",
                     "example": "social",
@@ -968,7 +969,8 @@
                   "signup_type": {
                     "type": "enum",
                     "enum": [
-                      "normal"
+                      "normal",
+                      "social"
                     ],
                     "description": "Enter signup type (normal, social)",
                     "example": "normal",
@@ -1143,6 +1145,343 @@
                           "example": 111
                         },
                         "data": {}
+                      }
+                    },
+                    {
+                      "description": "When user account inactive",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 113
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "When user account deleted",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 114
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/customer-api/v1/forgot-password": {
+      "patch": {
+        "summary": "forgot password API.",
+        "description": "User will get code on her/his email to forgot password ",
+        "tags": [
+          "Customer- Auth"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "description": "Enter unique email of user.",
+                    "example": "user@gmail.com"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When email sent successfully for forgot password.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "device id is missing.",
+                            "device type is missing.",
+                            "device token is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Validation errors.",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 105
+                        },
+                        "message": {
+                          "type": "string",
+                          "example": "Invalid email format."
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "fields": {
+                              "email": [
+                                "Invalid email format."
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "description": "When user account inactive",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 113
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "When user account deleted",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 114
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/customer-api/v1/update-password": {
+      "patch": {
+        "summary": "update password API.",
+        "description": "User update password ",
+        "tags": [
+          "Customer- Auth"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "code",
+                  "password",
+                  "cnf_password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "description": "Enter unique email of user.",
+                    "example": "user@gmail.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "Enter password",
+                    "example": "Mindiii@123",
+                    "minLength": 6,
+                    "maxLength": 12,
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "errorMessage": {
+                      "type": "The password field must be a string.",
+                      "minLength": "Password should have minimum 6 characters.",
+                      "maxLength": "Password should be a maximum of 12 characters.",
+                      "pattern": "Password must contain at least one uppercase, lowercase, number, and a special character."
+                    }
+                  },
+                  "cnf_password": {
+                    "const": {
+                      "$data": "1/d_password"
+                    },
+                    "type": "string",
+                    "description": "Enter confirm password",
+                    "example": "Mindiii@123",
+                    "minLength": 6,
+                    "maxLength": 12,
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "errorMessage": {
+                      "const": "The password does not match with the confirmed password.",
+                      "type": "The confirm password field must be a string.",
+                      "minLength": "Password should have minimum 6 characters.",
+                      "maxLength": "Confirm password  should be a maximum of 12 characters.",
+                      "pattern": "Password must contain at least one uppercase, lowercase, number, and a special character."
+                    }
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "Enter code from email",
+                    "example": "1234",
+                    "minLength": 4,
+                    "maxLength": 4,
+                    "pattern": "^[0-9]*$",
+                    "errorMessage": {
+                      "type": "code should be string type",
+                      "minLength": "code must be exactly 4 digits",
+                      "maxLength": "code must be exactly 4 digits",
+                      "pattern": "code must contain only numeric characters"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When password is updated successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "device id is missing.",
+                            "device type is missing.",
+                            "device token is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Validation errors.",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 105
+                        },
+                        "message": {
+                          "type": "string",
+                          "example": "Invalid email format."
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "fields": {
+                              "email": [
+                                "Invalid email format."
+                              ]
+                            }
+                          }
+                        }
                       }
                     },
                     {

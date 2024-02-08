@@ -1,60 +1,126 @@
 import app from "~/index";
 import request from 'supertest';
 import path from "path";
-import BaseModel from "~/models/BaseModel";
 import { LocalStorage } from "node-localstorage";
-import tableConstants from "~/constants/tableConstants";
 
 const fs = require('fs'),
     container = require('~/dependency'),
-    commonHelpers = container.resolve("commonHelpers");
+    commonHelpers = container.resolve("commonHelpers"),
+    BaseModel = container.resolve("BaseModel"),
+    tableConstants = container.resolve("tableConstants");
 
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
-    appUserDetail = JSON.parse(localStorage.getItem('customerUserDetail')),
-    baseModelObj = new BaseModel();
-
-
-describe('App auth test cases', () => {
+    normalUserDetail = JSON.parse(localStorage.getItem('customerUserDetail')).normalUserDetail,
+    socialUserDetail = JSON.parse(localStorage.getItem('customerUserDetail')).socialUserDetail
+   
+describe('Customer auth test cases', () => {
 
     beforeAll(async () => {
-        await baseModelObj.truncateTable(tableConstants.GL_USERS);
+        await BaseModel.truncateTable(tableConstants.SV_USERS);
+    });
+
+
+    // Test cases for customer signup api 
+
+     test('test endpoint /customer-api/v1/signup when any header missing or entered wrong', async () => {
+        const response = await request(app).post('/customer-api/v1/signup').set({});
+        console.log('response',response.body)
+        expect(response.body.code).toBe(100);
+    });
+
+
+    test('test endpoint /customer-api/v1/signup when any keys are missing in from body ', async () => {
+        const response = await request(app).post('/customer-api/v1/signup').set(apiHeader).send();
+        console.log('response',response.body)
+        expect(response.body.code).toBe(105);
+    });
+
+
+    test('test endpoint /customer-api/v1/signup when one keys is missing in from body ', async () => {
+        var data = {...normalUserDetail}
+        delete data.email;
+
+        const response = await request(app).post('/customer-api/v1/signup').set(apiHeader).send(data);
+        console.log('response',response.body)
+        expect(response.body.code).toBe(105);
+    });
+
+
+    test('test endpoint /customer-api/v1/signup when customer signup sucessfully ', async () => {
+        var data = {...normalUserDetail}
+
+        const response = await request(app).post('/customer-api/v1/signup').set(apiHeader).send(data);
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+        apiHeader['access-token'] = response.body.data.token;
+        localStorage.setItem('apiHeader',JSON.stringify(apiHeader));
+
+    });
+
+
+    test('test endpoint /customer-api/v1/signup when email is already ', async () => {
+        var data = {...normalUserDetail}
+
+        const response = await request(app).post('/customer-api/v1/signup').set(apiHeader).send(data);
+        expect(response.body.code).toBe(117);
+
+    });
+
+    test('test endpoint /customer-api/v1/signup when phone number is already ', async () => {
+        var data = {...normalUserDetail}
+        data.email = `a${data.email}`
+        const response = await request(app).post('/customer-api/v1/signup').set(apiHeader).send(data);
+        expect(response.body.code).toBe(118);
+
+    });
+
+    test('test endpoint /customer-api/v1/signup when entered invalid email format', async () => {
+        let data = { email: 'username@gmail', password: 'Mindiii@123' };
+        const response = await request(app).post('/customer-api/v1/login').set(apiHeader).send(data),
+            resBody = response.body;
+        expect(response.body.code).toBe(105);
     });
 
 
     // Test cases for app/login API
     test('test endpoint /customer-api/v1/login when any header missing or entered wrong', async () => {
-        const response = await request(app).post('/app/login').set({});
+        const response = await request(app).post('/customer-api/v1/login').set({});
         expect(response.body.code).toBe(100);
     });
 
     test('test endpoint /customer-api/v1/login when entered invalid email format', async () => {
         let sendData = { email: 'username@gmail', password: 'Mindiii@123' };
-        const response = await request(app).post('/app/login').set(apiHeader).send(sendData),
+        const response = await request(app).post('/customer-api/v1/login').set(apiHeader).send(sendData),
             resBody = response.body;
         expect(response.body.code).toBe(105);
     });
 
-    test('test endpoint /customer-api/v1/login when entered invalid email and user not founf', async () => {
-        let sendData = { email: 'username@gmail.com', password: 'Mindiii@123' };
-        const response = await request(app).post('/customer-api/v1/login').set(apiHeader).send(sendData),
-            resBody = response.body;
+    test('test endpoint /customer-api/v1/login when entered invalid email and user not found', async () => {
+        let data = {signup_type : 'normal',email: 'username@gmail.com', password: 'Mindiii@1234'};
+        const response = await request(app).post('/customer-api/v1/login').set(apiHeader).send(data),
+        resBody = response.body;
         expect(response.body.code).toBe(107);
     });
 
     test('test endpoint /customer-api/v1/login when enter correct email but wrong password', async () => {
-        let sendData = { email: appUserDetail.d_email, password: 'Wrong@123' };
+        var data = {...normalUserDetail}
+        let sendData = {signup_type : data.signup_type,email: data.email, password: 'Wrong@123'};
 
         const response = await request(app).post('/customer-api/v1/login').set(apiHeader).send(sendData),
             resBody = response.body;
         expect(resBody.code).toBe(111);
     });
 
+    
+
     test('test endpoint /customer-api/v1/login when enter correct email and login successfully', async () => {
-        let sendData = { email: appUserDetail.d_email, password: appUserDetail.d_password };
+        var data = {...normalUserDetail}
+
+        let sendData = { signup_type : data.signup_type,email: data.email, password: data.password };
 
         const response = await request(app).post('/customer-api/v1/login').set(apiHeader).send(sendData),
-            resBody = response.body;
+        resBody = response.body;
         expect(resBody.code).toBe(200);
     });
 

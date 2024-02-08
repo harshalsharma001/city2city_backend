@@ -14,7 +14,7 @@ describe('Initial test configuration', () => {
         localStorage.setItem('apiHeader', JSON.stringify(
             {
                 'device-id': '12345',
-                'device-type': '1',
+                'device-type': 'web',
                 'device-token': 'abcxyz',
                 'api-key': 'ZeWRpWUPSWMA3psnbJsGN33AF0I8R4HL',
                 'access-token': ''
@@ -28,7 +28,8 @@ describe('Initial test configuration', () => {
         ));
 
         localStorage.setItem('customerUserDetail', JSON.stringify(
-            {
+          {
+            normalUserDetail :  {
                 'first_name':'neha',
                 'last_name':'sharma',
                 'email':'neha@mailinator.com',
@@ -37,7 +38,22 @@ describe('Initial test configuration', () => {
                 'dial_code':'91',
                 'phone_country_code':'in',
                 'phone_num':'1236548',
-            }
+                'signup_type':'normal',
+
+            },
+
+            socialUserDetail :  {
+                'first_name':'neha',
+                'last_name':'sharma',
+                'email':'neha@mailinator.com',
+                'dial_code':'91',
+                'phone_country_code':'in',
+                'phone_num':'1236548',
+                'signup_type':'social',
+                'social_id':'abcxyz',
+                'social_type':'web',
+            },
+        }
         ));
 
     })

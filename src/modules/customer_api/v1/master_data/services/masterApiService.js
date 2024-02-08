@@ -141,7 +141,6 @@ class masterApiService {
         try {
             const str = requestData.ref_key.replace(", ",",");
             const refKey = str.split(',');
-            console.log('refKey', refKey);
             // get data from baseModel
             var masterData = await this.baseModel.fetchObjWhereIn({ 'is_active': this.commonConstants.STATUS.ACTIVE }, 'data_ref_key', refKey, this.tableConstants.SV_MASTER_DATA);
 
