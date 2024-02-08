@@ -28,6 +28,8 @@ const commonConstants = {
         LOGGED_IN: 1,
         UNBLOCK: 0,
         BLOCKED: 1,
+        ACTIVE : 1,
+        INACTIVE : 0
     },
     ORDER_STATUS: {
         CREATED: 0,

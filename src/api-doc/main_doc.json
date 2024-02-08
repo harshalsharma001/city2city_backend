@@ -57,9 +57,6 @@
             }
         },
 
-
-
-
         "/customer-api/v1/signup": {
             "post": {
                 "$ref": "././customer_api/auth_api/authApiPath.json#/components/signup"
@@ -69,6 +66,18 @@
         "/customer-api/v1/login": {
             "post": {
                 "$ref": "././customer_api/auth_api/authApiPath.json#/components/login"
+            }
+        },
+
+        "/customer-api/v1/forgot-password": {
+            "patch": {
+                "$ref": "././customer_api/auth_api/authApiPath.json#/components/forgot-password"
+            }
+        },
+
+        "/customer-api/v1/update-password": {
+            "patch": {
+                "$ref": "././customer_api/auth_api/authApiPath.json#/components/update-password"
             }
         }
     },

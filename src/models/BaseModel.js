@@ -99,7 +99,7 @@ class BaseModel {
         prepareQuery.orWhere(orQuery)
         prepareQuery.whereNot(queryNot)
         prepareQuery .first();
-        console.log(prepareQuery.toString());
+        // console.log(prepareQuery.toString());
 
         // prepareQuery.then((res) => {
         //     return res;
@@ -192,7 +192,7 @@ class BaseModel {
             prepareQuery = prepareQuery.whereIn(whereinkey,wherein);
             
         }
-        console.log(prepareQuery.toString());
+        // console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
