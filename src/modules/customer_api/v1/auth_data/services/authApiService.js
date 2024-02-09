@@ -328,6 +328,15 @@ class authApiService {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('USER_NOT_FOUND')
                 };
+            }else{
+                if(checkEmail && checkEmail.signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
+                    return {
+                        status_code: StatusCodes.BAD_REQUEST,
+                        code: await this.commonHelpers.getResponseCode('EMAIL_LINKED_WITH_SOCIAL')
+                    };
+
+                }
+                    
             }
 
             const mailOptions = {
