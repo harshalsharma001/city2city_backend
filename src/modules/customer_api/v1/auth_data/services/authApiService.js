@@ -265,9 +265,22 @@ class authApiService {
                 };
             }
 
+
+            let saveUserData = {
+                'last_login': this.DateTimeUtil.getCurrentTimeObjForDB()
+                
+                
+            }
+            
             let userQuery = {
                 'id': userData.id
             };
+
+            // update device id and token in login user detail
+            await this.baseModel.updateObj(saveUserData, userQuery, this.tableConstants.SV_USERS);
+
+
+           
 
             let updateHeaderData = {
                 'device_token': '',
