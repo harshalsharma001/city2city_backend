@@ -8,7 +8,7 @@ const fileUpload = require("express-fileupload");
 import swaggerUI from "swagger-ui-express";
 import { adminApiRoutes } from "./modules/admin_api/routes";
 import { customerV1ApiRoutes } from "./modules/customer_api/v1/routes";
-import { driverApiRoutes } from "./modules/driver_api/routes";
+import { driverV1ApiRoutes } from "./modules/driver_api/v1/routes";
 const swaggerDefination = require('~/api-doc/_build/main_doc.json');
 const cors = require('cors');
 
@@ -47,7 +47,7 @@ app.use(
  * router managment for different modules
  */
 app.use("/customer-api", customerV1ApiRoutes);
-app.use("/driver", driverApiRoutes);
+app.use("/driver-api", driverV1ApiRoutes);
 app.use("/admin", adminApiRoutes);
 
 /*set error middleware*/
