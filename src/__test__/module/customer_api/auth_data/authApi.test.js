@@ -7,7 +7,9 @@ const fs = require('fs'),
     container = require('~/dependency'),
     commonHelpers = container.resolve("commonHelpers"),
     BaseModel = container.resolve("BaseModel"),
-    tableConstants = container.resolve("tableConstants");
+    tableConstants = container.resolve("tableConstants"),
+    commonConstants = container.resolve("commonConstants");
+    
 
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
@@ -26,14 +28,12 @@ describe('Customer auth test cases', () => {
 
     test('test endpoint /customer-api/v1/signup when any header missing or entered wrong', async () => {
         const response = await request(app).post('/customer-api/v1/signup').set({});
-        console.log('response', response.body)
         expect(response.body.code).toBe(100);
     });
 
 
     test('test endpoint /customer-api/v1/signup when any keys are missing in from body ', async () => {
         const response = await request(app).post('/customer-api/v1/signup').set(apiHeader).send();
-        console.log('response', response.body)
         expect(response.body.code).toBe(105);
     });
 
@@ -43,7 +43,6 @@ describe('Customer auth test cases', () => {
         delete data.email;
 
         const response = await request(app).post('/customer-api/v1/signup').set(apiHeader).send(data);
-        console.log('response', response.body)
         expect(response.body.code).toBe(105);
     });
 
@@ -126,6 +125,8 @@ describe('Customer auth test cases', () => {
     });
 
 
+
+
     // test cases for social login api 
 
     test('test endpoint /customer-api/v1/login when any header missing or entered wrong', async () => {
@@ -148,6 +149,49 @@ describe('Customer auth test cases', () => {
             resBody = response.body;
         expect(response.body.code).toBe(109);
     });
+
+
+
+
+    // test('test endpoint /customer-api/v1/login when social user/ normal user is not active', async () => {
+
+    //     await BaseModel.updateObj({ 'is_active': commonConstants.STATUS.INACTIVE }, { 'social_id': socialUserDetail.social_id }, tableConstants.SV_USERS);
+
+    //     let sendData = { social_id: socialUserDetail.social_id, signup_type: socialUserDetail.signup_type };
+    //     console.log('socialUserDetail', socialUserDetail);
+    //     console.log('sendData', sendData);
+
+
+    //     const response = await request(app).post('/customer-api/v1/login').set(apiHeader).send(sendData),
+    //     resBody = response.body;
+    //     console.log('responseCheck', response.body),
+
+    //     expect(resBody.code).toBe(109);
+    //     await BaseModel.updateObj({ 'is_active': commonConstants.STATUS.ACTIVE }, { 'social_id': socialUserDetail.social_id }, tableConstants.SV_USERS)
+    // });
+
+
+    // test('test endpoint /customer-api/v1/login when social user/ normal user is deleted', async () => {
+    //     await BaseModel.updateObj({ 'is_deleted': commonConstants.STATUS.DELETED }, { 'social_id': socialUserDetail.social_id }, tableConstants.SV_USERS)
+    //     let sendData = { social_id: socialUserDetail.social_id,signup_type: socialUserDetail.signup_type };
+
+    //     const response = await request(app).post('/customer-api/v1/login').set(apiHeader).send(sendData),
+    //         resBody = response.body;
+    //     expect(resBody.code).toBe(114);
+    //     await BaseModel.updateObj({ 'is_deleted': commonConstants.STATUS.NOT_DELETED }, { 'social_id': socialUserDetail.d_social_id }, tableConstants.SV_USERS)
+    // });
+
+    // test('test endpoint /customer-api/v1/login when social user/ normal user is blocked', async () => {
+    //     await BaseModel.updateObj({ 'is_block': commonConstants.STATUS.BLOCKED }, { 'social_id': socialUserDetail.d_social_id }, tableConstants.SV_USERS)
+    //     let sendData = { social_id: socialUserDetail.social_id,signup_type: socialUserDetail.signup_type };
+
+    //     const response = await request(app).post('/customer-api/v1/login').set(apiHeader).send(sendData),
+    //         resBody = response.body;
+    //     expect(resBody.code).toBe(108);
+    //     await BaseModel.updateObj({ 'is_block': commonConstants.STATUS.UNBLOCK }, { 'social_id': socialUserDetail.d_social_id }, tableConstants.SV_USERS)
+    // });
+
+ 
 
 
     // Test cases for forgot password API
@@ -185,40 +229,40 @@ describe('Customer auth test cases', () => {
         expect(response.body.code).toBe(100);
     });
 
-    // test('test endpoint /customer-api/v1/update-password when entered invalid email format', async () => {
-    //     let sendData = { email: 'username@gmail', 'code': passcode, 'password': normalUserData.password, 'cnf_password': normalUserData.cnf_password };
-    //     const response = await request(app).patch('/customer-api/v1/update-password').set(apiHeader).send(sendData),
-    //         resBody = response.body;
-    //     expect(response.body.code).toBe(105);
-    // });
+    test('test endpoint /customer-api/v1/update-password when entered invalid email format', async () => {
+        let sendData = { email: 'username@gmail', 'code': passcode, 'password': normalUserDetail.password, 'cnf_password': normalUserDetail.cnf_password };
+        const response = await request(app).patch('/customer-api/v1/update-password').set(apiHeader).send(sendData),
+            resBody = response.body;
+        expect(response.body.code).toBe(105);
+    });
 
-    // test('test endpoint /customer-api/v1/update-password when password & confirm password is not same', async () => {
-    //     let sendData = { email: normalUserData.d_email, 'code': passcode, 'password': normalUserData.password, 'cnf_password': `a${normalUserData.cnf_password}` };
-    //     const response = await request(app).patch('/customer-api/v1/update-password').set(apiHeader).send(sendData),
-    //         resBody = response.body;
-    //     expect(response.body.code).toBe(105);
-    // });
+    test('test endpoint /customer-api/v1/update-password when password & confirm password is not same', async () => {
+        let sendData = { email: normalUserDetail.d_email, 'code': passcode, 'password': normalUserDetail.password, 'cnf_password': `a${normalUserDetail.cnf_password}` };
+        const response = await request(app).patch('/customer-api/v1/update-password').set(apiHeader).send(sendData),
+            resBody = response.body;
+        expect(response.body.code).toBe(105);
+    });
 
-    // test('test endpoint /customer-api/v1/update-password when code does not match', async () => {
-    //     let sendData = { email: normalUserData.d_email, 'code': '0000', 'password': normalUserData.password, 'cnf_password': normalUserData.cnf_password };
-    //     const response = await request(app).patch('/customer-api/v1/update-password').set(apiHeader).send(sendData),
-    //         resBody = response.body;
-    //     expect(response.body.code).toBe(134);
-    // });
+    test('test endpoint /customer-api/v1/update-password when code does not match', async () => {
+        let sendData = { email: normalUserDetail.email, 'code': '0000', 'password': normalUserDetail.password, 'cnf_password': normalUserDetail.cnf_password };
+        const response = await request(app).patch('/customer-api/v1/update-password').set(apiHeader).send(sendData),
+            resBody = response.body;
+        expect(response.body.code).toBe(134);
+    });
 
-    // test('test endpoint /customer-api/v1/update-password when password changed successfully', async () => {
-    //     let sendData = { email: normalUserData.d_email, 'code': passcode, 'password': normalUserData.password, 'cnf_password': normalUserData.cnf_password };
-    //     const response = await request(app).patch('/customer-api/v1/update-password').set(apiHeader).send(sendData),
-    //         resBody = response.body;
-    //     expect(response.body.code).toBe(200);
-    // });
+    test('test endpoint /customer-api/v1/update-password when password changed successfully', async () => {
+        let sendData = { email: normalUserDetail.email, 'code': passcode, 'password': normalUserDetail.password, 'cnf_password': normalUserDetail.cnf_password };
+        const response = await request(app).patch('/customer-api/v1/update-password').set(apiHeader).send(sendData),
+            resBody = response.body;
+        expect(response.body.code).toBe(200);
+    });
 
-    // test('test endpoint /customer-api/v1/update-password when code already used', async () => {
-    //     let sendData = { email: normalUserData.d_email, 'code': passcode, 'password': normalUserData.password, 'cnf_password': normalUserData.cnf_password };
-    //     const response = await request(app).patch('/customer-api/v1/update-password').set(apiHeader).send(sendData),
-    //         resBody = response.body;
-    //     expect(response.body.code).toBe(133);
-    // });
+    test('test endpoint /customer-api/v1/update-password when code already used', async () => {
+        let sendData = { email: normalUserDetail.email, 'code': passcode, 'password': normalUserDetail.password, 'cnf_password': normalUserDetail.cnf_password };
+        const response = await request(app).patch('/customer-api/v1/update-password').set(apiHeader).send(sendData),
+        resBody = response.body;
+        expect(response.body.code).toBe(133);
+    });
 
 
 

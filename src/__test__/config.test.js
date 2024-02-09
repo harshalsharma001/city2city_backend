@@ -45,13 +45,13 @@ describe('Initial test configuration', () => {
             socialUserDetail :  {
                 'first_name':'neha',
                 'last_name':'sharma',
-                'email':'neha@mailinator.com',
+                'email':'neha13@mailinator.com',
                 'dial_code':'91',
                 'phone_country_code':'in',
                 'phone_num':'1236548',
                 'signup_type':'social',
                 'social_id':'abcxyz',
-                'social_type':'web',
+                'social_type':'facebook',
             },
         }
         ));
