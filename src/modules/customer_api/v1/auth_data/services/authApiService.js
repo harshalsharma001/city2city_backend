@@ -58,17 +58,46 @@ class authApiService {
 
         }
 
-        // if email not empty then check email 
+        // // if email not empty then check email 
+       
         if (email) {
-            var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.SV_USERS);
 
-            if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email) {
+            var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.SV_USERS);
+          
+
+            if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == signup_type) {
+               
+
                 return {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('EMAIL_EXIST'),
                 };
             }
+
+
+            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL) {
+                return {
+                    status_code: StatusCodes.BAD_REQUEST,
+                    code: await this.commonHelpers.getResponseCode('EMAIL_LINKED_WITH_SOCIAL'),
+                };
+            }
+
+
+            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == this.commonConstants.SIGNUP_TYPE.NORMAL) {
+                return {
+                    status_code: StatusCodes.BAD_REQUEST,
+                    code: await this.commonHelpers.getResponseCode('EMAIL_LINKED_WITH_NORMAL'),
+                };
+            }
         }
+
+
+
+
+
+
+
+
         // if phone _number not empty then check phone number 
         if (phone_num && dial_code) {
             var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_num }, this.tableConstants.SV_USERS);
@@ -185,6 +214,15 @@ class authApiService {
                         status_code: StatusCodes.BAD_REQUEST,
                         code: await this.commonHelpers.getResponseCode('USER_NOT_FOUND')
                     };
+
+                }else {
+
+                    if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL && req.body.email == userData.email) {
+                        return {
+                            status_code: StatusCodes.BAD_REQUEST,
+                            code: await this.commonHelpers.getResponseCode('EMAIL_LINKED_WITH_SOCIAL')
+                        };
+                    }
 
                 }
 
@@ -330,6 +368,7 @@ class authApiService {
         }
 
     }
+
 
     /**
      * Update password

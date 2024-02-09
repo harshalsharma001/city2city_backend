@@ -180,10 +180,10 @@ describe('Customer auth test cases', () => {
     });
 
     // // Test cases for update password API
-    // test('test endpoint /customer-api/v1/update-password when any header missing or entered wrong', async () => {
-    //     const response = await request(app).patch('/customer-api/v1/update-password').set({});
-    //     expect(response.body.code).toBe(100);
-    // });
+    test('test endpoint /customer-api/v1/update-password when any header missing or entered wrong', async () => {
+        const response = await request(app).patch('/customer-api/v1/update-password').set({});
+        expect(response.body.code).toBe(100);
+    });
 
     // test('test endpoint /customer-api/v1/update-password when entered invalid email format', async () => {
     //     let sendData = { email: 'username@gmail', 'code': passcode, 'password': normalUserData.password, 'cnf_password': normalUserData.cnf_password };
