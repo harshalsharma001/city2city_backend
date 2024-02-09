@@ -313,7 +313,9 @@ class authApiService {
 
                     return {
                         status_code: StatusCodes.OK,
-                        code: await this.commonHelpers.getResponseCode('SUCCESS')
+                        code: await this.commonHelpers.getResponseCode('SUCCESS'),
+                        response: code
+
                     };
                 } else {
                     return {
