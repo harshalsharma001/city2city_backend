@@ -265,9 +265,22 @@ class authApiService {
                 };
             }
 
+
+            let saveUserData = {
+                'last_login': this.DateTimeUtil.getCurrentTimeObjForDB()
+                
+                
+            }
+            
             let userQuery = {
                 'id': userData.id
             };
+
+            // update device id and token in login user detail
+            await this.baseModel.updateObj(saveUserData, userQuery, this.tableConstants.SV_USERS);
+
+
+           
 
             let updateHeaderData = {
                 'device_token': '',
@@ -328,6 +341,15 @@ class authApiService {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('USER_NOT_FOUND')
                 };
+            }else{
+                if(checkEmail && checkEmail.signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
+                    return {
+                        status_code: StatusCodes.BAD_REQUEST,
+                        code: await this.commonHelpers.getResponseCode('EMAIL_LINKED_WITH_SOCIAL')
+                    };
+
+                }
+                    
             }
 
             const mailOptions = {
