@@ -331,6 +331,7 @@ class authApiService {
 
     }
 
+    
     /**
      * Update password
      * @param {*} req 
