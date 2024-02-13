@@ -4,7 +4,7 @@
  */
 exports.up = function (knex) {
     return knex.schema
-        .createTable('swiftvan_users', function (table) {
+        .createTable('c2c_users', function (table) {
             table.specificType('id', 'int(11) NOT NULL AUTO_INCREMENT').primary().comment("primary key");
             table.string('first_name', 50)
             table.string('last_name', 50)
@@ -30,10 +30,10 @@ exports.up = function (knex) {
             table.datetime('last_login').defaultTo(null);
         }).then(() => {
             // Use raw query to add an index on register_type
-            return knex.raw('ALTER TABLE `swiftvan_users` ADD INDEX `idx_user_role` (`user_role`)')
+            return knex.raw('ALTER TABLE `c2c_users` ADD INDEX `idx_user_role` (`user_role`)')
         }).then(() => {
             // Use raw query to add an index on signup_type
-            return knex.raw('ALTER TABLE `swiftvan_users` ADD INDEX `idx_signup_type` (`signup_type`)')
+            return knex.raw('ALTER TABLE `c2c_users` ADD INDEX `idx_signup_type` (`signup_type`)')
         })
 };
 
@@ -42,5 +42,5 @@ exports.up = function (knex) {
  * @returns { Promise<void> }
  */
 exports.down = function (knex) {
-    return knex.schema.dropSchema('swiftvan_users');
+    return knex.schema.dropSchema('C2C_users');
 };

@@ -20,7 +20,7 @@ var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/local
 describe('Customer auth test cases', () => {
 
     beforeAll(async () => {
-        await BaseModel.truncateTable(tableConstants.SV_USERS);
+        await BaseModel.truncateTable(tableConstants.C2C_USERS);
     });
 
 

@@ -27,7 +27,7 @@ class masterApiService {
     async vehicleInfoList(requestData) {
         try {
             // get vehicle list data
-            let varicle_info = await this.baseModel.fetchObjWithSelectedFields({ 'is_active': 1 }, ['id', 'vehicle_image', 'vehicle_name', 'created_at'], this.tableConstants.SV_VEHICLE_INFOS, 'id', 'DESC')
+            let varicle_info = await this.baseModel.fetchObjWithSelectedFields({ 'is_active': 1 }, ['id', 'vehicle_image', 'vehicle_name', 'created_at'], this.tableConstants.C2C_VEHICLE_INFOS, 'id', 'DESC')
 
 
             // code for encrypt id (primary key)
@@ -62,7 +62,7 @@ class masterApiService {
     async subCatList(id) {
 
         try {
-            let subCatList = await this.baseModel.fetchObjWithSelectedFields({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': id }, ['id', 'parent_id', 'name', 'icon', 'created_at'], this.tableConstants.SV_CATEGORIES, 'id', 'ASE')
+            let subCatList = await this.baseModel.fetchObjWithSelectedFields({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': id }, ['id', 'parent_id', 'name', 'icon', 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'ASE')
 
 
 
@@ -103,7 +103,7 @@ class masterApiService {
             const str = requestData.ref_key.replace(", ",",");
             const refKey = str.split(',');
             // get data from baseModel
-            var masterData = await this.baseModel.fetchObjWhereIn({ 'is_active': this.commonConstants.STATUS.ACTIVE }, 'data_ref_key', refKey, this.tableConstants.SV_MASTER_DATA);
+            var masterData = await this.baseModel.fetchObjWhereIn({ 'is_active': this.commonConstants.STATUS.ACTIVE }, 'data_ref_key', refKey, this.tableConstants.C2C_MASTER_DATA);
 
             const groupedObjects = {};
             masterData.forEach(async obj => {

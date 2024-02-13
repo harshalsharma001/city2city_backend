@@ -1,8 +1,8 @@
 {
   "openapi": "3.0.0",
   "info": {
-    "title": "SwiftVan",
-    "description": "<strong>This is an api doc for SwiftVans API's.</strong>",
+    "title": "City2City",
+    "description": "<strong>This is an api doc for city2city API's.</strong>",
     "version": "1.0.0"
   },
   "servers": [
@@ -836,7 +836,6 @@
                           "is_deleted": 0,
                           "deleted_at": null,
                           "last_login": null,
-                          "user_id": 12,
                           "device_id": "DEVICE-IDCJLLLLL",
                           "device_token": "dwedddddddddddddd",
                           "device_type": "web",
@@ -1076,7 +1075,6 @@
                           "is_deleted": 0,
                           "deleted_at": null,
                           "last_login": null,
-                          "user_id": 13,
                           "device_id": "DEVICE-IDCJLLLLL",
                           "device_token": "dwedddddddddddddd",
                           "device_type": "web",

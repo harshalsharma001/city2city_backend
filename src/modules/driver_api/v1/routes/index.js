@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { master } from "../master_data/routes";
-import { driverAuth } from "../auth_data/routes";
+import { driverAuth } from "../driver_auth_data/routes";
+
 
 const driverV1ApiRoutes = new Router();
 

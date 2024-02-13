@@ -30,6 +30,15 @@ container.register({
 
 
 
+// auth data module related classes
+container.register({
+  driverAuthApiController: asClass(require('./modules/driver_api/v1/driver_auth_data/controllers/driverAuthApiController')).singleton(),
+  driverAuthApiService: asClass(require('./modules/driver_api/v1/driver_auth_data/services/driverAuthApiService')).singleton(),
+  driverAuthApiModel: asClass(require('./modules/driver_api/v1/driver_auth_data/models/authApiModel')).singleton()
+});
+
+
+
 
 // global files
 container.register({
