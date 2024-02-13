@@ -4,7 +4,7 @@
  */
 exports.up = function(knex) {
     return knex.schema
-        .createTable('swiftvan_categories', function (table) {
+        .createTable('c2c_categories', function (table) {
             table.specificType('id', 'int(11) NOT NULL AUTO_INCREMENT').primary().comment("primary key");
             table.integer('parent_id', 11).notNullable();
             table.string('name', 50).notNullable();
@@ -20,6 +20,6 @@ exports.up = function(knex) {
  * @returns { Promise<void> }
  */
 exports.down = function(knex) {
-    return knex.schema.dropSchema('swiftvan_categories');
+    return knex.schema.dropSchema('c2c_categories');
 
 };

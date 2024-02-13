@@ -2,10 +2,20 @@ import fs from "fs";
 import uniqid from "uniqid";
 import commonConstants from "~/constants/commonConstants";
 const sharp = require("sharp");
+import AWS from "aws-sdk";
 
 /**
  * File Upload Library
  */
+
+
+const s3Obj = new AWS.S3({
+  "accessKeyId": process.env.AWS_S3_ACCESS_KEY_ID,
+  "secretAccessKey": process.env.AWS_S3_SECRET_ACCESS_KEY,
+  "region": process.env.AWS_S3_REGION
+});
+
+
 class FileUpload {
   /**
    * Upload File.
@@ -229,6 +239,123 @@ class FileUpload {
       // file removed
     });
   }
+
+  // upload image to s3 bucket
+  uploadToS3(file, directory) {
+    const fileName = `${commonHelpers.getRandomString(10)}.webp`,
+        fileNameWithPath = `${storageDirectory}/${directory}/${fileName}`;
+    return new Promise((resolve, reject) => {
+        //Convert img to webp 
+        sharp(file.data)
+            //.webp({ quality: 50 })
+            .resize({ height: 500, width: 500 })
+            .toBuffer()
+            .then((imgData) => {
+                const params = {
+                    "Bucket": process.env.AWS_S3_BUCKET_NAME, //BUCKET_NAME,
+                    "Key": fileNameWithPath,
+                    "Body": imgData,
+                    "ACL": 'public-read'
+                };
+
+                s3Obj.putObject(params, (err, data) => {
+                    if (err) {
+                        console.log("err to upload in s3--", err);
+                        reject(err);
+                    } else {
+                        resolve(fileName);
+                    }
+                });
+            }).catch((error) => {
+                reject(error);
+                console.log("error in sharp", error);
+                logger.error(error);
+            });
+    });
+    // return new Promise( ( resolve, reject ) => {
+    //     //Convert img to webp 
+    //     sharp( file.data )
+    //     //.webp({ quality: 50 })
+    //     .resize({ height: 500, width: 500 })
+    //     .toBuffer()
+    //     .then( ( imgData ) => {
+    //         const params = {
+    //             "Bucket": process.env.AWS_S3_BUCKET_NAME,//BUCKET_NAME,
+    //             "Key": fileNameWithPath,
+    //             "Body": imgData,
+    //             "ACL": 'public-read'
+    //         };
+
+    //         s3Obj.upload( params, ( err, data ) => {
+    //             if( err ) {
+    //                 console.log("err to upload in s3--", err );
+    //                 reject( err );
+    //             }else {
+    //                 resolve( fileName );
+    //             }
+    //         } );
+    //     } ).catch( ( error ) => {
+    //         reject( error );
+    //         console.log( "error in sharp", error );
+    //     } );
+    // } );
+}
+
+  async assumeRoleAndAccessS3() {
+
+    const sts = new AWS.STS();
+    AWS.config.update({region: 'us-eest-2'});
+    // AWS.config.update({AWS_SDK_LOAD_CONFIG
+    //   : 1});
+
+      // console.log('q',a);
+    // AWS.config.credentials = new AWS.SharedIniFileCredentials({ profile: 'default' });
+
+    // console.log('AWS.config.credentials', AWS.config.credentials);
+
+    console.log('sts.assumeRole',sts)
+  
+    // Replace 'your-role-arn' with the ARN of your IAM role
+  
+    const assumeRoleParams = {
+      RoleArn: 'arn:aws:iam::533267437556:role/Swiftvan_Role_s3',
+      RoleSessionName: 'swiftvan-access-s3',
+    };
+
+    // AWS.config.update({
+    //   region: 'us-east-2',
+    //   apiVersion: 'latest',
+    //   credentials: {
+    //     accessKeyId: 'AKIAXYKJXK72FOFG5GUH',
+    //     secretAccessKey: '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'
+    //   }
+    // })
+
+    console.log('assumeRoleParams', assumeRoleParams);
+  
+    try {
+      const assumedRole = await sts.assumeRole(assumeRoleParams).promise();
+
+      console.log('assumedRole', assumedRole);
+      // return false;
+
+      
+      // Create an S3 client using the temporary credentials
+      const s3 = new AWS.S3({
+        accessKeyId: assumedRole.Credentials.AccessKeyId,
+        secretAccessKey: assumedRole.Credentials.SecretAccessKey,
+        sessionToken: assumedRole.Credentials.SessionToken
+      });
+      // Example: List objects in an S3 bucket
+      const listObjectsParams = { Bucket: 'swiftvan' };
+      const objects = await s3.listObjectsV2(listObjectsParams).promise();
+      console.log("Objects in bucket:", objects.Contents);
+      
+    } catch (error) {
+      console.error("Error:", error.message);
+    }
+  }
+  
 }
 
 module.exports = FileUpload;

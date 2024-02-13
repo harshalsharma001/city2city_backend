@@ -30,7 +30,7 @@ class masterDataService {
             const refKey = requestData.ref_key.split(','),
                 for_admin = requestData.for_admin;
 
-            var masterData = await this.masterDataModel.fetchMasterDataList(refKey, for_admin, this.tableConstants.GL_MASTER_DATA)
+            var masterData = await this.masterDataModel.fetchMasterDataList(refKey, for_admin, this.tableConstants.C2C_MASTER_DATA)
 
             const groupedObjects = {};
 

@@ -1,8 +1,8 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "title": "SwiftVan",
-        "description": "<strong>This is an api doc for SwiftVans API's.</strong>",
+        "title": "City2City",
+        "description": "<strong>This is an api doc for city2city API's.</strong>",
         "version": "1.0.0"
     },
     "servers": [

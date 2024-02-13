@@ -1,37 +1,38 @@
-class authApiController {
+class driverAuthApiController {
 
 
-    constructor({ authApiService, responseHandler }) {
+    constructor({ driverAuthApiService, responseHandler }) {
 
-        this.authApiService = authApiService;
+        this.driverAuthApiService = driverAuthApiService;
         this.responseHandler = responseHandler
     }
 
     // Signup controller
-    async signup(req, res, next) {
-        const returnData = await this.authApiService.signup(req);
+    async driverSignup(req, res, next) {
+        const returnData = await this.driverAuthApiService.driverSignup(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
 
     // Login controller
     async login(req, res, next) {
-        const returnData = await this.authApiService.login(req);
+        const returnData = await this.driverAuthApiService.login(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
-
 
     // Forgot password controller
     async forgotPassword(req, res, next) {
-        const returnData = await this.authApiService.forgotPassword(req);
+        const returnData = await this.driverAuthApiService.forgotPassword(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
+
 
     // Update password controller
     async updatePassword(req, res, next) {
-        const returnData = await this.authApiService.updatePassword(req);
+        const returnData = await this.driverAuthApiService.updatePassword(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
+
 }
 
-module.exports = authApiController;
+module.exports = driverAuthApiController;
