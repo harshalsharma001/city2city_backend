@@ -1,8 +1,6 @@
 import validateSchema from '~/utils/validate'
 import commonHelpers from '~/helpers/commonHelpers';
 import commonConstants from '~/constants/commonConstants';
-
-
 // common signup validation
 const signupCommon = {
     type: 'object',
@@ -18,6 +16,8 @@ const signupCommon = {
                 maxLength: 'Signup type may have maximum 50 characters.'
             },
         },
+
+       
         first_name: {
             type: "string",
             minLength: 2,
@@ -159,8 +159,91 @@ const socialSignup = {
 }
 
 
+
+// common signup validation
+const signupDriverVehicle = {
+
+
+    // image validation 
+    type: "object",
+    properties: {
+        vehicle_image: {
+        type: "object",
+        properties: {
+          name: { type: "string" },
+          type: { type: "string", pattern: "^image/" },
+          size: { type: "number", minimum: 1 } // Adjust minimum size if needed
+        },
+        required: ["name", "type", "size"]
+      }
+    },
+  
+
+    type: 'object',
+    properties: {
+        lincense_plate_num: {
+            type: "string",
+            minLength: 2,
+            maxLength: 50,
+            errorMessage: {
+                type: 'The lincense plate number type field must be a string',
+                minLength: 'Lincense plate number should have minimum 2 characters',
+                maxLength: 'Lincense plate number may have maximum 50 characters.'
+            },
+        },
+        vehicle_id: {
+            type: "integer",
+            // minLength: 1,
+            // maxLength: 50,
+            errorMessage: {
+                type: 'The first name field must be a string',
+                // minLength: 'First name should have minimum 2 characters.',
+                // maxLength: 'First name may have maximum 50 characters.'
+            },
+        },
+
+        vehicle_colour_id: {
+            type: "integer",
+            // minLength: 2,
+            // maxLength: 15,
+            errorMessage: {
+                type: 'The vehicle colour should be an integer',
+                // minLength: 'vehicle colour should have minimum 2 characters.',
+                // maxLength: 'vehicle colour may have maximum 15 characters.'
+            },
+        },
+
+        vehicle_year: {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 9999,
+            "errorMessage": {
+                "type": "Vehicle year should be an integer",
+                "minimum": "Vehicle year should be greater than or equal to 1000",
+                "maximum": "Vehicle year should be less than or equal to 9999"
+            }
+        },
+
+        vehicle_description: {
+            type: "string",
+            minLength: 2,
+            maxLength: 300,
+            errorMessage: {
+                type: 'The first name field must be a string',
+                minLength: 'First name should have minimum 2 characters.',
+                maxLength: 'First name may have maximum 300 characters.'
+            }
+        },
+    },
+
+    required: ["vehicle_image","lincense_plate_num","vehicle_id","vehicle_colour_id","vehicle_year","vehicle_description"], //set required paramenter
+    additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
+}
+
+
 // App signup field validation 
-export const signupValidator = function (req, res, next) {
+export const driverSignupValidator = function (req, res, next) {
+
 
     const isValid = validateSchema(req, signupCommon);
     
@@ -187,6 +270,13 @@ export const signupValidator = function (req, res, next) {
         }
 
   
+    }
+
+    const isValidVehicle = validateSchema(req, signupDriverVehicle);
+    //check if isvalid status false return validation response
+    if (!isValidVehicle.status) {
+        // return response 
+        return res.status(isValidVehicle.status_code).json(isValidVehicle.error);
     }
     next();
 }

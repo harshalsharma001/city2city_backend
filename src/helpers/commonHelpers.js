@@ -72,6 +72,21 @@ function getResponseCode(key) {
     return responseCodeConstant[key];
 }
 
+
+
+async function prepareResponse(statusCode, messageCode, response) {
+
+    const responseObj = !response ? {} : response
+
+    return {
+        'status_code': statusCode,
+        'code': getResponseCode(messageCode),
+        'response': responseObj
+    }
+}
+
+
+
 // Generate random password.
 function getRandomPassword() {
     return generator.generate({
@@ -91,7 +106,8 @@ const commonHelpers = {
     getLoginResponse,
     generateUniqueID,
     getResponseCode,
-    getRandomPassword
+    getRandomPassword,
+    prepareResponse
 }
 
 export default commonHelpers

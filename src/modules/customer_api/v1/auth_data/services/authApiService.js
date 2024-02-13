@@ -44,7 +44,7 @@ class authApiService {
         // social signup validation for social id 
         if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
-            fetchExistingUser = await this.baseModel.fetchFirstObj({ "social_id": social_id }, this.tableConstants.SV_USERS);
+            fetchExistingUser = await this.baseModel.fetchFirstObj({ "social_id": social_id }, this.tableConstants.C2C_USERS);
 
 
             //check social id exists or not
@@ -62,7 +62,7 @@ class authApiService {
        
         if (email) {
 
-            var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.SV_USERS);
+            var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.C2C_USERS);
           
 
             if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == signup_type) {
@@ -100,7 +100,7 @@ class authApiService {
 
         // if phone _number not empty then check phone number 
         if (phone_num && dial_code) {
-            var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_num }, this.tableConstants.SV_USERS);
+            var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_num }, this.tableConstants.C2C_USERS);
 
             if (fetchExistingUserByPhoneNum && (fetchExistingUserByPhoneNum.phone_number == phone_num && fetchExistingUserByPhoneNum.dial_code == dial_code)) {
                 return {
@@ -140,7 +140,7 @@ class authApiService {
         }
         // return false;
 
-        var userId = await this.baseModel.createObj(insertData, this.tableConstants.SV_USERS);
+        var userId = await this.baseModel.createObj(insertData, this.tableConstants.C2C_USERS);
 
         if (userId) {
             // data for insert  
@@ -153,12 +153,12 @@ class authApiService {
                 'created_at': currentTime,
 
             };
-            var userID = await this.baseModel.createObj(deviceDataInsert, this.tableConstants.SV_USER_DEVICES);
+            var userID = await this.baseModel.createObj(deviceDataInsert, this.tableConstants.C2C_USER_DEVICES);
 
         }
 
 
-        var userData = await this.baseModel.fetchJoinObj({ 'swiftvan_users.id': userId[0] }, 'user_id', this.tableConstants.SV_USER_DEVICES, 'id', this.tableConstants.SV_USERS);
+        var userData = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userId[0] }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
         var response = await this.commonHelpers.getLoginResponse(userData);
 
 
@@ -190,7 +190,7 @@ class authApiService {
             if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
                 // check user data 
-                userData = await this.baseModel.fetchFirstObj({ 'social_id': req.body.social_id }, this.tableConstants.SV_USERS);
+                userData = await this.baseModel.fetchFirstObj({ 'social_id': req.body.social_id }, this.tableConstants.C2C_USERS);
 
                 // if data not found then return error social user not found
 
@@ -207,7 +207,7 @@ class authApiService {
 
             } else { // normal login 
 
-                userData = await this.baseModel.fetchFirstObj({ 'email': req.body.email }, this.tableConstants.SV_USERS);
+                userData = await this.baseModel.fetchFirstObj({ 'email': req.body.email }, this.tableConstants.C2C_USERS);
 
                 if (!userData) {
                     return {
@@ -277,7 +277,7 @@ class authApiService {
             };
 
             // update device id and token in login user detail
-            await this.baseModel.updateObj(saveUserData, userQuery, this.tableConstants.SV_USERS);
+            await this.baseModel.updateObj(saveUserData, userQuery, this.tableConstants.C2C_USERS);
 
 
            
@@ -294,7 +294,7 @@ class authApiService {
                 };
 
             // update device id and token if already used
-            const updateResult = await this.baseModel.updateObj(updateHeaderData, whereQuery, this.tableConstants.SV_USER_DEVICES, orWhereQuery);
+            const updateResult = await this.baseModel.updateObj(updateHeaderData, whereQuery, this.tableConstants.C2C_USER_DEVICES, orWhereQuery);
 
             let saveData = {
                 'device_token': req.headers["device-token"],
@@ -303,20 +303,17 @@ class authApiService {
             }
 
             // update device id and token in login user detail
-            await this.baseModel.updateObj(saveData, userQuery, this.tableConstants.SV_USER_DEVICES);
+            await this.baseModel.updateObj(saveData, userQuery, this.tableConstants.C2C_USER_DEVICES);
 
             // get user details
-            var userDetails = await this.baseModel.fetchJoinObj({ 'swiftvan_users.id': userData.id }, 'user_id', this.tableConstants.SV_USER_DEVICES, 'id', this.tableConstants.SV_USERS);
+            var userDetails = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userData.id }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
 
             // call helper function to get prepare login response
             const responseData = await this.commonHelpers.getLoginResponse(userDetails);
 
             // return login success response
-            return {
-                status_code: StatusCodes.OK,
-                code: await this.commonHelpers.getResponseCode('SUCCESS'),
-                response: responseData
-            };
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK,'SUCCESS',responseData)
+
 
         } catch (error) {
             this.logger.error(error);
@@ -332,7 +329,7 @@ class authApiService {
         try {
             const email = req.body.email,
                 code = await this.commonHelpers.getOtp(),
-                checkEmail = await this.baseModel.fetchFirstObj({ 'email': email, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED, 'is_block': this.commonConstants.STATUS.UNBLOCK, 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.SV_USERS),
+                checkEmail = await this.baseModel.fetchFirstObj({ 'email': email, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED, 'is_block': this.commonConstants.STATUS.UNBLOCK, 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_USERS),
                 currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
 
             // Check if email not exist
@@ -369,7 +366,7 @@ class authApiService {
 
                 if (emailReturn.status) {
 
-                    await this.baseModel.updateObj({ 'pass_code': code }, { 'email': email }, this.tableConstants.SV_USERS);
+                    await this.baseModel.updateObj({ 'pass_code': code }, { 'email': email }, this.tableConstants.C2C_USERS);
 
                     return {
                         status_code: StatusCodes.OK,
@@ -403,7 +400,7 @@ class authApiService {
                 password = req.body.password,
                 cnf_password = req.body.cnf_password,
                 code = req.body.code,
-                oldVerificationCode = await this.baseModel.fetchObjWithSingleRecord({ "email": email, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED, 'is_block': this.commonConstants.STATUS.UNBLOCK, 'is_active': this.commonConstants.STATUS.YES }, ["pass_code"], this.tableConstants.SV_USERS),
+                oldVerificationCode = await this.baseModel.fetchObjWithSingleRecord({ "email": email, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED, 'is_block': this.commonConstants.STATUS.UNBLOCK, 'is_active': this.commonConstants.STATUS.YES }, ["pass_code"], this.tableConstants.C2C_USERS),
                 currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
 
             //If code is already used
@@ -434,12 +431,14 @@ class authApiService {
                 };
 
             // update new password
-            await this.baseModel.updateObj(updateData, { "email": email }, this.tableConstants.SV_USERS);
+            await this.baseModel.updateObj(updateData, { "email": email }, this.tableConstants.C2C_USERS);
 
-            return {
-                status_code: StatusCodes.OK,
-                code: await this.commonHelpers.getResponseCode('SUCCESS')
-            };
+             return await this.commonHelpers.prepareResponse(StatusCodes.OK,'SUCCESS')
+
+            // return {
+            //     status_code: StatusCodes.OK,
+            //     code: await this.commonHelpers.getResponseCode('SUCCESS')
+            // };
 
         } catch (error) {
             this.logger.error(error);

@@ -40,15 +40,19 @@ const commonConstants = {
         IOS: 'ios',
         WEBSITE: 'web',
     },
-    INVENTORY: {
+ 
+
+    VEHICLE: {
         MAX_ALLOW_SIZE: 10485760, // 10MB
-        ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp", ".doc", ".docx", ".pdf", ".odt"],
-        FILE_UPLOAD_PATH: "inventory",
-        MIN_QUANTITY: 1
+        ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
+        FILE_UPLOAD_PATH: "vehicle"
     },
+
     UPLOAD: {
         MAX_LIMIT: 5,
     },
+
+
     SOCIAL_TYPE: {
         GOOGLE: 'google',
         FACEBOOK: 'facebook',
