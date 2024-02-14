@@ -231,11 +231,11 @@ class authApiService {
         // password crypt 
         let cryptPassword = await this.passwordHash.cryptPassword(password)
 
-        // vehicle check 
+        // vehicle check id 
         var vehicleCheck = await this.baseModel.fetchFirstObj({ 'id': vehicle_id, 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_VEHICLE_INFOS);
 
 
-        if (vehicleCheck == undefined) {
+        if (vehicleCheck == undefined) { // if vehice id not found then return error 
 
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_VEHICLE_ID')
 
@@ -246,7 +246,7 @@ class authApiService {
         var vehColourIdCheck = await this.baseModel.fetchFirstObj({ 'id': vehicle_colour_id, 'is_active': this.commonConstants.STATUS.YES, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.COLOURS }, this.tableConstants.C2C_MASTER_DATA);
 
 
-        if (vehColourIdCheck == undefined) {
+        if (vehColourIdCheck == undefined) { // if vehice color id not found then return error 
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COLOUR_ID')
 
         }
@@ -264,6 +264,8 @@ class authApiService {
             'created_at': currentTime,
         };
 
+
+        // check signup type if social then set social data  
         if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
             insertData.social_id = social_id;
@@ -272,17 +274,22 @@ class authApiService {
 
         } else {
 
-            insertData.password = cryptPassword;
+            insertData.password = cryptPassword; // password for normal signup 
 
         }
 
-        const uploadedVehImage = await this.FileUpload.uploadToS3(req.files.vehicle_image, this.commonConstants.VEHICLE.FILE_UPLOAD_PATH);
+
 
         // return false;
         var userId = await this.baseModel.createObj(insertData, this.tableConstants.C2C_USERS);
 
 
         if (userId) {
+
+            /** upload vehicle image **/
+
+              const uploadedVehImage = await this.FileUpload.uploadToS3(req.files.vehicle_image, this.commonConstants.VEHICLE.FILE_UPLOAD_PATH);
+
             // data for insert  
             var vehicleDataInsert = {
                 'user_id': userId[0],
@@ -297,12 +304,13 @@ class authApiService {
             };
 
 
-
             var vehicleData = await this.baseModel.createObj(vehicleDataInsert, this.tableConstants.C2C_USER_VEHICLES);
 
             //================================================================================
 
-            if (vehicleData) {
+            if (vehicleData) { // if vehicle data inserted then 
+
+                // upload driving_lincence
                 const uploadedDlImage = await this.FileUpload.uploadToS3(req.files.driving_lincence, this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH);
 
 
@@ -318,7 +326,10 @@ class authApiService {
 
 
             }
+
             if (drivingLincenceData) {
+                /**upload gt_insurance **/
+
                 const uploadedGTImage = await this.FileUpload.uploadToS3(req.files.gt_insurance, this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH);
 
                 var gTLincenceDataInsert = {
@@ -333,7 +344,7 @@ class authApiService {
             
 
             if (gTLincenceData) {
-
+                /**upload hr_insurance **/
                 const uploadedHRImage = await this.FileUpload.uploadToS3(req.files.hr_insurance, this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH);
 
 
@@ -351,6 +362,7 @@ class authApiService {
 
 
             if (hRLincenceData) {
+                 /**upload pl_insurance **/
                 const uploadeddPLImage = await this.FileUpload.uploadToS3(req.files.pl_insurance, this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH);
 
                 var pLLincenceDataInsert = {
@@ -379,6 +391,8 @@ class authApiService {
             var userID = await this.baseModel.createObj(deviceDataInsert, this.tableConstants.C2C_USER_DEVICES);
 
         }
+
+
         var userData = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userId[0] }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
         var response = await this.commonHelpers.getLoginResponse(userData);
         return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', response)
