@@ -1856,7 +1856,8 @@
                   "driving_lincence",
                   "gt_insurance",
                   "hr_insurance",
-                  "pl_insurance"
+                  "pl_insurance",
+                  "licence_plate_number"
                 ],
                 "properties": {
                   "signup_type": {
@@ -2008,10 +2009,10 @@
                   },
                   "licence_plate_number": {
                     "type": "string",
-                    "description": "Enter license plate number (Min- 2, Max- 25)(normal- required, social- required)",
+                    "description": "Enter license plate number (Min- 2, Max- 50)(normal- required, social- required)",
                     "example": "MP09HH12",
                     "minLength": 2,
-                    "maxLength": 25,
+                    "maxLength": 50,
                     "errorMessage": {
                       "type": "The license plate number field must be a string",
                       "minLength": "license plate number should have minimum 2 characters.",
