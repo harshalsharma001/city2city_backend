@@ -40,7 +40,7 @@ class authApiService {
 
             // vehicle data 
             licence_plate_number = req.body.licence_plate_number,
-            vehicle_id = await this.commonHelpers.decrypt(req.body.vehicle_id),
+            vehicle_type_id = await this.commonHelpers.decrypt(req.body.vehicle_type_id),
             vehicle_colour_id = await this.commonHelpers.decrypt(req.body.vehicle_colour_id),
             vehicle_year = req.body.vehicle_year,
             vehicle_description = req.body.vehicle_description;
@@ -232,7 +232,7 @@ class authApiService {
         let cryptPassword = await this.passwordHash.cryptPassword(password)
 
         // vehicle check id 
-        var vehicleCheck = await this.baseModel.fetchFirstObj({ 'id': vehicle_id, 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_VEHICLE_INFOS);
+        var vehicleCheck = await this.baseModel.fetchFirstObj({ 'id': vehicle_type_id, 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_VEHICLE_INFOS);
 
 
         if (vehicleCheck == undefined) { // if vehice id not found then return error 
@@ -293,7 +293,7 @@ class authApiService {
             // data for insert  
             var vehicleDataInsert = {
                 'user_id': userId[0],
-                'vehicle_id': vehicle_id,
+                'vehicle_type_id': vehicle_type_id,
                 'licence_plate_number': licence_plate_number,
                 'colour_id': vehicle_colour_id,
                 'year': vehicle_year,
