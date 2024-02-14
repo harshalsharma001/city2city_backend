@@ -2015,7 +2015,7 @@
                     "errorMessage": {
                       "type": "The license plate number field must be a string",
                       "minLength": "license plate number should have minimum 2 characters.",
-                      "maxLength": "license plate number may have maximum 25 characters."
+                      "maxLength": "license plate number may have maximum 50 characters."
                     }
                   },
                   "vehicle_id": {
