@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { masterApiValidator } from "../validators/masterApiValidator";
 
 // create object for master controller routes
 const master = new Router();
@@ -17,12 +18,12 @@ const container = require('~/dependency'),
 master.get('/vehicle-info-list', checkApiHeaders, (req, res, next) => { driverMasterApiController.vehicleInfoList(req, res, next); });
 
 
-master.get('/master-data-list', checkApiHeaders, (req, res, next) => { driverMasterApiController.masterList(req, res, next); });
 
 
 /*
 * create routes for master data list method in masterApiController
 */
 
+master.get('/master-data-list', checkApiHeaders,masterApiValidator,(req, res, next) => { driverMasterApiController.masterList(req, res, next); });
 
 export { master };
