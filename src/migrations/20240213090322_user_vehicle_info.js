@@ -8,7 +8,7 @@ exports.up = function(knex) {
         table.specificType('id', 'int(11) NOT NULL AUTO_INCREMENT').primary().comment("primary key");
         table.integer('user_id', 11).comment("FK->c2c_users.id").defaultTo(null);
         table.foreign('user_id').references('id').inTable('c2c_users').onDelete('CASCADE').onUpdate('NO ACTION');
-        table.string('lincense_plate_number', 50).defaultTo(null);
+        table.string('licence_plate_number', 50).defaultTo(null);
         table.integer('vehicle_id', 11).comment("FK->c2c_vehicle_infos.id").defaultTo(null);
         table.foreign('vehicle_id').references('id').inTable('c2c_vehicle_infos').onDelete('CASCADE').onUpdate('NO ACTION');
         table.integer('colour_id', 11).comment("FK->c2c_master_data.id").defaultTo(null);

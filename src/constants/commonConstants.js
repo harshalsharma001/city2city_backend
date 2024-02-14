@@ -48,6 +48,22 @@ const commonConstants = {
         FILE_UPLOAD_PATH: "vehicle"
     },
 
+
+    DOCUMENTS_TYPE: {
+        DRIVING_LINCENCE : 'driving_lincence',
+        GOODS_IN_TRANSIT_INSURANCE : 'goods_in_transit_insurance',
+        HIRE_REWARD_INSURANCE : 'hire_reward_insurance',
+        PUBLIC_LIABILITY_INSURANCE : 'public_liability_insurance'
+    },
+
+
+
+    DOCUMENTS: {
+        MAX_ALLOW_SIZE: 10485760, // 10MB
+        ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
+        FILE_UPLOAD_PATH: "documents"
+    },
+
     UPLOAD: {
         MAX_LIMIT: 5,
     },
@@ -66,6 +82,13 @@ const commonConstants = {
         COUNT: 1,
         LIST: 0,
     },
+
+
+    MASTER_DATA_TYPE: {
+        COLOURS: 'colours',
+    },
+
+
 };
 
 export default commonConstants;
