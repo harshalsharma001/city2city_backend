@@ -164,24 +164,24 @@ const socialSignup = {
 const signupDriverVehicle = {
 
 
-    // image validation 
-    type: "object",
-    properties: {
-        vehicle_image: {
-        type: "object",
-        properties: {
-          name: { type: "string" },
-          type: { type: "string", pattern: "^image/" },
-          size: { type: "number", minimum: 1 } // Adjust minimum size if needed
-        },
-        required: ["name", "type", "size"]
-      }
-    },
+    // // image validation 
+    // type: "object",
+    // properties: {
+    //     vehicle_image: {
+    //     type: "object",
+    //     properties: {
+    //       name: { type: "string" },
+    //       type: { type: "string", pattern: "^image/" },
+    //       size: { type: "number", minimum: 1 } // Adjust minimum size if needed
+    //     },
+    //     required: ["name", "type", "size"]
+    //   }
+    // },
   
 
     type: 'object',
     properties: {
-        lincense_plate_num: {
+        licence_plate_number: {
             type: "string",
             minLength: 2,
             maxLength: 50,
@@ -192,18 +192,18 @@ const signupDriverVehicle = {
             },
         },
         vehicle_id: {
-            type: "integer",
+            type: "string",
             // minLength: 1,
             // maxLength: 50,
             errorMessage: {
-                type: 'The first name field must be a string',
+                type: 'The vehicle_id name field must be a string',
                 // minLength: 'First name should have minimum 2 characters.',
                 // maxLength: 'First name may have maximum 50 characters.'
             },
         },
 
         vehicle_colour_id: {
-            type: "integer",
+            type: "string",
             // minLength: 2,
             // maxLength: 15,
             errorMessage: {
@@ -236,7 +236,7 @@ const signupDriverVehicle = {
         },
     },
 
-    required: ["vehicle_image","lincense_plate_num","vehicle_id","vehicle_colour_id","vehicle_year","vehicle_description"], //set required paramenter
+    required: ["licence_plate_number","vehicle_id","vehicle_colour_id","vehicle_year","vehicle_description"], //set required paramenter
     additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
 }
 

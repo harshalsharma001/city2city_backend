@@ -3,8 +3,9 @@ import { StatusCodes } from "http-status-codes";
 
 //masterData service
 class authApiService {
-    constructor({ BaseModel, DateTimeUtil, passwordHash, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, tableConstants }) {
+    constructor({ BaseModel,logger,DateTimeUtil, passwordHash, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, tableConstants }) {
         this.DateTimeUtil = DateTimeUtil;
+        this.logger = logger;
         this.passwordHash = passwordHash;
         this.Email = Email;
         this.JwtAuthSecurity = JwtAuthSecurity;
@@ -22,11 +23,6 @@ class authApiService {
    */
     async driverSignup(req) {
 
-
-        // var check = await this.FileUpload.assumeRoleAndAccessS3();
-        // console.log('check', check);
-        //     return false;
-
         var fetchExistingUser = ""
         // get data from request body
         var first_name = req.body.first_name,
@@ -42,85 +38,156 @@ class authApiService {
             social_type = req.body.social_type,
             currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
 
-        // vehicle data 
-            lincense_plate_number = req.body.lincense_plate_num,
-            vehicle_id = req.body.vehicle_id,
-            vehicle_colour_id = req.body.vehicle_colour_id,
+            // vehicle data 
+            licence_plate_number = req.body.licence_plate_number,
+            vehicle_id = await this.commonHelpers.decrypt(req.body.vehicle_id),
+            vehicle_colour_id = await this.commonHelpers.decrypt(req.body.vehicle_colour_id),
             vehicle_year = req.body.vehicle_year,
             vehicle_description = req.body.vehicle_description;
 
-
-        // validation error for image :--
-        //   // check image 
+        /** ============================== Vehicle image error start ===========================
+            **validation error for image :--*
+        **/
+       
         if (req.files == undefined) {
-            return {
-                status_code: StatusCodes.BAD_REQUEST,
-                code: await this.commonHelpers.getResponseCode('VEHICLE_IMAGE_REQUIRED') // return error for image 
-            };
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_IMAGE_REQUIRED')
+
         }
 
-         // check size of vehicle image 
         const vehicle_image = req.files.vehicle_image;
-         // Checking image size
-         if (Math.round(vehicle_image.size) >= this.commonConstants.VEHICLE.MAX_ALLOW_SIZE) {
-            return {
-                 status_code: StatusCodes.BAD_REQUEST,
-                 code: await this.commonHelpers.getResponseCode(
-                     "VEHICLE_PICTURE_SIZE_LIMIT"
-                 ),
-            };
+
+        /**  Checking image size **/
+        if (Math.round(vehicle_image.size) >= this.commonConstants.VEHICLE.MAX_ALLOW_SIZE) {
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_PICTURE_SIZE_LIMIT')
+
         }
 
+        /** Checking extension for vehicle image **/
 
-        // Checking extension for vehicle image 
         const extensionName = Path.extname(vehicle_image.name).toLowerCase(),
             allowedExtention = this.commonConstants.VEHICLE.ALLOW_EXTENSIONS;
 
         if (!allowedExtention.includes(extensionName)) {
-            return {
-                status_code: StatusCodes.BAD_REQUEST,
-                code: await this.commonHelpers.getResponseCode(
-                    "VEHICLE_INVALID_EXTENTION"
-                ),
-            };
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_INVALID_EXTENTION')
+
+        }
+        /** ===============================  Vehicle image error end ================================ 
+            ======================== driving lincence error end ====================================
+        **/
+
+        if (req.files.driving_lincence == undefined) {
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVING_LINCENCE_REQUIRED')
+        }
+
+        /**check size of lincence image **/
+
+        const driving_lincence = req.files.driving_lincence;
+
+        /** Checking image size **/
+        if (Math.round(driving_lincence.size) >= this.commonConstants.DOCUMENTS.MAX_ALLOW_SIZE) {
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVING_LICENCE_SIZE_LIMIT')
+
+        }
+
+        /**  Checking extension for driving lincence  */
+        const dlExtensionName = Path.extname(driving_lincence.name).toLowerCase(),
+            allowedDLExtention = this.commonConstants.DOCUMENTS.ALLOW_EXTENSIONS;
+
+        if (!allowedDLExtention.includes(dlExtensionName)) {
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVING_LICENCE_INVALID_EXTENTION')
+        }
+
+
+
+        /** ========================== end ================================================
+            ========================== gt insurance =======================================
+            valodation get insurance
+        **/
+
+        if (req.files.gt_insurance == undefined) {
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'GOODS_IN_TRANSIT_INSURANCE_REQUIRED')
+
+        }
+
+        // check size image 
+        const gt_insurance = req.files.gt_insurance;
+
+        // Checking image size
+        if (Math.round(gt_insurance.size) >= this.commonConstants.DOCUMENTS.MAX_ALLOW_SIZE) {
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'GOODS_IN_TRANSIT_INSURANCE_SIZE_LIMI')
+
+
+        }
+        // Checking extension  
+        const gtExtensionName = Path.extname(gt_insurance.name).toLowerCase(),
+            allowedGTExtention = this.commonConstants.DOCUMENTS.ALLOW_EXTENSIONS;
+
+        if (!allowedGTExtention.includes(gtExtensionName)) {
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'GOODS_IN_TRANSIT_INSURANCE_INVALID_EXTENTION')
+
+        }
+
+        //================================== hire reward ========================================
+        // valodation fot get hire & reward insurance
+        if (req.files.hr_insurance == undefined) {
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'HIRE_REWARD_INSURANCE_REQUIRED')
+
+        }
+
+        // check size 
+        const hr_insurance = req.files.hr_insurance;
+
+        // Checking image size
+        if (Math.round(hr_insurance.size) >= this.commonConstants.DOCUMENTS.MAX_ALLOW_SIZE) {
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'HIRE_REWARD_INSURANCE_SIZE_LIMI')
+
+
+        }
+
+        //check extension 
+        const hrExtensionName = Path.extname(hr_insurance.name).toLowerCase(),
+            allowedHRExtention = this.commonConstants.DOCUMENTS.ALLOW_EXTENSIONS;
+
+        if (!allowedHRExtention.includes(hrExtensionName)) {
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'HIRE_REWARD_INSURANCE_INVALID_EXTENTION')
+
         }
 
 
 
 
-        // // valodation for driving lincence
-        // if (req.files.driving_lincence == undefined) {
-        //     return {
-        //         status_code: StatusCodes.BAD_REQUEST,
-        //         code: await this.commonHelpers.getResponseCode('DRIVING_LINCENCE_REQUIRED') // return error for image 
-        //     };
-        // }
+        // valodation fot get public liability insurance
+        if (req.files.pl_insurance == undefined) {
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PUBLIC_LIABILITY_INSURANCE_REQUIRED')
+
+        }
 
 
-        // // valodation get insurance
-        // if (req.files.gt_insurance == undefined) {
-        //     return {
-        //         status_code: StatusCodes.BAD_REQUEST,
-        //         code: await this.commonHelpers.getResponseCode('GOODS_IN_TRANSIT_INSURANCE_REQUIRED') // return error for image 
-        //     };
-        // }
+        // check size 
+        const pl_insurance = req.files.pl_insurance;
 
-        // // valodation fot get hire & reward insurance
-        // if (req.files.hr_insurance == undefined) {
-        //     return {
-        //         status_code: StatusCodes.BAD_REQUEST,
-        //         code: await this.commonHelpers.getResponseCode('HIRE & REWARD INSURANCE_REQUIRED') // return error for image 
-        //     };
-        // }
+        // Checking image size
+        if (Math.round(pl_insurance.size) >= this.commonConstants.DOCUMENTS.MAX_ALLOW_SIZE) {
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PUBLIC_LIABILITY_INSURANCE_SIZE_LIMI')
 
-        // // valodation fot get public liability insurance
-        // if (req.files.pl_insurance == undefined) {
-        //     return {
-        //         status_code: StatusCodes.BAD_REQUEST,
-        //         code: await this.commonHelpers.getResponseCode('PUBLIC LIABILITY INSURANCE REQUIRED') // return error for image 
-        //     };
-        // }
 
+        }
+
+        // Checking extension 
+        const plExtensionName = Path.extname(pl_insurance.name).toLowerCase(),
+            allowedPLExtention = this.commonConstants.DOCUMENTS.ALLOW_EXTENSIONS;
+
+        if (!allowedPLExtention.includes(plExtensionName)) {
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PUBLIC_LIABILITY_INSURANCE_INVALID_EXTENTION')
+
+        }
 
 
         // social signup validation for social id 
@@ -131,10 +198,9 @@ class authApiService {
 
             //check social id exists or not
             if (fetchExistingUser && fetchExistingUser.social_id == social_id) {
-                return {
-                    status_code: StatusCodes.BAD_REQUEST,
-                    code: await this.commonHelpers.getResponseCode('SOCIAL_ID_EXIST'),
-                };
+
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOCIAL_ID_EXIST')
+
             }
 
 
@@ -145,31 +211,47 @@ class authApiService {
             var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.C2C_USERS);
 
             if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email) {
-                return {
-                    status_code: StatusCodes.BAD_REQUEST,
-                    code: await this.commonHelpers.getResponseCode('EMAIL_EXIST'),
-                };
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_EXIST')
+
             }
         }
+
+
         // if phone _number not empty then check phone number 
         if (phone_num && dial_code) {
             var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_num }, this.tableConstants.C2C_USERS);
 
             if (fetchExistingUserByPhoneNum && (fetchExistingUserByPhoneNum.phone_number == phone_num && fetchExistingUserByPhoneNum.dial_code == dial_code)) {
-                return {
-                    status_code: StatusCodes.BAD_REQUEST,
-                    code: await this.commonHelpers.getResponseCode('PHONE_NUMBER_EXIST'),
-                };
+
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PHONE_NUMBER_EXIST')
+
             }
         }
 
         // password crypt 
         let cryptPassword = await this.passwordHash.cryptPassword(password)
 
+        // vehicle check id 
+        var vehicleCheck = await this.baseModel.fetchFirstObj({ 'id': vehicle_id, 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_VEHICLE_INFOS);
+
+
+        if (vehicleCheck == undefined) { // if vehice id not found then return error 
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_VEHICLE_ID')
+
+            
+        }
+
+        // check color id exist or not 
+        var vehColourIdCheck = await this.baseModel.fetchFirstObj({ 'id': vehicle_colour_id, 'is_active': this.commonConstants.STATUS.YES, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.COLOURS }, this.tableConstants.C2C_MASTER_DATA);
+
+
+        if (vehColourIdCheck == undefined) { // if vehice color id not found then return error 
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COLOUR_ID')
+
+        }
 
         // data for insert  
-
-
         var insertData = {
             'first_name': first_name,
             'last_name': last_name,
@@ -182,6 +264,8 @@ class authApiService {
             'created_at': currentTime,
         };
 
+
+        // check signup type if social then set social data  
         if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
             insertData.social_id = social_id;
@@ -189,27 +273,107 @@ class authApiService {
 
 
         } else {
-            insertData.password = cryptPassword;
+
+            insertData.password = cryptPassword; // password for normal signup 
 
         }
 
 
+
         // return false;
         var userId = await this.baseModel.createObj(insertData, this.tableConstants.C2C_USERS);
-        if (userId) {
-            //     // data for insert  
-            //     var deviceDataInsert = {
-            //         'user_id': userId[0],
-            //         'vehicle_id': vehicle_id,
-            //         'colour_id': vehicle_colour_id,
-            //         'year': year,
-            //         'vehicle_image': vehicle_image,
-            //         'vehicle_description': vehicle_description,
-            //         'created_at': currentTime,
-    
-            //     };
 
-            // var vehicleData = await this.baseModel.createObj(deviceDataInsert, this.tableConstants.SV_USER_DEVICES);
+
+        if (userId) {
+
+            /** upload vehicle image **/
+
+              const uploadedVehImage = await this.FileUpload.uploadToS3(req.files.vehicle_image, this.commonConstants.VEHICLE.FILE_UPLOAD_PATH);
+
+            // data for insert  
+            var vehicleDataInsert = {
+                'user_id': userId[0],
+                'vehicle_id': vehicle_id,
+                'licence_plate_number': licence_plate_number,
+                'colour_id': vehicle_colour_id,
+                'year': vehicle_year,
+                'vehicle_image': uploadedVehImage,
+                'vehicle_description': vehicle_description,
+                'created_at': currentTime,
+
+            };
+
+
+            var vehicleData = await this.baseModel.createObj(vehicleDataInsert, this.tableConstants.C2C_USER_VEHICLES);
+
+            //================================================================================
+
+            if (vehicleData) { // if vehicle data inserted then 
+
+                // upload driving_lincence
+                const uploadedDlImage = await this.FileUpload.uploadToS3(req.files.driving_lincence, this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH);
+
+
+                var drivingLincenceDataInsert = {
+                    'user_id': userId[0],
+                    'ducument': uploadedDlImage,
+                    'document_type': this.commonConstants.DOCUMENTS_TYPE.DRIVING_LINCENCE,
+                    'created_at': currentTime,
+
+                };
+
+                var drivingLincenceData = await this.baseModel.createObj(drivingLincenceDataInsert, this.tableConstants.C2C_USER_DOCUMENTS);
+
+
+            }
+
+            if (drivingLincenceData) {
+                /**upload gt_insurance **/
+
+                const uploadedGTImage = await this.FileUpload.uploadToS3(req.files.gt_insurance, this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH);
+
+                var gTLincenceDataInsert = {
+                    'user_id': userId[0],
+                    'ducument': uploadedGTImage,
+                    'document_type': this.commonConstants.DOCUMENTS_TYPE.GOODS_IN_TRANSIT_INSURANCE,
+                    'created_at': currentTime,
+
+                };
+                var gTLincenceData = await this.baseModel.createObj(gTLincenceDataInsert, this.tableConstants.C2C_USER_DOCUMENTS);
+            }
+            
+
+            if (gTLincenceData) {
+                /**upload hr_insurance **/
+                const uploadedHRImage = await this.FileUpload.uploadToS3(req.files.hr_insurance, this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH);
+
+
+                var hRLincenceDataInsert = {
+                    'user_id': userId[0],
+                    'ducument': uploadedHRImage,
+                    'document_type': this.commonConstants.DOCUMENTS_TYPE.HIRE_REWARD_INSURANCE,
+                    'created_at': currentTime,
+
+                };
+
+
+                var hRLincenceData = await this.baseModel.createObj(hRLincenceDataInsert, this.tableConstants.C2C_USER_DOCUMENTS);
+            }
+
+
+            if (hRLincenceData) {
+                 /**upload pl_insurance **/
+                const uploadeddPLImage = await this.FileUpload.uploadToS3(req.files.pl_insurance, this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH);
+
+                var pLLincenceDataInsert = {
+                    'user_id': userId[0],
+                    'ducument': uploadeddPLImage,
+                    'document_type': this.commonConstants.DOCUMENTS_TYPE.PUBLIC_LIABILITY_INSURANCE,
+                    'created_at': currentTime,
+
+                };
+                var gTLincencepLLincenceDataInsert = await this.baseModel.createObj(pLLincenceDataInsert, this.tableConstants.C2C_USER_DOCUMENTS);
+            }
 
 
 
@@ -223,27 +387,25 @@ class authApiService {
                 'created_at': currentTime,
 
             };
-            var userID = await this.baseModel.createObj(deviceDataInsert, this.tableConstants.SV_USER_DEVICES);
+
+            var userID = await this.baseModel.createObj(deviceDataInsert, this.tableConstants.C2C_USER_DEVICES);
 
         }
 
 
-        var userData = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userId[0] }, 'user_id', this.tableConstants.SV_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
+        var userData = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userId[0] }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
         var response = await this.commonHelpers.getLoginResponse(userData);
+        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', response)
 
-
-
-        return {
-            status_code: StatusCodes.OK,
-            code: await this.commonHelpers.getResponseCode('SUCCESS'),
-            response: response
-        };
 
     } catch(error) {
         this.logger.error(error);
         return error;
 
     }
+
+
+
     /**
      * App login
      * @param {*} req 

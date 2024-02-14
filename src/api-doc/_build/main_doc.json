@@ -1527,6 +1527,716 @@
           }
         }
       }
+    },
+    "/driver-api/v1/vehicle-info-list": {
+      "get": {
+        "summary": "Vehicle data list",
+        "description": "This API used to display vehicle data list.",
+        "tags": [
+          "Driver- MasterData"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "When vehicle data list displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": [
+                            {
+                              "id": "mbk5ez",
+                              "vehicle_image": "null",
+                              "vehicle_name": "sasq",
+                              "created_at": "2024-01-31T18:38:23.000Z"
+                            },
+                            {
+                              "id": "lejRej",
+                              "vehicle_image": "null",
+                              "vehicle_name": "test",
+                              "created_at": "2024-01-31T18:12:06.000Z"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {}
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/driver-api/v1/master-data-list": {
+      "get": {
+        "summary": "Master data list",
+        "description": "This API used to display master data list.",
+        "tags": [
+          "Driver- MasterData"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "ref_key",
+            "required": true,
+            "description": "<b>ref_key</b>: colours,property_types,helpers,floors,B2B",
+            "schema": {
+              "type": "string",
+              "example": "colours,property_types"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When master data list displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "code": 200,
+                            "data": {
+                              "colours": [
+                                {
+                                  "id": "lejRej",
+                                  "value_name": "red",
+                                  "value_code": "#FF0000",
+                                  "is_active": 1,
+                                  "created_at": "2024-02-02T11:38:32.000Z",
+                                  "updated_at": "0000-00-00 00:00:00"
+                                }
+                              ],
+                              "property_types": [
+                                {
+                                  "id": "mbk5ez",
+                                  "value_name": "flat",
+                                  "value_code": null,
+                                  "is_active": 1,
+                                  "created_at": "2024-02-02T11:38:32.000Z",
+                                  "updated_at": "0000-00-00 00:00:00"
+                                }
+                              ],
+                              "helpers": [
+                                {
+                                  "id": "nel5aK",
+                                  "value_name": "no helper",
+                                  "value_code": null,
+                                  "is_active": 1,
+                                  "created_at": "2024-02-02T11:38:59.000Z",
+                                  "updated_at": "0000-00-00 00:00:00"
+                                }
+                              ],
+                              "floors": [
+                                {
+                                  "id": "vbmOeY",
+                                  "value_name": "1st",
+                                  "value_code": null,
+                                  "is_active": 1,
+                                  "created_at": "2024-02-02T11:38:59.000Z",
+                                  "updated_at": "0000-00-00 00:00:00"
+                                }
+                              ],
+                              "B2B": [
+                                {
+                                  "id": "penRe7",
+                                  "value_name": "B2B test",
+                                  "value_code": null,
+                                  "is_active": 1,
+                                  "created_at": "2024-02-02T13:54:08.000Z",
+                                  "updated_at": "0000-00-00 00:00:00"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {}
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 105
+                        },
+                        "message": {
+                          "type": "string",
+                          "example": "Must have required property 'ref_key'"
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "fields": {
+                              "": [
+                                "Must have required property 'ref_key'"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/driver-api/v1/signup": {
+      "post": {
+        "summary": "Signup API.",
+        "description": "Register a user and returns an access token",
+        "tags": [
+          "Driver- Auth"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "first_name",
+                  "last_name",
+                  "email",
+                  "cnf_password",
+                  "password",
+                  "dial_code",
+                  "phone_country_code",
+                  "phone_num",
+                  "signup_type",
+                  "vehicle_id",
+                  "vehicle_colour_id",
+                  "vehicle_year",
+                  "vehicle_description",
+                  "vehicle_image",
+                  "driving_lincence",
+                  "gt_insurance",
+                  "hr_insurance",
+                  "pl_insurance",
+                  "licence_plate_number"
+                ],
+                "properties": {
+                  "signup_type": {
+                    "type": "enum",
+                    "enum": [
+                      "normal",
+                      "social"
+                    ],
+                    "description": "Enter signup type (normal, social)",
+                    "example": "normal",
+                    "minLength": 2,
+                    "maxLength": 50,
+                    "errorMessage": {
+                      "type": "The signup type field must be a string",
+                      "minLength": "Signup type should have minimum 2 characters",
+                      "maxLength": "Social type may have maximum 50 characters."
+                    }
+                  },
+                  "social_id": {
+                    "type": "string",
+                    "description": "Enter social id (Min- 2, Max- 200)(normal- Not required, social- required)",
+                    "example": "SKSHJHDKSJHDKJSKKJDSKLD",
+                    "minLength": 2,
+                    "maxLength": 200,
+                    "errorMessage": {
+                      "type": "The social id field must be a string",
+                      "minLength": "Social id should have minimum 2 character",
+                      "maxLength": "Social id may have maximum 200 characters"
+                    }
+                  },
+                  "social_type": {
+                    "type": "string",
+                    "enum": [
+                      "google",
+                      "facebook",
+                      "apple"
+                    ],
+                    "description": "(normal- Not required, social- required)",
+                    "errorMessage": {
+                      "type": "The social type field must be an string",
+                      "enum": "Social type must be google, facebook or apple"
+                    }
+                  },
+                  "first_name": {
+                    "type": "string",
+                    "description": "Enter first name (minLength : 2, maxLength : 50 )  (normal- required, social- required)",
+                    "example": "Neha",
+                    "minLength": 2,
+                    "maxLength": 50,
+                    "errorMessage": {
+                      "type": "The name field must be a string",
+                      "minLength": "First name should have minimum 2 characters",
+                      "maxLength": "Name may have maximum 50 characters."
+                    }
+                  },
+                  "last_name": {
+                    "type": "string",
+                    "description": "Enter last name (minLength : 2, maxLength : 50 )(normal- required, social- required)",
+                    "example": "sharma",
+                    "minLength": 2,
+                    "maxLength": 50,
+                    "errorMessage": {
+                      "type": "The name field must be a string",
+                      "minLength": "Last name should have minimum 2 characters",
+                      "maxLength": "Name may have maximum 50 characters."
+                    }
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Enter email (minLength : 50, maxLength : 100 ) (normal- required, social- optional)",
+                    "example": "neha@mailinator.com",
+                    "minLength": 5,
+                    "maxLength": 100,
+                    "format": "email",
+                    "errorMessage": {
+                      "type": "The email field must be a string",
+                      "minLength": "Email should have minimum 5 characters.",
+                      "maxLength": "Email may have maximum 100 characters.",
+                      "format": "Invalid email format."
+                    }
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "Enter password (minLength : 6, maxLength : 12 )(normal- required)",
+                    "example": "Mindiii@123",
+                    "minLength": 6,
+                    "maxLength": 12,
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "errorMessage": {
+                      "type": "The password field must be a string.",
+                      "minLength": "Password should have minimum 6 characters.",
+                      "maxLength": "Password should be a maximum of 12 characters.",
+                      "pattern": "Password must contain at least one uppercase, lowercase, number, and a special character."
+                    }
+                  },
+                  "cnf_password": {
+                    "const": {
+                      "$data": "1/password"
+                    },
+                    "type": "string",
+                    "description": "Enter confirm password (minLength : 6, maxLength : 12 )(normal- required)",
+                    "example": "Mindiii@123",
+                    "minLength": 6,
+                    "maxLength": 12,
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "errorMessage": {
+                      "const": "The password does not match with the confirmed password.",
+                      "type": "The confirm password field must be a string.",
+                      "minLength": "Password should have minimum 6 characters.",
+                      "maxLength": "Confirm password  should be a maximum of 12 characters.",
+                      "pattern": "Password must contain at least one uppercase, lowercase, number, and a special character."
+                    }
+                  },
+                  "dial_code": {
+                    "type": "string",
+                    "description": "Enter dial code (minLength : 2, maxLength : 4 )(normal- required, social- optional)",
+                    "example": "+91",
+                    "minLength": 2,
+                    "maxLength": 4,
+                    "errorMessage": {
+                      "type": "The dial code field must be a string",
+                      "minLength": "Dial code should have minimum 2 digits",
+                      "maxLength": "Dial code may have maximum 4 digits."
+                    }
+                  },
+                  "phone_country_code": {
+                    "type": "string",
+                    "description": "Enter country code (minLength : 2, maxLength : 4 )(normal- required, social- optional)",
+                    "example": "IN",
+                    "minLength": 2,
+                    "maxLength": 4,
+                    "errorMessage": {
+                      "type": "The phone country code field must be a string",
+                      "minLength": "Phone country code should have minimum 2 characters",
+                      "maxLength": "Phone country code may have maximum 4 characters."
+                    }
+                  },
+                  "phone_num": {
+                    "type": "string",
+                    "description": "Enter phone number (minLength : 5, maxLength : 15 )(normal- required, social- optional)",
+                    "example": "997702134",
+                    "minLength": 5,
+                    "maxLength": 15,
+                    "errorMessage": {
+                      "type": "The phone number field must be a string",
+                      "minLength": "Phone number should have minimum 5 digits.",
+                      "maxLength": "Phone number may have maximum 15 digits."
+                    }
+                  },
+                  "licence_plate_number": {
+                    "type": "string",
+                    "description": "Enter license plate number (Min- 2, Max- 50)(normal- required, social- required)",
+                    "example": "MP09HH12",
+                    "minLength": 2,
+                    "maxLength": 50,
+                    "errorMessage": {
+                      "type": "The license plate number field must be a string",
+                      "minLength": "license plate number should have minimum 2 characters.",
+                      "maxLength": "license plate number may have maximum 50 characters."
+                    }
+                  },
+                  "vehicle_id": {
+                    "type": "string",
+                    "description": "Enter vehicle id (get from vechicle list api)(normal- required, social- required)",
+                    "example": "lejRej",
+                    "minLength": 1,
+                    "errorMessage": {
+                      "type": "The vehicle id field must be a string",
+                      "minLength": "vehicle id should have minimum 1 digits."
+                    }
+                  },
+                  "vehicle_colour_id": {
+                    "type": "string",
+                    "description": "Enter vehicle color id (get from master data list api)(normal- required, social- required)",
+                    "example": "lejRej",
+                    "minLength": 1,
+                    "errorMessage": {
+                      "type": "The vehicle color id field must be a string",
+                      "minLength": "Vehicle color id should have minimum 1 digits."
+                    }
+                  },
+                  "vehicle_description": {
+                    "type": "string",
+                    "description": "Enter description (minLength :2, maxLength : 300 )(normal- required, social- required)",
+                    "example": "test data",
+                    "minLength": 2,
+                    "maxLength": 300,
+                    "errorMessage": {
+                      "type": "The description field must be a string",
+                      "minLength": "Description should have minimum 1 characters.",
+                      "maxLength": "Description may have maximum 300 characters. ."
+                    }
+                  },
+                  "vehicle_year": {
+                    "type": "integer",
+                    "description": "Enter vehicle year (normal- required, social- required)",
+                    "example": "2004",
+                    "minimum": 1000,
+                    "maximum": 9999,
+                    "errorMessage": {
+                      "type": "Vehicle year should be an integer",
+                      "minimum": "Vehicle year should be greater than or equal to 1000",
+                      "maximum": "Vehicle year should be less than or equal to 9999"
+                    }
+                  },
+                  "vehicle_image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "(normal- required, social- required)"
+                  },
+                  "driving_lincence": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "(normal- required, social- required)"
+                  },
+                  "gt_insurance": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "(normal- required, social- required)"
+                  },
+                  "hr_insurance": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "(normal- required, social- required)"
+                  },
+                  "pl_insurance": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "(normal- required, social- required)"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When signup successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {
+                        "code": 200,
+                        "data": {
+                          "id": "7ax9by",
+                          "first_name": "neha",
+                          "last_name": "sharma",
+                          "email": "671@mailinator.com",
+                          "user_role": "customer",
+                          "image": null,
+                          "pass_code": null,
+                          "dial_code": "+91",
+                          "phone_number": "1236541",
+                          "country_code": "in",
+                          "is_block": 0,
+                          "block_reason": null,
+                          "is_active": 1,
+                          "signup_type": "normal",
+                          "social_id": null,
+                          "social_type": null,
+                          "notification_enable": 1,
+                          "created_at": "2024-02-06T07:01:54.000Z",
+                          "updated_at": null,
+                          "is_deleted": 0,
+                          "deleted_at": null,
+                          "last_login": null,
+                          "device_id": "DEVICE-IDCJLLLLL",
+                          "device_token": "dwedddddddddddddd",
+                          "device_type": "web",
+                          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiN2F4OWJ5IiwiZGV2aWNlX2lkIjoiREVWSUNFLUlEQ0pMTExMTCIsImlhdCI6MTcwNzIwMjkxNSwiZXhwIjoxODY0OTkwOTE1fQ.J_chbLExwQ2tYQK9TYObAmjYgQBalWDQNKD5wqLmWo8"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "device id is missing.",
+                            "device type is missing.",
+                            "device token is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 105
+                        },
+                        "message": {
+                          "type": "string",
+                          "example": "Invalid email format."
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "fields": {
+                              "email": [
+                                "Invalid email format."
+                              ],
+                              "dialcd": [
+                                "undefined"
+                              ],
+                              "phn": [
+                                "undefined"
+                              ],
+                              "password": [
+                                "undefined"
+                              ],
+                              "cnfpassword": [
+                                "undefined"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "description": "When email alredy used",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 117
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "tags": {
@@ -1538,6 +2248,14 @@
       {
         "name": "Customer- Auth",
         "description": "This is Customer meta data module."
+      },
+      {
+        "name": "Driver- MasterData",
+        "description": "This is Driver meta data module."
+      },
+      {
+        "name": "Driver- Auth",
+        "description": "This is Driver meta data module."
       }
     ]
   },

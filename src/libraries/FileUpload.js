@@ -1,6 +1,7 @@
 import fs from "fs";
 import uniqid from "uniqid";
 import commonConstants from "~/constants/commonConstants";
+import commonHelpers from '~/helpers/commonHelpers';
 const sharp = require("sharp");
 import AWS from "aws-sdk";
 
@@ -14,6 +15,8 @@ const s3Obj = new AWS.S3({
   "secretAccessKey": process.env.AWS_S3_SECRET_ACCESS_KEY,
   "region": process.env.AWS_S3_REGION
 });
+
+const storageDirectory = process.env.STORAGE_DIRECTORY;
 
 
 class FileUpload {
@@ -301,60 +304,64 @@ class FileUpload {
     // } );
 }
 
-  async assumeRoleAndAccessS3() {
+  // async assumeRoleAndAccessS3() {
 
-    const sts = new AWS.STS();
-    AWS.config.update({region: 'us-eest-2'});
-    // AWS.config.update({AWS_SDK_LOAD_CONFIG
-    //   : 1});
+  //   const sts = new AWS.STS();
+  //   AWS.config.update({region: 'us-eest-2'});
+  //   // AWS.config.update({AWS_SDK_LOAD_CONFIG
+  //   //   : 1});
 
-      // console.log('q',a);
-    // AWS.config.credentials = new AWS.SharedIniFileCredentials({ profile: 'default' });
+  //     // console.log('q',a);
+  //   // AWS.config.credentials = new AWS.SharedIniFileCredentials({ profile: 'default' });
 
-    // console.log('AWS.config.credentials', AWS.config.credentials);
+  //   // console.log('AWS.config.credentials', AWS.config.credentials);
 
-    console.log('sts.assumeRole',sts)
+  //   console.log('sts.assumeRole',sts)
   
-    // Replace 'your-role-arn' with the ARN of your IAM role
+  //   // Replace 'your-role-arn' with the ARN of your IAM role
   
-    const assumeRoleParams = {
-      RoleArn: 'arn:aws:iam::533267437556:role/Swiftvan_Role_s3',
-      RoleSessionName: 'swiftvan-access-s3',
-    };
+  //   const assumeRoleParams = {
+  //     RoleArn: 'arn:aws:iam::533267437556:role/Swiftvan_Role_s3',
+  //     RoleSessionName: 'swiftvan-access-s3',
+  //   };
 
-    // AWS.config.update({
-    //   region: 'us-east-2',
-    //   apiVersion: 'latest',
-    //   credentials: {
-    //     accessKeyId: 'AKIAXYKJXK72FOFG5GUH',
-    //     secretAccessKey: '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'
-    //   }
-    // })
 
-    console.log('assumeRoleParams', assumeRoleParams);
+
+  //   console.log('assumeRoleParams', assumeRoleParams);
   
-    try {
-      const assumedRole = await sts.assumeRole(assumeRoleParams).promise();
+  //   try {
+  //     const assumedRole = await sts.assumeRole(assumeRoleParams).promise();
 
-      console.log('assumedRole', assumedRole);
-      // return false;
+  //     console.log('assumedRole', assumedRole);
+  //     // return false;
 
       
-      // Create an S3 client using the temporary credentials
-      const s3 = new AWS.S3({
-        accessKeyId: assumedRole.Credentials.AccessKeyId,
-        secretAccessKey: assumedRole.Credentials.SecretAccessKey,
-        sessionToken: assumedRole.Credentials.SessionToken
-      });
-      // Example: List objects in an S3 bucket
-      const listObjectsParams = { Bucket: 'swiftvan' };
-      const objects = await s3.listObjectsV2(listObjectsParams).promise();
-      console.log("Objects in bucket:", objects.Contents);
+  //     // Create an S3 client using the temporary credentials
+  //     const s3 = new AWS.S3({
+  //       accessKeyId: assumedRole.Credentials.AccessKeyId,
+  //       secretAccessKey: assumedRole.Credentials.SecretAccessKey,
+  //       sessionToken: assumedRole.Credentials.SessionToken
+  //     });
+  //     // Example: List objects in an S3 bucket
+  //     const listObjectsParams = { Bucket: 'swiftvan' };
+  //     const objects = await s3.listObjectsV2(listObjectsParams).promise();
+  //     console.log("Objects in bucket:", objects.Contents);
       
-    } catch (error) {
-      console.error("Error:", error.message);
-    }
-  }
+  //   } catch (error) {
+  //     console.error("Error:", error.message);
+  //   }
+  // }
+
+
+  // Import AWS SDK
+
+// Configure AWS SDK with your preferred region
+
+
+
+// Call the function to access S3 with the assumed role
+// accessS3WithAssumedRole();
+
   
 }
 
