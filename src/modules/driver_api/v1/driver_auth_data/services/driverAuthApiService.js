@@ -54,19 +54,15 @@ class authApiService {
 
         }
 
-        /**check size of vehicle image **/
-
         const vehicle_image = req.files.vehicle_image;
 
         /**  Checking image size **/
-
         if (Math.round(vehicle_image.size) >= this.commonConstants.VEHICLE.MAX_ALLOW_SIZE) {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_PICTURE_SIZE_LIMIT')
 
         }
 
-
-        /**Checking extension for vehicle image **/
+        /** Checking extension for vehicle image **/
 
         const extensionName = Path.extname(vehicle_image.name).toLowerCase(),
             allowedExtention = this.commonConstants.VEHICLE.ALLOW_EXTENSIONS;
@@ -103,6 +99,8 @@ class authApiService {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVING_LICENCE_INVALID_EXTENTION')
         }
 
+
+
         /** ========================== end ================================================
             ========================== gt insurance =======================================
             valodation get insurance
@@ -114,7 +112,7 @@ class authApiService {
 
         }
 
-        // check size of lincence image 
+        // check size image 
         const gt_insurance = req.files.gt_insurance;
 
         // Checking image size
@@ -123,7 +121,7 @@ class authApiService {
 
 
         }
-        // Checking extension for driving lincence  
+        // Checking extension  
         const gtExtensionName = Path.extname(gt_insurance.name).toLowerCase(),
             allowedGTExtention = this.commonConstants.DOCUMENTS.ALLOW_EXTENSIONS;
 
@@ -171,7 +169,7 @@ class authApiService {
         }
 
 
-        // check size of lincence image 
+        // check size 
         const pl_insurance = req.files.pl_insurance;
 
         // Checking image size
@@ -181,7 +179,7 @@ class authApiService {
 
         }
 
-        // Checking extension for driving lincence  
+        // Checking extension 
         const plExtensionName = Path.extname(pl_insurance.name).toLowerCase(),
             allowedPLExtention = this.commonConstants.DOCUMENTS.ALLOW_EXTENSIONS;
 
@@ -190,8 +188,6 @@ class authApiService {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PUBLIC_LIABILITY_INSURANCE_INVALID_EXTENTION')
 
         }
-
-
 
 
         // social signup validation for social id 
