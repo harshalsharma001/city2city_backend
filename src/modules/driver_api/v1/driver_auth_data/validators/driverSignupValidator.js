@@ -191,12 +191,12 @@ const signupDriverVehicle = {
                 maxLength: 'Lincense plate number may have maximum 50 characters.'
             },
         },
-        vehicle_id: {
+        vehicle_type_id: {
             type: "string",
             // minLength: 1,
             // maxLength: 50,
             errorMessage: {
-                type: 'The vehicle_id name field must be a string',
+                type: 'The vehicle type id field must be a string',
                 // minLength: 'First name should have minimum 2 characters.',
                 // maxLength: 'First name may have maximum 50 characters.'
             },
@@ -236,7 +236,7 @@ const signupDriverVehicle = {
         },
     },
 
-    required: ["licence_plate_number","vehicle_id","vehicle_colour_id","vehicle_year","vehicle_description"], //set required paramenter
+    required: ["licence_plate_number","vehicle_type_id","vehicle_colour_id","vehicle_year","vehicle_description"], //set required paramenter
     additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
 }
 
