@@ -79,11 +79,40 @@
             "patch": {
                 "$ref": "././customer_api/auth_api/authApiPath.json#/components/update-password"
             }
-        }
+        },
+
+        "/driver-api/v1/vehicle-info-list": {
+            "get": {
+                "$ref": "././driver_api/master_api/masterApiPath.json#/components/vehicle-info-list"
+            }
+        },
+
+
+        "/driver-api/v1/master-data-list": {
+            "get": {
+                "$ref": "././driver_api/master_api/masterApiPath.json#/components/master-data-list"
+            }
+        },
+
+
+        "/driver-api/v1/signup": {
+            "post": {
+                "$ref": "././driver_api/auth_api/authApiPath.json#/components/signup"
+            }
+        },
+
+        "/driver-api/v1/save-schedule": {
+            "post": {
+                "$ref": "././driver_api/schedule_api/scheduleApiPath.json#/components/save-schedule-data"
+            }
+        }        
     },
+
     "tags": {
         "$ref": "././global_common_components.json"
     },
+
+
     "components": {
         "securitySchemes": {
             "ApiKeyAuth": {

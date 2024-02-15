@@ -3,6 +3,7 @@ import { StatusCodes } from "http-status-codes";
 
 //masterData service
 class masterApiService {
+
     constructor({ BaseModel, masterApiModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants }) {
         this.masterApiModel = masterApiModel;
         this.DateTimeUtil = DateTimeUtil;
@@ -47,45 +48,6 @@ class masterApiService {
         } catch (error) {
             this.logger.error(error); // error case 
             return error;
-        }
-    }
-
-    /*
-     category data List 
-     @requestData request body data
-     @requestHeader request header data
-     */
-
-  
-
-    // function for get subcategory 
-    async subCatList(id) {
-
-        try {
-            let subCatList = await this.baseModel.fetchObjWithSelectedFields({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': id }, ['id', 'parent_id', 'name', 'icon', 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'ASE')
-
-
-
-            if (subCatList.length > 0) { // check length
-
-                await Promise.all(subCatList.map(async (objsub, index) => {
-                    let subcat = await this.subCatList(objsub.id)
-                    objsub.id = await this.commonHelpers.encrypt(objsub.id);
-
-                    objsub.subcategory = subcat
-
-                }));
-
-
-                return subCatList;
-
-            } else {
-                return subCatList;
-
-            }
-        } catch (error) {
-            this.logger.error(error); // error case 
-            return error; // return error 
         }
     }
 
@@ -134,4 +96,5 @@ class masterApiService {
     }
 }
 
-module.exports = masterApiService; // export module 
+export default masterApiService;
+

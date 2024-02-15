@@ -45,6 +45,10 @@ container.register({
 });
 
 
+// master data module related classes
+container.register({
+  driverMasterApiController: asClass(require('./modules/driver_api/v1/master_data/controllers/masterApiController').default).singleton(),
+});
 
 
 // global files
@@ -64,6 +68,8 @@ container.register({
   folderConstants: asValue(require('./constants/folderConstants').default),
   tableConstants: asValue(require('./constants/tableConstants').default),
   BaseModel: asClass(require('~/models/BaseModel').default), // add base model 
+  masterApiCommonService: asClass(require('~/services/v1/masterApiService').default), // add base model 
+
 
 });
 

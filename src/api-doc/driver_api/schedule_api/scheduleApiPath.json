@@ -1,0 +1,193 @@
+{
+    "components": {
+        "save-schedule-data": {
+            "summary": "Save/update schedule data.",
+            "description": "Save/update schedule data",
+            "tags": [
+                "Driver- Schedule"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "availability_json"
+                            ],
+                            "properties": {
+                                "availability_json": {
+                                    "type": "object",
+                                    "description": "Enter valid schedule items JSON object",
+                                    "example": [
+                                        {
+                                            "days": "monday",
+                                            "start_time": "10:15:00",
+                                            "end_time": "12:15:10",
+                                            "is_available": "1"
+                                        },
+                                        {
+                                            "days": "tuesday",
+                                            "start_time": "13:30:00",
+                                            "end_time": "15:15:10",
+                                            "is_available": "1"
+                                        },
+                                        {
+                                            "days": "wednesday",
+                                            "start_time": "8:30:00",
+                                            "end_time": "10:15:10",
+                                            "is_available": "1"
+                                        },
+                                        {
+                                            "days": "thursday",
+                                            "start_time": "8:30:00",
+                                            "end_time": "10:15:10",
+                                            "is_available": "1"
+                                        },
+                                        {
+                                            "days": "friday",
+                                            "start_time": "8:30:00",
+                                            "end_time": "10:15:10",
+                                            "is_available": "1"
+                                        },
+                                        {
+                                            "days": "saturday",
+                                            "start_time": "8:30:00",
+                                            "end_time": "10:15:10",
+                                            "is_available": "1"
+                                        },
+                                        {
+                                            "days": "sunday",
+                                            "start_time": "8:30:00",
+                                            "end_time": "10:15:10",
+                                            "is_available": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When schedule data saved successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid schedule item json object",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 150
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Slot time already exits for this day",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 151
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

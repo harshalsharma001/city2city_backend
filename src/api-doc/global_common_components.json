@@ -8,7 +8,20 @@
     {
       "name": "Customer- Auth",
       "description": "This is Customer meta data module."
+    },
+    {
+      "name": "Driver- MasterData",
+      "description": "This is Driver meta data module."
+    },
+    {
+      "name": "Driver- Auth",
+      "description": "This is Driver meta data module."
+    },
+    {
+      "name": "Driver- Schedule",
+      "description": "This is Driver schedule data module."
     }
+
 
    
   ]
