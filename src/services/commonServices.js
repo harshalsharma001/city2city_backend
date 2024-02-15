@@ -25,7 +25,7 @@ export class commonServices {
             }
            
             isExist = await baseModelObj.fetchJoinObj(query, 'user_id', tableConstants.C2C_USER_DEVICES, 'id', tableConstants.C2C_USERS);
-          
+            req.user.user_role= isExist.user_role;
             // check if user not found with current divice set response for false
             if (isExist === undefined) {
                 return false;

@@ -21,15 +21,25 @@ class scheduleService {
   */
   async saveSchedule(requestData, userData) {
     try {
+
       const currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
         userId = userData.user_id;
 
+      // Check user type
+      if (userData.user_role !== commonConstants.USER_TYPE.DRIVER) {
+        return {
+          status_code: StatusCodes.BAD_REQUEST,
+          code: this.commonHelpers.getResponseCode(
+            "CUSTOMER_DOES_NOT_PERMISSION"
+          ),
+        };
+      }
       // Check if availability_json is a valid JSON
       let isJson = await this.commonHelpers.isValidJson(
         requestData.availability_json
       );
 
-      // Return response if container_items is not in a valid JSON format
+      // Return response if schedule_items is not in a valid JSON format
       if (!isJson) {
         return {
           status_code: StatusCodes.BAD_REQUEST,
@@ -47,7 +57,8 @@ class scheduleService {
 
       // Get exitsting data of driver schedule 
       const checkExistingSchedule = await this.scheduleModel.fetchObjWithSelectedFields(where, ['id', 'days', 'start_time', 'end_time'], tableConstants.C2C_DRIVER_AVAILABILITY);
-
+ 
+      let [scheduleIds] = [[]];
       if (checkExistingSchedule) {
 
         for (const data of jsonData) {
@@ -70,16 +81,13 @@ class scheduleService {
             return data.days.toLowerCase() === existingData.days.toLowerCase();
           });
 
-          const [scheduleIds] = [[]];
-
           for (const row of CheckData) {
             // Push other properties unconditionally
             scheduleIds.push(row.id);
           }
-
-          //Deleted existing record 
-          await this.scheduleModel.deleteData(tableConstants.C2C_DRIVER_AVAILABILITY, scheduleIds, "id");
         }
+        //Deleted existing record 
+        await this.scheduleModel.deleteData(tableConstants.C2C_DRIVER_AVAILABILITY, scheduleIds, "id");
       }
 
       const scheduleData = jsonData.map((item) => ({
@@ -90,12 +98,68 @@ class scheduleService {
       }));
 
       //Save driver availability data into db
-      const saveScheduleDataData = await this.scheduleModel.batchinsertObjWithIds(scheduleData, tableConstants.C2C_DRIVER_AVAILABILITY);
+      const saveScheduleData = await this.scheduleModel.batchinsertObjWithIds(scheduleData, tableConstants.C2C_DRIVER_AVAILABILITY);
 
-      if (saveScheduleDataData) {
+      if (saveScheduleData) {
         // return success response
         return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
       }
+
+    } catch (error) {
+      // Log any errors that occur
+      this.logger.error(error);
+      // Return the error object
+      return error;
+    }
+  }
+
+  /*
+    Function to fetch order
+    @requestData request company id
+    @reqQuery request page_no
+  */
+  async getScheduleList(userData) {
+    try {
+      const driverId = userData.user_id;
+
+      // Check user type
+      if (userData.user_role !== commonConstants.USER_TYPE.DRIVER) {
+        return {
+          status_code: StatusCodes.BAD_REQUEST,
+          code: this.commonHelpers.getResponseCode(
+            "CUSTOMER_DOES_NOT_PERMISSION"
+          ),
+        };
+      }
+
+      // Define conditions for fetching schedule data
+      const where = { driver_id: driverId },
+        selectColumn = [
+          "days",
+          "start_time",
+          "end_time",
+          "is_available"
+        ];
+
+      // Fetch order details from the database
+      const scheduleList = await this.scheduleModel.fetchObjWithSelectedFields(where, selectColumn, tableConstants.C2C_DRIVER_AVAILABILITY);
+
+      const scheduleDataList = {};
+      for (const entry of scheduleList) {
+
+        // Destructure the data
+        const { ...restList } = entry;
+        const day = restList.days.toLowerCase();
+
+        // Create or update day array in scheduleDataList
+        if (!scheduleDataList[day]) {
+          scheduleDataList[day] = [];
+        }
+        scheduleDataList[day].push(restList);
+      }
+
+      // return success response
+      return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', scheduleDataList)
 
     } catch (error) {
       // Log any errors that occur

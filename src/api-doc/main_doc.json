@@ -105,6 +105,11 @@
             "post": {
                 "$ref": "././driver_api/schedule_api/scheduleApiPath.json#/components/save-schedule-data"
             }
+        },
+        "/driver-api/v1/schedule-list": {
+            "get": {
+                "$ref": "././driver_api/schedule_api/scheduleApiPath.json#/components/get-schedule-list"
+            }
         }        
     },
 

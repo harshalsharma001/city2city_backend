@@ -44,6 +44,13 @@ container.register({
   scheduleModel: asClass(require('./modules/driver_api/v1/schedule/models/scheduleModel')).singleton()
 });
 
+// price data module related classes
+container.register({
+  priceSettingController: asClass(require('./modules/driver_api/v1/price_setting/controllers/priceSettingController')).singleton(),
+  priceSettingService: asClass(require('./modules/driver_api/v1/price_setting/services/priceSettingService')).singleton(),
+  priceSettingModel: asClass(require('./modules/driver_api/v1/price_setting/models/priceSettingModel')).singleton()
+});
+
 
 // master data module related classes
 container.register({

@@ -1,0 +1,100 @@
+import { StatusCodes } from "http-status-codes";
+import commonConstants from '~/constants/commonConstants';
+import tableConstants from '~/constants/tableConstants';
+
+class priceSettingService {
+    constructor({
+        priceSettingModel,
+        DateTimeUtil,
+        logger,
+        commonHelpers
+    }) {
+        this.priceSettingModel = priceSettingModel;
+        this.DateTimeUtil = DateTimeUtil;
+        this.logger = logger;
+        this.commonHelpers = commonHelpers;
+    }
+
+    /*
+      Function to save driver schedule data
+      @requestData userData data
+    */
+
+    async savePriceData(requestData, userData) {
+        try {
+            const currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
+                userId = userData.user_id;
+
+            // Check user type
+            if (userData.user_role !== commonConstants.USER_TYPE.DRIVER) {
+                return {
+                    status_code: StatusCodes.BAD_REQUEST,
+                    code: this.commonHelpers.getResponseCode(
+                        "CUSTOMER_DOES_NOT_PERMISSION"
+                    ),
+                };
+            }
+            // Check if price_settng_json is a valid JSON
+            let isJson = await this.commonHelpers.isValidJson(
+                requestData.price_setting
+            );
+
+            // Return response if price_settng_item is not in a valid JSON format
+            if (!isJson) {
+                return {
+                    status_code: StatusCodes.BAD_REQUEST,
+                    code: this.commonHelpers.getResponseCode(
+                        "PRICE_SETTING_DATA_NOT_JSON_FORMAT"
+                    ),
+                };
+            }
+
+            //parse the price setting json data
+            const jsonData = JSON.parse(requestData.price_setting),
+                vehicleTypeId = jsonData[0].vehicle_type_id;
+
+            // Prepare query
+            const where = { driver_id: userId, vehicle_type_id: vehicleTypeId };
+
+            //Check id exits in db or not
+            const PriceSettingData = await this.priceSettingModel.fetchObjWithSelectedFields(where, ['id', 'price_type', 'price_value'], tableConstants.C2C_DRIVER_PRICE_SETTING);
+
+            //Update price data
+            if (PriceSettingData) {
+                const [priceSettingIds] = [[]];
+
+                for (const row of PriceSettingData) {
+                    // Push other properties unconditionally
+                    priceSettingIds.push(row.id);
+                }
+
+                //Deleted existing record 
+                await this.priceSettingModel.deleteData(tableConstants.C2C_DRIVER_PRICE_SETTING, priceSettingIds, "id");
+            }
+
+            const priceSetting = jsonData.map((item) => ({
+                ...item,
+                //add driver_id, created_at keys in driver price setting object
+                driver_id: userId,
+                created_at: currentTime
+            }));
+
+            //Save driver price setting data into db
+            const savePriceSettingData = await this.priceSettingModel.batchinsertObjWithIds(priceSetting, tableConstants.C2C_DRIVER_PRICE_SETTING);
+
+            if (savePriceSettingData) {
+                // return success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+}
+
+module.exports = priceSettingService; // export module 

@@ -10,8 +10,13 @@ const container = require('~/dependency'),
     jwtVerifyToken = container.resolve("jwtVerifyToken");
 
 /*
- * create routes for save driver availability method in scheduleController
+ * create routes for save driver schedule method in scheduleController
 */
 schedule.post("/save-schedule", checkApiHeaders, jwtVerifyToken, (req, res, next) => {scheduleController.saveSchedule(req, res, next); });
+
+/*
+ * create routes for get driver schedule list method in scheduleController
+*/
+schedule.get("/schedule-list", checkApiHeaders, jwtVerifyToken, (req, res, next) => {scheduleController.getScheduleList(req, res, next); });
 
 export {schedule};
