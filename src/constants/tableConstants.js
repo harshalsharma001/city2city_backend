@@ -13,5 +13,6 @@ const tableConstants = {
     C2C_USERS: "c2c_users",
     C2C_USER_DEVICES: "c2c_user_devices",
     C2C_USER_VEHICLES: "c2c_user_vehicles",
+    C2C_DRIVER_AVAILABILITY: "c2c_driver_availability",
 };
 export default tableConstants;

@@ -252,6 +252,18 @@ class BaseModel {
     }
 
     /**
+     * Asynchronous function to delete records from a specified database table.
+     *
+     * @param {string} tableName - The name of the database table from which records will be deleted.
+     * @param {Array} ids - An array of identifiers (e.g., primary keys) specifying the records to delete.
+     * @param {string} columnName - The name of the column representing the identifier in the database table.
+     * @returns {Promise} - A promise representing the completion of the delete operation.
+    */
+    async deleteData(tableName, ids, columnName) {
+        return this.db(tableName).whereIn(columnName, ids).del();
+    }
+
+    /**
      * Saves the properties currently set on the model.
      *
      * @param {String} tableName The query to match against.
@@ -349,6 +361,28 @@ class BaseModel {
     async toggleUserDelete(query) {
         const queryResult = await db.raw(`CALL toggle_user_delete(?)`, [query.user_id]);
         return queryResult[0];
+    }
+
+    /**
+     * Inserts a new model into the database then returns an instantiation of the model.
+     *
+     * @param {Object} properties The Model properties.
+     * @param {array} returningId Options.
+     * @returns {*} An instantiation of the model.
+    */
+    async batchinsertObjWithIds(properties, tableName = this.table) {
+        let propertie = properties;
+
+        if (this._hasTimestamps) {
+            propertie = this._timestampAppender(propertie, "insert");
+        }
+
+        return db.batchInsert(tableName, properties, 1000)
+            .then(function (ids) {
+                return ids;
+            }).catch(function (error) {
+                return error;
+            });
     }
 
 

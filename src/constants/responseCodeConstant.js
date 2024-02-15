@@ -36,5 +36,9 @@ const responseCodeConstant = {
 
 	"CODE_ALREADY_USED": 133,
 	"CODE_DOESNT_MATCHED": 134,
+
+	"SCHEDULE_DATA_NOT_JSON_FORMAT": 141,
+	"SAME_DAY_TWO_ENTRY_AVAILABLE": 142,
+	"USE_ANOTHER_START_TIME_FOR_SAME_DAYE": 143,
 }
 export default responseCodeConstant;

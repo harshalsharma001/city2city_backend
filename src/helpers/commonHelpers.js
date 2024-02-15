@@ -99,6 +99,17 @@ function getRandomPassword() {
     });
 }
 
+// Check json fromat
+async function isValidJson(jsonData) {
+
+    try {
+        JSON.parse(jsonData)
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
 const commonHelpers = {
     getOtp,
     encrypt,
@@ -107,7 +118,8 @@ const commonHelpers = {
     generateUniqueID,
     getResponseCode,
     getRandomPassword,
-    prepareResponse
+    prepareResponse,
+    isValidJson
 }
 
 export default commonHelpers

@@ -37,6 +37,13 @@ container.register({
   driverAuthApiModel: asClass(require('./modules/driver_api/v1/driver_auth_data/models/authApiModel')).singleton()
 });
 
+// schedule data module related classes
+container.register({
+  scheduleController: asClass(require('./modules/driver_api/v1/schedule/controllers/scheduleController')).singleton(),
+  scheduleService: asClass(require('./modules/driver_api/v1/schedule/services/scheduleService')).singleton(),
+  scheduleModel: asClass(require('./modules/driver_api/v1/schedule/models/scheduleModel')).singleton()
+});
+
 
 
 
