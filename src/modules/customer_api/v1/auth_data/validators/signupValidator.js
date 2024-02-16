@@ -159,7 +159,7 @@ const socialSignup = {
 }
 
 
-// App signup field validation 
+// Customer signup field validation 
 export const signupValidator = function (req, res, next) {
 
     const isValid = validateSchema(req, signupCommon);

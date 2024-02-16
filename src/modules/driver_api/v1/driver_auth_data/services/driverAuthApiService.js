@@ -3,7 +3,7 @@ import { StatusCodes } from "http-status-codes";
 
 //masterData service
 class authApiService {
-    constructor({ BaseModel,logger,DateTimeUtil, passwordHash, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, tableConstants }) {
+    constructor({ BaseModel, logger, DateTimeUtil, passwordHash, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, tableConstants }) {
         this.DateTimeUtil = DateTimeUtil;
         this.logger = logger;
         this.passwordHash = passwordHash;
@@ -24,7 +24,7 @@ class authApiService {
     async driverSignup(req) {
 
         var fetchExistingUser = ""
-        // get data from request body
+        /** Get data from request body */
         var first_name = req.body.first_name,
             last_name = req.body.last_name,
             email = req.body.email,
@@ -37,18 +37,15 @@ class authApiService {
             social_id = req.body.social_id,
             social_type = req.body.social_type,
             currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
-
-            // vehicle data 
+            /** Vehicle data */
             licence_plate_number = req.body.licence_plate_number,
             vehicle_type_id = await this.commonHelpers.decrypt(req.body.vehicle_type_id),
             vehicle_colour_id = await this.commonHelpers.decrypt(req.body.vehicle_colour_id),
             vehicle_year = req.body.vehicle_year,
             vehicle_description = req.body.vehicle_description;
 
-        /** ============================== Vehicle image error start ===========================
-            **validation error for image :--*
-        **/
-       
+        /** ============================== Vehicle image error start =========================== **/
+
         if (req.files == undefined) {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_IMAGE_REQUIRED')
 
@@ -56,13 +53,12 @@ class authApiService {
 
         const vehicle_image = req.files.vehicle_image;
 
-        /**  Checking image size **/
+        /**  Checking image size */
         if (Math.round(vehicle_image.size) >= this.commonConstants.VEHICLE.MAX_ALLOW_SIZE) {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_PICTURE_SIZE_LIMIT')
 
         }
-
-        /** Checking extension for vehicle image **/
+        /** Checking extension for vehicle image */
 
         const extensionName = Path.extname(vehicle_image.name).toLowerCase(),
             allowedExtention = this.commonConstants.VEHICLE.ALLOW_EXTENSIONS;
@@ -72,19 +68,16 @@ class authApiService {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_INVALID_EXTENTION')
 
         }
-        /** ===============================  Vehicle image error end ================================ 
-            ======================== driving lincence error end ====================================
-        **/
+        /** ========================================= End ============================================
+            ======================== Driving lincence validation code start =========================== */
 
         if (req.files.driving_lincence == undefined) {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVING_LINCENCE_REQUIRED')
         }
 
-        /**check size of lincence image **/
-
         const driving_lincence = req.files.driving_lincence;
 
-        /** Checking image size **/
+        /** Checking image size */
         if (Math.round(driving_lincence.size) >= this.commonConstants.DOCUMENTS.MAX_ALLOW_SIZE) {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVING_LICENCE_SIZE_LIMIT')
 
@@ -99,29 +92,24 @@ class authApiService {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVING_LICENCE_INVALID_EXTENTION')
         }
 
-
-
-        /** ========================== end ================================================
-            ========================== gt insurance =======================================
-            valodation get insurance
-        **/
+        /** ================================= End =======================================================
+            ========================== GT insurance validation code start =============================== */
 
         if (req.files.gt_insurance == undefined) {
 
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'GOODS_IN_TRANSIT_INSURANCE_REQUIRED')
 
         }
-
-        // check size image 
         const gt_insurance = req.files.gt_insurance;
 
-        // Checking image size
+        /** Checking image size */
         if (Math.round(gt_insurance.size) >= this.commonConstants.DOCUMENTS.MAX_ALLOW_SIZE) {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'GOODS_IN_TRANSIT_INSURANCE_SIZE_LIMI')
 
 
         }
-        // Checking extension  
+
+        /** Checking extension */ 
         const gtExtensionName = Path.extname(gt_insurance.name).toLowerCase(),
             allowedGTExtention = this.commonConstants.DOCUMENTS.ALLOW_EXTENSIONS;
 
@@ -131,24 +119,24 @@ class authApiService {
 
         }
 
-        //================================== hire reward ========================================
-        // valodation fot get hire & reward insurance
+        /**  ==================================== End ============================================
+            =============================== Hire reward validation =========================== */
+       
         if (req.files.hr_insurance == undefined) {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'HIRE_REWARD_INSURANCE_REQUIRED')
 
         }
 
-        // check size 
         const hr_insurance = req.files.hr_insurance;
 
-        // Checking image size
+        /** Checking image size */
         if (Math.round(hr_insurance.size) >= this.commonConstants.DOCUMENTS.MAX_ALLOW_SIZE) {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'HIRE_REWARD_INSURANCE_SIZE_LIMI')
 
 
         }
 
-        //check extension 
+        /** Check extension */
         const hrExtensionName = Path.extname(hr_insurance.name).toLowerCase(),
             allowedHRExtention = this.commonConstants.DOCUMENTS.ALLOW_EXTENSIONS;
 
@@ -158,28 +146,25 @@ class authApiService {
 
         }
 
+        /**  ================================== End  =========================================
+            ============================== Public liability  validation ======================= */
 
-
-
-        // valodation fot get public liability insurance
         if (req.files.pl_insurance == undefined) {
 
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PUBLIC_LIABILITY_INSURANCE_REQUIRED')
 
         }
-
-
-        // check size 
+        /** Check size */
         const pl_insurance = req.files.pl_insurance;
 
-        // Checking image size
+        /** Checking image size */
         if (Math.round(pl_insurance.size) >= this.commonConstants.DOCUMENTS.MAX_ALLOW_SIZE) {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PUBLIC_LIABILITY_INSURANCE_SIZE_LIMI')
 
 
         }
 
-        // Checking extension 
+        /** Checking extension */
         const plExtensionName = Path.extname(pl_insurance.name).toLowerCase(),
             allowedPLExtention = this.commonConstants.DOCUMENTS.ALLOW_EXTENSIONS;
 
@@ -189,35 +174,46 @@ class authApiService {
 
         }
 
-
-        // social signup validation for social id 
+        /** Social signup validation for social id */
         if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
             fetchExistingUser = await this.baseModel.fetchFirstObj({ "social_id": social_id }, this.tableConstants.C2C_USERS);
 
 
-            //check social id exists or not
+            /** Check social id exists or not */
             if (fetchExistingUser && fetchExistingUser.social_id == social_id) {
 
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOCIAL_ID_EXIST')
 
             }
-
-
         }
 
-        // if email not empty then check email 
-        if (email) {
-            var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.C2C_USERS);
+        /** If email not empty then check email */
 
-            if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email) {
+        if (email) {
+
+            var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.C2C_USERS);
+          
+            if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == signup_type) {
+               
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_EXIST')
+
+            }
+
+            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_LINKED_WITH_SOCIAL')
+
+            }
+
+            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == this.commonConstants.SIGNUP_TYPE.NORMAL) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_LINKED_WITH_NORMAL')
 
             }
         }
 
 
-        // if phone _number not empty then check phone number 
+
+        /** If phone _number not empty then check phone number */
         if (phone_num && dial_code) {
             var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_num }, this.tableConstants.C2C_USERS);
 
@@ -227,31 +223,28 @@ class authApiService {
 
             }
         }
-
-        // password crypt 
+        /** Password crypt  */ 
         let cryptPassword = await this.passwordHash.cryptPassword(password)
 
-        // vehicle check id 
+        /** Vehicle check id */
         var vehicleCheck = await this.baseModel.fetchFirstObj({ 'id': vehicle_type_id, 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_VEHICLE_INFOS);
 
-
-        if (vehicleCheck == undefined) { // if vehice id not found then return error 
+        if (vehicleCheck == undefined) { /** If vehice id not found then return error */
 
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_VEHICLE_ID')
 
-            
-        }
 
-        // check color id exist or not 
+        }
+        /** Check color id exist or not */
         var vehColourIdCheck = await this.baseModel.fetchFirstObj({ 'id': vehicle_colour_id, 'is_active': this.commonConstants.STATUS.YES, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.COLOURS }, this.tableConstants.C2C_MASTER_DATA);
 
 
-        if (vehColourIdCheck == undefined) { // if vehice color id not found then return error 
+        if (vehColourIdCheck == undefined) { /** If vehice color id not found then return error */
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COLOUR_ID')
 
         }
 
-        // data for insert  
+        /** Data for insert  */
         var insertData = {
             'first_name': first_name,
             'last_name': last_name,
@@ -265,7 +258,7 @@ class authApiService {
         };
 
 
-        // check signup type if social then set social data  
+        /** Check signup type if social then set social data  */
         if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
             insertData.social_id = social_id;
@@ -274,23 +267,25 @@ class authApiService {
 
         } else {
 
-            insertData.password = cryptPassword; // password for normal signup 
+            insertData.password = cryptPassword; /** password for normal signup */
 
         }
-
-
-
-        // return false;
         var userId = await this.baseModel.createObj(insertData, this.tableConstants.C2C_USERS);
 
 
         if (userId) {
 
-            /** upload vehicle image **/
+            /** Upload vehicle image **/
+            const uploadedVehImage = await this.FileUpload.uploadToS3(req.files.vehicle_image, this.commonConstants.VEHICLE.FILE_UPLOAD_PATH);
+            
+            /** If vehicle image not uploded then return error **/
 
-              const uploadedVehImage = await this.FileUpload.uploadToS3(req.files.vehicle_image, this.commonConstants.VEHICLE.FILE_UPLOAD_PATH);
+            if (uploadedVehImage == undefined) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
 
-            // data for insert  
+            }
+
+            /** Data for insert  **/
             var vehicleDataInsert = {
                 'user_id': userId[0],
                 'vehicle_type_id': vehicle_type_id,
@@ -303,16 +298,19 @@ class authApiService {
 
             };
 
-
             var vehicleData = await this.baseModel.createObj(vehicleDataInsert, this.tableConstants.C2C_USER_VEHICLES);
 
             //================================================================================
 
-            if (vehicleData) { // if vehicle data inserted then 
-
-                // upload driving_lincence
+            if (vehicleData) { /** If vehicle data inserted then upload driving_lincence */
                 const uploadedDlImage = await this.FileUpload.uploadToS3(req.files.driving_lincence, this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH);
 
+                /** If driving lincence not uploded  then return error*/
+                if (uploadedDlImage == undefined) {
+
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_DRIVING_LICENCE');
+    
+                }
 
                 var drivingLincenceDataInsert = {
                     'user_id': userId[0],
@@ -328,9 +326,14 @@ class authApiService {
             }
 
             if (drivingLincenceData) {
-                /**upload gt_insurance **/
-
+                /**Upload gt_insurance **/
                 const uploadedGTImage = await this.FileUpload.uploadToS3(req.files.gt_insurance, this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH);
+                /** If goods in transit insurance not uploded then return error */
+                if (uploadedGTImage == undefined) {
+
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_GOODS_IN_TRANSIT_INSURANCE');
+    
+                }
 
                 var gTLincenceDataInsert = {
                     'user_id': userId[0],
@@ -341,12 +344,17 @@ class authApiService {
                 };
                 var gTLincenceData = await this.baseModel.createObj(gTLincenceDataInsert, this.tableConstants.C2C_USER_DOCUMENTS);
             }
-            
+
 
             if (gTLincenceData) {
-                /**upload hr_insurance **/
+                /**Upload hr_insurance **/
                 const uploadedHRImage = await this.FileUpload.uploadToS3(req.files.hr_insurance, this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH);
 
+                /** If hire & reward insurance not uploded then return error */
+                if (uploadedHRImage == undefined) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_HIRE_REWARD_INSURANCE');
+    
+                }
 
                 var hRLincenceDataInsert = {
                     'user_id': userId[0],
@@ -362,8 +370,13 @@ class authApiService {
 
 
             if (hRLincenceData) {
-                 /**upload pl_insurance **/
+                /**Upload pl_insurance **/
                 const uploadeddPLImage = await this.FileUpload.uploadToS3(req.files.pl_insurance, this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH);
+                /** If public liability insurance not uploded then return error */
+                if (uploadeddPLImage == undefined) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_PUBLIC_LIABILITY_INSURANCE');
+    
+                }
 
                 var pLLincenceDataInsert = {
                     'user_id': userId[0],
@@ -377,7 +390,7 @@ class authApiService {
 
 
 
-            // data for insert  
+            /**  Data for insert  */
             var deviceDataInsert = {
 
                 'user_id': userId[0],
@@ -392,7 +405,6 @@ class authApiService {
 
         }
 
-
         var userData = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userId[0] }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
         var response = await this.commonHelpers.getLoginResponse(userData);
         return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', response)
@@ -405,92 +417,94 @@ class authApiService {
     }
 
 
-
     /**
-     * App login
+     * Driver login
      * @param {*} req 
      */
-    async login(req) {
+     
+       async driverLogin(req) {
 
         try {
-            // fetch the combination of email
+
+            /** Fetch the combination of email */
 
             var userData = "";
             var signup_type = req.body.signup_type;
 
-            // check signup type 
+            /** Check signup type */ 
             if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
-                // check user data 
+                /**  Check user data */
                 userData = await this.baseModel.fetchFirstObj({ 'social_id': req.body.social_id }, this.tableConstants.C2C_USERS);
 
-                // if data not found then return error social user not found
+                /** If data not found then return error social user not found */ 
 
                 if (!userData) {
 
-                    return {
-                        status_code: StatusCodes.BAD_REQUEST,
-                        code: await this.commonHelpers.getResponseCode('SOCIAL_USER_NOT_FOUND')
-                    };
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOCIAL_USER_NOT_FOUND')
 
                 }
 
 
 
-            } else { // normal login 
+            } else { /** Normal login */
 
                 userData = await this.baseModel.fetchFirstObj({ 'email': req.body.email }, this.tableConstants.C2C_USERS);
 
                 if (!userData) {
-                    return {
-                        status_code: StatusCodes.BAD_REQUEST,
-                        code: await this.commonHelpers.getResponseCode('USER_NOT_FOUND')
-                    };
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USER_NOT_FOUND')
+                   
+
+                }else {
+
+                    if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL && req.body.email == userData.email) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_LINKED_WITH_SOCIAL')
+
+
+                    }
 
                 }
 
-
-                // match hash password and request body password
+                /**  Match hash password and request body password */
                 const isMatch = this.passwordHash.compareSync(req.body.password, userData.password);
                 if (!isMatch) {
-                    // return response is password not match
-                    return {
-                        status_code: StatusCodes.BAD_REQUEST,
-                        code: await this.commonHelpers.getResponseCode('INVALID_LOGIN_CREDENTIALS')
-                    };
+                    /** Return response is password not match */
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_LOGIN_CREDENTIALS')
+
                 }
             }
 
-
-
-
-            //return response if user account inactive 
+            /** Return response if user account inactive  */
             if (userData.is_active !== this.commonConstants.STATUS.YES) {
-                return {
-                    status_code: StatusCodes.BAD_REQUEST,
-                    code: await this.commonHelpers.getResponseCode('INACTIVE_USER')
-                };
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INACTIVE_USER')
+
             }
 
-            //return response if user account deleted 
+            /** Return response if user account deleted */
             if (userData.is_deleted === this.commonConstants.STATUS.DELETED) {
-                return {
-                    status_code: StatusCodes.BAD_REQUEST,
-                    code: await this.commonHelpers.getResponseCode('USER_ACCOUNT_DELETED')
-                };
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USER_ACCOUNT_DELETED')
+
             }
 
-            //return response if user account block 
+            /** Return response if user account block */
             if (userData.is_block === this.commonConstants.STATUS.YES) {
-                return {
-                    status_code: StatusCodes.BAD_REQUEST,
-                    code: await this.commonHelpers.getResponseCode('USER_ACCOUNT_BLOCKED')
-                };
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USER_ACCOUNT_BLOCKED')
+
             }
 
+
+            let saveUserData = {
+                'last_login': this.DateTimeUtil.getCurrentTimeObjForDB()
+                
+                
+            }
+            
             let userQuery = {
                 'id': userData.id
             };
+
+            /**  Update device id and token in login user detail */
+            await this.baseModel.updateObj(saveUserData, userQuery, this.tableConstants.C2C_USERS);
 
             let updateHeaderData = {
                 'device_token': '',
@@ -503,8 +517,8 @@ class authApiService {
                     'device_token': req.headers["device-token"]
                 };
 
-            // update device id and token if already used
-            const updateResult = await this.baseModel.updateObj(updateHeaderData, whereQuery, this.tableConstants.SV_USER_DEVICES, orWhereQuery);
+            /** Update device id and token if already used */
+            const updateResult = await this.baseModel.updateObj(updateHeaderData, whereQuery, this.tableConstants.C2C_USER_DEVICES, orWhereQuery);
 
             let saveData = {
                 'device_token': req.headers["device-token"],
@@ -512,21 +526,18 @@ class authApiService {
                 'device_type': req.headers["device-type"]
             }
 
-            // update device id and token in login user detail
-            await this.baseModel.updateObj(saveData, userQuery, this.tableConstants.SV_USER_DEVICES);
+            /**  Update device id and token in login user detail */
+            await this.baseModel.updateObj(saveData, userQuery, this.tableConstants.C2C_USER_DEVICES);
 
-            // get user details
-            var userDetails = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userData.id }, 'user_id', this.tableConstants.SV_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
+            /** Get user details */
+            var userDetails = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userData.id }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
 
-            // call helper function to get prepare login response
+            /** Call helper function to get prepare login response */
             const responseData = await this.commonHelpers.getLoginResponse(userDetails);
 
-            // return login success response
-            return {
-                status_code: StatusCodes.OK,
-                code: await this.commonHelpers.getResponseCode('SUCCESS'),
-                response: responseData
-            };
+            /* Return login success response */
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK,'SUCCESS',responseData)
+
 
         } catch (error) {
             this.logger.error(error);
@@ -534,30 +545,42 @@ class authApiService {
         }
     }
 
+
+
     /**
      * App forgot password
      * @param {*} req 
      */
-    async forgotPassword(req) {
+
+
+    async driverForgotPassword(req) {
+
         try {
             const email = req.body.email,
                 code = await this.commonHelpers.getOtp(),
                 checkEmail = await this.baseModel.fetchFirstObj({ 'email': email, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED, 'is_block': this.commonConstants.STATUS.UNBLOCK, 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_USERS),
                 currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
 
-            // Check if email not exist
-            if (!checkEmail) {
-                return {
-                    status_code: StatusCodes.BAD_REQUEST,
-                    code: await this.commonHelpers.getResponseCode('USER_NOT_FOUND')
-                };
-            }
+            /** Check if email not exist */
 
+            if (!checkEmail) {
+
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST,'USER_NOT_FOUND')
+
+            }else{
+                if(checkEmail && checkEmail.signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
+
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST,'EMAIL_LINKED_WITH_SOCIAL')
+
+                }
+                    
+            }
+            /** Code for email  */
             const mailOptions = {
-                from: process.env.SMTP_FROM_MAIL, // sender address 
-                to: email, // receiver email
+                from: process.env.SMTP_FROM_MAIL, // Sender address 
+                to: email, // Receiver email
                 subject: 'Reset Password - ' + process.env.APP_NAME,
-                template: 'forgotpassword', // the name of the template file i.e forgotpassword.handlebars
+                template: 'forgotpassword', // The name of the template file i.e forgotpassword.handlebars
                 context: {
                     code: code,
                     email: email,
@@ -565,22 +588,19 @@ class authApiService {
                     app_name: process.env.APP_NAME
                 }
             };
-            // send mail code
+
+            /** Send email code  */
             return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
 
                 if (emailReturn.status) {
 
                     await this.baseModel.updateObj({ 'pass_code': code }, { 'email': email }, this.tableConstants.C2C_USERS);
 
-                    return {
-                        status_code: StatusCodes.OK,
-                        code: await this.commonHelpers.getResponseCode('SUCCESS')
-                    };
+                    return await this.commonHelpers.prepareResponse(StatusCodes.OK,'SUCCESS', code)
+
                 } else {
-                    return {
-                        status_code: StatusCodes.BAD_REQUEST,
-                        code: await this.commonHelpers.getResponseCode('EMAIL_SEND_FAIL')
-                    };
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST,'EMAIL_SEND_FAIL', code)
+
                 }
             })
         } catch (error) {
@@ -590,11 +610,14 @@ class authApiService {
 
     }
 
+
     /**
      * Update password
      * @param {*} req 
      */
-    async updatePassword(req) {
+
+
+    async driverUpdatePassword(req) {
         try {
 
             const email = req.body.email,
@@ -604,39 +627,37 @@ class authApiService {
                 oldVerificationCode = await this.baseModel.fetchObjWithSingleRecord({ "email": email, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED, 'is_block': this.commonConstants.STATUS.UNBLOCK, 'is_active': this.commonConstants.STATUS.YES }, ["pass_code"], this.tableConstants.C2C_USERS),
                 currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
 
-            //If code is already used
+            /** If code is already used */
             if (oldVerificationCode.pass_code == null) {
-                return {
-                    status_code: StatusCodes.BAD_REQUEST,
-                    code: await this.commonHelpers.getResponseCode('CODE_ALREADY_USED')
-                };
+
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST,'CODE_ALREADY_USED')
+
+    
             }
 
-            //Check forgot pass code match or not
+            /** Check forgot pass code match or not */
             if (oldVerificationCode.pass_code != code) {
-                return {
-                    status_code: StatusCodes.BAD_REQUEST,
-                    code: await this.commonHelpers.getResponseCode('CODE_DOESNT_MATCHED')
-                };
+
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST,'CODE_DOESNT_MATCHED')
+
+                
             }
 
-            // encrypt password
+            /** Encrypt password */
             const hashPassword = await this.passwordHash.cryptPassword(password),
 
-                // prepare data to be updated
+                /** Prepare data to be updated */
                 updateData = {
                     "password": hashPassword,
                     "updated_at": currentTime,
                     "pass_code": null
                 };
 
-            // update new password
+            /** Update new password */
             await this.baseModel.updateObj(updateData, { "email": email }, this.tableConstants.C2C_USERS);
 
-            return {
-                status_code: StatusCodes.OK,
-                code: await this.commonHelpers.getResponseCode('SUCCESS')
-            };
+             return await this.commonHelpers.prepareResponse(StatusCodes.OK,'SUCCESS')
+
 
         } catch (error) {
             this.logger.error(error);
@@ -645,4 +666,4 @@ class authApiService {
     }
 }
 
-module.exports = authApiService; // export module 
+module.exports = authApiService; // Export module 

@@ -7,7 +7,7 @@ class masterApiController {
 
 
 
-    // vehicle List 
+    /** vehicle List */
     async vehicleInfoList(req, res, next) {
         const returnData = await this.masterApiCommonService.vehicleInfoList(req.query, req.headers); 
         // response 
@@ -15,8 +15,7 @@ class masterApiController {
     }
 
     
-
-    // Master List controller
+    /** Master List controller */
     async masterList(req, res, next) {
         const returnData = await this.masterApiCommonService.masterDataList(req.query, req.headers);
         await this.responseHandler.handleServiceResponse(req, res, returnData);

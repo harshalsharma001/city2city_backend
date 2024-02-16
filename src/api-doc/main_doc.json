@@ -99,6 +99,24 @@
             "post": {
                 "$ref": "././driver_api/auth_api/authApiPath.json#/components/signup"
             }
+        },
+
+        "/driver-api/v1/login": {
+            "post": {
+                "$ref": "././driver_api/auth_api/authApiPath.json#/components/login"
+            }
+        },
+
+        "/driver-api/v1/forgot-password": {
+            "post": {
+                "$ref": "././driver_api/auth_api/authApiPath.json#/components/forgot-password"
+            }
+        },
+
+        "/driver-api/v1/update-password": {
+            "post": {
+                "$ref": "././driver_api/auth_api/authApiPath.json#/components/update-password"
+            }
         }
 
 
