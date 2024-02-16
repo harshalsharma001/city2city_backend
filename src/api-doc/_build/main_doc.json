@@ -2818,6 +2818,782 @@
           }
         }
       }
+    },
+    "/driver-api/v1/save-schedule": {
+      "post": {
+        "summary": "Save/update schedule data.",
+        "description": "Save/update schedule data",
+        "tags": [
+          "Driver- Schedule"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "availability_json"
+                ],
+                "properties": {
+                  "availability_json": {
+                    "type": "object",
+                    "description": "Enter valid schedule items JSON object",
+                    "example": [
+                      {
+                        "days": "monday",
+                        "start_time": "13:15:00",
+                        "end_time": "14:15:10",
+                        "is_available": "1"
+                      },
+                      {
+                        "days": "monday",
+                        "start_time": "20:15:00",
+                        "end_time": "21:15:10",
+                        "is_available": "1"
+                      },
+                      {
+                        "days": "tuesday",
+                        "start_time": "18:30:00",
+                        "end_time": "19:15:10",
+                        "is_available": "1"
+                      },
+                      {
+                        "days": "wednesday",
+                        "start_time": "11:30:00",
+                        "end_time": "12:15:10",
+                        "is_available": "1"
+                      },
+                      {
+                        "days": "thursday",
+                        "start_time": "11:30:00",
+                        "end_time": "13:15:10",
+                        "is_available": "1"
+                      },
+                      {
+                        "days": "friday",
+                        "start_time": "11:30:00",
+                        "end_time": "13:15:10",
+                        "is_available": "1"
+                      },
+                      {
+                        "days": "saturday",
+                        "start_time": "11:30:00",
+                        "end_time": "13:15:10",
+                        "is_available": "1"
+                      },
+                      {
+                        "days": "sunday",
+                        "start_time": "11:30:00",
+                        "end_time": "13:15:10",
+                        "is_available": "1"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When schedule data saved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid schedule item json object",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 150
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Slot time already exits for this day",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 151
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Customer does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 152
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/driver-api/v1/schedule-list": {
+      "get": {
+        "summary": "Get schedule data list.",
+        "description": "Get schedule data list",
+        "tags": [
+          "Driver- Schedule"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "When schedule data list get successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {
+                        "monday": [
+                          {
+                            "days": "monday",
+                            "start_time": "08:15:00",
+                            "end_time": "09:15:10",
+                            "is_available": 1
+                          },
+                          {
+                            "days": "monday",
+                            "start_time": "16:15:00",
+                            "end_time": "17:15:10",
+                            "is_available": 0
+                          }
+                        ],
+                        "tuesday": [
+                          {
+                            "days": "tuesday",
+                            "start_time": "13:30:00",
+                            "end_time": "15:15:10",
+                            "is_available": 1
+                          }
+                        ],
+                        "wednesday": [
+                          {
+                            "days": "wednesday",
+                            "start_time": "08:30:00",
+                            "end_time": "10:15:10",
+                            "is_available": 1
+                          }
+                        ],
+                        "thursday": [
+                          {
+                            "days": "thursday",
+                            "start_time": "08:30:00",
+                            "end_time": "10:15:10",
+                            "is_available": 1
+                          }
+                        ],
+                        "friday": [
+                          {
+                            "days": "friday",
+                            "start_time": "08:30:00",
+                            "end_time": "10:15:10",
+                            "is_available": 1
+                          }
+                        ],
+                        "saturday": [
+                          {
+                            "days": "saturday",
+                            "start_time": "08:30:00",
+                            "end_time": "10:15:10",
+                            "is_available": 1
+                          }
+                        ],
+                        "sunday": [
+                          {
+                            "days": "sunday",
+                            "start_time": "08:30:00",
+                            "end_time": "10:15:10",
+                            "is_available": 1
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Customer does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 152
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/driver-api/v1/save-price": {
+      "post": {
+        "summary": "Save/update price setting data.",
+        "description": "Save/update price setting data",
+        "tags": [
+          "Driver- price_setting"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "price_setting"
+                ],
+                "properties": {
+                  "price_setting": {
+                    "type": "object",
+                    "description": "Enter valid price setting items JSON object",
+                    "example": [
+                      {
+                        "vehicle_type_id": "lejRej",
+                        "price_type": "miles_before_running_mileage",
+                        "price_value": "5"
+                      },
+                      {
+                        "vehicle_type_id": "lejRej",
+                        "price_type": "arrvival_running_milleage",
+                        "price_value": "6.5"
+                      },
+                      {
+                        "vehicle_type_id": "lejRej",
+                        "price_type": "milleage",
+                        "price_value": "5.5"
+                      },
+                      {
+                        "vehicle_type_id": "lejRej",
+                        "price_type": "out_of_hours_charge",
+                        "price_value": "2.5"
+                      },
+                      {
+                        "vehicle_type_id": "lejRej",
+                        "price_type": "stoppage",
+                        "price_value": "3"
+                      },
+                      {
+                        "vehicle_type_id": "lejRej",
+                        "price_type": "no_help_required",
+                        "price_value": "5.5"
+                      },
+                      {
+                        "vehicle_type_id": "lejRej",
+                        "price_type": "driver_assistance",
+                        "price_value": "4.5"
+                      },
+                      {
+                        "vehicle_type_id": "lejRej",
+                        "price_type": "driver_helper",
+                        "price_value": "4.5"
+                      },
+                      {
+                        "vehicle_type_id": "lejRej",
+                        "price_type": "driver_2_helper",
+                        "price_value": "0"
+                      },
+                      {
+                        "vehicle_type_id": "lejRej",
+                        "price_type": "stair_charge",
+                        "price_value": "5"
+                      },
+                      {
+                        "vehicle_type_id": "lejRej",
+                        "price_type": "packing_price",
+                        "price_value": "4"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When price setting data saved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid price setting item json object",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 163
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Customer does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 152
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/driver-api/v1/price-setting-list": {
+      "get": {
+        "summary": "Get price setting list.",
+        "description": "Get price setting list",
+        "tags": [
+          "Driver- price_setting"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "vehicle_type_id",
+            "required": true,
+            "description": "vehicle type id",
+            "schema": {
+              "type": "string",
+              "example": "lejRej"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When price setting data list get successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {
+                        "priceSettingList": [
+                          {
+                            "price_type": "miles_before_running_mileage",
+                            "price_value": 5.21
+                          },
+                          {
+                            "price_type": "arrvival_running_milleage",
+                            "price_value": 6.5
+                          },
+                          {
+                            "price_type": "milleage",
+                            "price_value": 1.5
+                          },
+                          {
+                            "price_type": "out_of_hours_charge",
+                            "price_value": 2.5
+                          },
+                          {
+                            "price_type": "stoppage",
+                            "price_value": 3
+                          },
+                          {
+                            "price_type": "no_help_required",
+                            "price_value": 5.5
+                          },
+                          {
+                            "price_type": "driver_assistance",
+                            "price_value": 4.5
+                          },
+                          {
+                            "price_type": "driver_helper",
+                            "price_value": 4.5
+                          },
+                          {
+                            "price_type": "driver_2_helper",
+                            "price_value": 0
+                          },
+                          {
+                            "price_type": "stair_charge",
+                            "price_value": 5
+                          },
+                          {
+                            "price_type": "packing_price",
+                            "price_value": 4
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Customer does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 152
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "tags": {
@@ -2837,6 +3613,14 @@
       {
         "name": "Driver- Auth",
         "description": "This is Driver meta data module."
+      },
+      {
+        "name": "Driver- Schedule",
+        "description": "This is Driver schedule data module."
+      },
+      {
+        "name": "Driver- priceSetting",
+        "description": "This is Driver price setting module."
       }
     ]
   },

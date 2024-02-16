@@ -50,6 +50,20 @@ container.register({
   driverAuthApiModel: asClass(require('./modules/driver_api/v1/driver_auth_data/models/authApiModel')).singleton()
 });
 
+// schedule data module related classes
+container.register({
+  scheduleController: asClass(require('./modules/driver_api/v1/schedule/controllers/scheduleController')).singleton(),
+  scheduleService: asClass(require('./modules/driver_api/v1/schedule/services/scheduleService')).singleton(),
+  scheduleModel: asClass(require('./modules/driver_api/v1/schedule/models/scheduleModel')).singleton()
+});
+
+// price data module related classes
+container.register({
+  priceSettingController: asClass(require('./modules/driver_api/v1/price_setting/controllers/priceSettingController')).singleton(),
+  priceSettingService: asClass(require('./modules/driver_api/v1/price_setting/services/priceSettingService')).singleton(),
+  priceSettingModel: asClass(require('./modules/driver_api/v1/price_setting/models/priceSettingModel')).singleton()
+});
+
 
 //Driver  master data module related classes
 container.register({
