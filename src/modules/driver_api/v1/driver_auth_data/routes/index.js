@@ -1,12 +1,14 @@
 import { Router } from "express";
 import { driverSignupValidator } from "../validators/driverSignupValidator";
+import { driverLoginValidator } from "../validators/driverLoginValidator";
+import { driverForgotPasswordValidator } from "../validators/driverForgotPasswordValidator";
+import { driverUpdatePasswordValidator } from "../validators/driverUpdatePasswordValidator";
 
 
-
-// create object for auth controller routes
+/** Create object for auth controller routes */
 const driverAuth = new Router();
 
-// Import the container
+/** Import the container */
     const container = require('~/dependency'),
     driverAuthApiController = container.resolve("driverAuthApiController"),
     checkApiHeaders = container.resolve("checkApiHeaders");
@@ -17,6 +19,28 @@ const driverAuth = new Router();
 */
 
 driverAuth.post('/signup',checkApiHeaders,driverSignupValidator,(req, res, next) => { driverAuthApiController.driverSignup(req, res, next); });
+
+/*
+* Create routes for login method in driver auth controller
+*/
+
+driverAuth.post('/login',checkApiHeaders,driverLoginValidator,(req, res, next) => { driverAuthApiController.driverLogin(req, res, next); });
+
+/*
+* Create routes for forgot password method in driver auth controller
+*/
+
+driverAuth.patch('/forgot-password',checkApiHeaders,driverForgotPasswordValidator,(req, res, next) => {
+    driverAuthApiController.driverForgotPassword(req, res, next);})
+
+
+/*
+* Create routes for update password method in driver auth controller
+*/
+
+driverAuth.patch('/update-password',checkApiHeaders,driverUpdatePasswordValidator,(req, res, next) => {
+    driverAuthApiController.driverUpdatePassword(req, res, next);})
+
 
 
 export { driverAuth };

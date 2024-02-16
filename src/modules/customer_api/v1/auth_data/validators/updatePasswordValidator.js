@@ -1,6 +1,6 @@
 import validateSchema from '~/utils/validate'
 
-// create schema for request opt api
+// create schema for request update api
 const schema = {
     type: "object",
     properties: {
