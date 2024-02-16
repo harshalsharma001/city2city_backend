@@ -22,12 +22,6 @@
                             "required": [
                                 "first_name",
                                 "last_name",
-                                "email",
-                                "cnf_password",
-                                "password",
-                                "dial_code",
-                                "phone_country_code",
-                                "phone_num",
                                 "signup_type",
                                 "vehicle_type_id",
                                 "vehicle_colour_id",
@@ -452,7 +446,7 @@
             "summary": "Login API.",
             "description": "Authenticates a user and returns an access token",
             "tags": [
-                "Customer- Auth"
+                "Driver- Auth"
             ],
             "consumes": [
                 "application/json"
@@ -694,10 +688,10 @@
             }
         },
         "forgot-password": {
-            "summary": "forgot password API.",
+            "summary": "Forgot password API.",
             "description": "User will get code on her/his email to forgot password ",
             "tags": [
-                "Customer- Auth"
+                "Driver- Auth"
             ],
             "consumes": [
                 "application/json"
@@ -836,10 +830,10 @@
             }
         },
         "update-password": {
-            "summary": "update password API.",
+            "summary": "Update password API.",
             "description": "User update password ",
             "tags": [
-                "Customer- Auth"
+                "Driver- Auth"
             ],
             "consumes": [
                 "application/json"

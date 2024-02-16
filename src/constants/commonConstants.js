@@ -20,6 +20,10 @@ const commonConstants = {
         CUSTOMER: 'customer',
         DRIVER: 'driver'
     },
+
+
+    PARENTID :0,
+
     STATUS: {
         NO: 0,
         YES: 1,

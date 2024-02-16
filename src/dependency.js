@@ -29,8 +29,21 @@ container.register({
 });
 
 
-
 // auth data module related classes
+container.register({
+  jobApiController: asClass(require('./modules/customer_api/v1/job_data/controllers/jobApiController')).singleton(),
+  jobApiService: asClass(require('./modules/customer_api/v1/job_data/services/jobApiService')).singleton(),
+});
+
+
+
+
+
+
+// Driver master api related classes 
+
+
+//driver side auth data module related classes
 container.register({
   driverAuthApiController: asClass(require('./modules/driver_api/v1/driver_auth_data/controllers/driverAuthApiController')).singleton(),
   driverAuthApiService: asClass(require('./modules/driver_api/v1/driver_auth_data/services/driverAuthApiService')).singleton(),
@@ -52,7 +65,7 @@ container.register({
 });
 
 
-// master data module related classes
+//Driver  master data module related classes
 container.register({
   driverMasterApiController: asClass(require('./modules/driver_api/v1/master_data/controllers/masterApiController').default).singleton(),
 });

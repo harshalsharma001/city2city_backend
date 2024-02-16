@@ -1,7 +1,7 @@
 import validateSchema from '~/utils/validate'
 import commonHelpers from '~/helpers/commonHelpers';
 import commonConstants from '~/constants/commonConstants';
-// common signup validation
+/**  Common signup validation  */
 const signupCommon = {
     type: 'object',
     properties: {
@@ -41,11 +41,11 @@ const signupCommon = {
         },
     },
 
-    required: ["signup_type","first_name","last_name"], //set required paramenter
-    additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
+    required: ["signup_type","first_name","last_name"], /** Set required paramenter */
+    additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true  */
 }
 
-// validation for normal signup
+/**  Validation for normal signup */
 const noramlSignup = {
     type: 'object',
     properties: {
@@ -122,11 +122,11 @@ const noramlSignup = {
         },
     },
 
-    required: ["email", "cnf_password", "password", "dial_code", "phone_country_code", "phone_num"], //set required paramenter
-    additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
+    required: ["email", "cnf_password", "password", "dial_code", "phone_country_code", "phone_num"], /** Set required paramenter */
+    additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true */
 }
 
-// validation for socialSignup
+/** validation for socialSignup */
 const socialSignup = {
     type: 'object',
     properties: {
@@ -154,30 +154,14 @@ const socialSignup = {
          
     },
 
-    required: ["social_id","social_type"], //set required paramenter
-    additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
+    required: ["social_id","social_type"], /** Set required paramenter */
+    additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true */
 }
 
 
 
-// common signup validation
+/** Common signup validation */
 const signupDriverVehicle = {
-
-
-    // // image validation 
-    // type: "object",
-    // properties: {
-    //     vehicle_image: {
-    //     type: "object",
-    //     properties: {
-    //       name: { type: "string" },
-    //       type: { type: "string", pattern: "^image/" },
-    //       size: { type: "number", minimum: 1 } // Adjust minimum size if needed
-    //     },
-    //     required: ["name", "type", "size"]
-    //   }
-    // },
-  
 
     type: 'object',
     properties: {
@@ -193,23 +177,16 @@ const signupDriverVehicle = {
         },
         vehicle_type_id: {
             type: "string",
-            // minLength: 1,
-            // maxLength: 50,
             errorMessage: {
                 type: 'The vehicle type id field must be a string',
-                // minLength: 'First name should have minimum 2 characters.',
-                // maxLength: 'First name may have maximum 50 characters.'
             },
         },
 
         vehicle_colour_id: {
             type: "string",
-            // minLength: 2,
-            // maxLength: 15,
             errorMessage: {
                 type: 'The vehicle colour should be an integer',
-                // minLength: 'vehicle colour should have minimum 2 characters.',
-                // maxLength: 'vehicle colour may have maximum 15 characters.'
+              
             },
         },
 
@@ -236,20 +213,20 @@ const signupDriverVehicle = {
         },
     },
 
-    required: ["licence_plate_number","vehicle_type_id","vehicle_colour_id","vehicle_year","vehicle_description"], //set required paramenter
-    additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
+    required: ["licence_plate_number","vehicle_type_id","vehicle_colour_id","vehicle_year","vehicle_description"], /** Set required paramenter */
+    additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true **/
 }
 
 
-// App signup field validation 
+/** App signup field validation */
 export const driverSignupValidator = function (req, res, next) {
 
 
     const isValid = validateSchema(req, signupCommon);
     
-    //check if isvalid status false return validation response
+    /** Check if isvalid status false return validation response */
     if (!isValid.status) {
-        // return response 
+        /** Return response */
         return res.status(isValid.status_code).json(isValid.error);
     }
 
@@ -257,25 +234,25 @@ export const driverSignupValidator = function (req, res, next) {
         
         const isValid = validateSchema(req, socialSignup);
         if (!isValid.status) {
-            // return response 
-            return res.status(isValid.status_code).json(isValid.error);
+        /** Return response */
+        return res.status(isValid.status_code).json(isValid.error);
         }
 
 
     }else{
         const isValid = validateSchema(req, noramlSignup);
         if (!isValid.status) {
-            // return response 
-            return res.status(isValid.status_code).json(isValid.error);
+        /** Return response */
+        return res.status(isValid.status_code).json(isValid.error);
         }
 
   
     }
 
     const isValidVehicle = validateSchema(req, signupDriverVehicle);
-    //check if isvalid status false return validation response
+    /** Check if isvalid status false return validation response */
     if (!isValidVehicle.status) {
-        // return response 
+        /** Return response */
         return res.status(isValidVehicle.status_code).json(isValidVehicle.error);
     }
     next();

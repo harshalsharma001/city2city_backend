@@ -694,7 +694,7 @@
             }
         },
         "forgot-password": {
-            "summary": "forgot password API.",
+            "summary": "Forgot password API.",
             "description": "User will get code on her/his email to forgot password ",
             "tags": [
                 "Customer- Auth"
@@ -836,7 +836,7 @@
             }
         },
         "update-password": {
-            "summary": "update password API.",
+            "summary": "Update password API.",
             "description": "User update password ",
             "tags": [
                 "Customer- Auth"
