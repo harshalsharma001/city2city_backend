@@ -20,6 +20,10 @@
     {
       "name": "Driver- Schedule",
       "description": "This is Driver schedule data module."
+    },
+    {
+      "name": "Driver- priceSetting",
+      "description": "This is Driver price setting module."
     }
 
 

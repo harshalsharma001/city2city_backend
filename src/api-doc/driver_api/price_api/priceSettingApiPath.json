@@ -21,62 +21,62 @@
                                 "price_setting"
                             ],
                             "properties": {
-                                "availability_json": {
+                                "price_setting": {
                                     "type": "object",
                                     "description": "Enter valid price setting items JSON object",
                                     "example": [
                                         {
-                                            "vehicle_type_id": "1",
+                                            "vehicle_type_id": "lejRej",
                                             "price_type": "miles_before_running_mileage",
                                             "price_value": "5"
                                         },
                                         {
-                                            "vehicle_type_id": "1",
+                                            "vehicle_type_id": "lejRej",
                                             "price_type": "arrvival_running_milleage",
                                             "price_value": "6.5"
                                         },
                                         {
-                                            "vehicle_type_id": "1",
+                                            "vehicle_type_id": "lejRej",
                                             "price_type": "milleage",
-                                            "price_value": "1.5"
+                                            "price_value": "5.5"
                                         },
                                         {
-                                            "vehicle_type_id": "1",
+                                            "vehicle_type_id": "lejRej",
                                             "price_type": "out_of_hours_charge",
                                             "price_value": "2.5"
                                         },
                                         {
-                                            "vehicle_type_id": "1",
+                                            "vehicle_type_id": "lejRej",
                                             "price_type": "stoppage",
                                             "price_value": "3"
                                         },
                                         {
-                                            "vehicle_type_id": "1",
+                                            "vehicle_type_id": "lejRej",
                                             "price_type": "no_help_required",
                                             "price_value": "5.5"
                                         },
                                         {
-                                            "vehicle_type_id": "1",
+                                            "vehicle_type_id": "lejRej",
                                             "price_type": "driver_assistance",
                                             "price_value": "4.5"
                                         },
                                         {
-                                            "vehicle_type_id": "1",
+                                            "vehicle_type_id": "lejRej",
                                             "price_type": "driver_helper",
                                             "price_value": "4.5"
                                         },
                                         {
-                                            "vehicle_type_id": "1",
+                                            "vehicle_type_id": "lejRej",
                                             "price_type": "driver_2_helper",
                                             "price_value": "0"
                                         },
                                         {
-                                            "vehicle_type_id": "1",
+                                            "vehicle_type_id": "lejRej",
                                             "price_type": "stair_charge",
                                             "price_value": "5"
                                         },
                                         {
-                                            "vehicle_type_id": "1",
+                                            "vehicle_type_id": "lejRej",
                                             "price_type": "packing_price",
                                             "price_value": "4"
                                         }
@@ -182,6 +182,184 @@
                                                 "example": 163
                                             },
                                             "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 152
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "get-price-setting-list": {
+            "summary": "Get price setting list.",
+            "description": "Get price setting list",
+            "tags": [
+                "Driver- price_setting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "vehicle_type_id",
+                    "required": true,
+                    "description": "vehicle type id",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When price setting data list get successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "priceSettingList": [
+                                                {
+                                                    "price_type": "miles_before_running_mileage",
+                                                    "price_value": 5.21
+                                                },
+                                                {
+                                                    "price_type": "arrvival_running_milleage",
+                                                    "price_value": 6.5
+                                                },
+                                                {
+                                                    "price_type": "milleage",
+                                                    "price_value": 1.5
+                                                },
+                                                {
+                                                    "price_type": "out_of_hours_charge",
+                                                    "price_value": 2.5
+                                                },
+                                                {
+                                                    "price_type": "stoppage",
+                                                    "price_value": 3
+                                                },
+                                                {
+                                                    "price_type": "no_help_required",
+                                                    "price_value": 5.5
+                                                },
+                                                {
+                                                    "price_type": "driver_assistance",
+                                                    "price_value": 4.5
+                                                },
+                                                {
+                                                    "price_type": "driver_helper",
+                                                    "price_value": 4.5
+                                                },
+                                                {
+                                                    "price_type": "driver_2_helper",
+                                                    "price_value": 0
+                                                },
+                                                {
+                                                    "price_type": "stair_charge",
+                                                    "price_value": 5
+                                                },
+                                                {
+                                                    "price_type": "packing_price",
+                                                    "price_value": 4
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
                                         }
                                     },
                                     {

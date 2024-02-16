@@ -110,7 +110,17 @@
             "get": {
                 "$ref": "././driver_api/schedule_api/scheduleApiPath.json#/components/get-schedule-list"
             }
-        }        
+        },
+        "/driver-api/v1/save-price": {
+            "post": {
+                "$ref": "././driver_api/price_api/priceSettingApiPath.json#/components/save-price-setting-data"
+            }
+        },
+        "/driver-api/v1/price-setting-list": {
+            "get": {
+                "$ref": "././driver_api/price_api/priceSettingApiPath.json#/components/get-price-setting-list"
+            }
+        }           
     },
 
     "tags": {

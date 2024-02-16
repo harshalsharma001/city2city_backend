@@ -1,4 +1,6 @@
 import { Router } from "express";
+import { scheduleValidation } from "../validators/scheduleValidation";
+
 
 // create object for schedule controller routes
 const schedule = new Router();
@@ -12,7 +14,7 @@ const container = require('~/dependency'),
 /*
  * create routes for save driver schedule method in scheduleController
 */
-schedule.post("/save-schedule", checkApiHeaders, jwtVerifyToken, (req, res, next) => {scheduleController.saveSchedule(req, res, next); });
+schedule.post("/save-schedule", checkApiHeaders, jwtVerifyToken, scheduleValidation, (req, res, next) => {scheduleController.saveSchedule(req, res, next); });
 
 /*
  * create routes for get driver schedule list method in scheduleController

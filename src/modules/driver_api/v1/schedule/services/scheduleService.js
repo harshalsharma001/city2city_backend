@@ -52,13 +52,31 @@ class scheduleService {
       //parse the availability json data
       const jsonData = JSON.parse(requestData.availability_json);
 
+      //Get slot count according to per days 
+      const daysCount = jsonData.reduce((ind, row) => {
+        const day = row.days.toLowerCase();
+        ind[day] = (ind[day] || 0) + 1;
+        return ind;
+      }, {});
+
+      // // Check according to day how much slot exits in db
+      if (daysCount) {
+        const exceededDay = Object.keys(daysCount).find(day => daysCount[day] > commonConstants.DRIVER_AVAILABILITY.ALLOW_ENTRIES);
+        if (exceededDay) {
+          return {
+            status_code: StatusCodes.BAD_REQUEST,
+            code: await this.commonHelpers.getResponseCode("SAME_DAY_TWO_ENTRY_AVAILABLE"),
+          };
+        }
+      }
+
       // Prepare query
       const where = { driver_id: userId };
 
       // Get exitsting data of driver schedule 
       const checkExistingSchedule = await this.scheduleModel.fetchObjWithSelectedFields(where, ['id', 'days', 'start_time', 'end_time'], tableConstants.C2C_DRIVER_AVAILABILITY);
- 
-      let [scheduleIds] = [[]];
+
+      // let [scheduleIds] = [[]];
       if (checkExistingSchedule) {
 
         for (const data of jsonData) {
@@ -76,18 +94,9 @@ class scheduleService {
             };
           }
 
-          //Check same day data available for update
-          const CheckData = checkExistingSchedule.filter(existingData => {
-            return data.days.toLowerCase() === existingData.days.toLowerCase();
-          });
-
-          for (const row of CheckData) {
-            // Push other properties unconditionally
-            scheduleIds.push(row.id);
-          }
         }
         //Deleted existing record 
-        await this.scheduleModel.deleteData(tableConstants.C2C_DRIVER_AVAILABILITY, scheduleIds, "id");
+        await this.scheduleModel.deleteObj(where, tableConstants.C2C_DRIVER_AVAILABILITY);
       }
 
       const scheduleData = jsonData.map((item) => ({

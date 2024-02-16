@@ -12,6 +12,9 @@ const container = require('~/dependency'),
     jwtVerifyToken = container.resolve("jwtVerifyToken");
 
 // Create routes for save price setting method in priceSettingController
-price.post("/save-price", checkApiHeaders, jwtVerifyToken, (req, res ,next) => {priceSettingController.savePriceData(req, res ,next); });
+price.post("/save-price", checkApiHeaders, jwtVerifyToken, priceSettingValidator, (req, res ,next) => {priceSettingController.savePriceData(req, res ,next); });
+
+// Create routes for get price setting method in priceSettingController
+price.get("/price-setting-list", checkApiHeaders, jwtVerifyToken, (req, res ,next) => {priceSettingController.priceSettingList(req, res ,next); });
 
 export {price};

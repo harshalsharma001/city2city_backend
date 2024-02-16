@@ -51,7 +51,7 @@ class priceSettingService {
 
             //parse the price setting json data
             const jsonData = JSON.parse(requestData.price_setting),
-                vehicleTypeId = jsonData[0].vehicle_type_id;
+                vehicleTypeId = this.commonHelpers.decrypt(jsonData[0].vehicle_type_id);
 
             // Prepare query
             const where = { driver_id: userId, vehicle_type_id: vehicleTypeId };
@@ -76,7 +76,8 @@ class priceSettingService {
                 ...item,
                 //add driver_id, created_at keys in driver price setting object
                 driver_id: userId,
-                created_at: currentTime
+                created_at: currentTime,
+                vehicle_type_id: this.commonHelpers.decrypt(item.vehicle_type_id)
             }));
 
             //Save driver price setting data into db
@@ -86,6 +87,47 @@ class priceSettingService {
                 // return success response
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
             }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /*
+    Function to fetch price setting data
+    @requestData request user id
+    @reqQuery request page_no
+  */
+    async priceSettingList(reqQuery, userData) {
+        try {
+
+            // Decrypt the vehicle_type_id from the request parameters
+            const vehicleTypeId = this.commonHelpers.decrypt(reqQuery.vehicle_type_id);
+
+            // Check user type
+            if (userData.user_role !== commonConstants.USER_TYPE.DRIVER) {
+                return {
+                    status_code: StatusCodes.BAD_REQUEST,
+                    code: this.commonHelpers.getResponseCode(
+                        "CUSTOMER_DOES_NOT_PERMISSION"
+                    ),
+                };
+            }
+
+            // Define query conditions
+            const where = {
+                driver_id: userData.user_id,
+                vehicle_type_id: vehicleTypeId
+            };
+
+            // Fetch price setting list based on the query conditions
+            const priceSettingList = await this.priceSettingModel.fetchObjWithSelectedFields(where, ['price_type', 'price_value'], tableConstants.C2C_DRIVER_PRICE_SETTING);
+
+            // return success response
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { priceSettingList: priceSettingList })
 
         } catch (error) {
             // Log any errors that occur

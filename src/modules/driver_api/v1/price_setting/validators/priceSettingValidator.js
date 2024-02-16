@@ -1,4 +1,5 @@
 import validateSchema from '~/utils/validate'
+import commonHelpers from '~/helpers/commonHelpers';
 
 // create schema for request save price setting api
 const schema = {
@@ -35,27 +36,42 @@ const schema = {
                 required: ["vehicle_type_id", "price_type", "price_value"],
                 errorMessage: {
                     required: {
-                        vehicle_type_id: "Vehicle typ id is required",
+                        vehicle_type_id: "Vehicle type id is required",
                         price_type: "Price type is required",
                         price_value: "Price value is required"
                     }
                 }
+            },
+            minItems: 11,
+            maxItems: 11,
+            errorMessage: {
+                minItems: "All keys are required",
+                maxItems: "Price setting inforamtion can't be greater then 11",
+                type: "Price setting has invalid json format"
             }
         }
     },
     required: ["price_setting"], //set required paramenter
     additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true, 
-    // "allowUnionTypes": true
 }
 
 // save price setting field validation 
-export const priceSettingValidator = function(req, res, next) {
+export const priceSettingValidator = async function (req, res, next) {
+
+    // Check if price_settng_json is a valid JSON
+    if (req.body.price_setting && (await commonHelpers.isValidJson(req.body.price_setting) != false)) {
+        //parse the price setting json data
+        req.body.price_setting = JSON.parse(req.body.price_setting)
+    }
 
     const isValid = validateSchema(req, schema);
+
     //check if isvalid status false return validation response
     if (!isValid.status) {
         // return response 
         return res.status(isValid.status_code).json(isValid.error);
     }
+    //stringify the price setting json data
+    req.body.price_setting = JSON.stringify(req.body.price_setting)
     next();
 }

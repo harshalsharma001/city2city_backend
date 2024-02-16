@@ -87,6 +87,11 @@ const commonConstants = {
     MASTER_DATA_TYPE: {
         COLOURS: 'colours',
     },
+    
+    DRIVER_AVAILABILITY: {
+        ALLOW_ENTRIES: 2
+    }
+
 
 
 };
