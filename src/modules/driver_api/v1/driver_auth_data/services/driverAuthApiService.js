@@ -424,6 +424,7 @@ class authApiService {
      
        async driverLogin(req) {
 
+
         try {
 
             /** Fetch the combination of email */
@@ -465,6 +466,7 @@ class authApiService {
 
                 }
 
+
                 /**  Match hash password and request body password */
                 const isMatch = this.passwordHash.compareSync(req.body.password, userData.password);
                 if (!isMatch) {
@@ -499,9 +501,11 @@ class authApiService {
                 
             }
             
+            
             let userQuery = {
                 'id': userData.id
             };
+
 
             /**  Update device id and token in login user detail */
             await this.baseModel.updateObj(saveUserData, userQuery, this.tableConstants.C2C_USERS);
@@ -517,17 +521,24 @@ class authApiService {
                     'device_token': req.headers["device-token"]
                 };
 
+                let userDeviceQuery = {
+                    'user_id': userData.id
+                };
             /** Update device id and token if already used */
             const updateResult = await this.baseModel.updateObj(updateHeaderData, whereQuery, this.tableConstants.C2C_USER_DEVICES, orWhereQuery);
 
             let saveData = {
                 'device_token': req.headers["device-token"],
                 'device_id': req.headers["device-id"],
-                'device_type': req.headers["device-type"]
+                'device_type': req.headers["device-type"],
+                "updated_at": this.DateTimeUtil.getCurrentTimeObjForDB(),
+
             }
 
+
+
             /**  Update device id and token in login user detail */
-            await this.baseModel.updateObj(saveData, userQuery, this.tableConstants.C2C_USER_DEVICES);
+            await this.baseModel.updateObj(saveData, userDeviceQuery, this.tableConstants.C2C_USER_DEVICES);
 
             /** Get user details */
             var userDetails = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userData.id }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
