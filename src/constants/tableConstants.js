@@ -16,6 +16,7 @@ const tableConstants = {
     C2C_DRIVER_AVAILABILITY: "c2c_driver_availability",
     C2C_DRIVER_PRICE_SETTING: "c2c_driver_price_settings",
     C2C_USER_DOCUMENTS: "c2c_user_documents",
+    C2C_DRIVER_SERVICES: "c2c_driver_services",
    
 };
 export default tableConstants;

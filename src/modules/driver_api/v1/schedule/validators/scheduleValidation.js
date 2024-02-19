@@ -17,7 +17,7 @@ const schema = {
                         }
                     },
                     is_available: {
-                        enum: ["1", "2"], // 0:No, 1:yes	
+                        enum: ["0", "1"], // 0:No, 1:yes	
                         errorMessage: {
                             enum: "is_available status must be equal to one of the allowed values (0,1)."
                         }

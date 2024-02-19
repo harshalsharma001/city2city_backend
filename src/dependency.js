@@ -64,6 +64,19 @@ container.register({
   priceSettingModel: asClass(require('./modules/driver_api/v1/price_setting/models/priceSettingModel')).singleton()
 });
 
+// driver service module related classes
+container.register({
+  driverServiceController: asClass(require('./modules/driver_api/v1/driver_services/controllers/driverServiceController')).singleton(),
+  driverService: asClass(require('./modules/driver_api/v1/driver_services/services/driverService')).singleton(),
+  driverServiceModel: asClass(require('./modules/driver_api/v1/driver_services/models/driverServiceModel')).singleton()
+});
+
+// driver radius module related classes
+container.register({
+  driverRadiusController: asClass(require('./modules/driver_api/v1/driver_radius/controllers/driverRadiusController')).singleton(),
+  driverRadiusService: asClass(require('./modules/driver_api/v1/driver_radius/services/driverRadiusService')).singleton(),
+  driverRadiusModel: asClass(require('./modules/driver_api/v1/driver_radius/models/driverRadiusModel')).singleton()
+});
 
 //Driver  master data module related classes
 container.register({

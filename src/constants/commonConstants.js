@@ -94,6 +94,15 @@ const commonConstants = {
     
     DRIVER_AVAILABILITY: {
         ALLOW_ENTRIES: 2
+    },
+    CATEGORY: {
+        icons:{
+            FILE_UPLOAD_PATH: "icons"
+        },
+        STATUS: {
+            ACTIVE: 1,
+            INACTIVE: 0
+        }
     }
 
 

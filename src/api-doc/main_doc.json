@@ -138,7 +138,23 @@
             "get": {
                 "$ref": "././driver_api/price_api/priceSettingApiPath.json#/components/get-price-setting-list"
             }
-        }           
+        },
+        "/driver-api/v1/service": {
+            "post": {
+                "$ref": "././driver_api/service_api/serviceApiPath.json#/components/save-service-data"
+            },
+            "get": {
+                "$ref": "././driver_api/service_api/serviceApiPath.json#/components/get-service-list"
+            }
+        },
+        "/driver-api/v1/radius": {
+            "put": {
+                "$ref": "././driver_api/radius_api/radiusApiPath.json#/components/save-radius-data"
+            },
+            "get": {
+                "$ref": "././driver_api/radius_api/radiusApiPath.json#/components/get-radius-data"
+            }
+        }            
     },
 
     "tags": {

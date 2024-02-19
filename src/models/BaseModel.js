@@ -381,7 +381,8 @@ class BaseModel {
             .then(function (ids) {
                 return ids;
             }).catch(function (error) {
-                return error;
+                console.log("err", error)
+                return 0;
             });
     }
 
