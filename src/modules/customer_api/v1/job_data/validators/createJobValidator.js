@@ -1,13 +1,14 @@
 import validateSchema from '~/utils/validate'
+import commonHelpers from '~/helpers/commonHelpers';
 
 /** create schema for create job api */
 const schema = {
     type: "object",
     properties: {
-        category_id: {
+        category_type_id: {
             type: "string",
             errorMessage: {
-                type: 'The category id field must be a string',
+                type: 'The category type id field must be a string',
             },
         },
 
@@ -67,7 +68,6 @@ const schema = {
            
         },
 
-
         destination_latitude: {
             type: "string",
             pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
@@ -106,15 +106,97 @@ const schema = {
            
         },
 
+
         /** category json validation pending json formate  */
+        category_json: {
+            type: "array",
+            items: {
+                type: "object",
+                properties: {
+
+                    category_id: {
+                        type: "string",
+                        errorMessage: {
+                            type: 'The category id field must be a string',
+                        },
+                    },
+
+                    item_id: {
+                        type: "string",
+                        errorMessage: {
+                            type: 'The item id field must be a string',
+                        },
+                    },
 
 
+                    quantity: {
+                        type: "string",
+                        errorMessage: {
+                            type: "The quantity field must be a integer"
+                        }
+                    },
+
+                    width: {
+                        type: "string",
+                        errorMessage: {
+                            type: "Width is not valid "
+                        }
+                    },
+                    height: {
+                        type: "string",
+                        errorMessage: {
+                            type: "Height is not valid "
+                        }
+                    },
+
+                    depth: {
+                        type: "string",
+                        errorMessage: {
+                            type: "Depth is not valid "
+                        }
+                    },
+                    unit_id: {
+                        type: "string",
+                        errorMessage: {
+                            type: 'The unit id field must be a string',
+                        },
+                    },
+                    estimated_weight: {
+                        type: "string",
+                        errorMessage: {
+                            type: "Estimated weight is not valid "
+                        }
+                    },
+                    estimated_weight_unit_id: {
+                        type: "string",
+                        errorMessage: {
+                            type: 'The estimated weight unit id field must be a string',
+                        },
+                    },
+                },
+
+                required: ["category_id","item_id","quantity","width","height","depth","unit_id","estimated_weight", "estimated_weight_unit_id"],
+               
+            },
+            errorMessage: {
+                type: "Category has invalid json format"
+            }
+        },
 
 
         vehicle_type_id: {
             type: "string",
             errorMessage: {
                 type: 'The vehicle type id field must be a string',
+            },
+           
+        },
+
+
+        helper_id: {
+            type: "string",
+            errorMessage: {
+                type: 'The helper id field must be a string',
             },
            
         },
@@ -134,7 +216,7 @@ const schema = {
             format :"time",
             errorMessage: {
                 type: 'The availability time field must be a string',
-                format: 'The availability time field must match format h:m:s'
+                format: 'The availability time field must match format HH:mm:ss'
 
             },
         },
@@ -168,12 +250,92 @@ const schema = {
         },
 
     },
-    required: ["category_id", "source_location", "source_latitude","source_longitude", "source_floor_id", "is_source_lift","destination_location", "destination_latitude","destination_longitude", "destination_floor_id","is_destination_lift", "vehicle_type_id","availability_date","availability_time","estimated_arrival_time","is_packing","driver_id"], /** Set required paramenter */
+
+    if: {
+        properties: {
+            category_type_id: { "const": 'mbk5ez' }
+        },
+    },
+    then: { 
+        required: ["source_property_type_id","destination_property_type_id"] 
+    },
+
+
+    required: ["category_type_id", "source_location", "source_latitude","source_longitude", "source_floor_id", "is_source_lift","destination_location", "destination_latitude","destination_longitude", "destination_floor_id","is_destination_lift", "category_json","vehicle_type_id","helper_id","availability_date","availability_time","estimated_arrival_time","is_packing","driver_id"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true  */
 }
 
+
+
+const addStopSchema = {
+    type: 'object',
+    properties: {
+        add_stop: {
+            type: "array",
+            items: {
+                type: "object",
+                properties: {
+                    location: {
+                        type: "string",
+                        minLength: 2,
+                        errorMessage: {
+                            type: 'The location field must be a string',
+                            minLength: 'Location should have minimum 2 characters',
+                        },
+                       
+                    },
+            
+                    latitude: {
+                        type: "string",
+                        pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                        errorMessage: {
+                            type: 'The latitude field must be a string',
+                            pattern: 'Latitude not valid '
+            
+                        },
+                       
+                    },
+            
+                    longitude: {
+                        type: "string",
+                        pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                        errorMessage: {
+                            type: 'The longitude field must be a string',
+                            pattern: 'Longitude not valid '
+            
+                        },
+                       
+                    },
+                   
+                },
+                required: ["location", "latitude", "longitude"],
+               
+
+                errorMessage: {
+                    required: {
+                        location: "Location field is required",
+                        latitude: "Latitude field is required ",
+                    }
+                }
+            },
+          
+            errorMessage: {
+                type: "Add stop has invalid json format"
+            }
+        }
+    },
+    required: ["add_stop"], //set required paramenter
+    additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true, 
+}
+
 /** Create job validation  */
-export const createJobValidator = function (req, res, next) {
+export const createJobValidator = async function (req, res, next) {
+
+    /**Check if category json is a valid JSON */
+    if (req.body.category_json && (await commonHelpers.isValidJson(req.body.category_json) != false)) {
+        /** Parse the category json data */
+        req.body.category_json = JSON.parse(req.body.category_json)
+    }
 
     const isValid = validateSchema(req, schema);
     /** Check if isvalid status false return validation response */
@@ -182,6 +344,20 @@ export const createJobValidator = function (req, res, next) {
         /** Return response */
         return res.status(isValid.status_code).json(isValid.error);
     }
+
+    // if(req.body.add_stop != undefined){
+    //     console.log('checkValidJson', req.body.add_stop)
+
+    //     const isValidAddStop = validateSchema(req, addStopSchema);
+    //     if (!isValidAddStop.status) {
+    //         /** Return response */
+    //         return res.status(isValidAddStop.status_code).json(isValidAddStop.error);
+    //     }
+
+    // }
+   
+    /** Stringify the price setting json data */
+    req.body.category_json = JSON.stringify(req.body.category_json)
 
     next();
 }

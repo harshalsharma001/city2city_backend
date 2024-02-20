@@ -53,6 +53,82 @@ class masterApiService {
 
 
     /*
+     category data List 
+     @requestData request body data
+     @requestHeader request header data
+     */
+
+     async categoriesList(requestData) {
+        try {
+
+            // get parent id 
+            let parent_id = requestData.query.id && requestData.query.id == "" ? 0 : requestData.query.id;
+            console.log(requestData.query.id);
+
+            let parent_id_decrypt = await this.commonHelpers.decrypt(parent_id);
+
+            // get category list data
+            let category_list = await this.baseModel.fetchObjWithSelectedFields({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': parent_id_decrypt }, ['id', 'parent_id', 'name', 'icon', 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'DESC')
+
+            if (category_list.length > 0) { // check category length 
+                
+                // if(requestData.query.is_level == 1){
+
+                    await Promise.all(category_list.map(async (obj, index) => {
+                    
+                        let allSubCatList = await this.subCatList(obj.id); // function for get subcategory  level
+                        obj.id = await this.commonHelpers.encrypt(obj.id);
+                        obj.subcategory = allSubCatList;
+    
+                    }));
+                // }
+               
+            }
+
+            // retrun response 
+            return {
+                status_code: StatusCodes.OK,
+                code: this.commonHelpers.getResponseCode('SUCCESS'),
+                response: category_list
+            };
+
+        } catch (error) {
+            this.logger.error(error); // error case 
+            return error;
+        }
+    }
+
+    // function for get subcategory 
+     async subCatList(id) {
+
+        try {
+            let subCatList = await this.baseModel.fetchObjWithSelectedFields({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': id }, ['id', 'parent_id', 'name', 'icon', 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'ASE')
+
+            if (subCatList.length > 0) { // check length
+
+                await Promise.all(subCatList.map(async (objsub, index) => {
+                    let subcat = await this.subCatList(objsub.id)
+                    objsub.id = await this.commonHelpers.encrypt(objsub.id);
+
+                    objsub.subcategory = subcat
+
+                }));
+
+
+                return subCatList;
+
+            } else {
+                return subCatList;
+
+            }
+        } catch (error) {
+            this.logger.error(error); // error case 
+            return error; // return error 
+        }
+    }
+
+
+    /*
      master data List 
      @requestData request query params
      @refkey : colours, helpers, fools, etc
@@ -60,6 +136,7 @@ class masterApiService {
      */
     
      async masterDataList(requestData) {
+
 
         try {
             const str = requestData.ref_key.replace(", ",",");

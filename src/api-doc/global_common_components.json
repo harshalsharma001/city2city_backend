@@ -9,6 +9,11 @@
       "name": "Customer- Auth",
       "description": "This is Customer meta data module."
     },
+
+    {
+      "name": "Customer- Jobs",
+      "description": "This is Customer job module."
+    },
     {
       "name": "Driver- MasterData",
       "description": "This is Driver meta data module."

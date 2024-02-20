@@ -48,7 +48,7 @@ const commonConstants = {
 
     VEHICLE: {
         MAX_ALLOW_SIZE: 10485760, // 10MB
-        ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
+        ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp"],
         FILE_UPLOAD_PATH: "vehicle"
     },
 
@@ -64,14 +64,13 @@ const commonConstants = {
 
     DOCUMENTS: {
         MAX_ALLOW_SIZE: 10485760, // 10MB
-        ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
+        ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp"],
         FILE_UPLOAD_PATH: "documents"
     },
 
     UPLOAD: {
         MAX_LIMIT: 5,
     },
-
 
     SOCIAL_TYPE: {
         GOOGLE: 'google',
@@ -90,6 +89,10 @@ const commonConstants = {
 
     MASTER_DATA_TYPE: {
         COLOURS: 'colours',
+        FLOORS: 'floors',
+        HEPLERS :'helpers',
+        UNITS :'units',
+        PROPERTY_TYPES : 'property_types'
     },
     
     DRIVER_AVAILABILITY: {

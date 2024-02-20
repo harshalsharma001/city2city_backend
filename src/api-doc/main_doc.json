@@ -81,6 +81,12 @@
             }
         },
 
+        "/customer-api/v1/create-job": {
+            "post": {
+                "$ref": "././customer_api/job_api/jobApiPath.json#/components/create-job"
+            }
+        },
+
         "/driver-api/v1/vehicle-info-list": {
             "get": {
                 "$ref": "././driver_api/master_api/masterApiPath.json#/components/vehicle-info-list"
@@ -94,6 +100,7 @@
             }
         },
 
+    
 
         "/driver-api/v1/signup": {
             "post": {
@@ -138,7 +145,8 @@
             "get": {
                 "$ref": "././driver_api/price_api/priceSettingApiPath.json#/components/get-price-setting-list"
             }
-        }           
+        } 
+            
     },
 
     "tags": {
