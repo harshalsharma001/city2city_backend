@@ -12,7 +12,7 @@ class driverServiceModel extends BaseModel {
     }
 
     /** 
-        function to fetch compnay signature
+        function to fetch service list
         @query  where condition
     */
     async getServiceList(query) {

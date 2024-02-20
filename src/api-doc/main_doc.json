@@ -81,6 +81,12 @@
             }
         },
 
+        "/customer-api/v1/delete-account": {
+            "delete": {
+                "$ref": "././customer_api/auth_api/authApiPath.json#/components/delete-account"
+            }
+        },
+
         "/driver-api/v1/vehicle-info-list": {
             "get": {
                 "$ref": "././driver_api/master_api/masterApiPath.json#/components/vehicle-info-list"
@@ -119,6 +125,12 @@
             }
         },
 
+        "/driver-api/v1/delete-account": {
+            "delete": {
+                "$ref": "././driver_api/auth_api/authApiPath.json#/components/delete-account"
+            }
+        },
+
         "/driver-api/v1/save-schedule": {
             "post": {
                 "$ref": "././driver_api/schedule_api/scheduleApiPath.json#/components/save-schedule-data"
@@ -154,7 +166,20 @@
             "get": {
                 "$ref": "././driver_api/radius_api/radiusApiPath.json#/components/get-radius-data"
             }
-        }            
+        },
+        "/driver-api/v1/vehicle": {
+            "post": {
+                "$ref": "././driver_api/vehicle_api/vehicleApiPath.json#/components/save-vehicle-data"
+            },
+            "get": {
+                "$ref": "././driver_api/vehicle_api/vehicleApiPath.json#/components/get-vehicle-list"
+            }
+        },
+        "/driver-api/v1/vehicle/{driver_vehicle_id}":{
+            "delete": {
+                "$ref": "././driver_api/vehicle_api/vehicleApiPath.json#/components/delete-vehicle"
+            }
+        }           
     },
 
     "tags": {

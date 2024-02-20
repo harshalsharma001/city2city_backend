@@ -78,6 +78,13 @@ container.register({
   driverRadiusModel: asClass(require('./modules/driver_api/v1/driver_radius/models/driverRadiusModel')).singleton()
 });
 
+// driver vehicle module related classes
+container.register({
+  vehicleController: asClass(require('./modules/driver_api/v1/driver_vehicles/controllers/vehicleController')).singleton(),
+  vehicleService: asClass(require('./modules/driver_api/v1/driver_vehicles/services/vehicleService')).singleton(),
+  vehicleModel: asClass(require('./modules/driver_api/v1/driver_vehicles/models/vehicleModel')).singleton()
+});
+
 //Driver  master data module related classes
 container.register({
   driverMasterApiController: asClass(require('./modules/driver_api/v1/master_data/controllers/masterApiController').default).singleton(),
@@ -102,6 +109,7 @@ container.register({
   tableConstants: asValue(require('./constants/tableConstants').default),
   BaseModel: asClass(require('~/models/BaseModel').default), // add base model 
   masterApiCommonService: asClass(require('~/services/v1/masterApiService').default), // add base model 
+  deleteUserService: asClass(require('~/services/v1/deleteUserService').default), // add base model 
 
 
 });

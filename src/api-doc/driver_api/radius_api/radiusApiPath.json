@@ -4,7 +4,7 @@
             "summary": "Save/update driver radius data.",
             "description": "Save/update driver radius data",
             "tags": [
-                "Driver- driver_radius"
+                "Driver- driverRadius"
             ],
             "consumes": [
                 "application/json"
@@ -140,7 +140,7 @@
             "summary": "Get driver radius data.",
             "description": "Get driver radius data",
             "tags": [
-                "Driver- driver_radius"
+                "Driver- driverRadius"
             ],
             "consumes": [
                 "application/json"

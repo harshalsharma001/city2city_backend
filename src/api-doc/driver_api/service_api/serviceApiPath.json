@@ -4,7 +4,7 @@
             "summary": "Save/update driver service data.",
             "description": "Save/update driver service data",
             "tags": [
-                "Driver- driver_service"
+                "Driver- driverService"
             ],
             "consumes": [
                 "application/json"
@@ -145,7 +145,7 @@
             "summary": "Get driver service list.",
             "description": "Get driver service list",
             "tags": [
-                "Driver- driver_service"
+                "Driver- driverService"
             ],
             "consumes": [
                 "application/json"

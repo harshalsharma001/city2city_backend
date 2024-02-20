@@ -1,9 +1,10 @@
 class driverAuthApiController {
 
 
-    constructor({ driverAuthApiService, responseHandler }) {
+    constructor({ driverAuthApiService, responseHandler, deleteUserService }) {
 
         this.driverAuthApiService = driverAuthApiService;
+        this.deleteUserService = deleteUserService;
         this.responseHandler = responseHandler
     }
 
@@ -30,6 +31,12 @@ class driverAuthApiController {
     /** Update password controller */
     async driverUpdatePassword(req, res, next) {
         const returnData = await this.driverAuthApiService.driverUpdatePassword(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+     // delete account controller
+     async deleteAccount(req, res, next) {
+        const returnData = await this.deleteUserService.deleteAccount(req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 

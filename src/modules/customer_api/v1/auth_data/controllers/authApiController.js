@@ -1,10 +1,12 @@
+
 class authApiController {
 
 
-    constructor({ authApiService, responseHandler }) {
+    constructor({ authApiService, responseHandler, deleteUserService }) {
 
         this.authApiService = authApiService;
         this.responseHandler = responseHandler
+        this.deleteUserService = deleteUserService
     }
 
     // Signup controller
@@ -30,6 +32,12 @@ class authApiController {
     // Update password controller
     async updatePassword(req, res, next) {
         const returnData = await this.authApiService.updatePassword(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    // delete account controller
+    async deleteAccount(req, res, next) {
+        const returnData = await this.deleteUserService.deleteAccount(req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 }
