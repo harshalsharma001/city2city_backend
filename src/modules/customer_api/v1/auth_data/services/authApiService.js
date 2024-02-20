@@ -299,11 +299,17 @@ class authApiService {
             let saveData = {
                 'device_token': req.headers["device-token"],
                 'device_id': req.headers["device-id"],
-                'device_type': req.headers["device-type"]
+                'device_type': req.headers["device-type"],
+                "updated_at": this.DateTimeUtil.getCurrentTimeObjForDB(),
+
             }
 
+            let userDeviceQuery = {
+                'id': userData.id
+            };
+
             // update device id and token in login user detail
-            await this.baseModel.updateObj(saveData, userQuery, this.tableConstants.C2C_USER_DEVICES);
+            await this.baseModel.updateObj(saveData, userDeviceQuery, this.tableConstants.C2C_USER_DEVICES);
 
             // get user details
             var userDetails = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userData.id }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
