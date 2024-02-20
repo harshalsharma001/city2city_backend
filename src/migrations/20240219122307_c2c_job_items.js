@@ -14,6 +14,8 @@ exports.up = function(knex) {
         table.integer('category_id', 11).comment("FK->c2c_categories.id").defaultTo(null);
 
         table.foreign('category_id').references('id').inTable('c2c_categories').onDelete('CASCADE').onUpdate('NO ACTION');
+        table.integer('item_id', 11).comment("FK->c2c_categories.id").defaultTo(null);
+        table.foreign('item_id').references('id').inTable('c2c_categories').onDelete('CASCADE').onUpdate('NO ACTION');
         table.integer('quantity', 11).notNullable();
         table.float('width');
         table.float('height');
