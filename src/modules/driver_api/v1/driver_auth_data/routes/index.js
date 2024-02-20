@@ -11,7 +11,8 @@ const driverAuth = new Router();
 /** Import the container */
     const container = require('~/dependency'),
     driverAuthApiController = container.resolve("driverAuthApiController"),
-    checkApiHeaders = container.resolve("checkApiHeaders");
+    checkApiHeaders = container.resolve("checkApiHeaders"),
+    jwtVerifyToken = container.resolve("jwtVerifyToken");
 
 
 /*
@@ -41,6 +42,9 @@ driverAuth.patch('/forgot-password',checkApiHeaders,driverForgotPasswordValidato
 driverAuth.patch('/update-password',checkApiHeaders,driverUpdatePasswordValidator,(req, res, next) => {
     driverAuthApiController.driverUpdatePassword(req, res, next);})
 
-
+/**
+ * Create route for delete account
+ */
+driverAuth.delete('/delete-account', checkApiHeaders, jwtVerifyToken, (req, res, next) => { driverAuthApiController.deleteAccount(req, res, next); });
 
 export { driverAuth };

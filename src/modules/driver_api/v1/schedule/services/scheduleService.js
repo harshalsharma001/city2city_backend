@@ -27,12 +27,7 @@ class scheduleService {
 
       // Check user type
       if (userData.user_role !== commonConstants.USER_TYPE.DRIVER) {
-        return {
-          status_code: StatusCodes.BAD_REQUEST,
-          code: this.commonHelpers.getResponseCode(
-            "CUSTOMER_DOES_NOT_PERMISSION"
-          ),
-        };
+        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
       }
       // Check if availability_json is a valid JSON
       let isJson = await this.commonHelpers.isValidJson(
@@ -41,12 +36,7 @@ class scheduleService {
 
       // Return response if schedule_items is not in a valid JSON format
       if (!isJson) {
-        return {
-          status_code: StatusCodes.BAD_REQUEST,
-          code: this.commonHelpers.getResponseCode(
-            "SCHEDULE_DATA_NOT_JSON_FORMAT"
-          ),
-        };
+        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "SCHEDULE_DATA_NOT_JSON_FORMAT")
       }
 
       //parse the availability json data
@@ -63,10 +53,7 @@ class scheduleService {
       if (daysCount) {
         const exceededDay = Object.keys(daysCount).find(day => daysCount[day] > commonConstants.DRIVER_AVAILABILITY.ALLOW_ENTRIES);
         if (exceededDay) {
-          return {
-            status_code: StatusCodes.BAD_REQUEST,
-            code: await this.commonHelpers.getResponseCode("SAME_DAY_TWO_ENTRY_AVAILABLE"),
-          };
+          return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "SAME_DAY_TWO_ENTRY_AVAILABLE");
         }
       }
 
@@ -76,9 +63,8 @@ class scheduleService {
       // Get exitsting data of driver schedule 
       const checkExistingSchedule = await this.scheduleModel.fetchObjWithSelectedFields(where, ['id', 'days', 'start_time', 'end_time'], tableConstants.C2C_DRIVER_AVAILABILITY);
 
-      // let [scheduleIds] = [[]];
-      if (checkExistingSchedule) {
-
+      //Update schedule data
+      if (checkExistingSchedule.length > 0) {
         for (const data of jsonData) {
 
           //Check slot time is same or not
@@ -88,10 +74,7 @@ class scheduleService {
 
           // If already slot time available in db then not create same time solt
           if (checkTime.length > 0) {
-            return {
-              status_code: StatusCodes.BAD_REQUEST,
-              code: await this.commonHelpers.getResponseCode("USE_ANOTHER_START_TIME_FOR_SAME_DAYE"),
-            };
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USE_ANOTHER_START_TIME_FOR_SAME_DAYE");
           }
 
         }
@@ -112,6 +95,9 @@ class scheduleService {
       if (saveScheduleData) {
         // return success response
         return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+      } else {
+        // error response
+        return await this.commonHelpers.prepareResponse()
       }
 
     } catch (error) {
@@ -133,12 +119,7 @@ class scheduleService {
 
       // Check user type
       if (userData.user_role !== commonConstants.USER_TYPE.DRIVER) {
-        return {
-          status_code: StatusCodes.BAD_REQUEST,
-          code: this.commonHelpers.getResponseCode(
-            "CUSTOMER_DOES_NOT_PERMISSION"
-          ),
-        };
+        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
       }
 
       // Define conditions for fetching schedule data
@@ -150,7 +131,7 @@ class scheduleService {
           "is_available"
         ];
 
-      // Fetch order details from the database
+      // Fetch schedule details from the database
       const scheduleList = await this.scheduleModel.fetchObjWithSelectedFields(where, selectColumn, tableConstants.C2C_DRIVER_AVAILABILITY);
 
       const scheduleDataList = {};

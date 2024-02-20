@@ -27,12 +27,7 @@ class priceSettingService {
 
             // Check user type
             if (userData.user_role !== commonConstants.USER_TYPE.DRIVER) {
-                return {
-                    status_code: StatusCodes.BAD_REQUEST,
-                    code: this.commonHelpers.getResponseCode(
-                        "CUSTOMER_DOES_NOT_PERMISSION"
-                    ),
-                };
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
             }
             // Check if price_settng_json is a valid JSON
             let isJson = await this.commonHelpers.isValidJson(
@@ -41,12 +36,7 @@ class priceSettingService {
 
             // Return response if price_settng_item is not in a valid JSON format
             if (!isJson) {
-                return {
-                    status_code: StatusCodes.BAD_REQUEST,
-                    code: this.commonHelpers.getResponseCode(
-                        "PRICE_SETTING_DATA_NOT_JSON_FORMAT"
-                    ),
-                };
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "PRICE_SETTING_DATA_NOT_JSON_FORMAT")
             }
 
             //parse the price setting json data
@@ -60,7 +50,7 @@ class priceSettingService {
             const PriceSettingData = await this.priceSettingModel.fetchObjWithSelectedFields(where, ['id', 'price_type', 'price_value'], tableConstants.C2C_DRIVER_PRICE_SETTING);
 
             //Update price data
-            if (PriceSettingData) {
+            if (PriceSettingData.length > 0) {
                 const [priceSettingIds] = [[]];
 
                 for (const row of PriceSettingData) {
@@ -86,6 +76,9 @@ class priceSettingService {
             if (savePriceSettingData) {
                 // return success response
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            } else {
+                // error response
+                return await this.commonHelpers.prepareResponse()
             }
 
         } catch (error) {
@@ -109,12 +102,7 @@ class priceSettingService {
 
             // Check user type
             if (userData.user_role !== commonConstants.USER_TYPE.DRIVER) {
-                return {
-                    status_code: StatusCodes.BAD_REQUEST,
-                    code: this.commonHelpers.getResponseCode(
-                        "CUSTOMER_DOES_NOT_PERMISSION"
-                    ),
-                };
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
             }
 
             // Define query conditions
