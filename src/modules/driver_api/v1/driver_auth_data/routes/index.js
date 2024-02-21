@@ -3,6 +3,7 @@ import { driverSignupValidator } from "../validators/driverSignupValidator";
 import { driverLoginValidator } from "../validators/driverLoginValidator";
 import { driverForgotPasswordValidator } from "../validators/driverForgotPasswordValidator";
 import { driverUpdatePasswordValidator } from "../validators/driverUpdatePasswordValidator";
+import { updateProfileValidator } from "~/validators/v1/updateProfileValidator"
 
 
 /** Create object for auth controller routes */
@@ -46,5 +47,20 @@ driverAuth.patch('/update-password',checkApiHeaders,driverUpdatePasswordValidato
  * Create route for delete account
  */
 driverAuth.delete('/delete-account', checkApiHeaders, jwtVerifyToken, (req, res, next) => { driverAuthApiController.deleteAccount(req, res, next); });
+
+/**
+ * Create route for logout account
+ */
+driverAuth.put('/logout-account', checkApiHeaders, jwtVerifyToken, (req, res, next) => { driverAuthApiController.logoutAccount(req, res, next); });
+
+/**
+ * Create route for update profile
+*/
+driverAuth.put('/profile', checkApiHeaders, jwtVerifyToken, updateProfileValidator, (req, res, next) => { driverAuthApiController.updateProfile(req, res, next); });
+
+/**
+ * Create route for get profile
+*/
+driverAuth.get('/profile', checkApiHeaders, jwtVerifyToken, (req, res, next) => { driverAuthApiController.getProfile(req, res, next); });
 
 export { driverAuth };

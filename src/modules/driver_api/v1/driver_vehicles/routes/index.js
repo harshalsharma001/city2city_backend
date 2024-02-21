@@ -12,7 +12,7 @@ const container = require('~/dependency'),
     jwtVerifyToken = container.resolve("jwtVerifyToken");
 
 // Create routes for save vehicle service method in vehicleController
-vehicle.post("/vehicle", checkApiHeaders, jwtVerifyToken, (req, res, next) => { vehicleController.saveVehicleData(req, res, next); });
+vehicle.post("/vehicle", checkApiHeaders, jwtVerifyToken, vehicleValidator, (req, res, next) => { vehicleController.saveVehicleData(req, res, next); });
 
 // Create routes for get driver vehicle method in vehicleController
 vehicle.get("/vehicle", checkApiHeaders, jwtVerifyToken, (req, res, next) => { vehicleController.getVehicleList(req, res, next); });

@@ -103,13 +103,14 @@ class vehicleService {
                 try {
                     const decodedVehicleId = this.commonHelpers.decrypt(requestData.driver_vehicle_id),
                         //Prepare query
-                        where = { id: decodedVehicleId };
+                        whereNot = { id: decodedVehicleId },
+                        where = { licence_plate_number: licence_plate_number };
 
                     //Check driver vehicle exits in db or not
-                    const driverVehicleData = await this.vehicleModel.fetchObjWithSingleRecord(where, ["licence_plate_number"], this.tableConstants.C2C_USER_VEHICLES);
+                    const driverVehicleData = await this.vehicleModel.fetchFirstObj(where, this.tableConstants.C2C_USER_VEHICLES, {}, whereNot);
 
-                    if (driverVehicleData.length <= 0) {
-                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_VEHICLE_ID')
+                    if (!driverVehicleData) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'ALREADY_EXISTS_LICENCE_NUMBER')
                     }
 
                     //Assing updated_at in emailDataObj
@@ -129,7 +130,15 @@ class vehicleService {
             }
 
             try { // Save vehicle 
-                //Assing created_at in emailDataObj
+
+                //Check licence_plate_number is unique or not
+                const checkVehicleData = await this.vehicleModel.fetchObjWithSingleRecord({ "licence_plate_number": licence_plate_number }, ["id"], this.tableConstants.C2C_USER_VEHICLES);
+
+                if (checkVehicleData) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'ALREADY_EXISTS_LICENCE_NUMBER')
+                }
+
+                //Assing created_at in vehicleDataObj
                 vehicleDataObj.created_at = currentTime;
                 // Insert vehicle data
                 const vehicleData = await this.vehicleModel.createObj(vehicleDataObj, this.tableConstants.C2C_USER_VEHICLES);

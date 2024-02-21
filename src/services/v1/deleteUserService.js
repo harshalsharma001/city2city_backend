@@ -35,30 +35,34 @@ class deleteUserService {
                 whereQuery = {
                     'user_id': userData.user_id
                 }
-            let whereUserId = {};
+            let whereRequest = {}, 
+            whereUserId = {},
+            whereInKey = "job_status",
+            whereInReq = [this.commonConstants.JOB.JOB_STATUS.PENDING, this.commonConstants.JOB.JOB_STATUS.INPROGRESS]
 
             if (userData.user_role == this.commonConstants.USER_TYPE.CUSTOMER) {
                 whereUserId = { 'user_id': userData.user_id }
+                whereRequest = { 'user_id': userData.user_id,'request_status': this.commonConstants.JOB.REQUEST_STATUS.ACCEPT }
             } else {
                 whereUserId = { 'driver_id': userData.user_id }
+                whereUserId = { 'driver_id': userData.user_id, 'request_status': this.commonConstants.JOB.REQUEST_STATUS.ACCEPT }
             }
 
-            //Check any job is exits in db or not for user
-            const checkJobs = await this.baseModel.fetchObjWithSelectedFields(whereUserId, ['id', 'request_status', 'job_status', 'driver_id'], this.tableConstants.C2C_JOBS);
-
+            const checkJobs = await this.baseModel.fetchObjWhereIn(whereRequest, whereInKey, whereInReq, this.tableConstants.C2C_JOBS);
+             
+            //Check user can delete account or not
             if (checkJobs.length > 0) {
-                //Check user can delete account or not
-                for (const item of checkJobs) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_NOT_DELETED_ACCOUNT")
+            } 
 
-                    if (item.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT && (item.job_status == this.commonConstants.JOB.JOB_STATUS.PENDING || item.job_status == this.commonConstants.JOB.JOB_STATUS.INPROGRESS)) {
-                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_NOT_DELETED_ACCOUNT")
-                    }
-                }
-                //Update deleted status
+            //Check any job is exits in db or not for user of soft delete
+            const checkJobsData = await this.baseModel.fetchObjWithSelectedFields(whereUserId, ['id'], this.tableConstants.C2C_JOBS);
+            if( checkJobsData.length > 0 ) {
+                  //Update deleted status
                 await this.baseModel.updateObj(updateData, where, this.tableConstants.C2C_USERS);
                 await this.baseModel.updateObj(deviceData, whereQuery, this.tableConstants.C2C_USER_DEVICES);
-
-            } else {  // If any job not exits in db than hard deleted user
+            }
+            else {  // If any job not exits in db than hard deleted user
                 await this.baseModel.deleteObj(where, this.tableConstants.C2C_USERS);
                 await this.baseModel.deleteObj(whereQuery, this.tableConstants.C2C_USER_DEVICES);
             }

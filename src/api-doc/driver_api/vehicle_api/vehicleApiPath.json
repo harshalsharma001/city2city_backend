@@ -89,7 +89,8 @@
                                 },
                                 "vehicle_image": {
                                     "type": "string",
-                                    "format": "binary"
+                                    "format": "binary",
+                                    "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
                                 }
                             }
                         }
@@ -192,6 +193,83 @@
                                             },
                                             "data": {}
                                         }
+                                    },
+                                    {
+                                        "description": "Invalid file extentions",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 130
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid file size",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 129
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "File is required",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 124
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "File is not uploaded",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 143
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid vehicle id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 131
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid colour id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 132
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "License number already exists",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 167
+                                            },
+                                            "data": {}
+                                        }
                                     }
                                 ]
                             }
@@ -244,7 +322,7 @@
                                                             "vehicle_description": "test data",
                                                             "value_name": "red",
                                                             "vehicle_name": "van",
-                                                            "vehicle_image": "https://twofone-assets-production.s3.us-east-1.amazonaws.com/vehicle/KgVZruCqxE.webp"
+                                                            "vehicle_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/vehicle/KgVZruCqxE.webp"
                                                         }
                                                     ]
                                                 }
@@ -479,6 +557,17 @@
                                             "code": {
                                                 "type": "integer",
                                                 "example": 152
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid vehicle id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 131
                                             },
                                             "data": {}
                                         }
