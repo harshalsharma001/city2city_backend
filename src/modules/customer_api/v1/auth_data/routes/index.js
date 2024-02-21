@@ -3,6 +3,7 @@ import { signupValidator } from "../validators/signupValidator";
 import { loginValidator } from "../validators/loginValidator";
 import { forgotPasswordValidator } from "../validators/forgotPasswordValidator";
 import { updatePasswordValidator } from "../validators/updatePasswordValidator";
+import { updateProfileValidator } from "~/validators/v1/updateProfileValidator"
 
 // create object for auth controller routes
 const auth = new Router();
@@ -41,5 +42,20 @@ auth.patch('/update-password', checkApiHeaders, updatePasswordValidator, (req, r
  * Create route for delete account
  */
 auth.delete('/delete-account', checkApiHeaders, jwtVerifyToken, (req, res, next) => { authApiController.deleteAccount(req, res, next); });
+
+/**
+ * Create route for logout account
+ */
+auth.put('/logout-account', checkApiHeaders, jwtVerifyToken, (req, res, next) => { authApiController.logoutAccount(req, res, next); });
+
+/**
+ * Create route for update profile
+*/
+auth.put('/profile', checkApiHeaders, jwtVerifyToken, updateProfileValidator, (req, res, next) => { authApiController.updateProfile(req, res, next); });
+
+/**
+ * Create route for get profile
+*/
+auth.get('/profile', checkApiHeaders, jwtVerifyToken, (req, res, next) => { authApiController.getProfile(req, res, next); });
 
 export { auth };

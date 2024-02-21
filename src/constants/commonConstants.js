@@ -65,7 +65,8 @@ const commonConstants = {
     DOCUMENTS: {
         MAX_ALLOW_SIZE: 10485760, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
-        FILE_UPLOAD_PATH: "documents"
+        FILE_UPLOAD_PATH: "documents",
+        ALLOW_FILES: ['driving_lincence', 'goods_in_transit_insurance', 'hire_reward_insurance', 'public_liability_insurance']
     },
 
     UPLOAD: {
@@ -126,7 +127,7 @@ const commonConstants = {
         FILE_UPLOAD_PATH: "profile"
     }
 
-
+    
 };
 
 export default commonConstants;

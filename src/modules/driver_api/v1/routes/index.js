@@ -6,6 +6,7 @@ import { price } from "../price_setting/routes";
 import { driverService } from "../driver_services/routes";
 import { driverRadius } from "../driver_radius/routes";
 import { vehicle } from "../driver_vehicles/routes";
+import { document } from "../driver_document/routes";
 
 
 const driverV1ApiRoutes = new Router();
@@ -17,5 +18,6 @@ driverV1ApiRoutes.use('/v1', price)
 driverV1ApiRoutes.use('/v1', driverService)
 driverV1ApiRoutes.use('/v1', driverRadius)
 driverV1ApiRoutes.use('/v1', vehicle)
+driverV1ApiRoutes.use('/v1', document)
 
 export { driverV1ApiRoutes };
