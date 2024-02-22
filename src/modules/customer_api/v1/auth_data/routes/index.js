@@ -3,6 +3,7 @@ import { signupValidator } from "../validators/signupValidator";
 import { loginValidator } from "../validators/loginValidator";
 import { forgotPasswordValidator } from "../validators/forgotPasswordValidator";
 import { updatePasswordValidator } from "../validators/updatePasswordValidator";
+import { updateProfileValidator } from "~/validators/v1/updateProfileValidator"
 
 // create object for auth controller routes
 const auth = new Router();
@@ -10,7 +11,8 @@ const auth = new Router();
 // Import the container
 const container = require('~/dependency'),
     authApiController = container.resolve("authApiController"),
-    checkApiHeaders = container.resolve("checkApiHeaders");
+    checkApiHeaders = container.resolve("checkApiHeaders"),
+    jwtVerifyToken = container.resolve("jwtVerifyToken");
 
 /*
 * Create routes for sign up method in authController
@@ -35,5 +37,25 @@ auth.patch('/forgot-password', checkApiHeaders, forgotPasswordValidator, (req, r
  * Create route for send forgot password mail method in authController
  */
 auth.patch('/update-password', checkApiHeaders, updatePasswordValidator, (req, res, next) => { authApiController.updatePassword(req, res, next); });
+
+/**
+ * Create route for delete account
+ */
+auth.delete('/delete-account', checkApiHeaders, jwtVerifyToken, (req, res, next) => { authApiController.deleteAccount(req, res, next); });
+
+/**
+ * Create route for logout account
+ */
+auth.put('/logout-account', checkApiHeaders, jwtVerifyToken, (req, res, next) => { authApiController.logoutAccount(req, res, next); });
+
+/**
+ * Create route for update profile
+*/
+auth.put('/profile', checkApiHeaders, jwtVerifyToken, updateProfileValidator, (req, res, next) => { authApiController.updateProfile(req, res, next); });
+
+/**
+ * Create route for get profile
+*/
+auth.get('/profile', checkApiHeaders, jwtVerifyToken, (req, res, next) => { authApiController.getProfile(req, res, next); });
 
 export { auth };

@@ -87,6 +87,27 @@
             }
         },
 
+        "/customer-api/v1/delete-account": {
+            "delete": {
+                "$ref": "././customer_api/auth_api/authApiPath.json#/components/delete-account"
+            }
+        },
+
+        "/customer-api/v1/logout-account": {
+            "put": {
+                "$ref": "././customer_api/auth_api/authApiPath.json#/components/logout-account"
+            }
+        },
+
+        "/customer-api/v1/profile": {
+            "put": {
+                "$ref": "././customer_api/profile_api/profileApiPath.json#/components/update-profile"
+            },
+            "get": {
+                "$ref": "././customer_api/profile_api/profileApiPath.json#/components/get-profile"
+            }
+        },
+
         "/driver-api/v1/vehicle-info-list": {
             "get": {
                 "$ref": "././driver_api/master_api/masterApiPath.json#/components/vehicle-info-list"
@@ -126,6 +147,18 @@
             }
         },
 
+        "/driver-api/v1/delete-account": {
+            "delete": {
+                "$ref": "././driver_api/auth_api/authApiPath.json#/components/delete-account"
+            }
+        },
+
+        "/driver-api/v1/logout-account": {
+            "put": {
+                "$ref": "././driver_api/auth_api/authApiPath.json#/components/logout-account"
+            }
+        },
+
         "/driver-api/v1/save-schedule": {
             "post": {
                 "$ref": "././driver_api/schedule_api/scheduleApiPath.json#/components/save-schedule-data"
@@ -145,8 +178,54 @@
             "get": {
                 "$ref": "././driver_api/price_api/priceSettingApiPath.json#/components/get-price-setting-list"
             }
-        } 
-            
+        
+        },
+
+        "/driver-api/v1/service": {
+            "post": {
+                "$ref": "././driver_api/service_api/serviceApiPath.json#/components/save-service-data"
+            },
+            "get": {
+                "$ref": "././driver_api/service_api/serviceApiPath.json#/components/get-service-list"
+            }
+        },
+        "/driver-api/v1/radius": {
+            "put": {
+                "$ref": "././driver_api/radius_api/radiusApiPath.json#/components/save-radius-data"
+            },
+            "get": {
+                "$ref": "././driver_api/radius_api/radiusApiPath.json#/components/get-radius-data"
+            }
+        },
+        "/driver-api/v1/vehicle": {
+            "post": {
+                "$ref": "././driver_api/vehicle_api/vehicleApiPath.json#/components/save-vehicle-data"
+            },
+            "get": {
+                "$ref": "././driver_api/vehicle_api/vehicleApiPath.json#/components/get-vehicle-list"
+            }
+        },
+        "/driver-api/v1/vehicle/{driver_vehicle_id}":{
+            "delete": {
+                "$ref": "././driver_api/vehicle_api/vehicleApiPath.json#/components/delete-vehicle"
+            }
+        },
+        "/driver-api/v1/profile": {
+            "put": {
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/update-profile"
+            },
+            "get": {
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-profile"
+            }
+        },
+        "/driver-api/v1/document": {
+            "post": {
+                "$ref": "././driver_api/document_api/documentApiPath.json#/components/upload-document"
+            },
+            "get": {
+                "$ref": "././driver_api/document_api/documentApiPath.json#/components/get-document-list"
+            }
+        }         
     },
 
     "tags": {

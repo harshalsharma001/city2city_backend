@@ -1,10 +1,14 @@
+
 class authApiController {
 
 
-    constructor({ authApiService, responseHandler }) {
+    constructor({ authApiService, responseHandler, deleteUserService, logoutUserService, profileService }) {
 
         this.authApiService = authApiService;
         this.responseHandler = responseHandler
+        this.deleteUserService = deleteUserService;
+        this.logoutUserService = logoutUserService;
+        this.profileService = profileService;
     }
 
     // Signup controller
@@ -30,6 +34,30 @@ class authApiController {
     // Update password controller
     async updatePassword(req, res, next) {
         const returnData = await this.authApiService.updatePassword(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    // delete account controller
+    async deleteAccount(req, res, next) {
+        const returnData = await this.deleteUserService.deleteAccount(req.user);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+   // logout account controller
+    async logoutAccount(req, res, next) {
+        const returnData = await this.logoutUserService.logoutAccount(req.user);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    // update profile controller
+    async updateProfile(req, res, next) {
+        const returnData = await this.profileService.updateProfile(req.user);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+     // get profile controller
+    async getProfile(req, res, next) {
+        const returnData = await this.profileService.getProfile(req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 }

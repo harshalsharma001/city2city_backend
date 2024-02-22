@@ -18,6 +18,7 @@ const tableConstants = {
     C2C_USER_DOCUMENTS: "c2c_user_documents",
     C2C_JOBS: "c2c_jobs",
     C2C_JOB_ITEMS: "c2c_job_items",
+    C2C_DRIVER_SERVICES: "c2c_driver_services",
    
 };
 export default tableConstants;

@@ -64,6 +64,33 @@ container.register({
   priceSettingModel: asClass(require('./modules/driver_api/v1/price_setting/models/priceSettingModel')).singleton()
 });
 
+// driver service module related classes
+container.register({
+  driverServiceController: asClass(require('./modules/driver_api/v1/driver_services/controllers/driverServiceController')).singleton(),
+  driverService: asClass(require('./modules/driver_api/v1/driver_services/services/driverService')).singleton(),
+  driverServiceModel: asClass(require('./modules/driver_api/v1/driver_services/models/driverServiceModel')).singleton()
+});
+
+// driver radius module related classes
+container.register({
+  driverRadiusController: asClass(require('./modules/driver_api/v1/driver_radius/controllers/driverRadiusController')).singleton(),
+  driverRadiusService: asClass(require('./modules/driver_api/v1/driver_radius/services/driverRadiusService')).singleton(),
+  driverRadiusModel: asClass(require('./modules/driver_api/v1/driver_radius/models/driverRadiusModel')).singleton()
+});
+
+// driver vehicle module related classes
+container.register({
+  vehicleController: asClass(require('./modules/driver_api/v1/driver_vehicles/controllers/vehicleController')).singleton(),
+  vehicleService: asClass(require('./modules/driver_api/v1/driver_vehicles/services/vehicleService')).singleton(),
+  vehicleModel: asClass(require('./modules/driver_api/v1/driver_vehicles/models/vehicleModel')).singleton()
+});
+
+// driver document module related classes
+container.register({
+  documentController: asClass(require('./modules/driver_api/v1/driver_document/controllers/documentController')).singleton(),
+  documentService: asClass(require('./modules/driver_api/v1/driver_document/services/documentService')).singleton(),
+  documentModel: asClass(require('./modules/driver_api/v1/driver_document/models/documentModel')).singleton()
+});
 
 //Driver  master data module related classes
 container.register({
@@ -89,6 +116,9 @@ container.register({
   tableConstants: asValue(require('./constants/tableConstants').default),
   BaseModel: asClass(require('~/models/BaseModel').default), // add base model 
   masterApiCommonService: asClass(require('~/services/v1/masterApiService').default), // add base model 
+  deleteUserService: asClass(require('~/services/v1/deleteUserService').default), // add base model 
+  logoutUserService: asClass(require('~/services/v1/logoutUserService').default), // add base model 
+  profileService: asClass(require('~/services/v1/profileService').default), // add base model 
 
 
 });

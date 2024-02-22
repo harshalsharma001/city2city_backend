@@ -4,7 +4,7 @@
             "summary": "Save/update price setting data.",
             "description": "Save/update price setting data",
             "tags": [
-                "Driver- price_setting"
+                "Driver- priceSetting"
             ],
             "consumes": [
                 "application/json"
@@ -206,7 +206,7 @@
             "summary": "Get price setting list.",
             "description": "Get price setting list",
             "tags": [
-                "Driver- price_setting"
+                "Driver- priceSetting"
             ],
             "consumes": [
                 "application/json"

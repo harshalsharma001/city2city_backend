@@ -65,7 +65,8 @@ const commonConstants = {
     DOCUMENTS: {
         MAX_ALLOW_SIZE: 10485760, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp"],
-        FILE_UPLOAD_PATH: "documents"
+        FILE_UPLOAD_PATH: "documents",
+        ALLOW_FILES: ['driving_lincence', 'goods_in_transit_insurance', 'hire_reward_insurance', 'public_liability_insurance']
     },
 
     UPLOAD: {
@@ -97,10 +98,39 @@ const commonConstants = {
     
     DRIVER_AVAILABILITY: {
         ALLOW_ENTRIES: 2
+    },
+    CATEGORY: {
+        icons:{
+            FILE_UPLOAD_PATH: "icons"
+        },
+        STATUS: {
+            ACTIVE: 1,
+            INACTIVE: 0
+        }
+    },
+    JOB: {
+        REQUEST_STATUS:{
+            PENDING: "pending",
+            ACCEPT: "accept",
+            REJECT_DRIVER: "reject_driver",
+            REJECT_CUSTOMER: "reject_customer"
+
+        },
+        JOB_STATUS: {
+            PENDING: "pending",
+            INPROGRESS: "inprogress",
+            COMPLETE: "complete",
+            CANCEL_DRIVER:"cancel_driver",
+            CANCLE_CUSTOMER: "cancel_customer"
+        }
+    },
+    USER_PROFILE: {
+        MAX_ALLOW_SIZE: 10485760, // 10MB
+        ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
+        FILE_UPLOAD_PATH: "profile"
     }
 
-
-
+    
 };
 
 export default commonConstants;
