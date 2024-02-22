@@ -55,9 +55,15 @@ class authApiController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
-     // get profile controller
+    // get profile controller
     async getProfile(req, res, next) {
         const returnData = await this.profileService.getProfile(req.user);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    // change password controller
+    async changePassword(req, res, next) {
+        const returnData = await this.profileService.changePassword(req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 }

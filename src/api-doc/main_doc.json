@@ -102,6 +102,12 @@
             }
         },
 
+        "/customer-api/v1/change-notifiaction-status": {
+            "put": {
+                "$ref": "././customer_api/notification_api/notificationApiPath.json#/components/change-status"
+            }
+        },
+
         "/driver-api/v1/vehicle-info-list": {
             "get": {
                 "$ref": "././driver_api/master_api/masterApiPath.json#/components/vehicle-info-list"
@@ -207,6 +213,11 @@
             },
             "get": {
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-profile"
+            }
+        },
+        "/driver-api/v1/change-notifiaction-status": {
+            "put": {
+                "$ref": "././driver_api/notification_api/notificationApiPath.json#/components/change-status"
             }
         },
         "/driver-api/v1/document": {

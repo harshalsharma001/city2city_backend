@@ -67,7 +67,7 @@ class documentService {
 
             /** Upload document image **/
             const uploadDocumentImage = await this.FileUpload.uploadToS3(document_image, this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH);
-            console.log(uploadDocumentImage)
+            
             /** If document image not uploded then return error **/
             if (!uploadDocumentImage) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
@@ -88,8 +88,9 @@ class documentService {
             /** If data is present then update */
             if (driverDocument.length > 0) {
                 try {
-                    //Assing updated_at in documentDataObj
+                    //Assing updated_at and status in documentDataObj
                     documentDataObj.updated_at = currentTime;
+                    documentDataObj.status = this.commonConstants.DOCUMENTS.STATUS.PENDING;
 
                     //Update driver document data
                     let updateResult = await this.documentModel.updateObj(documentDataObj, where, this.tableConstants.C2C_USER_DOCUMENTS);

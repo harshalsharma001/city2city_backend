@@ -4,6 +4,8 @@ import { loginValidator } from "../validators/loginValidator";
 import { forgotPasswordValidator } from "../validators/forgotPasswordValidator";
 import { updatePasswordValidator } from "../validators/updatePasswordValidator";
 import { updateProfileValidator } from "~/validators/v1/updateProfileValidator"
+import { changePasswordValidator } from "~/validators/v1/changePasswordValidator"
+
 
 // create object for auth controller routes
 const auth = new Router();
@@ -57,5 +59,10 @@ auth.put('/profile', checkApiHeaders, jwtVerifyToken, updateProfileValidator, (r
  * Create route for get profile
 */
 auth.get('/profile', checkApiHeaders, jwtVerifyToken, (req, res, next) => { authApiController.getProfile(req, res, next); });
+
+/**
+ * Create route for change password
+*/
+auth.put('/change-password', checkApiHeaders, jwtVerifyToken, changePasswordValidator, (req, res, next) => { authApiController.changePassword(req, res, next); });
 
 export { auth };
