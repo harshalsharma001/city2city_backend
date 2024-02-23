@@ -4,6 +4,9 @@ import { driverLoginValidator } from "../validators/driverLoginValidator";
 import { driverForgotPasswordValidator } from "../validators/driverForgotPasswordValidator";
 import { driverUpdatePasswordValidator } from "../validators/driverUpdatePasswordValidator";
 import { updateProfileValidator } from "~/validators/v1/updateProfileValidator"
+import { changePasswordValidator } from "~/validators/v1/changePasswordValidator"
+import { userLocationValidator } from "~/validators/v1/userLocationValidator"
+
 
 
 /** Create object for auth controller routes */
@@ -62,5 +65,15 @@ driverAuth.put('/profile', checkApiHeaders, jwtVerifyToken, updateProfileValidat
  * Create route for get profile
 */
 driverAuth.get('/profile', checkApiHeaders, jwtVerifyToken, (req, res, next) => { driverAuthApiController.getProfile(req, res, next); });
+
+/**
+ * Create route for change password
+*/
+driverAuth.put('/change-password', checkApiHeaders, jwtVerifyToken, changePasswordValidator, (req, res, next) => { driverAuthApiController.changePassword(req, res, next); });
+
+/**
+ * Create route for save location data
+*/
+driverAuth.post('/location', checkApiHeaders, jwtVerifyToken, userLocationValidator, (req, res, next) => { driverAuthApiController.saveLocationData(req, res, next); });
 
 export { driverAuth };

@@ -18,7 +18,9 @@ const commonConstants = {
     },
     USER_TYPE: {
         CUSTOMER: 'customer',
-        DRIVER: 'driver'
+        DRIVER: 'driver',
+        YES: 1,
+        NO: 2
     },
 
 
@@ -66,7 +68,12 @@ const commonConstants = {
         MAX_ALLOW_SIZE: 10485760, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
         FILE_UPLOAD_PATH: "documents",
-        ALLOW_FILES: ['driving_lincence', 'goods_in_transit_insurance', 'hire_reward_insurance', 'public_liability_insurance']
+        ALLOW_FILES: ['driving_lincence', 'goods_in_transit_insurance', 'hire_reward_insurance', 'public_liability_insurance'],
+        STATUS: {
+            PENDING: "pending",
+            APPROVED: "approved",
+            REJECTED: "rejected",
+        }
     },
 
     UPLOAD: {

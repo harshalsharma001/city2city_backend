@@ -35,8 +35,17 @@ container.register({
   jobApiService: asClass(require('./modules/customer_api/v1/job_data/services/jobApiService')).singleton(),
 });
 
+// customer notifictaion module related classes
+container.register({
+  notificationController: asClass(require('./modules/customer_api/v1/notification/controllers/notificationController')).singleton()
+});
 
-
+// supoort data module related classes
+container.register({
+  supportController: asClass(require('./modules/customer_api/v1/support/controllers/supportController')).singleton(),
+  supportService: asClass(require('./modules/customer_api/v1/support/services/supportService')).singleton(),
+  supportModel: asClass(require('./modules/customer_api/v1/support/models/supportModel')).singleton()
+});
 
 
 
@@ -92,6 +101,11 @@ container.register({
   documentModel: asClass(require('./modules/driver_api/v1/driver_document/models/documentModel')).singleton()
 });
 
+// driver notifictaion module related classes
+container.register({
+  notificationController: asClass(require('./modules/driver_api/v1/notification/controllers/notificationController')).singleton()
+});
+
 //Driver  master data module related classes
 container.register({
   driverMasterApiController: asClass(require('./modules/driver_api/v1/master_data/controllers/masterApiController').default).singleton(),
@@ -119,6 +133,8 @@ container.register({
   deleteUserService: asClass(require('~/services/v1/deleteUserService').default), // add base model 
   logoutUserService: asClass(require('~/services/v1/logoutUserService').default), // add base model 
   profileService: asClass(require('~/services/v1/profileService').default), // add base model 
+  notificationService: asClass(require('~/services/v1/notificationService').default), // add base model 
+  userLocationService: asClass(require('~/services/v1/userLocationService').default) // add base model 
 
 
 });

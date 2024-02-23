@@ -2,14 +2,15 @@ import { StatusCodes } from "http-status-codes";
 import Path from "path";
 
 class profileService {
-    constructor({ BaseModel, DateTimeUtil, logger, commonHelpers, commonConstants, tableConstants, FileUpload }) {
+    constructor({ BaseModel, DateTimeUtil, logger, commonHelpers, commonConstants, tableConstants, FileUpload, passwordHash }) {
         this.DateTimeUtil = DateTimeUtil;
         this.logger = logger;
         this.commonHelpers = commonHelpers;
         this.commonConstants = commonConstants;
         this.tableConstants = tableConstants;
         this.baseModel = BaseModel;
-        this.FileUpload = FileUpload
+        this.FileUpload = FileUpload;
+        this.passwordHash = passwordHash;
     }
 
     /*
@@ -108,7 +109,8 @@ class profileService {
                     'dial_code',
                     'phone_number',
                     'email',
-                    (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', image), image) AS profile_image`)
+                    (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', image), image) AS profile_image`),
+                    'notification_enable'
                 ]
 
             // Get user data 
@@ -128,6 +130,55 @@ class profileService {
             this.logger.error(error);
             // Return the error object
             return error;
+        }
+    }
+
+    /*
+      Function to change password data
+      @requestData userData data
+    */
+    
+    async changePassword(requestData, userData) {
+        try {
+            // Get user id 
+            const userId = userData.user_id,
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
+
+            // Prepare query
+            const where = { id: userId }
+
+            // Get user data 
+            const userDetail = await this.baseModel.fetchObjWithSingleRecord(where, ["first_name", "password"], this.tableConstants.C2C_USERS);
+
+            //check old passowrd is exits in db or not
+            const isMatch = await this.passwordHash.compareSync(requestData.old_password, userDetail.password);
+
+            if (!isMatch) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "OLD_PASSWORD_NOT_MATCH")
+            }
+
+            //Check new_password and conf_password is match or not
+            if (requestData.new_password !== requestData.conf_password) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "NEW_PASSWORD_AND_CONF_PASSWORD_NOT_MATCH")
+            }
+
+            // encrypt new password
+            const hashPassword = await this.passwordHash.cryptPassword(requestData.new_password);
+
+            // update new password
+            const updateData = {
+                'password': hashPassword,
+                'updated_at': currentTime
+            }
+            let updateResult = await this.baseModel.updateObj(updateData, where, this.tableConstants.C2C_USERS);
+
+            if (updateResult) {
+                // return login success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            }
+        } catch (error) {
+            this.logger.error(error);
+            return error
         }
     }
 }
