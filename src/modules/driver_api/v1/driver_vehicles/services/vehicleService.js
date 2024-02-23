@@ -117,11 +117,14 @@ class vehicleService {
                     vehicleDataObj.updated_at = currentTime;
 
                     //Update driver vehicle data
-                    let updateResult = await this.vehicleModel.updateObj(vehicleDataObj, where, this.tableConstants.C2C_USER_VEHICLES);
+                    let updateResult = await this.vehicleModel.updateObj(vehicleDataObj, { id: decodedVehicleId }, this.tableConstants.C2C_USER_VEHICLES);
 
                     if (updateResult) {
                         // return success response
                         return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                    } else {
+                        // return success response
+                        return await this.commonHelpers.prepareResponse();
                     }
                 } catch (error) {
                     this.logger.error(error);
@@ -179,7 +182,7 @@ class vehicleService {
             // Define query conditions
             const where = {
                 "user_id": userData.user_id,
-                "is_deleted": this.commonConstants.STATUS.NOT_DELETED 
+                "is_deleted": this.commonConstants.STATUS.NOT_DELETED
             };
 
             // Fetch driver vehicle list based on the query conditions
@@ -241,11 +244,14 @@ class vehicleService {
             }
 
             // update data from db
-            const deleteDriverVehicle = await this.vehicleModel.updateObj({is_deleted: this.commonConstants.STATUS.DELETED},where, this.tableConstants.C2C_USER_VEHICLES);
+            const deleteDriverVehicle = await this.vehicleModel.updateObj({ is_deleted: this.commonConstants.STATUS.DELETED }, where, this.tableConstants.C2C_USER_VEHICLES);
 
             if (deleteDriverVehicle) {
                 // return success response
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            }else{
+                // error response
+                return await this.commonHelpers.prepareResponse()
             }
         } catch (error) {
             // Log any errors that occur

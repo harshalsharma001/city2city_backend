@@ -49,6 +49,7 @@ class scheduleService {
         return ind;
       }, {});
 
+
       // // Check according to day how much slot exits in db
       if (daysCount) {
         const exceededDay = Object.keys(daysCount).find(day => daysCount[day] > commonConstants.DRIVER_AVAILABILITY.ALLOW_ENTRIES);
@@ -65,19 +66,36 @@ class scheduleService {
 
       //Update schedule data
       if (checkExistingSchedule.length > 0) {
+        const seenTimeSlots = new Map();
+
         for (const data of jsonData) {
 
-          //Check slot time is same or not
-          const checkTime = checkExistingSchedule.filter(existingEntry => {
-            return data.days.toLowerCase() === existingEntry.days.toLowerCase() && (existingEntry.start_time < data.end_time && data.start_time < existingEntry.end_time);
-          });
+          const day = data.days.toLowerCase();
+          const startTime = data.start_time;
+          const endTime = data.end_time;
 
-          // If already slot time available in db then not create same time solt
-          if (checkTime.length > 0) {
+          const key = `${day}-${startTime}-${endTime}`;
+
+          // Check if duplicate slot exists for the same day
+          if (seenTimeSlots.has(key) && seenTimeSlots.get(key).days === day) {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USE_ANOTHER_START_TIME_FOR_SAME_DAYE");
           }
 
+          seenTimeSlots.set(key, data);
+
+          // Check if next slot's start time is greater than current slot's end time (for same day)
+          const nextObjIndex = jsonData.findIndex(nextObj => nextObj.days.toLowerCase() === day && nextObj !== data);
+
+          if (nextObjIndex !== -1) {
+            const nextStartTime = jsonData[nextObjIndex].start_time;
+
+            if (nextStartTime < endTime && startTime < jsonData[nextObjIndex].end_time) {
+              return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USE_ANOTHER_START_TIME_FOR_SAME_DAYE");
+            }
+          }
+
         }
+
         //Deleted existing record 
         await this.scheduleModel.deleteObj(where, tableConstants.C2C_DRIVER_AVAILABILITY);
       }
