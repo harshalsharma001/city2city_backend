@@ -2,8 +2,8 @@ import Path from "path";
 import { StatusCodes } from "http-status-codes";
 
 class jobApiService {
-    constructor({ BaseModel, authApiModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants }) {
-        this.authApiModel = authApiModel;
+    constructor({BaseModel, jobApiModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants }) {
+        this.jobApiModel = jobApiModel;
         this.DateTimeUtil = DateTimeUtil;
         this.passwordHash = passwordHash;
         this.logger = logger;
@@ -25,7 +25,6 @@ class jobApiService {
      */
 
     async createJob(req) {
-
         try {
             let userId = req.user.user_id;
             /** Get requestion body */
@@ -240,6 +239,17 @@ class jobApiService {
             return error;
         }
     }
+
+    /** Driver list */
+    async driverList(req) {
+        console.log('neha');
+        var jobData = await this.jobApiModel.getDriverList(req);
+
+
+
+
+    }
+
 
 }
 

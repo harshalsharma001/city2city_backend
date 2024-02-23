@@ -11,11 +11,19 @@ const container = require('~/dependency'),
     jwtVerifyToken = container.resolve("jwtVerifyToken");
 
 /*
-* Create routes for create job method in authController
+* Jobs routes for create job method in jobApiController
 */
 
 
 job.post('/create-job',checkApiHeaders,jwtVerifyToken, createJobValidator,(req, res, next) => { jobApiController.createJob(req, res, next); });
+
+
+/*
+* Jobs routes for driver list method in jobApiController
+*/
+
+job.get('/driver-list',checkApiHeaders,(req, res, next) => { jobApiController.driverList(req, res, next); });
+
 
 
 

@@ -33,6 +33,8 @@ container.register({
 container.register({
   jobApiController: asClass(require('./modules/customer_api/v1/job_data/controllers/jobApiController')).singleton(),
   jobApiService: asClass(require('./modules/customer_api/v1/job_data/services/jobApiService')).singleton(),
+  jobApiModel: asClass(require('./modules/customer_api/v1/job_data/models/jobApiModel')).singleton()
+
 });
 
 

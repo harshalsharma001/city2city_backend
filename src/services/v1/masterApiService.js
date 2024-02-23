@@ -28,7 +28,7 @@ class masterApiService {
     async vehicleInfoList(requestData) {
         try {
             // get vehicle list data
-            let varicle_info = await this.baseModel.fetchObjWithSelectedFields({ 'is_active': 1 }, ['id', 'vehicle_image', 'vehicle_name', 'created_at'], this.tableConstants.C2C_VEHICLE_INFOS, 'id', 'DESC')
+            let varicle_info = await this.baseModel.fetchObjWithSelectedFields({ 'is_active': 1 }, ['id', 'vehicle_image', 'vehicle_name','vehicle_description', 'created_at'], this.tableConstants.C2C_VEHICLE_INFOS, 'id', 'DESC')
 
 
             // code for encrypt id (primary key)

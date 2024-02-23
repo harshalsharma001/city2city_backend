@@ -14,6 +14,13 @@ class jobApiController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+        /** Driver List api  */
+        async driverList(req, res, next) {
+            const returnData = await this.jobApiService.driverList(req);
+            // await this.responseHandler.handleServiceResponse(req, res, returnData);
+        }
+    
+
 
 
   
