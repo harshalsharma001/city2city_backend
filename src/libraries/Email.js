@@ -4,7 +4,7 @@ import hbs from 'nodemailer-express-handlebars';
 class Email {
     // trigger the sending of the E-mail
     async sendEmail(mailOptions) {
-
+        mailOptions.from = process.env.MAIL_USERNAME
         // use a template file with nodemailer
         transporter.use('compile', hbs(mailOptions))
 
