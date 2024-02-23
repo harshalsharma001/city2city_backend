@@ -107,6 +107,16 @@
                 "$ref": "././customer_api/notification_api/notificationApiPath.json#/components/change-status"
             }
         },
+        "/customer-api/v1/support": {
+            "post": {
+                "$ref": "././customer_api/support_api/supportApiPath.json#/components/save-support"
+            }
+        },
+        "/customer-api/v1/location": {
+            "post": {
+                "$ref": "././customer_api/location_api/locationApiPath.json#/components/save-location"
+            }
+        },
 
         "/driver-api/v1/vehicle-info-list": {
             "get": {
@@ -227,7 +237,12 @@
             "get": {
                 "$ref": "././driver_api/document_api/documentApiPath.json#/components/get-document-list"
             }
-        }         
+        },
+        "/driver-api/v1/location": {
+            "post": {
+                "$ref": "././driver_api/location_api/locationApiPath.json#/components/save-location"
+            }
+        }        
     },
 
     "tags": {

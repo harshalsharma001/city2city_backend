@@ -178,7 +178,8 @@ class vehicleService {
 
             // Define query conditions
             const where = {
-                "user_id": userData.user_id
+                "user_id": userData.user_id,
+                "is_deleted": this.commonConstants.STATUS.NOT_DELETED 
             };
 
             // Fetch driver vehicle list based on the query conditions
@@ -232,15 +233,15 @@ class vehicleService {
             // Define conditions for fetching driver vehicle details
             const where = { id: driverVehicleId };
 
-            // Fetch email account details from the database
+            // Fetch vehicle details from the database
             const vehicleData = await this.vehicleModel.fetchObj(where, this.tableConstants.C2C_USER_VEHICLES);
 
             if (vehicleData.length <= 0) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_VEHICLE_ID')
             }
 
-            // Delete data from db
-            const deleteDriverVehicle = await this.vehicleModel.deleteObj(where, this.tableConstants.C2C_USER_VEHICLES);
+            // update data from db
+            const deleteDriverVehicle = await this.vehicleModel.updateObj({is_deleted: this.commonConstants.STATUS.DELETED},where, this.tableConstants.C2C_USER_VEHICLES);
 
             if (deleteDriverVehicle) {
                 // return success response

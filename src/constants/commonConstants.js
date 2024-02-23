@@ -18,7 +18,9 @@ const commonConstants = {
     },
     USER_TYPE: {
         CUSTOMER: 'customer',
-        DRIVER: 'driver'
+        DRIVER: 'driver',
+        YES: 1,
+        NO: 2
     },
 
 

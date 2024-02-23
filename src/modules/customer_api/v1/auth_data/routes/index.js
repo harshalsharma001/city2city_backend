@@ -5,6 +5,7 @@ import { forgotPasswordValidator } from "../validators/forgotPasswordValidator";
 import { updatePasswordValidator } from "../validators/updatePasswordValidator";
 import { updateProfileValidator } from "~/validators/v1/updateProfileValidator"
 import { changePasswordValidator } from "~/validators/v1/changePasswordValidator"
+import { userLocationValidator } from "~/validators/v1/userLocationValidator"
 
 
 // create object for auth controller routes
@@ -64,5 +65,10 @@ auth.get('/profile', checkApiHeaders, jwtVerifyToken, (req, res, next) => { auth
  * Create route for change password
 */
 auth.put('/change-password', checkApiHeaders, jwtVerifyToken, changePasswordValidator, (req, res, next) => { authApiController.changePassword(req, res, next); });
+
+/**
+ * Create route for save location data
+*/
+auth.post('/location', checkApiHeaders, jwtVerifyToken, userLocationValidator, (req, res, next) => { authApiController.saveLocationData(req, res, next); });
 
 export { auth };

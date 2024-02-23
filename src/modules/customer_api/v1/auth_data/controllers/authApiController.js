@@ -2,13 +2,14 @@
 class authApiController {
 
 
-    constructor({ authApiService, responseHandler, deleteUserService, logoutUserService, profileService }) {
+    constructor({ authApiService, responseHandler, deleteUserService, logoutUserService, profileService, userLocationService }) {
 
         this.authApiService = authApiService;
         this.responseHandler = responseHandler
         this.deleteUserService = deleteUserService;
         this.logoutUserService = logoutUserService;
         this.profileService = profileService;
+        this.userLocationService = userLocationService;
     }
 
     // Signup controller
@@ -64,6 +65,12 @@ class authApiController {
     // change password controller
     async changePassword(req, res, next) {
         const returnData = await this.profileService.changePassword(req.user);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    // save location data controller
+    async saveLocationData(req, res, next) {
+        const returnData = await this.userLocationService.saveLocationData(req.body, req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 }

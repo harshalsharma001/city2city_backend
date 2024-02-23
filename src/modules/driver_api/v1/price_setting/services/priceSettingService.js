@@ -41,8 +41,17 @@ class priceSettingService {
 
             //parse the price setting json data
             const jsonData = JSON.parse(requestData.price_setting),
-                vehicleTypeId = this.commonHelpers.decrypt(jsonData[0].vehicle_type_id);
+                vehicleTypeId = this.commonHelpers.decrypt(jsonData[0].vehicle_type_id),
 
+                //prepare query for fetch driver vehicle data
+                whereVehicle = { vehicle_type_id: vehicleTypeId, user_id: userId, is_deleted: commonConstants.STATUS.NOT_DELETED };
+
+            //Check user vehicle exists or not according to vehicle type
+            const uservehicleData = await this.priceSettingModel.fetchObjWithSingleRecord(whereVehicle, ['id'], tableConstants.C2C_USER_VEHICLES);
+
+            if (!uservehicleData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PLEASE_ADD_VEHICLE')
+            }
             // Prepare query
             const where = { driver_id: userId, vehicle_type_id: vehicleTypeId };
 
