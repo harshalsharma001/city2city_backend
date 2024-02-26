@@ -25,6 +25,7 @@ class jobApiService {
      */
 
     async createJob(req) {
+    
         try {
             let userId = req.user.user_id;
             /** Get requestion body */
@@ -242,12 +243,9 @@ class jobApiService {
 
     /** Driver list */
     async driverList(req) {
-        console.log('neha');
+
         var jobData = await this.jobApiModel.getDriverList(req);
-
-
-
-
+        console.log('jobDataCheck', jobData);
     }
 
 
