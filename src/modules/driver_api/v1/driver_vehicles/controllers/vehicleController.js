@@ -13,7 +13,7 @@ class vehicleController {
 
     // get service data controller
     async getVehicleList(req, res, next) {
-        const returnData = await this.vehicleService.getVehicleList(req.user);
+        const returnData = await this.vehicleService.getVehicleList(req.user, req.query);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
