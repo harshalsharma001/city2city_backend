@@ -242,7 +242,24 @@
             "post": {
                 "$ref": "././driver_api/location_api/locationApiPath.json#/components/save-location"
             }
-        }        
+        }, 
+        
+        
+        "/admin/login": {
+            "post": {
+                "$ref": "././admin_api/auth_api/authApiPath.json#/components/login"
+            }
+        },
+        "/admin/forgot-password": {
+            "post": {
+                "$ref": "././admin_api/auth_api/authApiPath.json#/components/forgot-password"
+            }
+        }, "/admin/reset-password": {
+            "put": {
+                "$ref": "././admin_api/auth_api/authApiPath.json#/components/reset-password"
+            }
+        }
+
     },
 
     "tags": {

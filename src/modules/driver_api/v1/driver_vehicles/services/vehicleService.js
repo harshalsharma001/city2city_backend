@@ -172,7 +172,7 @@ class vehicleService {
         Function to fetch driver vehicle data
         @userData
     */
-    async getVehicleList(userData) {
+    async getVehicleList(userData, reqQuery) {
         try {
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
@@ -185,11 +185,23 @@ class vehicleService {
                 "is_deleted": this.commonConstants.STATUS.NOT_DELETED
             };
 
-            // Fetch driver vehicle list based on the query conditions
-            const vehicleListData = await this.vehicleModel.getVehicleList(where);
+            let page_no = reqQuery.page_no;
+            if (page_no <= 0 || page_no == undefined) {
+                page_no = 1;
+            }
 
+            let limit = 10,
+                offset = (page_no - 1) * limit;
+          
+            // Fetch driver vehicle list based on the query conditions
+            const vehicleListData = await this.vehicleModel.getVehicleList(where, offset);
+          
             //Fetch user data
             let userInfo = await this.vehicleModel.getUserData({ "id": userData.user_id });
+
+            // Fetch total count of vehicle 
+            const vehicleCount = await this.vehicleModel.getCount(this.tableConstants.C2C_USER_VEHICLES, where);
+           
             //Add average_rating key 
             userInfo.average_rating = 0;
 
@@ -203,8 +215,15 @@ class vehicleService {
                 }));
             }
 
+            const totalData = offset + limit;
+            let loadMore = false;
+            if (totalData <= vehicleCount) {
+            loadMore = true;
+            }
             //Add vehicle data info
             userInfo.vehicleList = vehicleList;
+            userInfo.loadMore = loadMore;
+            userInfo.count = vehicleCount;
 
             // return success response
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', userInfo)

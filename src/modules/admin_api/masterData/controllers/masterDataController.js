@@ -11,6 +11,12 @@ class masterDataController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    // Save vehicle type controller
+    async saveVehicleType(req, res, next) {
+        const returnData = await this.masterDataService.saveVehicleType(req.body, req.user, req.files);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 }
 
 module.exports = masterDataController;
