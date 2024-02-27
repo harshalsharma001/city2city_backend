@@ -1,0 +1,259 @@
+import BaseModel from '~/models/BaseModel';
+import tableConstants from '~/constants/tableConstants';
+import { CostExplorer } from 'aws-sdk';
+
+
+class jobApiModel extends BaseModel {
+
+    constructor({ db, logger, commonConstants, commonHelpers }) {
+        super();
+        this.db = db;
+        this.logger = logger;
+        this.commonConstants = commonConstants;
+        this.commonHelpers = commonHelpers
+    }
+
+    /** 
+        Function to fetch driver list
+        @query  Where condition
+    */
+
+    async getDriverList(req) {
+        var currentDate = new Date(req.query.availability_date);
+
+        /** Create an array to store the names of the days */
+        var daysOfWeek = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+
+
+        /** Get the current day of the week (0 = Sunday, 1 = Monday, ..., 6 = Saturday) */
+
+        var currentDayIndex = currentDate.getDay();
+
+        /** Get the name of the day using the current day index */
+        var currentDayName = daysOfWeek[currentDayIndex];
+
+
+        let vehicle_type_id = await this.commonHelpers.decrypt(req.query.vehicle_type_id);
+        let query = { "categories.id": 2, "dps.vehicle_type_id": vehicle_type_id};
+
+        try {
+            // const folderPath = this.commonConstants.VEHICLE.FILE_UPLOAD_PATH;
+
+            var source_latitude = req.query.source_latitude;
+            var source_longitude = req.query.source_longitude;
+
+            const distanceColumn = source_latitude && source_longitude ?
+                `HaversineDistance('${source_latitude}', '${source_longitude}', latitude, longitude) AS distance` :
+                'NULL AS distance';
+            const column = `users.id,users.first_name,users.last_name,radius,${distanceColumn}`;
+
+            const prepareQuery = this.db(`${tableConstants.C2C_DRIVER_SERVICES} as ds`)
+
+            prepareQuery.select(this.db.raw(column))
+
+            prepareQuery.innerJoin(`${tableConstants.C2C_USERS} as users`, "ds.driver_id", "users.id")
+
+            prepareQuery.innerJoin(`${tableConstants.C2C_CATEGORIES} as categories`, "categories.id", "ds.category_id")
+
+            prepareQuery.innerJoin(`${tableConstants.C2C_USER_VEHICLES} as uv`, "uv.user_id", "users.id")
+
+            prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_PRICE_SETTING} as dps`, "dps.driver_id", "users.id")
+
+            prepareQuery.innerJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "users.id");
+
+            prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_AVAILABILITY} as driver_avail`, "driver_avail.driver_id", "users.id");
+
+            prepareQuery.where(query)
+            prepareQuery.andWhere({ "days": currentDayName })
+            prepareQuery.andWhere('start_time', '>', req.query.availability_time);
+            prepareQuery.orWhere('end_time', '<', req.query.availability_time);
+            prepareQuery.groupBy('users.id')
+            prepareQuery.havingRaw('distance <= radius');
+            let resultData = prepareQuery.then(async (res) => {
+                if (resultData != undefined) {
+
+                        for (let index = 0; index < res.length; index++) {
+                            console.log('checkData', res);
+                           res[index].amount = await this.driverCalculation(res[index], req);
+                           delete res[index].radius;
+                           delete res[index].distance;
+                        }
+                        
+                        return await res;
+                } else {
+                    return resultData;
+
+                }
+            });
+            
+            return resultData;
+
+        } catch (error) {
+            return error;
+        }
+
+    }
+
+    async driverCalculation(result, req,) {
+
+        console.log('req', req.query);
+
+        let id = result.id;
+        let  sourceToDrivermiles = result.distance.toFixed();
+        let totalAmount = "";
+        var Arrivalmiles;
+        let totalmilleageData = req.query.totalmilleageData; /** Total miles */
+        let totalStopaageCount = 2; /** Total count of stop  */
+
+        /** Amount related variables */
+        let arrivalMilesAmount = 0;
+        let totalmilleageAmount = 0;
+        let totalStoppageAmount = 0;
+        let getSourceStairsAmount = 0;
+        let getDestibationStairsAmount = 0;
+        let packingAmount = 0;
+        let getDriverHelpAmount = 0;
+
+        let vehicle_type_id = await this.commonHelpers.decrypt(req.query.vehicle_type_id);
+        let helper_id = await this.commonHelpers.decrypt(req.query.helper_id);
+        let source_floor_id = await this.commonHelpers.decrypt(req.query.source_floor_id);
+        let destination_floor_id = await this.commonHelpers.decrypt(req.query.destination_floor_id);
+
+
+
+        let beforeMilesData = await this.fetchObjWithSingleRecord( { 'vehicle_type_id': 1, 'price_type': this.commonConstants.PRICE_TYPE.MILES_BEFORE_RUNNING_MILEAGE, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
+
+        /** Get Arrival miles after remove free miles */
+        if (beforeMilesData != undefined && beforeMilesData != "") {
+            Arrivalmiles = sourceToDrivermiles - beforeMilesData.price_value;
+
+        }
+        /** Get amount of arrival miles */
+        let arrivalMilesAmountData = await this.fetchObjWithSingleRecord({ "vehicle_type_id": vehicle_type_id, 'price_type': this.commonConstants.PRICE_TYPE.ARRVIVAL_RUNNING_MILLEAGE, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
+
+        console.log('arrivalMilesAmountData', arrivalMilesAmountData);
+
+        if (arrivalMilesAmountData != undefined && arrivalMilesAmountData != "") {
+            arrivalMilesAmount = Arrivalmiles.toFixed(2) * arrivalMilesAmountData.price_value;
+
+        }
+
+        /** Get Amount of per milleage */
+        let getMilesAmountData = await this.fetchObjWithSingleRecord({ "vehicle_type_id": vehicle_type_id, 'price_type': this.commonConstants.PRICE_TYPE.MILLEAGE, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
+
+        if (getMilesAmountData != undefined && getMilesAmountData != "") {
+            totalmilleageAmount = totalmilleageData * getMilesAmountData.price_value;
+
+        }
+        
+
+        /** Get Amount of stoppage */
+        let getStoppageAmountData = await this.fetchObjWithSingleRecord({ "vehicle_type_id":vehicle_type_id , 'price_type':this.commonConstants.PRICE_TYPE.STOPPAGE, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
+
+        if (getStoppageAmountData != undefined && getStoppageAmountData != "") {
+
+            totalStoppageAmount = totalStopaageCount * getStoppageAmountData.price_value;
+
+        }
+        /**  Driver helping data */
+        var getDriverData = await this.fetchFirstObj({ 'id': helper_id, 'is_active': this.commonConstants.STATUS.YES, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.HEPLERS }, tableConstants.C2C_MASTER_DATA);
+
+
+        /** Get Amount of stairs for source floors */
+        if (getDriverData != undefined && getDriverData != "" && getDriverData.value_name == "Driver+1") {
+
+            var helpertype = this.commonConstants.DRIVER_TYPE.DRIVER_HELPER;
+
+        } else if (getDriverData != undefined && getDriverData != "" && getDriverData.value_name == "Driver+2") {
+            helpertype = this.commonConstants.DRIVER_TYPE.DRIVER_2_HELPER;
+
+
+        } else if (getDriverData != undefined && getDriverData != "" && getDriverData.value_name == "No Helper") {
+            helpertype = this.commonConstants.DRIVER_TYPE.NO_HELP_REQUIRED;
+
+            
+
+        } else {
+            helpertype = this.commonConstants.DRIVER_TYPE.DRIVER_ASSISTANCE;
+        }
+
+        let getDriverAmountData = await this.fetchObjWithSingleRecord({ "vehicle_type_id": vehicle_type_id, 'price_type': helpertype, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
+
+        if (getDriverAmountData != undefined && getDriverAmountData != "") {
+
+            getDriverHelpAmount = getDriverAmountData.price_value;
+
+        }
+
+        if (req.query.is_source_lift == 'false') {
+
+            /** Check source floor id exists or not  */
+            var getSourceFloorId = await this.fetchFirstObj({ 'id': source_floor_id, 'is_active': this.commonConstants.STATUS.YES, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.FLOORS }, tableConstants.C2C_MASTER_DATA);
+
+            /** Get Amount of stairs for source floors */
+            if (getSourceFloorId != undefined && getSourceFloorId != "") {
+
+                let getSourceStairsAmountData = await this.fetchObjWithSingleRecord({ "vehicle_type_id": 1, 'price_type':  this.commonConstants.PRICE_TYPE.STAIR_CHARGE, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
+
+                if (getSourceStairsAmountData != undefined && getSourceStairsAmountData != "") {
+
+                    getSourceStairsAmount = getSourceFloorId.value_name * getSourceStairsAmountData.price_value;
+
+
+                }
+            } else {
+                return false
+            }
+        }
+        if (req.query.is_destination_lift == 'false') {
+            /** Get destination floors id  */
+            var getDestinationFloorId = await this.fetchFirstObj({ 'id': destination_floor_id, 'is_active': this.commonConstants.STATUS.YES, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.FLOORS }, tableConstants.C2C_MASTER_DATA);
+
+            /** Get Amount of stairs for source floors */
+            if (getDestinationFloorId != undefined && getDestinationFloorId != "") {
+
+                let getDestinationStairsAmountData = await this.fetchObjWithSingleRecord({ "vehicle_type_id": vehicle_type_id, 'price_type': this.commonConstants.PRICE_TYPE.STAIR_CHARGE, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
+
+
+                if (getDestinationStairsAmountData != undefined && getDestinationStairsAmountData != "") {
+
+                    getDestibationStairsAmount = getDestinationFloorId.value_name * getDestinationStairsAmountData.price_value;
+
+
+                }
+            } else {
+                return false
+            }
+        }
+
+        /** Get packing amount  */
+        if (req.query.is_packing == 'true') {
+            let getPackingAmount = await this.fetchObjWithSingleRecord({ "vehicle_type_id": vehicle_type_id, 'price_type':  this.commonConstants.PRICE_TYPE.PACKING_PRICE, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
+
+            if (getPackingAmount != undefined && getPackingAmount != "") {
+
+                packingAmount = getPackingAmount.price_value;
+
+
+            }
+        }
+        console.log('arrivalMilesAmount',arrivalMilesAmount);
+        console.log('totalmilleageAmount',totalmilleageAmount);
+        console.log('totalStoppageAmount',totalStoppageAmount);
+        console.log('getDriverHelpAmount',getDriverHelpAmount);
+        console.log('getSourceStairsAmount',getSourceStairsAmount);
+        console.log('getDestibationStairsAmount',getDestibationStairsAmount);
+        console.log('packingAmount',packingAmount);
+
+        console.log('Number(arrivalMilesAmount) + Number(totalmilleageAmount)',Number(arrivalMilesAmount) + Number(totalmilleageAmount))
+
+        totalAmount = Number(arrivalMilesAmount) + Number(totalmilleageAmount) + Number(totalStoppageAmount) + Number(getDriverHelpAmount) + Number(getSourceStairsAmount) + Number(getDestibationStairsAmount) + Number(packingAmount);
+        console.log('totalAmount', totalAmount);
+
+        return totalAmount;
+
+    }
+
+
+}
+module.exports = jobApiModel;

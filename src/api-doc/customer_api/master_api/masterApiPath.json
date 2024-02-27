@@ -34,12 +34,14 @@
                                                         "id": "mbk5ez",
                                                         "vehicle_image": "null",
                                                         "vehicle_name": "sasq",
+                                                        "vehicle_description": "test data",
                                                         "created_at": "2024-01-31T18:38:23.000Z"
                                                     },
                                                     {
                                                         "id": "lejRej",
                                                         "vehicle_image": "null",
                                                         "vehicle_name": "test",
+                                                        "vehicle_description": "test data",
                                                         "created_at": "2024-01-31T18:12:06.000Z"
                                                     }
                                                 ]
@@ -151,58 +153,50 @@
                                             },
                                             "data": {
                                                 "type": "object",
-                                                "example":   {
-                                                    "id": "lejRej",
-                                                    "parent_id": 0,
-                                                    "name": "Home removal",
-                                                    "icon": null,
-                                                    "created_at": "2024-02-01T12:39:01.000Z",
-                                                    "subcategory": [
-                                                        {
-                                                            "id": "mbk5ez",
-                                                            "parent_id": 1,
-                                                            "name": "Sofas",
-                                                            "icon": null,
-                                                            "created_at": "2024-02-01T12:39:16.000Z",
-                                                            "subcategory": [
-                                                                {
-                                                                    "id": "vbmOeY",
-                                                                    "parent_id": 2,
-                                                                    "name": "Two Seater Sofa",
-                                                                    "icon": null,
-                                                                    "created_at": "2024-02-01T12:39:16.000Z",
-                                                                    "subcategory": [
-                                                                        {
-                                                                            "id": "penRe7",
-                                                                            "parent_id": 4,
-                                                                            "name": "test",
-                                                                            "icon": null,
-                                                                            "created_at": "2024-02-01T12:39:16.000Z",
-                                                                            "subcategory": [
-                                                                                {
-                                                                                    "id": "xbojag",
-                                                                                    "parent_id": 5,
-                                                                                    "name": "sub-test",
-                                                                                    "icon": null,
-                                                                                    "created_at": "2024-02-01T12:39:16.000Z",
-                                                                                    "subcategory": []
-                                                                                }
-                                                                            ]
-                                                                        }
-                                                                    ]
-                                                                }
-                                                            ]
-                                                        },
-                                                        {
-                                                            "id": "mep2bM",
-                                                            "parent_id": 1,
-                                                            "name": "Box",
-                                                            "icon": null,
-                                                            "created_at": "2024-02-01T12:39:16.000Z",
-                                                            "subcategory": []
-                                                        }
-                                                    ]
-                                                }
+                                                "example":    [
+                                                    {
+                                                        "id": "nel5aK",
+                                                        "parent_id": 0,
+                                                        "name": "Business to Business",
+                                                        "icon": null,
+                                                        "created_at": "2024-02-20T12:09:47.000Z",
+                                                        "subcategory": []
+                                                    },
+                                                    {
+                                                        "id": "mbk5ez",
+                                                        "parent_id": 0,
+                                                        "name": "Home Removal",
+                                                        "icon": null,
+                                                        "created_at": "2024-02-20T12:07:32.000Z",
+                                                        "subcategory": []
+                                                    },
+                                                    {
+                                                        "id": "lejRej",
+                                                        "parent_id": 0,
+                                                        "name": "Furniture & Other Items",
+                                                        "icon": null,
+                                                        "created_at": "2024-02-20T12:07:32.000Z",
+                                                        "subcategory": [
+                                                            {
+                                                                "id": "vbmOeY",
+                                                                "parent_id": 1,
+                                                                "name": "Sofa",
+                                                                "icon": null,
+                                                                "created_at": "2024-02-20T13:06:31.000Z",
+                                                                "subcategory": [
+                                                                    {
+                                                                        "id": "penRe7",
+                                                                        "parent_id": 4,
+                                                                        "name": "Two Seater Sofa",
+                                                                        "icon": null,
+                                                                        "created_at": "2024-02-20T13:07:17.000Z",
+                                                                        "subcategory": []
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
                                             }
                                         }
                                     },

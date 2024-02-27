@@ -16,11 +16,13 @@ const tableConstants = {
     C2C_DRIVER_AVAILABILITY: "c2c_driver_availability",
     C2C_DRIVER_PRICE_SETTING: "c2c_driver_price_settings",
     C2C_USER_DOCUMENTS: "c2c_user_documents",
-    C2C_DRIVER_SERVICES: "c2c_driver_services",
     C2C_JOBS: "c2c_jobs",
+    C2C_JOB_ITEMS: "c2c_job_items",
+    C2C_DRIVER_SERVICES: "c2c_driver_services",
     C2C_SUPPORTS: "c2c_supports",
     C2C_ADMIN: "c2c_admin",
     C2C_USER_LOCATION: "c2c_user_location",
+    C2C_TEMP_JOBS: "c2c_temp_jobs",
    
 };
 export default tableConstants;

@@ -7,14 +7,23 @@ const job = new Router();
 // Import the container
 const container = require('~/dependency'),
     jobApiController = container.resolve("jobApiController"),
-    checkApiHeaders = container.resolve("checkApiHeaders");
+    checkApiHeaders = container.resolve("checkApiHeaders"),
+    jwtVerifyToken = container.resolve("jwtVerifyToken");
 
 /*
-* Create routes for create job method in authController
+* Jobs routes for create job method in jobApiController
 */
 
 
-job.post('/create-job',checkApiHeaders, createJobValidator,(req, res, next) => { jobApiController.createJob(req, res, next); });
+job.post('/create-job',checkApiHeaders,jwtVerifyToken, createJobValidator,(req, res, next) => { jobApiController.createJob(req, res, next); });
+
+
+/*
+* Jobs routes for driver list method in jobApiController
+*/
+
+job.get('/driver-list',checkApiHeaders,(req, res, next) => { jobApiController.driverList(req, res, next); });
+
 
 
 

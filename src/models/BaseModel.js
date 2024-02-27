@@ -155,6 +155,35 @@ class BaseModel {
         return prepareQuery;
     }
 
+
+
+        /**
+     * Get a collection of models matching a given query.
+     *
+     * @param {Object} query The query to match against.
+     * @param {Object} opts Options.
+     * @param {String} tableName The query to match against.
+     * @param {Object} orderby
+     * @param {Object} order
+     * @returns {Array} An array holding resultant models.
+     */
+        fetchObjWithSelectedFieldsRow(query = {}, opts = {}, tableName = this.table, orderby, order) {
+            let prepareQuery = db(tableName)
+            prepareQuery.select(db.raw(opts))
+            prepareQuery.where(query);
+    
+            if (orderby !== undefined && order !== undefined) {
+                prepareQuery = prepareQuery.orderBy(orderby, order);
+            }
+    
+            // console.log(prepareQuery.toString());
+            prepareQuery = prepareQuery.then((res) => {
+                return res;
+            });
+    
+            return prepareQuery;
+        }
+
     /**
      * Get a collection of models matching a given query.
      *

@@ -81,6 +81,12 @@
             }
         },
 
+        "/customer-api/v1/create-job": {
+            "post": {
+                "$ref": "././customer_api/job_api/jobApiPath.json#/components/create-job"
+            }
+        },
+
         "/customer-api/v1/delete-account": {
             "delete": {
                 "$ref": "././customer_api/auth_api/authApiPath.json#/components/delete-account"
@@ -131,6 +137,7 @@
             }
         },
 
+    
 
         "/driver-api/v1/signup": {
             "post": {
@@ -187,7 +194,9 @@
             "get": {
                 "$ref": "././driver_api/price_api/priceSettingApiPath.json#/components/get-price-setting-list"
             }
+        
         },
+
         "/driver-api/v1/service": {
             "post": {
                 "$ref": "././driver_api/service_api/serviceApiPath.json#/components/save-service-data"

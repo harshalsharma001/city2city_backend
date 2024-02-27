@@ -7,7 +7,7 @@ exports.up = function(knex) {
     return knex.schema
         .createTable('c2c_master_data', function (table) {
             table.specificType('id', 'int(10) NOT NULL AUTO_INCREMENT').primary().comment("primary key");
-            table.enum('data_ref_key', ['colours', 'property_types', 'helpers', 'floors','B2B']).notNullable().comment('colours,property_types,helpers,floors,B2B');
+            table.enum('data_ref_key', ['colours', 'property_types', 'helpers', 'floors','B2B','units']).notNullable().comment('colours,property_types,helpers,floors,B2B, units');
             table.string('value_name', 200).notNullable();
             table.string('value_code', 50).defaultTo(null);
             table.boolean('is_active').defaultTo(1).comment("1: yes, 0: no");

@@ -68,7 +68,7 @@ const loginSocial = {
     },
 
     required: ["social_id"], //set required paramenter
-    additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
+    additionalProperties: true, //make addition parameter allow in request body by making additionalProperties =true 
 }
 
 

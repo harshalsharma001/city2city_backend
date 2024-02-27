@@ -53,6 +53,10 @@ class authApiService {
 
         const vehicle_image = req.files.vehicle_image;
 
+        if (req.files.vehicle_image == undefined) {
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_IMAGE_REQUIRED')
+        }
+
         /**  Checking image size */
         if (Math.round(vehicle_image.size) >= this.commonConstants.VEHICLE.MAX_ALLOW_SIZE) {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_PICTURE_SIZE_LIMIT')
@@ -274,6 +278,16 @@ class authApiService {
 
 
         if (userId) {
+
+
+            console.log('req.files.vehicle_image', req.files.vehicle_image);
+            console.log('req.files.driving_lincence', req.files.driving_lincence);
+            console.log('req.files.gt_insurance', req.files.gt_insurance);
+            console.log('req.files.hr_insurance', req.files.hr_insurance);
+            console.log('req.files.pl_insurance', req.files.pl_insurance);
+
+
+
 
             /** Upload vehicle image **/
             const uploadedVehImage = await this.FileUpload.uploadToS3(req.files.vehicle_image, this.commonConstants.VEHICLE.FILE_UPLOAD_PATH);

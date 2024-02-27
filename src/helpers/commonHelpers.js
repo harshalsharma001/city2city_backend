@@ -40,7 +40,6 @@ const getOtp = function () {
  */
 async function getLoginResponse(userData) {
 
-    console.log('userData',userData);
 
     let tokenData;
     // encrypt the user id
