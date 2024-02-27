@@ -33,10 +33,11 @@
 								"vehicle_type_id",
 								"availability_date",
 								"availability_time",
-								"estimated_arrival_time",
+								"estimated_time",
 								"is_packing",
 								"driver_id",
-								"helper_id"
+								"helper_id",
+								"amount"
 							],
 							"properties": {
 								"category_type_id": {
@@ -203,7 +204,7 @@
 										"maxLength": "Estimated arrival time may have maximum 20 characters."
 									}
 								},
-								"estimated_arrival_time": {
+								"estimated_time": {
 									"type": "string",
 									"example": "2",
 									"minLength": 1,
@@ -227,6 +228,13 @@
 									"description": "Enter driver id (get from driver list api)",
 									"errorMessage": {
 										"type": "The driver id field must be a string"
+									}
+								},
+								"amount" :  {
+									"type": "number",
+									"example": "0.5",
+									"errorMessage": {
+										"type": "The amount field must be a number"
 									}
 								},
 								"source_property_type_id": {
@@ -412,7 +420,7 @@
 													"availability_time": [
 														"undefined"
 													],
-													"estimated_arrival_time": [
+													"estimated_time": [
 														"undefined"
 													],
 													"is_packing": [

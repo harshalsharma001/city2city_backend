@@ -67,12 +67,14 @@
                               "id": "mbk5ez",
                               "vehicle_image": "null",
                               "vehicle_name": "sasq",
+                              "vehicle_description": "test data",
                               "created_at": "2024-01-31T18:38:23.000Z"
                             },
                             {
                               "id": "lejRej",
                               "vehicle_image": "null",
                               "vehicle_name": "test",
+                              "vehicle_description": "test data",
                               "created_at": "2024-01-31T18:12:06.000Z"
                             }
                           ]
@@ -182,58 +184,50 @@
                         },
                         "data": {
                           "type": "object",
-                          "example": {
-                            "id": "lejRej",
-                            "parent_id": 0,
-                            "name": "Home removal",
-                            "icon": null,
-                            "created_at": "2024-02-01T12:39:01.000Z",
-                            "subcategory": [
-                              {
-                                "id": "mbk5ez",
-                                "parent_id": 1,
-                                "name": "Sofas",
-                                "icon": null,
-                                "created_at": "2024-02-01T12:39:16.000Z",
-                                "subcategory": [
-                                  {
-                                    "id": "vbmOeY",
-                                    "parent_id": 2,
-                                    "name": "Two Seater Sofa",
-                                    "icon": null,
-                                    "created_at": "2024-02-01T12:39:16.000Z",
-                                    "subcategory": [
-                                      {
-                                        "id": "penRe7",
-                                        "parent_id": 4,
-                                        "name": "test",
-                                        "icon": null,
-                                        "created_at": "2024-02-01T12:39:16.000Z",
-                                        "subcategory": [
-                                          {
-                                            "id": "xbojag",
-                                            "parent_id": 5,
-                                            "name": "sub-test",
-                                            "icon": null,
-                                            "created_at": "2024-02-01T12:39:16.000Z",
-                                            "subcategory": []
-                                          }
-                                        ]
-                                      }
-                                    ]
-                                  }
-                                ]
-                              },
-                              {
-                                "id": "mep2bM",
-                                "parent_id": 1,
-                                "name": "Box",
-                                "icon": null,
-                                "created_at": "2024-02-01T12:39:16.000Z",
-                                "subcategory": []
-                              }
-                            ]
-                          }
+                          "example": [
+                            {
+                              "id": "nel5aK",
+                              "parent_id": 0,
+                              "name": "Business to Business",
+                              "icon": null,
+                              "created_at": "2024-02-20T12:09:47.000Z",
+                              "subcategory": []
+                            },
+                            {
+                              "id": "mbk5ez",
+                              "parent_id": 0,
+                              "name": "Home Removal",
+                              "icon": null,
+                              "created_at": "2024-02-20T12:07:32.000Z",
+                              "subcategory": []
+                            },
+                            {
+                              "id": "lejRej",
+                              "parent_id": 0,
+                              "name": "Furniture & Other Items",
+                              "icon": null,
+                              "created_at": "2024-02-20T12:07:32.000Z",
+                              "subcategory": [
+                                {
+                                  "id": "vbmOeY",
+                                  "parent_id": 1,
+                                  "name": "Sofa",
+                                  "icon": null,
+                                  "created_at": "2024-02-20T13:06:31.000Z",
+                                  "subcategory": [
+                                    {
+                                      "id": "penRe7",
+                                      "parent_id": 4,
+                                      "name": "Two Seater Sofa",
+                                      "icon": null,
+                                      "created_at": "2024-02-20T13:07:17.000Z",
+                                      "subcategory": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       }
                     },
@@ -1562,10 +1556,11 @@
                   "vehicle_type_id",
                   "availability_date",
                   "availability_time",
-                  "estimated_arrival_time",
+                  "estimated_time",
                   "is_packing",
                   "driver_id",
-                  "helper_id"
+                  "helper_id",
+                  "amount"
                 ],
                 "properties": {
                   "category_type_id": {
@@ -1731,7 +1726,7 @@
                       "maxLength": "Estimated arrival time may have maximum 20 characters."
                     }
                   },
-                  "estimated_arrival_time": {
+                  "estimated_time": {
                     "type": "string",
                     "example": "2",
                     "minLength": 1,
@@ -1755,6 +1750,13 @@
                     "description": "Enter driver id (get from driver list api)",
                     "errorMessage": {
                       "type": "The driver id field must be a string"
+                    }
+                  },
+                  "amount": {
+                    "type": "number",
+                    "example": "0.5",
+                    "errorMessage": {
+                      "type": "The amount field must be a number"
                     }
                   },
                   "source_property_type_id": {
@@ -1924,7 +1926,7 @@
                             "availability_time": [
                               "undefined"
                             ],
-                            "estimated_arrival_time": [
+                            "estimated_time": [
                               "undefined"
                             ],
                             "is_packing": [
@@ -2437,8 +2439,449 @@
                         "email": "joy@mailinator.com",
                         "dial_code": "91",
                         "phone_number": "789456123",
-                        "profile_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/profile/KgVZruCqxE.webp"
+                        "profile_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/profile/KgVZruCqxE.webp",
+                        "notification_enable": 1
                       }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/customer-api/v1/change-notifiaction-status": {
+      "put": {
+        "summary": "Update notification status enable/disable.",
+        "description": "Update notification status",
+        "tags": [
+          "Customer- Notification"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "number",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Select 1 for enable and  0 for disable"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When notification status update successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Notification status already exists",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 176
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/customer-api/v1/support": {
+      "post": {
+        "summary": "Save customer support data.",
+        "description": "Save customer support data",
+        "tags": [
+          "Customer- customerSupport"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "description"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "Enter title (minLength : 2, maxLength: 50)",
+                    "example": "Testing",
+                    "minLength": 2,
+                    "maxLength": 50,
+                    "errorMessage": {
+                      "type": "The title field must be a string",
+                      "minLength": "Title should have minimum 2 characters",
+                      "maxLength": "Title may have maximum 50 characters."
+                    }
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Enter description (minLength : 2)",
+                    "example": "Testing description ",
+                    "minLength": 2,
+                    "errorMessage": {
+                      "type": "The description field must be a string",
+                      "minLength": "Description should have minimum 2 characters"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When customer save support successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Driver does not have permission for this action",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 165
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/customer-api/v1/location": {
+      "post": {
+        "summary": "Save customer location data.",
+        "description": "Save customer location data",
+        "tags": [
+          "Customer- customerLocation"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "location",
+                  "latitude",
+                  "longitude"
+                ],
+                "properties": {
+                  "location": {
+                    "type": "string",
+                    "description": "Enter Location (minLength : 2)",
+                    "example": "Vijay Nagar",
+                    "minLength": 2,
+                    "errorMessage": {
+                      "type": "The location field must be a string",
+                      "minLength": "Location should have minimum 2 characters"
+                    }
+                  },
+                  "latitude": {
+                    "type": "number",
+                    "format": "float",
+                    "description": "Enter latitude with up to two decimal places",
+                    "example": "10.35"
+                  },
+                  "longitude": {
+                    "type": "number",
+                    "format": "float",
+                    "description": "Enter longitude with up to two decimal places",
+                    "example": "80.35"
+                  }
+                }
+              }
+            },
+            "required": true
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "When customer save location data successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
                     }
                   }
                 }
@@ -2555,12 +2998,14 @@
                               "id": "mbk5ez",
                               "vehicle_image": "null",
                               "vehicle_name": "sasq",
+                              "vehicle_description": "test data",
                               "created_at": "2024-01-31T18:38:23.000Z"
                             },
                             {
                               "id": "lejRej",
                               "vehicle_image": "null",
                               "vehicle_name": "test",
+                              "vehicle_description": "test data",
                               "created_at": "2024-01-31T18:12:06.000Z"
                             }
                           ]
@@ -6185,7 +6630,8 @@
                         "email": "joy@mailinator.com",
                         "dial_code": "91",
                         "phone_number": "789456123",
-                        "profile_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/profile/KgVZruCqxE.webp"
+                        "profile_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/profile/KgVZruCqxE.webp",
+                        "notification_enable": 1
                       }
                     }
                   }
@@ -6212,6 +6658,146 @@
                             "api access key is missing."
                           ]
                         }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/driver-api/v1/change-notifiaction-status": {
+      "put": {
+        "summary": "Update notification status enable/disable.",
+        "description": "Update notification status",
+        "tags": [
+          "Driver- Notification"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "number",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Select 1 for enable and  0 for disable"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When notification status update successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Notification status already exists",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 176
+                        },
+                        "data": {}
                       }
                     }
                   ]
@@ -6557,6 +7143,151 @@
                           "example": 152
                         },
                         "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/driver-api/v1/location": {
+      "post": {
+        "summary": "Save driver location data.",
+        "description": "Save driver location data",
+        "tags": [
+          "Driver- driverLocation"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "location",
+                  "latitude",
+                  "longitude"
+                ],
+                "properties": {
+                  "location": {
+                    "type": "string",
+                    "description": "Enter Location (minLength : 2)",
+                    "example": "Vijay Nagar",
+                    "minLength": 2,
+                    "errorMessage": {
+                      "type": "The location field must be a string",
+                      "minLength": "Location should have minimum 2 characters"
+                    }
+                  },
+                  "latitude": {
+                    "type": "number",
+                    "format": "float",
+                    "description": "Enter latitude with up to two decimal places",
+                    "example": "10.35"
+                  },
+                  "longitude": {
+                    "type": "number",
+                    "format": "float",
+                    "description": "Enter longitude with up to two decimal places",
+                    "example": "80.35"
+                  }
+                }
+              }
+            },
+            "required": true
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "When driver save location data successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
                       }
                     }
                   ]

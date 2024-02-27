@@ -1,13 +1,14 @@
 class driverAuthApiController {
 
 
-    constructor({ driverAuthApiService, responseHandler, deleteUserService, logoutUserService, profileService }) {
+    constructor({ driverAuthApiService, responseHandler, deleteUserService, logoutUserService, profileService, userLocationService }) {
 
         this.driverAuthApiService = driverAuthApiService;
         this.deleteUserService = deleteUserService;
         this.logoutUserService = logoutUserService;
         this.profileService = profileService;
-        this.responseHandler = responseHandler
+        this.responseHandler = responseHandler;
+        this.userLocationService = userLocationService;
     }
 
     /** Signup controller */
@@ -57,6 +58,18 @@ class driverAuthApiController {
     // get profile controller
     async getProfile(req, res, next) {
         const returnData = await this.profileService.getProfile(req.user);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    // change password controller
+    async changePassword(req, res, next) {
+        const returnData = await this.profileService.changePassword(req.body,req.user);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+     // save location data controller
+    async saveLocationData(req, res, next) {
+        const returnData = await this.userLocationService.saveLocationData(req.body,req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 

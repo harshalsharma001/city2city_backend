@@ -221,14 +221,14 @@ const schema = {
             },
         },
 
-        estimated_arrival_time: {
+        estimated_time: {
             type: "string",
             minLength : 1,
             maxLength : 20,
             errorMessage: {
-                type: 'The estimated arrival time field must be a string',
-                minLength: 'Estimated arrival time should have minimum 1 characters.',
-                maxLength: 'Estimated arrival time may have maximum 20 characters.'
+                type: 'The estimated time field must be a string',
+                minLength: 'Estimated time should have minimum 1 characters.',
+                maxLength: 'Estimated time may have maximum 20 characters.'
             
             },
         },
@@ -249,6 +249,16 @@ const schema = {
            
         },
 
+        amount :  {
+            type: "number",
+            // maximum: 1000000, // Maximum value allowed for the amount (adjust as needed)
+            errorMessage: {
+                type: 'The amount field must be a number',
+            },
+        }
+
+      
+
     },
 
     if: {
@@ -261,7 +271,7 @@ const schema = {
     },
 
 
-    required: ["category_type_id", "source_location", "source_latitude","source_longitude", "source_floor_id", "is_source_lift","destination_location", "destination_latitude","destination_longitude", "destination_floor_id","is_destination_lift", "category_json","vehicle_type_id","helper_id","availability_date","availability_time","estimated_arrival_time","is_packing","driver_id"], /** Set required paramenter */
+    required: ["category_type_id", "source_location", "source_latitude","source_longitude", "source_floor_id", "is_source_lift","destination_location", "destination_latitude","destination_longitude", "destination_floor_id","is_destination_lift", "category_json","vehicle_type_id","helper_id","availability_date","availability_time","estimated_time","is_packing","driver_id", "amount"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true  */
 }
 

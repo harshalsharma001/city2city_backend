@@ -108,6 +108,22 @@
             }
         },
 
+        "/customer-api/v1/change-notifiaction-status": {
+            "put": {
+                "$ref": "././customer_api/notification_api/notificationApiPath.json#/components/change-status"
+            }
+        },
+        "/customer-api/v1/support": {
+            "post": {
+                "$ref": "././customer_api/support_api/supportApiPath.json#/components/save-support"
+            }
+        },
+        "/customer-api/v1/location": {
+            "post": {
+                "$ref": "././customer_api/location_api/locationApiPath.json#/components/save-location"
+            }
+        },
+
         "/driver-api/v1/vehicle-info-list": {
             "get": {
                 "$ref": "././driver_api/master_api/masterApiPath.json#/components/vehicle-info-list"
@@ -218,6 +234,11 @@
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-profile"
             }
         },
+        "/driver-api/v1/change-notifiaction-status": {
+            "put": {
+                "$ref": "././driver_api/notification_api/notificationApiPath.json#/components/change-status"
+            }
+        },
         "/driver-api/v1/document": {
             "post": {
                 "$ref": "././driver_api/document_api/documentApiPath.json#/components/upload-document"
@@ -225,7 +246,12 @@
             "get": {
                 "$ref": "././driver_api/document_api/documentApiPath.json#/components/get-document-list"
             }
-        }         
+        },
+        "/driver-api/v1/location": {
+            "post": {
+                "$ref": "././driver_api/location_api/locationApiPath.json#/components/save-location"
+            }
+        }        
     },
 
     "tags": {

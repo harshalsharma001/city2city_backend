@@ -252,7 +252,8 @@
                                             "email": "joy@mailinator.com",
                                             "dial_code": "91",
                                             "phone_number": "789456123",
-                                            "profile_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/profile/KgVZruCqxE.webp"
+                                            "profile_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/profile/KgVZruCqxE.webp",
+                                            "notification_enable": 1
                                         }
                                     }
                                 }
@@ -326,6 +327,191 @@
                                                     "api access key is missing."
                                                 ]
                                             }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "change-password": {
+            "summary": "Change Password",
+            "description": "This API is used for change password",
+            "tags": [
+                "Driver- driverProfile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "old_password",
+                                "new_password",
+                                "conf_password"
+                            ],
+                            "properties": {
+                                "old_password": {
+                                    "type": "string",
+                                    "description": "Enter password",
+                                    "example": "Abcd@123",
+                                    "minLength": 6,
+                                    "maxLength": 12,
+                                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                                    "errorMessage": {
+                                        "type": "The password field must be a string.",
+                                        "minLength": "Password should have minimum 6 characters.",
+                                        "maxLength": "Password should be a maximum of 12 characters.",
+                                        "pattern": "Password must contain at least one uppercase, lowercase, number, and a special character."
+                                    }
+                                },
+                                "new_password": {
+                                    "type": "string",
+                                    "description": "Enter password",
+                                    "example": "Mindiii@123",
+                                    "minLength": 6,
+                                    "maxLength": 12,
+                                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                                    "errorMessage": {
+                                        "type": "The password field must be a string.",
+                                        "minLength": "Password should have minimum 6 characters.",
+                                        "maxLength": "Password should be a maximum of 12 characters.",
+                                        "pattern": "Password must contain at least one uppercase, lowercase, number, and a special character."
+                                    }
+                                },
+                                "conf_password": {
+                                    "type": "string",
+                                    "description": "Enter password",
+                                    "example": "Abcd@123",
+                                    "minLength": 6,
+                                    "maxLength": 12,
+                                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                                    "errorMessage": {
+                                        "type": "The password field must be a string.",
+                                        "minLength": "Password should have minimum 6 characters.",
+                                        "maxLength": "Password should be a maximum of 12 characters.",
+                                        "pattern": "Password must contain at least one uppercase, lowercase, number, and a special character."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When driver change password successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Old password not match",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 115
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "New password and confrim password not match",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 175
+                                            },
+                                            "data": {}
                                         }
                                     }
                                 ]

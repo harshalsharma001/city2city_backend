@@ -53,6 +53,10 @@ class authApiService {
 
         const vehicle_image = req.files.vehicle_image;
 
+        if (req.files.vehicle_image == undefined) {
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_IMAGE_REQUIRED')
+        }
+
         /**  Checking image size */
         if (Math.round(vehicle_image.size) >= this.commonConstants.VEHICLE.MAX_ALLOW_SIZE) {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_PICTURE_SIZE_LIMIT')

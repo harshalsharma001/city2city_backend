@@ -18,7 +18,9 @@ const commonConstants = {
     },
     USER_TYPE: {
         CUSTOMER: 'customer',
-        DRIVER: 'driver'
+        DRIVER: 'driver',
+        YES: 1,
+        NO: 2
     },
 
 
@@ -61,12 +63,23 @@ const commonConstants = {
     },
 
 
+    VEHICLE_TYPE :{
+        FILE_UPLOAD_PATH: "vehicle_type",
+
+    },
+
+
 
     DOCUMENTS: {
         MAX_ALLOW_SIZE: 10485760, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp"],
         FILE_UPLOAD_PATH: "documents",
-        ALLOW_FILES: ['driving_lincence', 'goods_in_transit_insurance', 'hire_reward_insurance', 'public_liability_insurance']
+        ALLOW_FILES: ['driving_lincence', 'goods_in_transit_insurance', 'hire_reward_insurance', 'public_liability_insurance'],
+        STATUS: {
+            PENDING: "pending",
+            APPROVED: "approved",
+            REJECTED: "rejected",
+        }
     },
 
     UPLOAD: {
@@ -78,6 +91,30 @@ const commonConstants = {
         FACEBOOK: 'facebook',
         APPLE: 'ios'
     },
+
+
+    DRIVER_TYPE :{
+
+        DRIVER_HELPER : 'driver_helper',
+        DRIVER_2_HELPER : 'driver_2_helper',
+        NO_HELP_REQUIRED : 'no_help_required',
+        DRIVER_ASSISTANCE : 'driver_assistance',
+
+
+    },
+
+    PRICE_TYPE :{
+        
+        MILES_BEFORE_RUNNING_MILEAGE : 'miles_before_running_mileage',
+        ARRVIVAL_RUNNING_MILLEAGE : 'arrvival_running_milleage',
+        MILLEAGE : 'milleage',
+        STOPPAGE : 'stoppage',
+        STAIR_CHARGE : 'stair_charge',
+        PACKING_PRICE : 'packing_price',
+
+
+    },
+
 
    
     

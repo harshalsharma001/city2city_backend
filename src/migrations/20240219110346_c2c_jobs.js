@@ -33,7 +33,7 @@ exports.up = function(knex) {
         table.foreign('helper_id').references('id').inTable('c2c_master_data').onDelete('CASCADE').onUpdate('NO ACTION');
         table.date('availability_date');
         table.time('availability_time');
-        table.string('estimated_arrival_time', 20);
+        table.string('estimated_time', 20);
 
         table.boolean('is_packing').defaultTo(0).comment('0:no, 1:yes');
 

@@ -1,5 +1,6 @@
 import Path from "path";
 import { StatusCodes } from "http-status-codes";
+import { response } from "express";
 
 class jobApiService {
     constructor({BaseModel, jobApiModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants }) {
@@ -28,7 +29,7 @@ class jobApiService {
     
         try {
             let userId = req.user.user_id;
-            /** Get requestion body */
+            /** Get requestion query */
             const category_type_id = await this.commonHelpers.decrypt(req.body.category_type_id),
                 source_location = req.body.source_location,
                 source_latitude = req.body.source_latitude,
@@ -43,7 +44,7 @@ class jobApiService {
                 vehicle_type_id = this.commonHelpers.decrypt(req.body.vehicle_type_id),
                 availability_date = req.body.availability_date,
                 availability_time = req.body.availability_time,
-                estimated_arrival_time = req.body.estimated_arrival_time,
+                estimated_time = req.body.estimated_time,
                 is_packing = req.body.is_packing,
                 driver_id = this.commonHelpers.decrypt(req.body.driver_id),
                 category_json = req.body.category_json,
@@ -190,22 +191,29 @@ class jobApiService {
                 'helper_id': helper_id,
                 'availability_date': availability_date,
                 'availability_time': availability_time,
-                'estimated_arrival_time': estimated_arrival_time,
+                'estimated_time': estimated_time,
                 'is_packing': is_packing,
                 'driver_id': driver_id,
                 'amount': amount,
+                'items_json': category_json,
                 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
 
 
             };
 
-            var jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_JOBS);
+
+            var jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_TEMP_JOBS);
 
             if (jobData) {
 
-                JSON.parse(category_json).map(async element => {
 
-                    /** Data for insert */
+                /** Get Processing Fee code  */
+
+
+
+               /** JSON.parse(category_json).map(async element => {
+
+                   Data for insert 
                     var InsertcategoriesJson = {
                         'job_id': jobData,
                         'category_id': await this.commonHelpers.decrypt(element.category_id),
@@ -221,13 +229,26 @@ class jobApiService {
 
 
                     }
-                    /** Inset category data */
+                   
                     var categoriesJsons = await this.baseModel.createObj(InsertcategoriesJson, this.tableConstants.C2C_JOB_ITEMS);
 
 
                 });
+                */
+
+                let total_amount = Number(amount) + Number("0");
+
+                let response = {
+                    temp_id:jobData[0],
+                    amount : amount,
+                    processing_fee  : "0",
+                    total_amount : total_amount.toFixed(2)
+               
+                };
+
+
                 /**Sucess response */
-                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', response)
 
 
             } else {
@@ -244,8 +265,162 @@ class jobApiService {
     /** Driver list */
     async driverList(req) {
 
-        var jobData = await this.jobApiModel.getDriverList(req);
-        console.log('jobDataCheck', jobData);
+        try {
+
+            /** Get requestion body */
+            const category_type_id = await this.commonHelpers.decrypt(req.query.category_type_id),
+                source_location = req.query.source_location,
+                source_latitude = req.query.source_latitude,
+                source_longitude = req.query.source_longitude,
+                source_floor_id = await this.commonHelpers.decrypt(req.query.source_floor_id),
+                is_source_lift = req.query.is_source_lift,
+                destination_location = req.query.destination_location,
+                destination_latitude = req.query.destination_latitude,
+                destination_longitude = req.query.destination_longitude,
+                destination_floor_id = await this.commonHelpers.decrypt(req.query.destination_floor_id),
+                is_destination_lift = req.query.is_destination_lift,
+                vehicle_type_id = this.commonHelpers.decrypt(req.query.vehicle_type_id),
+                availability_date = req.query.availability_date,
+                availability_time = req.query.availability_time,
+                estimated_time = req.query.estimated_time,
+                is_packing = req.query.is_packing,
+                driver_id = this.commonHelpers.decrypt(req.query.driver_id),
+                category_json = req.query.category_json,
+                helper_id = this.commonHelpers.decrypt(req.query.helper_id),
+                add_stop = req.query.add_stop,
+                amount = req.query.amount,
+                source_property_type_id = this.commonHelpers.decrypt(req.query.source_property_type_id),
+                destination_property_type_id = this.commonHelpers.decrypt(req.query.destination_property_type_id)
+
+
+            /** Check category id */
+            const fetchExistingCategoryId = await this.baseModel.fetchFirstObj({ "id": category_type_id, "parent_id": this.commonConstants.PARENTID, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_CATEGORIES);
+
+            if (fetchExistingCategoryId == undefined) { /** If category id not found then return error */
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CATEGORY_ID_NOT_FOUND')
+
+            }
+        
+            /** Check source property type id */
+            const fetchExistingSourcePropertyId = await this.baseModel.fetchFirstObj({ "id": source_property_type_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES,'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+
+            if (fetchExistingSourcePropertyId == undefined) {
+                /** If floor id not found then return error */
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOURCE_PROPRTY_TYPE_ID_NOT_FOUND')
+
+            }
+
+            /** Check destination property type id */
+            const fetchExistingDestinationPropertyId = await this.baseModel.fetchFirstObj({ "id": destination_property_type_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES,'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+
+            if (fetchExistingDestinationPropertyId == undefined) {
+                /** If floor id not found then return error */
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DESTINATION_PROPRTY_TYPE_ID_NOT_FOUND')
+
+            }
+
+            /** Check source floor id */
+            const fetchExistingSourceFloorId = await this.baseModel.fetchFirstObj({ "id": source_floor_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.FLOORS,'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+
+            if (fetchExistingSourceFloorId == undefined) {
+                /** If floor id not found then return error */
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOURCE_FLOOR_ID_NOT_FOUND')
+
+            }
+
+            /** Check destination floor id */
+            const fetchExistingDestinationFloorId = await this.baseModel.fetchFirstObj({ "id": destination_floor_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.FLOORS,'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+
+            if (fetchExistingDestinationFloorId == undefined) {
+                /** If floor id not found then return error */
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DESTINATION_FLOOR_ID_NOT_FOUND')
+
+            }
+
+            /** Check vehicle type id */
+            const fetchExistingVehicleTypeId = await this.baseModel.fetchFirstObj({ "id": vehicle_type_id,'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_VEHICLE_INFOS);
+
+            if (fetchExistingVehicleTypeId == undefined) {
+                /** If vehicle type id not found then return error */
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_TYPE_ID_NOT_FOUND')
+
+            }
+
+            /** Check helper id */
+            const fetchExistingHelperId = await this.baseModel.fetchFirstObj({ "id": helper_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.HEPLERS,'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+
+            if (fetchExistingHelperId == undefined) {
+                /** If vehicle type id not found then return error */
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'HELPER_ID_NOT_FOUND')
+
+            }
+            /** Check driver id */
+            const fetchExistingDriverId = await this.baseModel.fetchFirstObj({ "id": driver_id, "user_role": this.commonConstants.USER_TYPE.DRIVER,'is_active': this.commonConstants.STATUS.ACTIVE, 'is_block': this.commonConstants.STATUS.UNBLOCK }, this.tableConstants.C2C_USERS);
+
+            if (fetchExistingDriverId == undefined) {
+                /** If  driver id not found then return error */
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVER_ID_NOT_FOUND')
+
+            }
+
+
+            /** Check if category json is valid JSON */
+            let isJson = await this.commonHelpers.isValidJson(category_json);
+            /** Return response if category json is not in valid JSON format */
+
+
+            if (!isJson) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CATEGORY_JSON_NOT_VALID')
+
+            }
+
+            /** Check category json ids valid or not */
+
+            JSON.parse(category_json).map(async element => {
+            
+                /** Check units id in database */
+                const fetchExistingUnitrId = await this.baseModel.fetchFirstObj({ "id": await this.commonHelpers.decrypt(element.unit_id), "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.UNITS,'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+
+                if (fetchExistingUnitrId == undefined) {
+                    /** If unit id  id not found then return error */
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'UNIT_ID_NOT_FOUND');
+                }
+                /** Check estimated unit id  */
+                const fetchExistingWeightUnitrId = await this.baseModel.fetchFirstObj({ "id": await this.commonHelpers.decrypt(element.estimated_weight_unit_id), "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.UNITS,'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+
+                if (fetchExistingWeightUnitrId == undefined) {
+                    /** If  estimated unit id not found then return error */
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'ESTIMATED_WEIGHT_ID_NOT_FOUND');
+                }
+            });
+
+            /**If add stop not empty then check it's  formate valid or not */
+            if (req.query.add_stop != undefined) {
+
+                /** Check if add stop json is valid JSON */
+                let isAddStopJson = await this.commonHelpers.isValidJson(add_stop);
+
+                /** Return response if add stop is not in valid JSON format */
+                if (!isAddStopJson) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'ADD_STOP_JSON_NOT_VALID')
+
+                }
+            }
+            
+
+
+            var jobData = await this.jobApiModel.getDriverList(req);
+            console.log('jobDataCheck', jobData);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobData)
+
+            
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+      
     }
 
 

@@ -1,6 +1,8 @@
 import Path from "path";
 import { StatusCodes } from "http-status-codes";
+import knexConfig from "~/config/knexfile";
 
+const db = knexConfig;
 //masterData service
 class masterApiService {
 
@@ -27,8 +29,23 @@ class masterApiService {
    */
     async vehicleInfoList(requestData) {
         try {
+
+            const folderPath = this.commonConstants.VEHICLE_TYPE.FILE_UPLOAD_PATH;
+
+
+              // Define the columns to be selected
+              const column = [
+                "id",
+                "vehicle_image",
+                "vehicle_name",
+                "vehicle_description",
+                "created_at",
+                `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', vehicle_image), vehicle_image) AS vehicle_image`
+            ];
+
+
             // get vehicle list data
-            let varicle_info = await this.baseModel.fetchObjWithSelectedFields({ 'is_active': 1 }, ['id', 'vehicle_image', 'vehicle_name','vehicle_description', 'created_at'], this.tableConstants.C2C_VEHICLE_INFOS, 'id', 'DESC')
+            let varicle_info = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': 1 },column, this.tableConstants.C2C_VEHICLE_INFOS, 'id', 'DESC')
 
 
             // code for encrypt id (primary key)

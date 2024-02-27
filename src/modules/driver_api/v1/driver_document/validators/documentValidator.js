@@ -9,7 +9,7 @@ const schema = {
             minLength: 1,
             errorMessage: {
               type: "The field is required",
-              minLength: 'First name should have minimum 1 characters.'
+              minLength: 'Document type name should have minimum 1 characters.'
             },
         }
     },
