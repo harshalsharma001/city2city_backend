@@ -290,6 +290,16 @@
             "produces": [
                 "application/json"
             ],
+            "parameters": [
+                {
+                  "in": "query",
+                  "name": "page_no",
+                  "description": "page no",
+                  "schema": {
+                      "type": "integer"
+                  }
+                }
+            ],
             "responses": {
                 "200": {
                     "description": "When driver vehicle list get successfully",

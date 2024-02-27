@@ -15,7 +15,7 @@ class vehicleModel extends BaseModel {
         function to fetch driver vehicle list
         @query  where condition
     */
-    async getVehicleList(query) {
+    async getVehicleList(query, offset, limit=10) {
         try {
             const folderPath = this.commonConstants.VEHICLE.FILE_UPLOAD_PATH;
 
@@ -35,6 +35,8 @@ class vehicleModel extends BaseModel {
                 .innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as v`, "v.id", "uv.vehicle_type_id")
                 .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md`, "md.id", "uv.colour_id")
                 .where(query)
+                .offset(offset)
+                .limit(limit);
 
             const result = await res;
             return result;

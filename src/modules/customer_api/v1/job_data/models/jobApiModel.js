@@ -45,7 +45,7 @@ class jobApiModel extends BaseModel {
             const distanceColumn = source_latitude && source_longitude ?
                 `HaversineDistance('${source_latitude}', '${source_longitude}', latitude, longitude) AS distance` :
                 'NULL AS distance';
-            const column = `users.id,users.first_name,users.last_name,radius,${distanceColumn}`;
+            const column = `driver_avail.start_time,driver_avail.end_time,users.email,users.id,users.first_name,users.last_name,radius,${distanceColumn}`;
 
             const prepareQuery = this.db(`${tableConstants.C2C_DRIVER_SERVICES} as ds`)
 
@@ -65,11 +65,14 @@ class jobApiModel extends BaseModel {
 
             prepareQuery.where(query)
             prepareQuery.andWhere({ "days": currentDayName })
-            prepareQuery.andWhere('start_time', '>', req.query.availability_time);
-            prepareQuery.orWhere('end_time', '<', req.query.availability_time);
+            prepareQuery.andWhere('start_time', '<', req.query.availability_time);
+            prepareQuery.andWhere('end_time', '>', req.query.availability_time);
             prepareQuery.groupBy('users.id')
             prepareQuery.havingRaw('distance <= radius');
+            console.log('query', prepareQuery.toString());
+
             let resultData = prepareQuery.then(async (res) => {
+
                 if (resultData != undefined) {
 
                         for (let index = 0; index < res.length; index++) {
@@ -85,6 +88,7 @@ class jobApiModel extends BaseModel {
 
                 }
             });
+
             
             return resultData;
 
@@ -94,15 +98,13 @@ class jobApiModel extends BaseModel {
 
     }
 
-    async driverCalculation(result, req,) {
-
-        console.log('req', req.query);
-
+    async driverCalculation(result, req) {
+        
         let id = result.id;
         let  sourceToDrivermiles = result.distance.toFixed();
         let totalAmount = "";
         var Arrivalmiles;
-        let totalmilleageData = req.query.totalmilleageData; /** Total miles */
+        let totalmilleageData = req.query.totalmilleage; /** Total miles */
         let totalStopaageCount = 2; /** Total count of stop  */
 
         /** Amount related variables */
@@ -113,13 +115,12 @@ class jobApiModel extends BaseModel {
         let getDestibationStairsAmount = 0;
         let packingAmount = 0;
         let getDriverHelpAmount = 0;
+        let totalOutOfHoursAmount = 0;
 
         let vehicle_type_id = await this.commonHelpers.decrypt(req.query.vehicle_type_id);
         let helper_id = await this.commonHelpers.decrypt(req.query.helper_id);
         let source_floor_id = await this.commonHelpers.decrypt(req.query.source_floor_id);
         let destination_floor_id = await this.commonHelpers.decrypt(req.query.destination_floor_id);
-
-
 
         let beforeMilesData = await this.fetchObjWithSingleRecord( { 'vehicle_type_id': 1, 'price_type': this.commonConstants.PRICE_TYPE.MILES_BEFORE_RUNNING_MILEAGE, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
 
@@ -145,8 +146,27 @@ class jobApiModel extends BaseModel {
             totalmilleageAmount = totalmilleageData * getMilesAmountData.price_value;
 
         }
-        
 
+        console.log('result', result.start_time);
+        /** Out of hours charge 07:00 AM to after 19:00 PM */
+
+        console.log('req.query.availability_time', req.query.availability_time);
+
+        if (req.query.availability_time > '19:00:00' && result.start_time > '19:00:00') {  
+
+            /** Get Amount of out of hours */
+            let getOutOfHoursAmountData = await this.fetchObjWithSingleRecord({ "vehicle_type_id":vehicle_type_id , 'price_type':this.commonConstants.PRICE_TYPE.Out_Of_HOURS, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
+
+            console.log('getOutOfHoursAmountData', getOutOfHoursAmountData);
+
+            if (getOutOfHoursAmountData != undefined && getOutOfHoursAmountData != "") {
+
+                totalOutOfHoursAmount = getOutOfHoursAmountData.price_value;
+
+            }
+
+        }
+        
         /** Get Amount of stoppage */
         let getStoppageAmountData = await this.fetchObjWithSingleRecord({ "vehicle_type_id":vehicle_type_id , 'price_type':this.commonConstants.PRICE_TYPE.STOPPAGE, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
 
@@ -181,8 +201,13 @@ class jobApiModel extends BaseModel {
 
         if (getDriverAmountData != undefined && getDriverAmountData != "") {
 
-            getDriverHelpAmount = getDriverAmountData.price_value;
+            if(helpertype == this.commonConstants.DRIVER_TYPE.DRIVER_2_HELPER){
+                getDriverHelpAmount = getDriverAmountData.price_value * 2;
 
+            }else{
+                getDriverHelpAmount = getDriverAmountData.price_value;
+
+            }
         }
 
         if (req.query.is_source_lift == 'false') {
@@ -237,6 +262,8 @@ class jobApiModel extends BaseModel {
 
             }
         }
+
+
         console.log('arrivalMilesAmount',arrivalMilesAmount);
         console.log('totalmilleageAmount',totalmilleageAmount);
         console.log('totalStoppageAmount',totalStoppageAmount);
@@ -247,7 +274,7 @@ class jobApiModel extends BaseModel {
 
         console.log('Number(arrivalMilesAmount) + Number(totalmilleageAmount)',Number(arrivalMilesAmount) + Number(totalmilleageAmount))
 
-        totalAmount = Number(arrivalMilesAmount) + Number(totalmilleageAmount) + Number(totalStoppageAmount) + Number(getDriverHelpAmount) + Number(getSourceStairsAmount) + Number(getDestibationStairsAmount) + Number(packingAmount);
+        totalAmount = Number(arrivalMilesAmount) + Number(totalmilleageAmount) +Number(totalOutOfHoursAmount)+ Number(totalStoppageAmount) + Number(getDriverHelpAmount) + Number(getSourceStairsAmount) + Number(getDestibationStairsAmount) + Number(packingAmount);
         console.log('totalAmount', totalAmount);
 
         return totalAmount;

@@ -19,6 +19,7 @@ const commonConstants = {
     USER_TYPE: {
         CUSTOMER: 'customer',
         DRIVER: 'driver',
+        ADMIN: 'admin',
         YES: 1,
         NO: 2
     },
@@ -111,6 +112,7 @@ const commonConstants = {
         STOPPAGE : 'stoppage',
         STAIR_CHARGE : 'stair_charge',
         PACKING_PRICE : 'packing_price',
+        Out_Of_HOURS : 'out_of_hours_charge',
 
 
     },
