@@ -16,7 +16,6 @@ class vehicleModel extends BaseModel {
         @query  where condition
     */
     async getVehicleList(query, offset, limit=10) {
-        try {
             const folderPath = this.commonConstants.VEHICLE.FILE_UPLOAD_PATH;
 
             // Define the columns to be selected
@@ -36,15 +35,12 @@ class vehicleModel extends BaseModel {
                 .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md`, "md.id", "uv.colour_id")
                 .where(query)
                 .offset(offset)
-                .limit(limit);
+                .limit(limit)
+                .orderBy("uv.created_at", "DESC");
+                
 
             const result = await res;
             return result;
-
-        } catch (error) {
-            return error;
-        }
-
     }
 
     /** 

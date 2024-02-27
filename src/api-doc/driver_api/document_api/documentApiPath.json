@@ -230,7 +230,7 @@
                                                             "id": "lejRej",
                                                             "document_type": "goods_in_transit_insurance",
                                                             "status": "pending",
-                                                            "document_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/documents/GHiTvMVIBr.webp"
+                                                            "document_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/documents/GHiTvMVIBr.webp"
                                                         }
                                                     ]
                                                 }

@@ -332,7 +332,7 @@
                                                             "vehicle_description": "test data",
                                                             "value_name": "red",
                                                             "vehicle_name": "van",
-                                                            "vehicle_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/vehicle/KgVZruCqxE.webp"
+                                                            "vehicle_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/vehicle/KgVZruCqxE.webp"
                                                         }
                                                     ]
                                                 }

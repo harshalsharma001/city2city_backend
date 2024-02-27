@@ -254,11 +254,32 @@
             "post": {
                 "$ref": "././admin_api/auth_api/authApiPath.json#/components/forgot-password"
             }
-        }, "/admin/reset-password": {
+        }, 
+        "/admin/reset-password": {
             "put": {
                 "$ref": "././admin_api/auth_api/authApiPath.json#/components/reset-password"
             }
+        },
+        "/admin/vehicle-type": {
+            "post": {
+                "$ref": "././admin_api/master_data/masterDataPath.json#/components/save-vehicle-type"
+            },
+            "get": {
+                "$ref": "././admin_api/master_data/masterDataPath.json#/components/vehicle-list"
+            }
+
+        },
+        "/admin/vehicle-type/{vehicle_id}": {
+            "delete": {
+                "$ref": "././admin_api/master_data/masterDataPath.json#/components/delete-vehicle"
+            }
+        },
+        "/admin/vehicle-type/{vehicle_id}/changeStatus": {
+            "put": {
+                "$ref": "././admin_api/master_data/masterDataPath.json#/components/change-vehicle-type-status"
+            }
         }
+
 
     },
 

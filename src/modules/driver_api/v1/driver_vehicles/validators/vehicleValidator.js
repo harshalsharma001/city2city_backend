@@ -41,9 +41,9 @@ const schema = {
             minLength: 2,
             maxLength: 300,
             errorMessage: {
-                type: 'The first name field must be a string',
-                minLength: 'First name should have minimum 2 characters.',
-                maxLength: 'First name may have maximum 300 characters.'
+                type: 'The description field must be a string',
+                minLength: 'Description should have minimum 2 characters.',
+                maxLength: 'Description may have maximum 300 characters.'
             }
         },
     },

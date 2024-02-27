@@ -106,10 +106,14 @@ class vehicleService {
                         whereNot = { id: decodedVehicleId },
                         where = { licence_plate_number: licence_plate_number };
 
+                    if (!decodedVehicleId) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_VEHICLE_ID')
+                    }
+
                     //Check driver vehicle exits in db or not
                     const driverVehicleData = await this.vehicleModel.fetchFirstObj(where, this.tableConstants.C2C_USER_VEHICLES, {}, whereNot);
 
-                    if (!driverVehicleData) {
+                    if (driverVehicleData) {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'ALREADY_EXISTS_LICENCE_NUMBER')
                     }
 
@@ -149,7 +153,8 @@ class vehicleService {
                 if (vehicleData) {
                     // return success response
                     return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-                } else {
+                } 
+                else {
                     // error response
                     return await this.commonHelpers.prepareResponse()
                 }
@@ -195,7 +200,7 @@ class vehicleService {
           
             // Fetch driver vehicle list based on the query conditions
             const vehicleListData = await this.vehicleModel.getVehicleList(where, offset);
-          
+        
             //Fetch user data
             let userInfo = await this.vehicleModel.getUserData({ "id": userData.user_id });
 

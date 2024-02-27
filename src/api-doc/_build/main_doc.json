@@ -2004,7 +2004,7 @@
                         "email": "joy@mailinator.com",
                         "dial_code": "91",
                         "phone_number": "789456123",
-                        "profile_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/profile/KgVZruCqxE.webp",
+                        "profile_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/profile/fnQfSDBbim.webp",
                         "notification_enable": 1
                       }
                     }
@@ -5690,7 +5690,7 @@
                                 "vehicle_description": "test data",
                                 "value_name": "red",
                                 "vehicle_name": "van",
-                                "vehicle_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/vehicle/KgVZruCqxE.webp"
+                                "vehicle_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/vehicle/KgVZruCqxE.webp"
                               }
                             ]
                           }
@@ -6203,7 +6203,7 @@
                         "email": "joy@mailinator.com",
                         "dial_code": "91",
                         "phone_number": "789456123",
-                        "profile_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/profile/KgVZruCqxE.webp",
+                        "profile_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/profile/fnQfSDBbim.webp",
                         "notification_enable": 1
                       }
                     }
@@ -6659,7 +6659,7 @@
                                 "id": "lejRej",
                                 "document_type": "goods_in_transit_insurance",
                                 "status": "pending",
-                                "document_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/documents/GHiTvMVIBr.webp"
+                                "document_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/documents/GHiTvMVIBr.webp"
                               }
                             ]
                           }
@@ -6811,7 +6811,7 @@
                     "type": "number",
                     "format": "float",
                     "description": "Enter latitude with up to two decimal places",
-                    "example": "10.35"
+                    "example": "22.75"
                   },
                   "longitude": {
                     "type": "number",
@@ -6944,12 +6944,12 @@
                   "email": {
                     "type": "string",
                     "description": "Enter unique email of user.",
-                    "example": "admin@mailinator.com"
+                    "example": "admin@swiftvan.com"
                   },
                   "password": {
                     "type": "string",
                     "description": "Enter password that contain at least one uppercase, lowercase, number, and a special character.",
-                    "example": "Mindiii@122"
+                    "example": "Admin@123"
                   }
                 }
               }
@@ -6976,9 +6976,9 @@
                         "data": {
                           "id": "lejRej",
                           "fullname": "admin",
-                          "email": "admin@mailinator.com",
+                          "email": "admin@swiftvan.com",
                           "is_active": 1,
-                          "profile_image": null,
+                          "profile_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/profile/fnQfSDBbim.webp",
                           "device_token": "ADMINASNJNSNJNJANJANA",
                           "device_type": "web",
                           "device_id": "DEVICE-ADMINASSS",
@@ -7109,7 +7109,7 @@
                   "email": {
                     "type": "string",
                     "description": "Enter unique email of user.",
-                    "example": "admin@mailinator.com"
+                    "example": "admin@swiftvan.com"
                   }
                 }
               }
@@ -7245,7 +7245,7 @@
                   "email": {
                     "type": "string",
                     "description": "Enter unique email of user.",
-                    "example": "admin@mailinator.com"
+                    "example": "admin@swiftvan.com"
                   },
                   "password": {
                     "type": "string",
@@ -7390,6 +7390,722 @@
                     "code": {
                       "type": "integer",
                       "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/vehicle-type": {
+      "post": {
+        "summary": "Save/update vehicle type data.",
+        "description": "Save/update vehicle type data",
+        "tags": [
+          "Admin- MasterData"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "vehicle_name",
+                  "vehicle_description",
+                  "vehicle_image"
+                ],
+                "properties": {
+                  "vehicle_id": {
+                    "type": "string",
+                    "description": "Enter encrypted vehicle id for updation",
+                    "example": "lejRej"
+                  },
+                  "vehicle_name": {
+                    "type": "string",
+                    "description": "Enter vehicle name (Min- 2, Max- 50)",
+                    "example": "Car",
+                    "minLength": 2,
+                    "maxLength": 50,
+                    "errorMessage": {
+                      "type": "The vehicle name field must be a string",
+                      "minLength": "Vehicle name should have minimum 2 characters.",
+                      "maxLength": "Vehicle name may have maximum 50 characters."
+                    }
+                  },
+                  "vehicle_description": {
+                    "type": "string",
+                    "description": "Enter description (minLength :2, maxLength : 300 )",
+                    "example": "test data",
+                    "minLength": 2,
+                    "maxLength": 300,
+                    "errorMessage": {
+                      "type": "The description field must be a string",
+                      "minLength": "Description should have minimum 1 characters.",
+                      "maxLength": "Description may have maximum 300 characters. ."
+                    }
+                  },
+                  "vehicle_image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When vehicle type data saved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "User does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 179
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Invalid file extentions",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 130
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Invalid file size",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 129
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "File is required",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 124
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "File is not uploaded",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 143
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Invalid vehicle id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 131
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Vehicle name already exists",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 178
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Get vehicle type list.",
+        "description": "Get vehicle type list",
+        "tags": [
+          "Admin- MasterData"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "When vehicle type list get successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "vehicleList": [
+                              {
+                                "id": "nel5aK",
+                                "vehicle_name": "car",
+                                "vehicle_description": "This is car",
+                                "is_active": 1,
+                                "vehicle_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/vehicle/EWLMwIK7fs.webp"
+                              },
+                              {
+                                "id": "mbk5ez",
+                                "vehicle_name": "truck",
+                                "vehicle_description": "This is truck",
+                                "is_active": 1,
+                                "vehicle_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/vehicle/3ll0qzpblrhoggpd.png"
+                              },
+                              {
+                                "id": "lejRej",
+                                "vehicle_name": "van",
+                                "vehicle_description": "This is van",
+                                "is_active": 1,
+                                "vehicle_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/vehicle/3ll0qzpblrhoggpd.png"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "vehicleList": []
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "User does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 179
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/vehicle-type/{vehicle_id}": {
+      "delete": {
+        "summary": "Delete vehicle type data.",
+        "description": "Delete vehicle type data",
+        "tags": [
+          "Admin- MasterData"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vehicle_id",
+            "required": true,
+            "description": "vehicle_id (encrypted)",
+            "schema": {
+              "type": "string",
+              "example": "lejRej"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When vehicle type data deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "User does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 179
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Invalid vehicle id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 131
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Can not deleted this vehicle type",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 180
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key or token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/vehicle-type/{vehicle_id}/changeStatus": {
+      "put": {
+        "summary": "Change vehicle type status",
+        "description": "This API used to change vehicle type status.",
+        "tags": [
+          "Admin- MasterData"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vehicle_id",
+            "required": true,
+            "description": "vehicle_id (encrypted)",
+            "schema": {
+              "type": "string",
+              "example": "lejRej"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "number",
+                    "enum": [
+                      1,
+                      0
+                    ],
+                    "description": "Select 1 for Active, 0 for Inactive"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When status change successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "User does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 179
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Invalid vehicle id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 131
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Already exists this status in db",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 181
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key or token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
                     }
                   }
                 }

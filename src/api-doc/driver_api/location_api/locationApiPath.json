@@ -37,7 +37,7 @@
                                     "type": "number",
                                     "format": "float",
                                     "description": "Enter latitude with up to two decimal places",
-                                    "example": "10.35"
+                                    "example": "22.75"
                                 },
                                 "longitude": {
                                     "type": "number",
