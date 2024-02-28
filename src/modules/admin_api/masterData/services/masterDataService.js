@@ -332,6 +332,218 @@ class masterDataService {
         }
     }
 
+    /*
+     Function to save/update master data
+     @requestData request req body
+    */
+    async saveMasterData(requestData, userData) {
+        try {
+            const currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
+                refKey = requestData.keyName;
+
+            // Check user type
+            if (userData.user_role !== this.commonConstants.USER_TYPE.ADMIN) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_DOES_NOT_PERMISSION")
+            }
+
+            //Check key is valid or not
+            const allowedKeyName = this.commonConstants.MASTER_DATA_KEY;
+
+            // If any unexpected keys are present, return an error
+            if (!allowedKeyName.includes(refKey)) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_KEY_NAME')
+            }
+
+            //Update master data
+            if (requestData.master_id) {
+                try {
+
+                    const metaUpdateObj = {};
+                    metaUpdateObj.value_name = requestData.name.trim();
+                    metaUpdateObj.updated_at = currentTime;
+
+                    const decodedMasterDataId = this.commonHelpers.decrypt(requestData.master_id),
+                        //Prepare query
+                        whereNot = { id: decodedMasterDataId },
+                        where = { value_name: requestData.name};
+
+                    if (decodedMasterDataId == 0) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_MASTER_DATA_ID')
+                    }
+
+                    //Check master data  exits in db or not
+                    const masterData = await this.masterDataModel.fetchFirstObj(where, this.tableConstants.C2C_MASTER_DATA, {}, whereNot);
+                   
+                    if (masterData) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'MSATER_DATA_NAME_ALREADY_EXISTS')
+                    }
+                    // update meta on DB
+                    const result = await this.masterDataModel.updateObj(metaUpdateObj, { id: decodedMasterDataId }, this.tableConstants.C2C_MASTER_DATA);
+
+                    if (result) {
+                        // Set success response
+                        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                    }
+
+                } catch (error) {
+                    this.logger.error(error);
+                    return error
+                }
+
+            }
+
+            //Save master data
+            try {
+
+                //Get meta count
+                const masterDataCount = await this.masterDataModel.getCount(this.tableConstants.C2C_MASTER_DATA, {
+                    data_ref_key: refKey
+                });
+
+                const autoValCode = masterDataCount == 0 ? 1 : masterDataCount + 1;
+                const metaObj = {
+                    data_ref_key: refKey,
+                    value_name: requestData.name,
+                    value_code: autoValCode,
+                    created_at: currentTime
+                };
+
+                //Check name is unique or not
+                const checkMasterData = await this.masterDataModel.fetchObjWithSingleRecord({ "value_name": requestData.name, data_ref_key: refKey }, ["id"], this.tableConstants.C2C_MASTER_DATA);
+
+                if (checkMasterData) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'MSATER_DATA_NAME_ALREADY_EXISTS')
+                }
+
+                // Inserting meta data
+                const result = await this.masterDataModel.createObj(metaObj, this.tableConstants.C2C_MASTER_DATA);
+
+                if (result) {
+                    // Set success response
+                    return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+                }
+
+            } catch (error) {
+                this.logger.error(error);
+                return error
+            }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /*
+        Function to delete master data
+        @requestData request userData
+        @requestData request reqParam
+    */
+    async deleteMasterData(reqParam, userData) {
+        try {
+
+            // Decrypt the master_id from the request parameters
+            const masterDataId = this.commonHelpers.decrypt(reqParam.master_id)
+
+            // Check user type
+            if (userData.user_role !== this.commonConstants.USER_TYPE.ADMIN) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_DOES_NOT_PERMISSION")
+            }
+
+            // Define conditions for fetching master data details
+            const where = { id: masterDataId };
+
+            // Fetch master data details from the database
+            const masterData = await this.masterDataModel.fetchObj(where, this.tableConstants.C2C_MASTER_DATA);
+
+            if (masterData.length <= 0) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_MASTER_DATA_ID')
+            }
+
+            // Check any job created with master data property_types
+            if (masterData[0].data_ref_key == this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES) {
+                const jobData = await this.masterDataModel.fetchFirstObj({ source_property_type_id: masterDataId }, this.tableConstants.C2C_JOBS, { destination_property_type_id: masterDataId });
+                if (jobData) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CAN_NOT_DELETED_THIS_MSATER_DATA')
+                }
+            }
+
+            // Check driver vehicle add with master data colour 
+            if (masterData[0].data_ref_key == this.commonConstants.MASTER_DATA_TYPE.COLOURS) {
+                const userVehicle = await this.masterDataModel.fetchObj({ colour_id: masterDataId }, this.tableConstants.C2C_USER_VEHICLES);
+                if (userVehicle.length > 0) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CAN_NOT_DELETED_THIS_MSATER_DATA')
+                }
+            }
+
+            //Check remaing for B2B master data becasue table not created
+
+
+            // Delete data from db
+            const deleteMasterData = await this.masterDataModel.deleteObj(where, this.tableConstants.C2C_MASTER_DATA);
+
+            if (deleteMasterData) {
+                // return success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            }
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /*
+     Function to change the status of master data
+     @requestData request req body
+    */
+    async changeMasterDataStatus(requestData, userData, reqParam) {
+        try {
+            // Decrypt the master_id from the request parameters
+            const masterId = this.commonHelpers.decrypt(reqParam.master_id);
+
+            // Check user type
+            if (userData.user_role !== this.commonConstants.USER_TYPE.ADMIN) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_DOES_NOT_PERMISSION")
+            }
+
+            // Define conditions for fetching master data details
+            const where = { id: masterId };
+
+            // Fetch master data details from the database
+            const masterData = await this.masterDataModel.fetchObjWithSingleRecord(where, ["is_active", "value_name", "data_ref_key"], this.tableConstants.C2C_MASTER_DATA);
+
+            if (!masterData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_MASTER_DATA_ID')
+            }
+
+            //Check if already status exits in db then return error
+            if (masterData.is_active == requestData.status) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "MASTER_DATA_STATUS_ALREADY_EXISTS")
+            }
+
+            // Update master data status 
+            let updateResult = await this.masterDataModel.updateObj({ is_active: requestData.status }, where, this.tableConstants.C2C_MASTER_DATA);
+
+            if (updateResult) {
+                // return login success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+    
+
+
 }
 
 module.exports = masterDataService;

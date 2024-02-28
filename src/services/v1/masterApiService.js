@@ -152,14 +152,19 @@ class masterApiService {
      @requestHeader request header data
      */
     
-     async masterDataList(requestData) {
-
+     async masterDataList(requestData, userData = "") {
 
         try {
             const str = requestData.ref_key.replace(", ",",");
             const refKey = str.split(',');
-            // get data from baseModel
-            var masterData = await this.baseModel.fetchObjWhereIn({ 'is_active': this.commonConstants.STATUS.ACTIVE }, 'data_ref_key', refKey, this.tableConstants.C2C_MASTER_DATA);
+
+            if( userData && userData.user_role == this.commonConstants.USER_TYPE.ADMIN ) {
+               // get data from baseModel
+                var masterData = await this.baseModel.fetchObjWhereIn({}, 'data_ref_key', refKey, this.tableConstants.C2C_MASTER_DATA);
+            }else{
+                // get data from baseModel
+                var masterData = await this.baseModel.fetchObjWhereIn({ 'is_active': this.commonConstants.STATUS.ACTIVE }, 'data_ref_key', refKey, this.tableConstants.C2C_MASTER_DATA);
+            }
 
             const groupedObjects = {};
             masterData.forEach(async obj => {

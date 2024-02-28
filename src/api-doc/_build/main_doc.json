@@ -1926,7 +1926,7 @@
                             "availability_time": [
                               "undefined"
                             ],
-                            "estimatedgr_time": [
+                            "estimated_time": [
                               "undefined"
                             ],
                             "is_packing": [
@@ -2854,16 +2854,22 @@
                     }
                   },
                   "latitude": {
-                    "type": "number",
-                    "format": "float",
-                    "description": "Enter latitude with up to two decimal places",
-                    "example": "10.35"
+                    "type": "string",
+                    "example": "22.7196",
+                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                    "errorMessage": {
+                      "type": "The latitude field must be a string",
+                      "pattern": "Latitude not valid"
+                    }
                   },
                   "longitude": {
-                    "type": "number",
-                    "format": "float",
-                    "description": "Enter longitude with up to two decimal places",
-                    "example": "80.35"
+                    "type": "string",
+                    "example": "75.8577",
+                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                    "errorMessage": {
+                      "type": "The longitude field must be a string",
+                      "pattern": "Longitude not valid"
+                    }
                   }
                 }
               }
@@ -7245,16 +7251,22 @@
                     }
                   },
                   "latitude": {
-                    "type": "number",
-                    "format": "float",
-                    "description": "Enter latitude with up to two decimal places",
-                    "example": "22.75"
+                    "type": "string",
+                    "example": "22.7196",
+                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                    "errorMessage": {
+                      "type": "The latitude field must be a string",
+                      "pattern": "Latitude not valid"
+                    }
                   },
                   "longitude": {
-                    "type": "number",
-                    "format": "float",
-                    "description": "Enter longitude with up to two decimal places",
-                    "example": "80.35"
+                    "type": "string",
+                    "example": "75.8577",
+                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                    "errorMessage": {
+                      "type": "The longitude field must be a string",
+                      "pattern": "Longitude not valid"
+                    }
                   }
                 }
               }
@@ -8493,6 +8505,676 @@
                         "code": {
                           "type": "integer",
                           "example": 181
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key or token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/save-master-data": {
+      "post": {
+        "summary": "Save/update master data.",
+        "description": "Save/update master data",
+        "tags": [
+          "Admin- MasterData"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "keyName",
+                  "name"
+                ],
+                "properties": {
+                  "master_id": {
+                    "type": "string",
+                    "description": "Enter encrypted master id for updation",
+                    "example": "lejRej"
+                  },
+                  "keyName": {
+                    "type": "string",
+                    "description": "Enter ref key name (Min- 2) (Please select any one of these ref keys property_types, colours, B2B)",
+                    "example": "property_types",
+                    "minLength": 2,
+                    "errorMessage": {
+                      "type": "The vehicle name field must be a string",
+                      "minLength": "Vehicle name should have minimum 2 characters."
+                    }
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Enter master data name (minLength :2, maxLength : 100 )",
+                    "example": "Red",
+                    "minLength": 2,
+                    "maxLength": 100,
+                    "errorMessage": {
+                      "type": "The master data name field must be a string",
+                      "minLength": "Master data name should have minimum 1 characters.",
+                      "maxLength": "Master data name may have maximum 100 characters. ."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When master data saved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "User does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 179
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Invalid key name",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 182
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Invalid master data id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 184
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Master data name already exists",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 183
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/master-data-list": {
+      "get": {
+        "summary": "Master data list",
+        "description": "This API used to display master data list.",
+        "tags": [
+          "Admin- MasterData"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "ref_key",
+            "required": true,
+            "description": "<b>ref_key</b>: colours,property_types,helpers,floors,B2B",
+            "schema": {
+              "type": "string",
+              "example": "colours,property_types"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When master data list displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "colours": [
+                              {
+                                "id": "nel5aK",
+                                "value_name": "Black",
+                                "value_code": "1"
+                              },
+                              {
+                                "id": "mbk5ez",
+                                "value_name": "Blue",
+                                "value_code": "2"
+                              },
+                              {
+                                "id": "lejRej",
+                                "value_name": "Red",
+                                "value_code": "3"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {}
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/master-data/{master_id}": {
+      "delete": {
+        "summary": "Delete master data.",
+        "description": "Delete master data",
+        "tags": [
+          "Admin- MasterData"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "master_id",
+            "required": true,
+            "description": "master_id (encrypted)",
+            "schema": {
+              "type": "string",
+              "example": "lejRej"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When master data deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "User does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 179
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Invalid master id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 184
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Can not deleted this master data",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 185
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key or token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/master-data/{master_id}/changeStatus": {
+      "put": {
+        "summary": "Change master data status",
+        "description": "This API used to change master data status.",
+        "tags": [
+          "Admin- MasterData"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "master_id",
+            "required": true,
+            "description": "master_id (encrypted)",
+            "schema": {
+              "type": "string",
+              "example": "lejRej"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "number",
+                    "enum": [
+                      1,
+                      0
+                    ],
+                    "description": "Select 1 for Active, 0 for Inactive"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When status change successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "User does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 179
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Invalid master id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 184
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Already exists this status in db",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 185
                         },
                         "data": {}
                       }

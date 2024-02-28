@@ -167,6 +167,7 @@ const commonConstants = {
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
         FILE_UPLOAD_PATH: "profile"
     },
+    MASTER_DATA_KEY: ["colours", "property_types", "B2B"],
     VEHICLE_TYPE :{
 
         FILE_UPLOAD_PATH: "vehicle_type",

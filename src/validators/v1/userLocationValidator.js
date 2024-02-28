@@ -13,19 +13,21 @@ const schema = {
             }
         },
         latitude: {
-            type: "number",
-            minimum: 0.00, // Set a minimum value greater than 0
+            type: "string",
+            pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
             errorMessage: {
-                type: "The latitude value field must be a number",
-                minimum: "Latitude value field must be greater than 0 or 0",
+                type: 'The latitude field must be a string',
+                pattern: 'Latitude not valid '
+
             },
         },
         longitude: {
-            type: "number",
-            minimum: 0.00, // Set a minimum value greater than 0
+            type: "string",
+            pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
             errorMessage: {
-                type: "The longitude value field must be a number",
-                minimum: "Longitude value field must be greater than 0 or 0",
+                type: 'The longitude field must be a string',
+                pattern: 'Longitude not valid '
+
             },
         },
     },

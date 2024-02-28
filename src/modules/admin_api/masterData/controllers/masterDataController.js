@@ -1,8 +1,9 @@
 class masterDataController {
 
-    constructor({ masterDataService, responseHandler }) {
+    constructor({ masterDataService, responseHandler, masterApiCommonService }) {
         this.masterDataService = masterDataService;
         this.responseHandler = responseHandler
+        this.masterApiCommonService = masterApiCommonService
     }
 
     // Master List controller
@@ -34,6 +35,31 @@ class masterDataController {
         const returnData = await this.masterDataService.changeVehicleStatus(req.body, req.user, req.params);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
+
+    // save master data controller
+    async saveMasterData(req, res, next) {
+        const returnData = await this.masterDataService.saveMasterData(req.body, req.user);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    // Get master data list controller
+    async masterDataList(req, res, next) {
+        const returnData = await this.masterApiCommonService.masterDataList(req.query, req.user);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    // Delete master data  controller
+    async deleteMasterData(req, res, next) {
+        const returnData = await this.masterDataService.deleteMasterData(req.params, req.user);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    // changeStatus controller
+    async changeMasterDataStatus(req, res, next) {
+        const returnData = await this.masterDataService.changeMasterDataStatus(req.body, req.user, req.params);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+    
 
 }
 
