@@ -371,7 +371,6 @@ class authApiService {
             return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
 
                 if (emailReturn.status) {
-
                     await this.baseModel.updateObj({ 'pass_code': code }, { 'email': email }, this.tableConstants.C2C_USERS);
 
                     return {

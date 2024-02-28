@@ -53,7 +53,7 @@ const schema = {
         }
     },
     required: ["email", "password", "cnf_password", "code"], //set required paramenter
-    additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
+    additionalProperties: true, //make addition parameter allow in request body by making additionalProperties =true 
 }
 
 

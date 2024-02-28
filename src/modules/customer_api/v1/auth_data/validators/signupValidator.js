@@ -155,7 +155,7 @@ const socialSignup = {
     },
 
     required: ["social_id","social_type"], //set required paramenter
-    additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
+    additionalProperties: true, //make addition parameter allow in request body by making additionalProperties =true 
 }
 
 

@@ -22,7 +22,7 @@ container.register({
 // master data module related classes
 container.register({
   masterApiController: asClass(require('./modules/customer_api/v1/master_data/controllers/masterApiControler')).singleton(),
-  masterApiService: asClass(require('./modules/customer_api/v1/master_data/services/masterApiService')).singleton(),
+
   masterApiModel: asClass(require('./modules/customer_api/v1/master_data/models/masterApiModel')).singleton()
 });
 
@@ -40,6 +40,8 @@ container.register({
 container.register({
   jobApiController: asClass(require('./modules/customer_api/v1/job_data/controllers/jobApiController')).singleton(),
   jobApiService: asClass(require('./modules/customer_api/v1/job_data/services/jobApiService')).singleton(),
+  jobApiModel: asClass(require('./modules/customer_api/v1/job_data/models/jobApiModel')).singleton()
+
 });
 
 

@@ -13,7 +13,7 @@ const schema = {
         }
     },
     required: ["email"], //set required paramenter
-    additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
+    additionalProperties: true, //make addition parameter allow in request body by making additionalProperties =true 
 }
 
 // Forgot password field validation 

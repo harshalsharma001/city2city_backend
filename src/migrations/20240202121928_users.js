@@ -42,5 +42,5 @@ exports.up = function (knex) {
  * @returns { Promise<void> }
  */
 exports.down = function (knex) {
-    return knex.schema.dropSchema('C2C_users');
+    return knex.schema.dropSchema('c2c_users');
 };
