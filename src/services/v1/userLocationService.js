@@ -29,7 +29,7 @@ class userLocationService {
                     "latitude": requestData.latitude,
                     "longitude": requestData.longitude,
                     "user_id": userId,
-                    "user_type": userType
+                    "user_role": userType
                 }
 
             // Check user location data exists or not for update
