@@ -898,16 +898,22 @@
                                     }
                                 },
                                 "latitude": {
-                                    "type": "number",
-                                    "format": "float",
-                                    "description": "Enter latitude with up to two decimal places",
-                                    "example": "22.75"
+                                    "type": "string",
+									"example": "22.7196",
+									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+									"errorMessage": {
+										"type": "The latitude field must be a string",
+										"pattern": "Latitude not valid"
+									}
                                 },
                                 "longitude": {
-                                    "type": "number",
-                                    "format": "float",
-                                    "description": "Enter longitude with up to two decimal places",
-                                    "example": "80.35"
+                                    "type": "string",
+									"example": "75.8577",
+									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+									"errorMessage": {
+										"type": "The longitude field must be a string",
+										"pattern": "Longitude not valid"
+									}
                                 }
                             }
                         }

@@ -301,6 +301,29 @@
             "put": {
                 "$ref": "././admin_api/master_data/masterDataPath.json#/components/change-vehicle-type-status"
             }
+        },
+        
+
+
+        "/admin/save-master-data": {
+            "post": {
+                "$ref": "././admin_api/master_data/masterDataPath.json#/components/save-master-data"
+            }
+        },
+        "/admin/master-data-list":{
+            "get": {
+                "$ref": "././admin_api/master_data/masterDataPath.json#/components/master-data-list"
+            }
+        },
+        "/admin/master-data/{master_id}": {
+            "delete": {
+                "$ref": "././admin_api/master_data/masterDataPath.json#/components/delete-master-data"
+            }
+        },
+        "/admin/master-data/{master_id}/changeStatus": {
+            "put": {
+                "$ref": "././admin_api/master_data/masterDataPath.json#/components/change-master-data-status"
+            }
         }
 
 

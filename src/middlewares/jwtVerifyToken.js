@@ -41,7 +41,7 @@ const jwtVerifyToken = async (req, res, next) => {
         }else{
             deviceId = await baseModelObj.fetchObjWithSingleRecord({ 'user_id': userId }, ['device_id'], tableConstants.C2C_USER_DEVICES);
         }
-       
+  
         // check divice specific check if header divice id and token divice id not match then set invalid token
         if (decoded.device_id != deviceId.device_id) {
             const responseObj = {

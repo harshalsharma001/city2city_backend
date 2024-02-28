@@ -71,7 +71,10 @@ class authService {
             /** Update device id and token in login user detail */
             await this.authModel.updateObj(updateData, where, this.tableConstants.C2C_ADMIN);
             const adminType = this.commonConstants.USER_TYPE.ADMIN;
-            
+
+            //Assing device values in adminDataObj
+            adminData.device_id = requestHeader["device-id"];
+        
             //call helper function to get prepare login response
             let responseData = await this.commonHelpers.getLoginResponse(adminData, adminType);
 
