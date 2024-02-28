@@ -1533,7 +1533,7 @@
         "summary": "Delete user account.",
         "description": "Delete user account",
         "tags": [
-          "Customer- Auth"
+          "Customer- customerSetting"
         ],
         "consumes": [
           "application/json"
@@ -1650,7 +1650,7 @@
         "summary": "Logout user account.",
         "description": "Logout user account",
         "tags": [
-          "Customer- Auth"
+          "Customer- customerSetting"
         ],
         "consumes": [
           "application/json"
@@ -1756,7 +1756,7 @@
         "summary": "Update user profile data.",
         "description": "Update user profile data",
         "tags": [
-          "Customer- customerProfile"
+          "Customer- customerSetting"
         ],
         "consumes": [
           "application/json"
@@ -1976,7 +1976,7 @@
         "summary": "Get customer profile data.",
         "description": "Get customer profile data",
         "tags": [
-          "Customer- customerProfile"
+          "Customer- customerSetting"
         ],
         "consumes": [
           "application/json"
@@ -2094,7 +2094,7 @@
         "summary": "Update notification status enable/disable.",
         "description": "Update notification status",
         "tags": [
-          "Customer- Notification"
+          "Customer- customerSetting"
         ],
         "consumes": [
           "application/json"
@@ -2234,7 +2234,7 @@
         "summary": "Save customer support data.",
         "description": "Save customer support data",
         "tags": [
-          "Customer- customerSupport"
+          "Customer- customerSetting"
         ],
         "consumes": [
           "application/json"
@@ -2389,7 +2389,7 @@
         "summary": "Save customer location data.",
         "description": "Save customer location data",
         "tags": [
-          "Customer- customerLocation"
+          "Customer- customerSetting"
         ],
         "consumes": [
           "application/json"
@@ -3825,7 +3825,7 @@
         "summary": "Delete user account.",
         "description": "Delete user account",
         "tags": [
-          "Driver- Auth"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -3942,7 +3942,7 @@
         "summary": "Logout user account.",
         "description": "Logout user account",
         "tags": [
-          "Driver- Auth"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -4048,7 +4048,7 @@
         "summary": "Save/update schedule data.",
         "description": "Save/update schedule data",
         "tags": [
-          "Driver- Schedule"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -4256,7 +4256,7 @@
         "summary": "Get schedule data list.",
         "description": "Get schedule data list",
         "tags": [
-          "Driver- Schedule"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -4440,7 +4440,7 @@
         "summary": "Save/update price setting data.",
         "description": "Save/update price setting data",
         "tags": [
-          "Driver- priceSetting"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -4644,7 +4644,7 @@
         "summary": "Get price setting list.",
         "description": "Get price setting list",
         "tags": [
-          "Driver- priceSetting"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -4824,7 +4824,7 @@
         "summary": "Save/update driver service data.",
         "description": "Save/update driver service data",
         "tags": [
-          "Driver- driverService"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -4964,7 +4964,7 @@
         "summary": "Get driver service list.",
         "description": "Get driver service list",
         "tags": [
-          "Driver- driverService"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -5103,7 +5103,7 @@
         "summary": "Save/update driver radius data.",
         "description": "Save/update driver radius data",
         "tags": [
-          "Driver- driverRadius"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -5239,7 +5239,7 @@
         "summary": "Get driver radius data.",
         "description": "Get driver radius data",
         "tags": [
-          "Driver- driverRadius"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -5362,7 +5362,7 @@
         "summary": "Save/update driver vehicle data.",
         "description": "Save/update driver vehicle data",
         "tags": [
-          "Driver- driverVehicle"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -5640,7 +5640,7 @@
         "summary": "Get driver vehicle list.",
         "description": "Get driver vehicle list",
         "tags": [
-          "Driver- driverVehicle"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -5816,7 +5816,7 @@
         "summary": "Delete driver vehicle data.",
         "description": "Delete driver vehicle data",
         "tags": [
-          "Driver- driverVehicle"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -5955,7 +5955,7 @@
         "summary": "Update user profile data.",
         "description": "Update user profile data",
         "tags": [
-          "Driver- driverProfile"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -6175,7 +6175,7 @@
         "summary": "Get driver profile data.",
         "description": "Get driver profile data",
         "tags": [
-          "Driver- driverProfile"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -6293,7 +6293,7 @@
         "summary": "Update notification status enable/disable.",
         "description": "Update notification status",
         "tags": [
-          "Driver- Notification"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -6433,7 +6433,7 @@
         "summary": "Save/update driver document.",
         "description": "Save/update driver document",
         "tags": [
-          "Driver- driverDocument"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -6629,7 +6629,7 @@
         "summary": "Get driver document list.",
         "description": "Get driver document list",
         "tags": [
-          "Driver- driverDocument"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"
@@ -6778,7 +6778,7 @@
         "summary": "Save driver location data.",
         "description": "Save driver location data",
         "tags": [
-          "Driver- driverLocation"
+          "Driver- driverSetting"
         ],
         "consumes": [
           "application/json"

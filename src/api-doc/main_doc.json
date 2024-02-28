@@ -83,13 +83,13 @@
 
         "/customer-api/v1/delete-account": {
             "delete": {
-                "$ref": "././customer_api/auth_api/authApiPath.json#/components/delete-account"
+                "$ref": "././customer_api/profile_api/profileApiPath.json#/components/delete-account"
             }
         },
 
         "/customer-api/v1/logout-account": {
             "put": {
-                "$ref": "././customer_api/auth_api/authApiPath.json#/components/logout-account"
+                "$ref": "././customer_api/profile_api/profileApiPath.json#/components/logout-account"
             }
         },
 
@@ -104,17 +104,17 @@
 
         "/customer-api/v1/change-notifiaction-status": {
             "put": {
-                "$ref": "././customer_api/notification_api/notificationApiPath.json#/components/change-status"
+                "$ref": "././customer_api/profile_api/profileApiPath.json#/components/change-status"
             }
         },
         "/customer-api/v1/support": {
             "post": {
-                "$ref": "././customer_api/support_api/supportApiPath.json#/components/save-support"
+                "$ref": "././customer_api/profile_api/profileApiPath.json#/components/save-support"
             }
         },
         "/customer-api/v1/location": {
             "post": {
-                "$ref": "././customer_api/location_api/locationApiPath.json#/components/save-location"
+                "$ref": "././customer_api/profile_api/profileApiPath.json#/components/save-location"
             }
         },
 
@@ -158,63 +158,63 @@
 
         "/driver-api/v1/delete-account": {
             "delete": {
-                "$ref": "././driver_api/auth_api/authApiPath.json#/components/delete-account"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/delete-account"
             }
         },
 
         "/driver-api/v1/logout-account": {
             "put": {
-                "$ref": "././driver_api/auth_api/authApiPath.json#/components/logout-account"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/logout-account"
             }
         },
 
         "/driver-api/v1/save-schedule": {
             "post": {
-                "$ref": "././driver_api/schedule_api/scheduleApiPath.json#/components/save-schedule-data"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-schedule-data"
             }
         },
         "/driver-api/v1/schedule-list": {
             "get": {
-                "$ref": "././driver_api/schedule_api/scheduleApiPath.json#/components/get-schedule-list"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-schedule-list"
             }
         },
         "/driver-api/v1/save-price": {
             "post": {
-                "$ref": "././driver_api/price_api/priceSettingApiPath.json#/components/save-price-setting-data"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-price-setting-data"
             }
         },
         "/driver-api/v1/price-setting-list": {
             "get": {
-                "$ref": "././driver_api/price_api/priceSettingApiPath.json#/components/get-price-setting-list"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-price-setting-list"
             }
         },
         "/driver-api/v1/service": {
             "post": {
-                "$ref": "././driver_api/service_api/serviceApiPath.json#/components/save-service-data"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-service-data"
             },
             "get": {
-                "$ref": "././driver_api/service_api/serviceApiPath.json#/components/get-service-list"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-service-list"
             }
         },
         "/driver-api/v1/radius": {
             "put": {
-                "$ref": "././driver_api/radius_api/radiusApiPath.json#/components/save-radius-data"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-radius-data"
             },
             "get": {
-                "$ref": "././driver_api/radius_api/radiusApiPath.json#/components/get-radius-data"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-radius-data"
             }
         },
         "/driver-api/v1/vehicle": {
             "post": {
-                "$ref": "././driver_api/vehicle_api/vehicleApiPath.json#/components/save-vehicle-data"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-vehicle-data"
             },
             "get": {
-                "$ref": "././driver_api/vehicle_api/vehicleApiPath.json#/components/get-vehicle-list"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-vehicle-list"
             }
         },
         "/driver-api/v1/vehicle/{driver_vehicle_id}":{
             "delete": {
-                "$ref": "././driver_api/vehicle_api/vehicleApiPath.json#/components/delete-vehicle"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/delete-vehicle"
             }
         },
         "/driver-api/v1/profile": {
@@ -227,20 +227,20 @@
         },
         "/driver-api/v1/change-notifiaction-status": {
             "put": {
-                "$ref": "././driver_api/notification_api/notificationApiPath.json#/components/change-status"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/change-status"
             }
         },
         "/driver-api/v1/document": {
             "post": {
-                "$ref": "././driver_api/document_api/documentApiPath.json#/components/upload-document"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/upload-document"
             },
             "get": {
-                "$ref": "././driver_api/document_api/documentApiPath.json#/components/get-document-list"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-document-list"
             }
         },
         "/driver-api/v1/location": {
             "post": {
-                "$ref": "././driver_api/location_api/locationApiPath.json#/components/save-location"
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-location"
             }
         }, 
         
