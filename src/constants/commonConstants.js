@@ -73,7 +73,7 @@ const commonConstants = {
 
     DOCUMENTS: {
         MAX_ALLOW_SIZE: 10485760, // 10MB
-        ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp"],
+        ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp",".pdf"],
         FILE_UPLOAD_PATH: "documents",
         ALLOW_FILES: ['driving_lincence', 'goods_in_transit_insurance', 'hire_reward_insurance', 'public_liability_insurance'],
         STATUS: {
@@ -112,6 +112,7 @@ const commonConstants = {
         STOPPAGE : 'stoppage',
         STAIR_CHARGE : 'stair_charge',
         PACKING_PRICE : 'packing_price',
+        Out_Of_HOURS : 'out_of_hours_charge',
 
 
     },

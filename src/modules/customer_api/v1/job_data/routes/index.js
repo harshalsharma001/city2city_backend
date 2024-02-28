@@ -15,7 +15,7 @@ const container = require('~/dependency'),
 */
 
 
-job.post('/create-job',checkApiHeaders,jwtVerifyToken, createJobValidator,(req, res, next) => { jobApiController.createJob(req, res, next); });
+job.post('/accept-job',checkApiHeaders,jwtVerifyToken, createJobValidator,(req, res, next) => { jobApiController.createJob(req, res, next); });
 
 
 /*
@@ -23,6 +23,15 @@ job.post('/create-job',checkApiHeaders,jwtVerifyToken, createJobValidator,(req, 
 */
 
 job.get('/driver-list',checkApiHeaders,(req, res, next) => { jobApiController.driverList(req, res, next); });
+
+
+/*
+* Jobs routes for save job
+*/
+
+job.post('/save-job',checkApiHeaders,jwtVerifyToken,(req, res, next) => { jobApiController.saveJob(req, res, next); });
+
+
 
 
 
