@@ -3,6 +3,8 @@ const { v4: uuidv4 } = require('uuid');
 import Hashids from "hashids";
 import responseCodeConstant from "~/constants/responseCodeConstant";
 import JwtAuthSecurity from "~/libraries/JwtAuthSecurity";
+import commonConstants from '~/constants/commonConstants';
+
 
 const JwtAuthSecurityObj = new JwtAuthSecurity()
 
@@ -38,19 +40,25 @@ const getOtp = function () {
  * @param {*} userData 
  * @returns login response
  */
-async function getLoginResponse(userData) {
+async function getLoginResponse(userData, userType = "") {
 
+    let tokenData, encryptUserId, user_role;
 
-    let tokenData;
-    // encrypt the user id
-    const encryptUserId = encrypt(userData.user_id);
-
+     // encrypt the user id
+    if( userType == commonConstants.USER_TYPE.ADMIN) {
+         encryptUserId = encrypt(userData.id);
+         user_role = userType;
+    }else{
+         encryptUserId = encrypt(userData.user_id);
+         user_role = userData.user_role
+    }
+   
     tokenData = {
         "user_id": encryptUserId,
-        "device_id": userData.device_id
-    };
+        "device_id": userData.device_id,
+        "user_role": user_role
 
-    
+    };
 
     userData.id = encryptUserId;
 

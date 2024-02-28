@@ -38,41 +38,6 @@ class authApiController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
-    // delete account controller
-    async deleteAccount(req, res, next) {
-        const returnData = await this.deleteUserService.deleteAccount(req.user);
-        await this.responseHandler.handleServiceResponse(req, res, returnData);
-    }
-
-   // logout account controller
-    async logoutAccount(req, res, next) {
-        const returnData = await this.logoutUserService.logoutAccount(req.user);
-        await this.responseHandler.handleServiceResponse(req, res, returnData);
-    }
-
-    // update profile controller
-    async updateProfile(req, res, next) {
-        const returnData = await this.profileService.updateProfile(req.user);
-        await this.responseHandler.handleServiceResponse(req, res, returnData);
-    }
-
-    // get profile controller
-    async getProfile(req, res, next) {
-        const returnData = await this.profileService.getProfile(req.user);
-        await this.responseHandler.handleServiceResponse(req, res, returnData);
-    }
-
-    // change password controller
-    async changePassword(req, res, next) {
-        const returnData = await this.profileService.changePassword(req.user);
-        await this.responseHandler.handleServiceResponse(req, res, returnData);
-    }
-
-    // save location data controller
-    async saveLocationData(req, res, next) {
-        const returnData = await this.userLocationService.saveLocationData(req.body, req.user);
-        await this.responseHandler.handleServiceResponse(req, res, returnData);
-    }
 }
 
 module.exports = authApiController;

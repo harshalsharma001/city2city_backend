@@ -44,22 +44,17 @@ container.register({
 
 });
 
-// customer notifictaion module related classes
-container.register({
-  notificationController: asClass(require('./modules/customer_api/v1/notification/controllers/notificationController')).singleton()
-});
 
-// supoort data module related classes
+// profile data module related classes
 container.register({
-  supportController: asClass(require('./modules/customer_api/v1/support/controllers/supportController')).singleton(),
-  supportService: asClass(require('./modules/customer_api/v1/support/services/supportService')).singleton(),
-  supportModel: asClass(require('./modules/customer_api/v1/support/models/supportModel')).singleton()
+  profileController: asClass(require('./modules/customer_api/v1/profile/controllers/profileController')).singleton(),
+  customerProfileService: asClass(require('./modules/customer_api/v1/profile/services/customerProfileService')).singleton(),
+  profileModel: asClass(require('./modules/customer_api/v1/profile/models/profileModel')).singleton()
 });
 
 
 
 // Driver master api related classes 
-
 
 //driver side auth data module related classes
 container.register({
@@ -68,56 +63,17 @@ container.register({
   driverAuthApiModel: asClass(require('./modules/driver_api/v1/driver_auth_data/models/authApiModel')).singleton()
 });
 
-// schedule data module related classes
-container.register({
-  scheduleController: asClass(require('./modules/driver_api/v1/schedule/controllers/scheduleController')).singleton(),
-  scheduleService: asClass(require('./modules/driver_api/v1/schedule/services/scheduleService')).singleton(),
-  scheduleModel: asClass(require('./modules/driver_api/v1/schedule/models/scheduleModel')).singleton()
-});
-
-// price data module related classes
-container.register({
-  priceSettingController: asClass(require('./modules/driver_api/v1/price_setting/controllers/priceSettingController')).singleton(),
-  priceSettingService: asClass(require('./modules/driver_api/v1/price_setting/services/priceSettingService')).singleton(),
-  priceSettingModel: asClass(require('./modules/driver_api/v1/price_setting/models/priceSettingModel')).singleton()
-});
-
-// driver service module related classes
-container.register({
-  driverServiceController: asClass(require('./modules/driver_api/v1/driver_services/controllers/driverServiceController')).singleton(),
-  driverService: asClass(require('./modules/driver_api/v1/driver_services/services/driverService')).singleton(),
-  driverServiceModel: asClass(require('./modules/driver_api/v1/driver_services/models/driverServiceModel')).singleton()
-});
-
-// driver radius module related classes
-container.register({
-  driverRadiusController: asClass(require('./modules/driver_api/v1/driver_radius/controllers/driverRadiusController')).singleton(),
-  driverRadiusService: asClass(require('./modules/driver_api/v1/driver_radius/services/driverRadiusService')).singleton(),
-  driverRadiusModel: asClass(require('./modules/driver_api/v1/driver_radius/models/driverRadiusModel')).singleton()
-});
-
-// driver vehicle module related classes
-container.register({
-  vehicleController: asClass(require('./modules/driver_api/v1/driver_vehicles/controllers/vehicleController')).singleton(),
-  vehicleService: asClass(require('./modules/driver_api/v1/driver_vehicles/services/vehicleService')).singleton(),
-  vehicleModel: asClass(require('./modules/driver_api/v1/driver_vehicles/models/vehicleModel')).singleton()
-});
-
-// driver document module related classes
-container.register({
-  documentController: asClass(require('./modules/driver_api/v1/driver_document/controllers/documentController')).singleton(),
-  documentService: asClass(require('./modules/driver_api/v1/driver_document/services/documentService')).singleton(),
-  documentModel: asClass(require('./modules/driver_api/v1/driver_document/models/documentModel')).singleton()
-});
-
-// driver notifictaion module related classes
-container.register({
-  notificationController: asClass(require('./modules/driver_api/v1/notification/controllers/notificationController')).singleton()
-});
 
 //Driver  master data module related classes
 container.register({
   driverMasterApiController: asClass(require('./modules/driver_api/v1/master_data/controllers/masterApiController').default).singleton(),
+});
+
+// driver profile module related classes
+container.register({
+  profileController: asClass(require('./modules/driver_api/v1/driver_profile/controllers/profileController')).singleton(),
+  driverProfileService: asClass(require('./modules/driver_api/v1/driver_profile/services/driverProfileService')).singleton(),
+  profileModel: asClass(require('./modules/driver_api/v1/driver_profile/models/profileModel')).singleton()
 });
 
 

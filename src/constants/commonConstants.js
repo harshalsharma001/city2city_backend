@@ -166,6 +166,11 @@ const commonConstants = {
         MAX_ALLOW_SIZE: 10485760, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
         FILE_UPLOAD_PATH: "profile"
+    },
+    VEHICLE_TYPE :{
+
+        FILE_UPLOAD_PATH: "vehicle_type",
+
     }
 
     

@@ -3,9 +3,6 @@ import { signupValidator } from "../validators/signupValidator";
 import { loginValidator } from "../validators/loginValidator";
 import { forgotPasswordValidator } from "../validators/forgotPasswordValidator";
 import { updatePasswordValidator } from "../validators/updatePasswordValidator";
-import { updateProfileValidator } from "~/validators/v1/updateProfileValidator"
-import { changePasswordValidator } from "~/validators/v1/changePasswordValidator"
-import { userLocationValidator } from "~/validators/v1/userLocationValidator"
 
 
 // create object for auth controller routes
@@ -41,34 +38,5 @@ auth.patch('/forgot-password', checkApiHeaders, forgotPasswordValidator, (req, r
  */
 auth.patch('/update-password', checkApiHeaders, updatePasswordValidator, (req, res, next) => { authApiController.updatePassword(req, res, next); });
 
-/**
- * Create route for delete account
- */
-auth.delete('/delete-account', checkApiHeaders, jwtVerifyToken, (req, res, next) => { authApiController.deleteAccount(req, res, next); });
-
-/**
- * Create route for logout account
- */
-auth.put('/logout-account', checkApiHeaders, jwtVerifyToken, (req, res, next) => { authApiController.logoutAccount(req, res, next); });
-
-/**
- * Create route for update profile
-*/
-auth.put('/profile', checkApiHeaders, jwtVerifyToken, updateProfileValidator, (req, res, next) => { authApiController.updateProfile(req, res, next); });
-
-/**
- * Create route for get profile
-*/
-auth.get('/profile', checkApiHeaders, jwtVerifyToken, (req, res, next) => { authApiController.getProfile(req, res, next); });
-
-/**
- * Create route for change password
-*/
-auth.put('/change-password', checkApiHeaders, jwtVerifyToken, changePasswordValidator, (req, res, next) => { authApiController.changePassword(req, res, next); });
-
-/**
- * Create route for save location data
-*/
-auth.post('/location', checkApiHeaders, jwtVerifyToken, userLocationValidator, (req, res, next) => { authApiController.saveLocationData(req, res, next); });
 
 export { auth };
