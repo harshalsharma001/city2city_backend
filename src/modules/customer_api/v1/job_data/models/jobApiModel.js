@@ -18,7 +18,7 @@ class jobApiModel extends BaseModel {
         @query  Where condition
     */
 
-    async getDriverList(req) {
+    async getDriverList(req, id) {
         var currentDate = new Date(req.query.availability_date);
 
         /** Create an array to store the names of the days */
@@ -62,14 +62,16 @@ class jobApiModel extends BaseModel {
             prepareQuery.innerJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "users.id");
 
             prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_AVAILABILITY} as driver_avail`, "driver_avail.driver_id", "users.id");
-
             prepareQuery.where(query)
             prepareQuery.andWhere({ "days": currentDayName })
             prepareQuery.andWhere('start_time', '<', req.query.availability_time);
             prepareQuery.andWhere('end_time', '>', req.query.availability_time);
             prepareQuery.groupBy('users.id')
             prepareQuery.havingRaw('distance <= radius');
-            console.log('query', prepareQuery.toString());
+
+
+
+            if(id == undefined){
 
             let resultData = prepareQuery.then(async (res) => {
 
@@ -78,6 +80,7 @@ class jobApiModel extends BaseModel {
                         for (let index = 0; index < res.length; index++) {
                             console.log('checkData', res);
                            res[index].amount = await this.driverCalculation(res[index], req);
+                           res[index].avg_rating =  0;
                            delete res[index].radius;
                            delete res[index].distance;
                         }
@@ -91,6 +94,31 @@ class jobApiModel extends BaseModel {
 
             
             return resultData;
+        }else{
+            console.log('id', id);
+                console.log('else')
+                prepareQuery.andWhere({ "ds.driver_id": 5 })
+                prepareQuery.first()
+                let resultData  = prepareQuery.then(async (row) => {
+                    if (resultData != undefined) {
+                        row.amount = await this.driverCalculation(row, req);
+                        row.avg_rating = 0;
+                        row.rating_array = [];
+
+
+                           delete row.radius;
+                           delete row.distance;
+                        
+                        
+                        return await row;
+                } else {
+                    return resultData;
+
+                }
+                });
+
+                return resultData;
+        }
 
         } catch (error) {
             return error;

@@ -23,6 +23,8 @@ class authApiService {
    */
     async driverSignup(req) {
 
+        try {
+
         var fetchExistingUser = ""
         /** Get data from request body */
         var first_name = req.body.first_name,
@@ -422,12 +424,14 @@ class authApiService {
         var userData = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userId[0] }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
         var response = await this.commonHelpers.getLoginResponse(userData);
         return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', response)
+    }
 
 
-    } catch(error) {
+    catch(error) {
         this.logger.error(error);
         return error;
 
+    }
     }
 
 

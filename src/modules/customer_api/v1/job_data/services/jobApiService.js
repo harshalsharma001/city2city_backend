@@ -407,8 +407,8 @@ class jobApiService {
                 }
             }
 
-            var jobData = await this.jobApiModel.getDriverList(req);
-            console.log('jobDataCheck', jobData);
+
+            var jobData = await this.jobApiModel.getDriverList(req,req.query.id);
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobData)
 
