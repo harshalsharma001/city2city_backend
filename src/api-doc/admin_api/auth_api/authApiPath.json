@@ -25,12 +25,12 @@
                                 "email": {
                                     "type": "string",
                                     "description": "Enter unique email of user.",
-                                    "example": "admin@mailinator.com"
+                                    "example": "admin@swiftvan.com"
                                 },
                                 "password": {
                                     "type": "string",
                                     "description": "Enter password that contain at least one uppercase, lowercase, number, and a special character.",
-                                    "example": "Mindiii@123"
+                                    "example": "Admin@123"
                                 }
                             }
                         }
@@ -57,9 +57,9 @@
                                             "data": {
                                                 "id": "lejRej",
                                                 "fullname": "admin",
-                                                "email": "admin@mailinator.com",
+                                                "email": "admin@swiftvan.com",
                                                 "is_active": 1,
-                                                "profile_image": null,
+                                                "profile_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/profile/fnQfSDBbim.webp",
                                                 "device_token": "ADMINASNJNSNJNJANJANA",
                                                 "device_type": "web",
                                                 "device_id": "DEVICE-ADMINASSS",
@@ -188,7 +188,7 @@
                                 "email": {
                                     "type": "string",
                                     "description": "Enter unique email of user.",
-                                    "example": "admin@mailinator.com"
+                                    "example": "admin@swiftvan.com"
                                 }
                             }
                         }
@@ -322,7 +322,7 @@
                                 "email": {
                                     "type": "string",
                                     "description": "Enter unique email of user.",
-                                    "example": "admin@mailinator.com"
+                                    "example": "admin@swiftvan.com"
                                 },
                                 "password": {
                                     "type": "string",
