@@ -291,7 +291,7 @@ class FileUpload {
 				//Convert img to webp 
 				sharp(file.data)
 					//.webp({ quality: 50 })
-					.resize({ height: 500, width: 500 })
+					// .resize({ height: 500, width: 500 })
 					.toBuffer()
 					.then((imgData) => {
 						const params = {
