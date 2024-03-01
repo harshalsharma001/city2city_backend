@@ -329,7 +329,8 @@ class profileService {
                 serviceList = serviceListData.map((item) => ({
                     ...item,
                     // Encrypt service id using commonHelpers
-                    id: this.commonHelpers.encrypt(item.id)
+                    id: this.commonHelpers.encrypt(item.id),
+                    category_id: this.commonHelpers.encrypt(item.category_id)
                 }));
             }
 

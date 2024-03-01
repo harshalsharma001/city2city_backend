@@ -52,6 +52,7 @@ class profileModel extends BaseModel {
       const column = [
         "ds.id",
         "c.name",
+        "ds.category_id",
         this.db.raw(`IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon_image`)
       ];
 
