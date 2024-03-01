@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { createJobValidator } from "../validators/createJobValidator";
+import { jobListValidator } from "../validators/jobListValidator";
 
 // create object for auth controller routes
 const job = new Router();
@@ -30,6 +31,12 @@ job.get('/driver-list',checkApiHeaders,(req, res, next) => { jobApiController.dr
 */
 
 job.post('/save-job',checkApiHeaders,jwtVerifyToken,(req, res, next) => { jobApiController.saveJob(req, res, next); });
+
+/*
+* Jobs routes for job list
+*/
+
+job.get('/job-list', checkApiHeaders, jwtVerifyToken, jobListValidator, (req, res, next) => { jobApiController.jobList(req, res, next); });
 
 
 

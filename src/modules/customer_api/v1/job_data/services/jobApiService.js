@@ -525,6 +525,132 @@ class jobApiService {
 
     }
 
+    /*
+        Function to fetch job list 
+        @request
+    */
+    async jobList(request) {
+        try {
+            const requestData = request.query,
+                userData = request.user,
+                listType = requestData.type
+
+            // Check user type
+            if (userData.user_role !== this.commonConstants.USER_TYPE.CUSTOMER) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "DRIVER_DOES_NOT_PERMISSION")
+            }
+
+            // Define query conditions when list type is pending 
+            let where, whereInKey, whereInReq, offset, loadMore;
+            if (listType == this.commonConstants.JOB_LIST_TYPE.PENDING) { // For pending job list
+                where = {
+                    user_id: userData.user_id,
+                    job_status: this.commonConstants.JOB.JOB_STATUS.PENDING
+                }
+                whereInKey = "request_status"
+                whereInReq = [this.commonConstants.JOB.REQUEST_STATUS.PENDING, this.commonConstants.JOB.REQUEST_STATUS.ACCEPT]
+            } else if (listType == this.commonConstants.JOB_LIST_TYPE.CURRENT) { // For current job list
+                where = {
+                    user_id: userData.user_id,
+                    job_status: this.commonConstants.JOB.JOB_STATUS.INPROGRESS,
+                    request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT
+                }
+            } else { // For job history list
+                where = {
+                    user_id: userData.user_id
+                }
+
+                //manage pagination for job history
+                let page_no = requestData.page_no;
+                if (page_no <= 0 || page_no == undefined) {
+                    page_no = 1;
+                }
+
+                let limit = 10;
+                offset = (page_no - 1) * limit;
+
+                // Fetch total count of job 
+                const jobCount = await this.jobApiModel.getCount(this.tableConstants.C2C_JOBS, where);
+
+                const totalData = offset + limit;
+                loadMore = false;
+                if (totalData <= jobCount) {
+                    loadMore = true;
+                }
+            }
+
+            const category_ids = requestData.category_ids;
+
+            //Convert id's into array
+            const categoryIdsArray = category_ids != undefined && category_ids != "" ? category_ids.split(",") : "";
+
+            const categoryArray = [];
+            if (categoryIdsArray.length > 0) {
+                categoryIdsArray.map(element => {
+                    element = this.commonHelpers.decrypt(element)
+                    categoryArray.push(element);
+                });
+            }
+
+            // Fetch job list based on the query conditions
+            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset);
+
+            let transformedJobs = [];
+            if (jobList.length > 0) { // check category length 
+
+                // Use a Set to remove duplicates based on job ID
+                const uniqueJobs = new Set(jobList.map(job => job.id));
+
+                // Process each unique job ID
+                for (const jobId of uniqueJobs) {
+                    const jobData = jobList.find(job => job.id === jobId);
+
+                    // Initialize subcategory object
+                    const subcategories = { name: jobData.subcategory, innerCategory: [] };
+
+                    // Find all jobs with the same ID and subcategory (assuming duplicate subcategories have the same inner categories)
+                    const jobItems = jobList.filter(job => job.id === jobId && job.subcategory === jobData.subcategory);
+
+                    // Extract unique inner categories for this subcategory
+                    const uniqueInnerCategories = new Set(jobItems.map(item => item.innercategory));
+
+                    // Add unique inner categories to the subcategory object
+                    for (const innerCategory of uniqueInnerCategories) {
+                        subcategories.innerCategory.push({ name: innerCategory });
+                    }
+
+                    // Create the transformed job object with subcategories
+                    transformedJobs.push({
+                        ...jobData,
+                        // Encrypt id using commonHelpers
+                        id: this.commonHelpers.encrypt(jobData.id),
+                        category_id: this.commonHelpers.encrypt(jobData.category_id),
+                        categoryData: {
+                            subcategory: [subcategories],
+                        }
+                    });
+
+                }
+            }
+
+            //For job list manage response
+            if (listType == this.commonConstants.JOB_LIST_TYPE.ALL) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: transformedJobs, loadMore: loadMore })
+            } else { // for other case
+                // return success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: transformedJobs })
+            }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+
+
 
 }
 

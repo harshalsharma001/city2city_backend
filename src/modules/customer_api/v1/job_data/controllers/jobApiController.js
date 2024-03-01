@@ -26,6 +26,12 @@ class jobApiController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+     /** Save job api  */
+     async jobList(req, res, next) {
+        const returnData = await this.jobApiService.jobList(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 
 
 

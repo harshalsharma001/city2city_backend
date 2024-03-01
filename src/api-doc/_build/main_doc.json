@@ -2086,6 +2086,320 @@
         }
       }
     },
+    "/customer-api/v1/job-list": {
+      "get": {
+        "summary": "Get job list.",
+        "description": "Get job list",
+        "tags": [
+          "Customer- Jobs"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "type",
+            "description": "please select any one type (pending, current, all)",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "current",
+                "all"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "date",
+            "description": "please select data (When you want to filter list according to date)",
+            "type": "string",
+            "format": "date",
+            "example": "2024-03-29",
+            "schema": {
+              "type": "staring"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category_ids",
+            "description": "please select encrypted comma sperated category ids when filter with category ids (lejRej,mbk5ez)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_no",
+            "description": "page no (only need to when select type ALL)",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When job list get successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "jobList": [
+                              {
+                                "id": "mbk5ez",
+                                "source_location": "pipliyahana indore",
+                                "source_latitude": 22.7196,
+                                "source_longitude": 75.8577,
+                                "destination_location": "Dewas",
+                                "destination_latitude": 22.7196,
+                                "destination_longitude": 75.8577,
+                                "availability_date": "2024-03-01T00:00:00.000Z",
+                                "availability_time": "11:30:00",
+                                "job_status": "inprogress",
+                                "request_status": "accept",
+                                "vehicle_type_name": "van",
+                                "category_id": "lejRej",
+                                "helper": "1 helper",
+                                "source_floor_name": "1 floors",
+                                "destination_floor_name": "2 floors",
+                                "category_name": "furniture and all items",
+                                "stopCount": 2,
+                                "innercategory": "two sitter sofa",
+                                "subcategory": "sofa",
+                                "categoryData": {
+                                  "subcategory": [
+                                    {
+                                      "name": "sofa",
+                                      "innerCategory": [
+                                        {
+                                          "name": "two sitter sofa"
+                                        },
+                                        {
+                                          "name": "one sitter sofa"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "jobList": [
+                              {
+                                "id": "nel5aK",
+                                "source_location": "pipliyahana indore",
+                                "source_latitude": 22.7196,
+                                "source_longitude": 75.8577,
+                                "destination_location": "Dewas",
+                                "destination_latitude": 22.7196,
+                                "destination_longitude": 75.8577,
+                                "availability_date": "2024-03-01T00:00:00.000Z",
+                                "availability_time": "11:30:00",
+                                "job_status": "complete",
+                                "request_status": "accept",
+                                "vehicle_type_name": "van",
+                                "category_id": "lejRej",
+                                "helper": "1 helper",
+                                "source_floor_name": "1 floors",
+                                "destination_floor_name": "2 floors",
+                                "category_name": "furniture and all items",
+                                "stopCount": 2,
+                                "innercategory": "two sitter sofa",
+                                "subcategory": "sofa",
+                                "categoryData": {
+                                  "subcategory": [
+                                    {
+                                      "name": "sofa",
+                                      "innerCategory": [
+                                        {
+                                          "name": "two sitter sofa"
+                                        },
+                                        {
+                                          "name": "one sitter sofa"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "id": "mbk5ez",
+                                "source_location": "pipliyahana indore",
+                                "source_latitude": 22.7196,
+                                "source_longitude": 75.8577,
+                                "destination_location": "Dewas",
+                                "destination_latitude": 22.7196,
+                                "destination_longitude": 75.8577,
+                                "availability_date": "2024-03-01T00:00:00.000Z",
+                                "availability_time": "11:30:00",
+                                "job_status": "inprogress",
+                                "request_status": "accept",
+                                "vehicle_type_name": "van",
+                                "category_id": "lejRej",
+                                "helper": "1 helper",
+                                "source_floor_name": "1 floors",
+                                "destination_floor_name": "2 floors",
+                                "category_name": "furniture and all items",
+                                "stopCount": 2,
+                                "innercategory": "two sitter sofa",
+                                "subcategory": "sofa",
+                                "categoryData": {
+                                  "subcategory": [
+                                    {
+                                      "name": "sofa",
+                                      "innerCategory": [
+                                        {
+                                          "name": "two sitter sofa"
+                                        },
+                                        {
+                                          "name": "one sitter sofa"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "loadMore": false
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "jobList": []
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Driver does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 165
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/customer-api/v1/driver-list": {
       "get": {
         "summary": "Driver list API.",

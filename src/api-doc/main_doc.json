@@ -92,6 +92,12 @@
             }
         },
 
+        "/customer-api/v1/job-list": {
+            "get": {
+                "$ref": "././customer_api/job_api/jobApiPath.json#/components/get-job-list"
+            }
+        },
+
        
         "/customer-api/v1/driver-list": {
             "get": {
