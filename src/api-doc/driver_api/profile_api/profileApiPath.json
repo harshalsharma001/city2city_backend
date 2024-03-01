@@ -2348,16 +2348,19 @@
                                                 {
                                                     "id": "9avmeG",
                                                     "name": "furniture and all items",
+                                                    "category_id": "nel5aK",
                                                     "icon_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/icons/furniture.png"
                                                 },
                                                 {
                                                     "id": "YerEdO",
                                                     "name": "home removal",
+                                                    "category_id": "mbk5ez",
                                                     "icon_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/icons/home_removal.png"
                                                 },
                                                 {
                                                     "id": "zbq2dp",
                                                     "name": "Business to Business",
+                                                    "category_id": "lejRej",
                                                     "icon_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/icons/business.png"
                                                 }
                                             ]
