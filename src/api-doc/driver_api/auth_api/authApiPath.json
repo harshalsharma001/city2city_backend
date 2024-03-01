@@ -84,7 +84,7 @@
                                 "first_name": {
                                     "type": "string",
                                     "description": "Enter first name (minLength : 2, maxLength : 50 )  (normal- required, social- required)",
-                                    "example": "Neha",
+                                    "example": "driver user",
                                     "minLength": 2,
                                     "maxLength": 50,
                                     "errorMessage": {
@@ -97,7 +97,7 @@
                                 "last_name": {
                                     "type": "string",
                                     "description": "Enter last name (minLength : 2, maxLength : 50 )(normal- required, social- required)",
-                                    "example": "sharma",
+                                    "example": "Singha",
                                     "minLength": 2,
                                     "maxLength": 50,
                                     "errorMessage": {
@@ -109,7 +109,7 @@
                                 "email": {
                                     "type": "string",
                                     "description": "Enter email (minLength : 50, maxLength : 100 ) (normal- required, social- optional)",
-                                    "example": "neha@mailinator.com",
+                                    "example": "driver@mailinator.com",
                                     "minLength": 5,
                                     "maxLength": 100,
                                     "format": "email",
@@ -192,7 +192,7 @@
                                 "licence_plate_number": {
                                     "type": "string",
                                     "description": "Enter license plate number (Min- 2, Max- 50)(normal- required, social- required)",
-                                    "example": "MP09HH12",
+                                    "example": "MP09HH1209",
                                     "minLength": 2,
                                     "maxLength": 50,
                                     "errorMessage": {
@@ -228,7 +228,7 @@
 
                                     "type": "string",
                                     "description": "Enter description (minLength :2, maxLength : 300 )(normal- required, social- required)",
-                                    "example": "test data",
+                                    "example": "testing data",
                                     "minLength": 2,
                                     "maxLength": 300,
                                     "errorMessage": {
@@ -313,10 +313,10 @@
                                             "code": 200,
                                             "data": {
                                                 "id": "7ax9by",
-                                                "first_name": "neha",
+                                                "first_name": "driver user",
                                                 "last_name": "sharma",
-                                                "email": "671@mailinator.com",
-                                                "user_role": "customer",
+                                                "email": "driver@mailinator.com",
+                                                "user_role": "driver",
                                                 "image": null,
                                                 "pass_code": null,
                                                 "dial_code": "+91",
@@ -482,12 +482,12 @@
                                 "email": {
                                     "type": "string",
                                     "description": "Enter unique email of user.",
-                                    "example": "user@gmail.com"
+                                    "example": "driver@mailinator.com"
                                 },
                                 "password": {
                                     "type": "string",
                                     "description": "Enter password that contain at least one uppercase, lowercase, number, and a special character.",
-                                    "example": "Anything#12"
+                                    "example": "Mindiii@123"
                                 }
                             }
                         }
@@ -551,10 +551,10 @@
                                             "code": 200,
                                             "data": {
                                                 "id": "Pdy7aQ",
-                                                "first_name": "Neha",
-                                                "last_name": "Sharma",
-                                                "email": "neha@mailinator.com",
-                                                "user_role": "customer",
+                                                "first_name": "driver user",
+                                                "last_name": "sinha",
+                                                "email": "driver@mailinator.com",
+                                                "user_role": "driver",
                                                 "image": null,
                                                 "pass_code": null,
                                                 "dial_code": "+91",
@@ -711,7 +711,7 @@
                                 "email": {
                                     "type": "string",
                                     "description": "Enter unique email of user.",
-                                    "example": "user@gmail.com"
+                                    "example": "driver@mailinator.com"
                                 }
                             }
                         }
