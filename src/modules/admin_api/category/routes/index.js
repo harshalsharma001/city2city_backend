@@ -16,4 +16,7 @@ category.get("/category-list", checkApiHeaders, jwtVerifyToken, (req, res, next)
 // Create routes for add category service method in categoryController
 category.post("/add-category", checkApiHeaders, jwtVerifyToken, addCategoryValidator, (req, res, next) => { categoryController.addCategory(req, res, next); });
 
+// Create routes for delete category service method in categoryController
+category.delete("/delete-category/:category_id", checkApiHeaders, jwtVerifyToken, (req, res, next) => { categoryController.deleteCategory(req, res, next); });
+
 export { category };

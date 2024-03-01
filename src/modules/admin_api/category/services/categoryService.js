@@ -41,6 +41,9 @@ class categoryService {
 
                 // Checking icon 
                 if (req.files && req.files.category_icon) {
+
+                    await this.FileUpload.unlinkFile(categoryIdCheck.icon, this.commonConstants.CATEGORY.FILE_UPLOAD_PATH);
+
                     const uploadedIcon = await this.FileUpload.uploadToS3(req.files.category_icon, this.commonConstants.CATEGORY.FILE_UPLOAD_PATH);
 
                     /** If icon updation failed*/
@@ -92,6 +95,48 @@ class categoryService {
 
         } catch (error) {
             this.logger.error(error); // error case 
+            return error;
+        }
+    }
+
+    /*
+        Function to delete category
+        @request req
+    */
+    async deleteCategory(req) {
+        try {
+
+            // Decrypt the master_id from the request parameters
+            const category_id = this.commonHelpers.decrypt(req.params.category_id),
+                categoryIdCheck = await this.categoryModel.fetchFirstObj({ 'id': category_id }, this.tableConstants.C2C_CATEGORIES);
+
+            if (categoryIdCheck == undefined) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CATEGORY_ID_NOT_FOUND");
+            };
+
+            const jobData = await this.categoryModel.fetchFirstObj({ 'category_id': category_id }, this.tableConstants.C2C_JOBS);
+            if (jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CAN_NOT_DELETED_THIS_MSATER_DATA')
+            }
+
+            const jobItemsData = await this.categoryModel.fetchFirstObj({ 'category_id': category_id }, this.tableConstants.C2C_JOB_ITEMS);
+
+            if (jobItemsData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CAN_NOT_DELETED_THIS_MSATER_DATA')
+            }
+
+            // Delete data from db
+            const deleteCategory = await this.categoryModel.deleteObj({ 'id': category_id }, this.tableConstants.C2C_CATEGORIES);
+
+            if (deleteCategory) {
+                // return success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
             return error;
         }
     }

@@ -18,6 +18,12 @@ class categoryController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    // Delete category controller
+    async deleteCategory(req, res, next) {
+        const returnData = await this.categoryService.deleteCategory(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 }
 
 module.exports = categoryController;
