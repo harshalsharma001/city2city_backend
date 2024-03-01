@@ -16,7 +16,14 @@ container.register({
   authModel: asClass(require('./modules/admin_api/auth/models/authModel')).singleton()
 });
 
-// cutomer master api related classes 
+// Admin category api related classes 
+container.register({
+  categoryController: asClass(require('./modules/admin_api/category/controllers/categoryController')).singleton(),
+  categoryService: asClass(require('./modules/admin_api/category/services/categoryService')).singleton(),
+  categoryModel: asClass(require('./modules/admin_api/category/models/categoryModel')).singleton()
+});
+
+// customer master api related classes 
 
 
 // master data module related classes

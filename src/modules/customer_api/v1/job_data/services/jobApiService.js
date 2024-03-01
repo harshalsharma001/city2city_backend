@@ -284,7 +284,6 @@ class jobApiService {
                 availability_time = req.query.availability_time,
                 estimated_time = req.query.estimated_time,
                 is_packing = req.query.is_packing,
-                driver_id = this.commonHelpers.decrypt(req.query.driver_id),
                 category_json = req.query.category_json,
                 helper_id = this.commonHelpers.decrypt(req.query.helper_id),
                 add_stop = req.query.add_stop,
@@ -354,16 +353,7 @@ class jobApiService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'HELPER_ID_NOT_FOUND')
 
             }
-            /** Check driver id */
-            const fetchExistingDriverId = await this.baseModel.fetchFirstObj({ "id": driver_id, "user_role": this.commonConstants.USER_TYPE.DRIVER, 'is_active': this.commonConstants.STATUS.ACTIVE, 'is_block': this.commonConstants.STATUS.UNBLOCK }, this.tableConstants.C2C_USERS);
-
-            if (fetchExistingDriverId == undefined) {
-                /** If  driver id not found then return error */
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVER_ID_NOT_FOUND')
-
-            }
-
-
+           
             /** Check if category json is valid JSON */
             let isJson = await this.commonHelpers.isValidJson(category_json);
             /** Return response if category json is not in valid JSON format */

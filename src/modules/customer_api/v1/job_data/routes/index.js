@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { createJobValidator } from "../validators/createJobValidator";
 import { jobListValidator } from "../validators/jobListValidator";
+import { createdriverListValidator } from "../validators/createdriverListValidator";
 
 // create object for auth controller routes
 const job = new Router();
@@ -23,7 +24,7 @@ job.post('/accept-job',checkApiHeaders,jwtVerifyToken, createJobValidator,(req, 
 * Jobs routes for driver list method in jobApiController
 */
 
-job.get('/driver-list',checkApiHeaders,(req, res, next) => { jobApiController.driverList(req, res, next); });
+job.get('/driver-list',checkApiHeaders,createdriverListValidator,(req, res, next) => { jobApiController.driverList(req, res, next); });
 
 
 /*
