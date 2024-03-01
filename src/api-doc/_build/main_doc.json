@@ -6150,7 +6150,7 @@
                   "radius": {
                     "type": "number",
                     "format": "float",
-                    "description": "Enter radius with up to two decimal places",
+                    "description": "Enter radius with up to two decimal places (MIN 2, MAX 50)",
                     "example": "80.35"
                   }
                 }
