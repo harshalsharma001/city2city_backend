@@ -1,0 +1,63 @@
+import validateSchema from '~/utils/validate'
+
+// create schema for request Add/update category api
+const schema = {
+    type: 'object',
+    properties: {
+        category_name: {
+            type: "string",
+            minLength: 2,
+            maxLength: 25,
+            errorMessage: {
+                type: "The category name field must be a string",
+                minLength: "Category name should have minimum 2 characters.",
+                maxLength: "Category name may have maximum 25 characters."
+            }
+        },
+        category_id: {
+            type: "string",
+            minLength: 5,
+            maxLength: 10,
+            errorMessage: {
+                type: 'The category id field must be a string',
+                minLength: "Category id should have minimum 2 characters.",
+                maxLength: "Category id may have maximum 25 characters."
+            },
+        },
+        parent_id: {
+            type: "string",
+            minLength: 5,
+            maxLength: 10,
+            errorMessage: {
+                type: 'The parent id field must be a string',
+                minLength: "Parent id should have minimum 2 characters.",
+                maxLength: "Parent id may have maximum 25 characters."
+            },
+        }
+    },
+
+    required: ["category_name"], /** Set required paramenter */
+    additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true **/
+}
+
+
+// Add/update category data field validation
+export const addCategoryValidator = function (req, res, next) {
+
+    if (req.body.parent_id !== undefined && req.body.parent_id.trim() == '') {
+        delete req.body.parent_id;
+    }
+
+    if (req.body.category_id !== undefined && req.body.category_id.trim() == '') {
+        delete req.body.category_id;
+    }
+
+    const isValid = validateSchema(req, schema);
+    //check if isvalid status false return validation response
+    if (!isValid.status) {
+        // return response 
+        return res.status(isValid.status_code).json(isValid.error);
+    }
+    next();
+}
+

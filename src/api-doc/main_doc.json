@@ -6,7 +6,6 @@
         "version": "1.0.0"
     },
     "servers": [
-      
         {
             "url": "https://api.city2city.co.uk/",
             "description": "server"
@@ -34,53 +33,41 @@
         }
     ],
     "paths": {
-       
         "/customer-api/v1/vehicle-info-list": {
             "get": {
                 "$ref": "././customer_api/master_api/masterApiPath.json#/components/vehicle-info-list"
             }
         },
-
-      
-
         "/customer-api/v1/category-list": {
             "get": {
                 "$ref": "././customer_api/master_api/masterApiPath.json#/components/category-list"
             }
         },
-
-
-
         "/customer-api/v1/master-data-list": {
             "get": {
                 "$ref": "././customer_api/master_api/masterApiPath.json#/components/master-data-list"
             }
         },
-
         "/customer-api/v1/signup": {
             "post": {
                 "$ref": "././customer_api/auth_api/authApiPath.json#/components/signup"
             }
         },
-
         "/customer-api/v1/login": {
             "post": {
                 "$ref": "././customer_api/auth_api/authApiPath.json#/components/login"
             }
         },
-
         "/customer-api/v1/forgot-password": {
             "patch": {
                 "$ref": "././customer_api/auth_api/authApiPath.json#/components/forgot-password"
             }
         },
-
         "/customer-api/v1/update-password": {
             "patch": {
                 "$ref": "././customer_api/auth_api/authApiPath.json#/components/update-password"
             }
         },
-
         "/customer-api/v1/accept-job": {
             "post": {
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/create-job"
@@ -91,28 +78,21 @@
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/save-job"
             }
         },
-
-       
         "/customer-api/v1/driver-list": {
             "get": {
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/driver-list"
             }
         },
-
-
-
         "/customer-api/v1/delete-account": {
             "delete": {
                 "$ref": "././customer_api/profile_api/profileApiPath.json#/components/delete-account"
             }
         },
-
         "/customer-api/v1/logout-account": {
             "put": {
                 "$ref": "././customer_api/profile_api/profileApiPath.json#/components/logout-account"
             }
         },
-
         "/customer-api/v1/profile": {
             "put": {
                 "$ref": "././customer_api/profile_api/profileApiPath.json#/components/update-profile"
@@ -121,7 +101,6 @@
                 "$ref": "././customer_api/profile_api/profileApiPath.json#/components/get-profile"
             }
         },
-
         "/customer-api/v1/change-notifiaction-status": {
             "put": {
                 "$ref": "././customer_api/profile_api/profileApiPath.json#/components/change-status"
@@ -137,58 +116,46 @@
                 "$ref": "././customer_api/profile_api/profileApiPath.json#/components/save-location"
             }
         },
-
         "/driver-api/v1/vehicle-info-list": {
             "get": {
                 "$ref": "././driver_api/master_api/masterApiPath.json#/components/vehicle-info-list"
             }
         },
-
-
         "/driver-api/v1/master-data-list": {
             "get": {
                 "$ref": "././driver_api/master_api/masterApiPath.json#/components/master-data-list"
             }
         },
-
-    
-
         "/driver-api/v1/signup": {
             "post": {
                 "$ref": "././driver_api/auth_api/authApiPath.json#/components/signup"
             }
         },
-
         "/driver-api/v1/login": {
             "post": {
                 "$ref": "././driver_api/auth_api/authApiPath.json#/components/login"
             }
         },
-
         "/driver-api/v1/forgot-password": {
             "patch": {
                 "$ref": "././driver_api/auth_api/authApiPath.json#/components/forgot-password"
             }
         },
-
         "/driver-api/v1/update-password": {
             "patch": {
                 "$ref": "././driver_api/auth_api/authApiPath.json#/components/update-password"
             }
         },
-
         "/driver-api/v1/delete-account": {
             "delete": {
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/delete-account"
             }
         },
-
         "/driver-api/v1/logout-account": {
             "put": {
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/logout-account"
             }
         },
-
         "/driver-api/v1/save-schedule": {
             "post": {
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-schedule-data"
@@ -208,9 +175,7 @@
             "get": {
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-price-setting-list"
             }
-        
         },
-
         "/driver-api/v1/service": {
             "post": {
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-service-data"
@@ -235,7 +200,7 @@
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-vehicle-list"
             }
         },
-        "/driver-api/v1/vehicle/{driver_vehicle_id}":{
+        "/driver-api/v1/vehicle/{driver_vehicle_id}": {
             "delete": {
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/delete-vehicle"
             }
@@ -265,9 +230,7 @@
             "post": {
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-location"
             }
-        }, 
-        
-        
+        },
         "/admin/login": {
             "post": {
                 "$ref": "././admin_api/auth_api/authApiPath.json#/components/login"
@@ -277,7 +240,7 @@
             "post": {
                 "$ref": "././admin_api/auth_api/authApiPath.json#/components/forgot-password"
             }
-        }, 
+        },
         "/admin/reset-password": {
             "put": {
                 "$ref": "././admin_api/auth_api/authApiPath.json#/components/reset-password"
@@ -290,7 +253,6 @@
             "get": {
                 "$ref": "././admin_api/master_data/masterDataPath.json#/components/vehicle-list"
             }
-
         },
         "/admin/vehicle-type/{vehicle_id}": {
             "delete": {
@@ -302,15 +264,12 @@
                 "$ref": "././admin_api/master_data/masterDataPath.json#/components/change-vehicle-type-status"
             }
         },
-        
-
-
         "/admin/save-master-data": {
             "post": {
                 "$ref": "././admin_api/master_data/masterDataPath.json#/components/save-master-data"
             }
         },
-        "/admin/master-data-list":{
+        "/admin/master-data-list": {
             "get": {
                 "$ref": "././admin_api/master_data/masterDataPath.json#/components/master-data-list"
             }
@@ -324,16 +283,26 @@
             "put": {
                 "$ref": "././admin_api/master_data/masterDataPath.json#/components/change-master-data-status"
             }
+        },
+        "/admin/category-list": {
+            "get": {
+                "$ref": "././admin_api/category/categoryPath.json#/components/category-list"
+            }
+        },
+        "/admin/add-category": {
+            "post": {
+                "$ref": "././admin_api/category/categoryPath.json#/components/add-category"
+            }
+        },
+        "/admin/delete-category/{category_id}": {
+            "delete": {
+                "$ref": "././admin_api/category/categoryPath.json#/components/delete-category"
+            }
         }
-
-
     },
-
     "tags": {
         "$ref": "././global_common_components.json"
     },
-
-
     "components": {
         "securitySchemes": {
             "ApiKeyAuth": {
