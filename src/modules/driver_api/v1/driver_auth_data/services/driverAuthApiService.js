@@ -489,12 +489,7 @@ class authApiService {
                 }else {
 
 
-                    if (userData.user_role != this.commonConstants.USER_TYPE.DRIVER) {
-               
-                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USERS_ALREADY_ASSOSIATED_WITH_CUSTOMER')
-        
-                    }
-
+          
 
 
                     if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL && req.body.email == userData.email) {
@@ -506,6 +501,9 @@ class authApiService {
                 }
 
 
+             
+
+
                 /**  Match hash password and request body password */
                 const isMatch = this.passwordHash.compareSync(req.body.password, userData.password);
                 if (!isMatch) {
@@ -514,6 +512,15 @@ class authApiService {
 
                 }
             }
+
+            /** Check user type   */
+
+            if (userData.user_role != this.commonConstants.USER_TYPE.DRIVER) {
+               
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USERS_ALREADY_ASSOSIATED_WITH_CUSTOMER')
+
+            }
+
 
             /** Return response if user account inactive  */
             if (userData.is_active !== this.commonConstants.STATUS.YES) {
