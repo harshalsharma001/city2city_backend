@@ -479,9 +479,7 @@
 								"availability_time",
 								"estimated_time",
 								"is_packing",
-								"driver_id",
 								"helper_id",
-								"amount",
 								"totalmilleage"
 							],
 							"properties": {
@@ -666,21 +664,8 @@
 										"type": "The packing field must be a boolean"
 									}
 								},
-								"driver_id": {
-									"type": "string",
-									"example": "lejRej",
-									"description": "Enter driver id (get from driver list api)",
-									"errorMessage": {
-										"type": "The driver id field must be a string"
-									}
-								},
-								"amount": {
-									"type": "number",
-									"example": "0.5",
-									"errorMessage": {
-										"type": "The amount field must be a number"
-									}
-								},
+								
+								
 								"totalmilleage": {
 									"type": "number",
 									"example": "60",
@@ -703,6 +688,14 @@
 									"description": "Required for Home removal (get from master data list api)",
 									"errorMessage": {
 										"type": "The destination property type id field must be a string"
+									}
+								},
+								"id": {
+									"type": "string",
+									"example": "lejRej",
+									"description": "Enter id (for get driver detail)",
+									"errorMessage": {
+										"type": "The driver id field must be a string"
 									}
 								}
 							}
@@ -918,8 +911,8 @@
 						"schema": {
 							"type": "object",
 							"required": [
-								"temp_id",
-								"amount"
+								"temp_id"
+								
 							],
 							"properties": {
 								"temp_id": {
@@ -929,14 +922,8 @@
 									"errorMessage": {
 										"type": "The temp id field must be a string"
 									}
-								},
-								"amount": {
-									"type": "number",
-									"example": "0.5",
-									"errorMessage": {
-										"type": "The amount field must be a number"
-									}
 								}
+								
 							}
 						}
 					}

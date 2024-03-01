@@ -898,16 +898,22 @@
                                     }
                                 },
                                 "latitude": {
-                                    "type": "number",
-                                    "format": "float",
-                                    "description": "Enter latitude with up to two decimal places",
-                                    "example": "22.75"
+                                    "type": "string",
+									"example": "22.7196",
+									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+									"errorMessage": {
+										"type": "The latitude field must be a string",
+										"pattern": "Latitude not valid"
+									}
                                 },
                                 "longitude": {
-                                    "type": "number",
-                                    "format": "float",
-                                    "description": "Enter longitude with up to two decimal places",
-                                    "example": "80.35"
+                                    "type": "string",
+									"example": "75.8577",
+									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+									"errorMessage": {
+										"type": "The longitude field must be a string",
+										"pattern": "Longitude not valid"
+									}
                                 }
                             }
                         }
@@ -1549,7 +1555,7 @@
                                 "radius": {
                                     "type": "number",
                                     "format": "float",
-                                    "description": "Enter radius with up to two decimal places",
+                                    "description": "Enter radius with up to two decimal places (MIN 2, MAX 50)",
                                     "example": "80.35"
                                 }
                             }
@@ -2342,16 +2348,19 @@
                                                 {
                                                     "id": "9avmeG",
                                                     "name": "furniture and all items",
+                                                    "category_id": "nel5aK",
                                                     "icon_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/icons/furniture.png"
                                                 },
                                                 {
                                                     "id": "YerEdO",
                                                     "name": "home removal",
+                                                    "category_id": "mbk5ez",
                                                     "icon_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/icons/home_removal.png"
                                                 },
                                                 {
                                                     "id": "zbq2dp",
                                                     "name": "Business to Business",
+                                                    "category_id": "lejRej",
                                                     "icon_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/icons/business.png"
                                                 }
                                             ]
@@ -2778,6 +2787,8 @@
                                                             "licence_plate_number": "MP09HH12",
                                                             "year": 2004,
                                                             "vehicle_description": "test data",
+                                                            "vehicle_type_id": "xbojag",
+                                                            "colour_id": "lejRej",
                                                             "value_name": "red",
                                                             "vehicle_name": "van",
                                                             "vehicle_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/vehicle/KgVZruCqxE.webp"

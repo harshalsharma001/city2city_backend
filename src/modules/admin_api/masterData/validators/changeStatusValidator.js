@@ -18,7 +18,7 @@ const schema = {
 
 
 // changeStatus field validation
-export const vehicleTypeStatusValidator = function(req, res, next) {
+export const changeStatusValidator = function(req, res, next) {
 
     const isValid = validateSchema(req, schema);
     //check if isvalid status false return validation response

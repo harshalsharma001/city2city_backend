@@ -52,6 +52,7 @@ class profileModel extends BaseModel {
       const column = [
         "ds.id",
         "c.name",
+        "ds.category_id",
         this.db.raw(`IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon_image`)
       ];
 
@@ -82,6 +83,8 @@ class profileModel extends BaseModel {
                 "uv.licence_plate_number",
                 "uv.year",
                 "uv.vehicle_description",
+                "uv.vehicle_type_id",
+                "uv.colour_id",
                 "md.value_name",
                 "v.vehicle_name",
                 this.db.raw(`IF(uv.vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', uv.vehicle_image), uv.vehicle_image) AS vehicle_image`)
