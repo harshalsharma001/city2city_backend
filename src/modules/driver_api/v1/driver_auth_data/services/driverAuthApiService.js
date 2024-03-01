@@ -199,12 +199,22 @@ class authApiService {
         if (email) {
 
             var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.C2C_USERS);
+
+            if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == signup_type && fetchExistingUserByEmail.user_role == this.commonConstants.USER_TYPE.CUSTOMER) {
+               
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USERS_ALREADY_ASSOSIATED_WITH_CUSTOMER')
+
+            }
+            
           
-            if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == signup_type) {
+            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == signup_type  && fetchExistingUserByEmail.user_role == this.commonConstants.USER_TYPE.DRIVER) {
                
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_EXIST')
 
             }
+
+
+            
 
             else if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_LINKED_WITH_SOCIAL')
@@ -215,6 +225,8 @@ class authApiService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_LINKED_WITH_NORMAL')
 
             }
+
+           
         }
 
 
@@ -475,6 +487,15 @@ class authApiService {
                    
 
                 }else {
+
+
+                    if (userData.user_role != this.commonConstants.USER_TYPE.DRIVER) {
+               
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USERS_ALREADY_ASSOSIATED_WITH_CUSTOMER')
+        
+                    }
+
+
 
                     if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL && req.body.email == userData.email) {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_LINKED_WITH_SOCIAL')

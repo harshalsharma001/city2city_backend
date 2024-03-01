@@ -63,15 +63,20 @@ class authApiService {
         if (email) {
 
             var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.C2C_USERS);
+
+
+            if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == signup_type && fetchExistingUserByEmail.user_role == this.commonConstants.USER_TYPE.DRIVER) {
+               
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USERS_ALREADY_ASSOSIATED_WITH_DRIVER')
+
+            }
           
 
-            if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == signup_type) {
-               
+            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == signup_type && fetchExistingUserByEmail.user_role == this.commonConstants.USER_TYPE.CUSTOMER) {
 
-                return {
-                    status_code: StatusCodes.BAD_REQUEST,
-                    code: await this.commonHelpers.getResponseCode('EMAIL_EXIST'),
-                };
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_EXIST')
+
+
             }
 
 
@@ -217,13 +222,19 @@ class authApiService {
 
                 }else {
 
+                    if (userData.user_role != this.commonConstants.USER_TYPE.CUSTOMER) {
+               
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USERS_ALREADY_ASSOSIATED_WITH_DRIVER')
+        
+                    }
+
+
                     if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL && req.body.email == userData.email) {
                         return {
                             status_code: StatusCodes.BAD_REQUEST,
                             code: await this.commonHelpers.getResponseCode('EMAIL_LINKED_WITH_SOCIAL')
                         };
                     }
-
                 }
 
 

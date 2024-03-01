@@ -169,6 +169,7 @@ class jobApiModel extends BaseModel {
 
         /** Get Amount of per milleage */
         let getMilesAmountData = await this.fetchObjWithSingleRecord({ "vehicle_type_id": vehicle_type_id, 'price_type': this.commonConstants.PRICE_TYPE.MILLEAGE, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
+        
 
         if (getMilesAmountData != undefined && getMilesAmountData != "") {
             totalmilleageAmount = totalmilleageData * getMilesAmountData.price_value;
@@ -208,15 +209,15 @@ class jobApiModel extends BaseModel {
 
 
         /** Get Amount of stairs for source floors */
-        if (getDriverData != undefined && getDriverData != "" && getDriverData.value_name == "Driver+1") {
+        if (getDriverData != undefined && getDriverData != "" && getDriverData.value_code ==this.commonConstants.DRIVER_TYPE.DRIVER_HELPER) {
 
             var helpertype = this.commonConstants.DRIVER_TYPE.DRIVER_HELPER;
 
-        } else if (getDriverData != undefined && getDriverData != "" && getDriverData.value_name == "Driver+2") {
+        } else if (getDriverData != undefined && getDriverData != "" && getDriverData.value_code ==  this.commonConstants.DRIVER_TYPE.DRIVER_2_HELPER) {
             helpertype = this.commonConstants.DRIVER_TYPE.DRIVER_2_HELPER;
 
 
-        } else if (getDriverData != undefined && getDriverData != "" && getDriverData.value_name == "No Helper") {
+        } else if (getDriverData != undefined && getDriverData != "" && getDriverData.value_code == this.commonConstants.DRIVER_TYPE.NO_HELP_REQUIRED) {
             helpertype = this.commonConstants.DRIVER_TYPE.NO_HELP_REQUIRED;
 
             
