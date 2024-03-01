@@ -2787,6 +2787,8 @@
                                                             "licence_plate_number": "MP09HH12",
                                                             "year": 2004,
                                                             "vehicle_description": "test data",
+                                                            "vehicle_type_id": "xbojag",
+                                                            "colour_id": "lejRej",
                                                             "value_name": "red",
                                                             "vehicle_name": "van",
                                                             "vehicle_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/vehicle/KgVZruCqxE.webp"

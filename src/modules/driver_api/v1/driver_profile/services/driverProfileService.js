@@ -541,7 +541,9 @@ class profileService {
                 vehicleList = vehicleListData.map((item) => ({
                     ...item,
                     // Encrypt vehicle id using commonHelpers
-                    id: this.commonHelpers.encrypt(item.id)
+                    id: this.commonHelpers.encrypt(item.id),
+                    vehicle_type_id: this.commonHelpers.encrypt(item.vehicle_type_id),
+                    colour_id: this.commonHelpers.encrypt(item.colour_id)
                 }));
             }
 
