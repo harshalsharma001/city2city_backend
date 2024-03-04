@@ -29,7 +29,9 @@ class jobApiService {
 
         try {
             let userId = req.user.user_id;
+
             /** Get requestion query */
+
             const category_type_id = await this.commonHelpers.decrypt(req.body.category_type_id),
                 source_location = req.body.source_location,
                 source_latitude = req.body.source_latitude,
@@ -53,6 +55,7 @@ class jobApiService {
                 amount = req.body.amount,
                 source_property_type_id = this.commonHelpers.decrypt(req.body.source_property_type_id),
                 destination_property_type_id = this.commonHelpers.decrypt(req.body.destination_property_type_id)
+            
 
 
             /** Check category id */
@@ -63,23 +66,32 @@ class jobApiService {
 
             }
 
-            /** Check source property type id */
-            const fetchExistingSourcePropertyId = await this.baseModel.fetchFirstObj({ "id": source_property_type_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
-            if (fetchExistingSourcePropertyId == undefined) {
-                /** If floor id not found then return error */
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOURCE_PROPRTY_TYPE_ID_NOT_FOUND')
+            if(req.body.category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL){
+
+                /** Check source property type id */
+                const fetchExistingSourcePropertyId = await this.baseModel.fetchFirstObj({ "id": source_property_type_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+
+                if (fetchExistingSourcePropertyId == undefined) {
+                    /** If floor id not found then return error */
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOURCE_PROPRTY_TYPE_ID_NOT_FOUND')
+
+                }
+
+                /** Check destination property type id */
+                const fetchExistingDestinationPropertyId = await this.baseModel.fetchFirstObj({ "id": destination_property_type_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+
+                if (fetchExistingDestinationPropertyId == undefined) {
+                    /** If floor id not found then return error */
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DESTINATION_PROPRTY_TYPE_ID_NOT_FOUND')
+    
+                }
 
             }
 
-            /** Check destination property type id */
-            const fetchExistingDestinationPropertyId = await this.baseModel.fetchFirstObj({ "id": destination_property_type_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+        
 
-            if (fetchExistingDestinationPropertyId == undefined) {
-                /** If floor id not found then return error */
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DESTINATION_PROPRTY_TYPE_ID_NOT_FOUND')
-
-            }
+          
 
             /** Check source floor id */
             const fetchExistingSourceFloorId = await this.baseModel.fetchFirstObj({ "id": source_floor_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.FLOORS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
@@ -177,13 +189,11 @@ class jobApiService {
                 'source_location': source_location,
                 'source_latitude': source_latitude,
                 'source_longitude': source_longitude,
-                'source_property_type_id': source_property_type_id,
                 'source_floor_id': source_floor_id,
                 'is_source_lift': is_source_lift,
                 'destination_location': destination_location,
                 'destination_latitude': destination_latitude,
                 'destination_longitude': destination_longitude,
-                'destination_property_type_id': destination_property_type_id,
                 'destination_floor_id': destination_floor_id,
                 'is_destination_lift': is_destination_lift,
                 'add_stop': add_stop,
@@ -201,6 +211,15 @@ class jobApiService {
 
             };
 
+
+
+            /** If category type is home removal then  */
+            if(req.body.category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL){
+                insertJobData.source_property_type_id = source_property_type_id,
+                insertJobData.destination_property_type_id = destination_property_type_id
+
+
+            }
 
             var jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_TEMP_JOBS);
 
@@ -300,22 +319,26 @@ class jobApiService {
 
             }
 
-            /** Check source property type id */
-            const fetchExistingSourcePropertyId = await this.baseModel.fetchFirstObj({ "id": source_property_type_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+            if(req.query.category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL){
 
-            if (fetchExistingSourcePropertyId == undefined) {
-                /** If floor id not found then return error */
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOURCE_PROPRTY_TYPE_ID_NOT_FOUND')
 
-            }
+                /** Check source property type id */
+                const fetchExistingSourcePropertyId = await this.baseModel.fetchFirstObj({ "id": source_property_type_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
-            /** Check destination property type id */
-            const fetchExistingDestinationPropertyId = await this.baseModel.fetchFirstObj({ "id": destination_property_type_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+                if (fetchExistingSourcePropertyId == undefined) {
+                    /** If floor id not found then return error */
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOURCE_PROPRTY_TYPE_ID_NOT_FOUND')
 
-            if (fetchExistingDestinationPropertyId == undefined) {
-                /** If floor id not found then return error */
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DESTINATION_PROPRTY_TYPE_ID_NOT_FOUND')
+                }
 
+                /** Check destination property type id */
+                const fetchExistingDestinationPropertyId = await this.baseModel.fetchFirstObj({ "id": destination_property_type_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+
+                if (fetchExistingDestinationPropertyId == undefined) {
+                    /** If floor id not found then return error */
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DESTINATION_PROPRTY_TYPE_ID_NOT_FOUND')
+
+                }
             }
 
             /** Check source floor id */
@@ -416,8 +439,6 @@ class jobApiService {
     async saveJob(req) {
 
         let userId = req.user.user_id;
-
-
         console.log('body data', req.body);
 
         try {
@@ -428,9 +449,6 @@ class jobApiService {
 
 
             let fetchExistingTempId = await this.baseModel.fetchFirstObj({ "id": temp_id }, this.tableConstants.C2C_TEMP_JOBS);
-
-            console.log('fetchExistingTempId',fetchExistingTempId);
-
 
             if (fetchExistingTempId == undefined) { /** If temp id not found then return error */
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_TEMP_ID_NOT_FOUND')
