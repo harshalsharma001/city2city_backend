@@ -152,7 +152,7 @@ class masterApiService {
      @requestHeader request header data
      */
     
-     async masterDataList(requestData, userData = "") {
+     async masterDataList(requestData, userData = "", type = "") {
 
         try {
             const str = requestData.ref_key.replace(", ",",");
@@ -168,7 +168,7 @@ class masterApiService {
 
             const groupedObjects = {};
             masterData.forEach(async obj => {
-                obj.id = await this.commonHelpers.encrypt(obj.id);
+                obj.id = !type ? await this.commonHelpers.encrypt(obj.id) : obj.id ;
                 const key = obj.data_ref_key;
 
                 if (!groupedObjects[key]) {

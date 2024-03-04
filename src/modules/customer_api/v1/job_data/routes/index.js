@@ -39,6 +39,12 @@ job.post('/save-job',checkApiHeaders,jwtVerifyToken,(req, res, next) => { jobApi
 
 job.get('/job-list', checkApiHeaders, jwtVerifyToken, jobListValidator, (req, res, next) => { jobApiController.jobList(req, res, next); });
 
+/*
+* Jobs routes for job details
+*/
+
+job.get('/job-details/:job_id', checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobApiController.jobDetail(req, res, next); });
+
 
 
 

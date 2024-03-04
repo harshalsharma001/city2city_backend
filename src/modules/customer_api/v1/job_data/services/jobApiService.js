@@ -3,7 +3,7 @@ import { StatusCodes } from "http-status-codes";
 import { response } from "express";
 
 class jobApiService {
-    constructor({ BaseModel, jobApiModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants }) {
+    constructor({ BaseModel, jobApiModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService }) {
         this.jobApiModel = jobApiModel;
         this.DateTimeUtil = DateTimeUtil;
         this.passwordHash = passwordHash;
@@ -16,8 +16,9 @@ class jobApiService {
         this.folderConstants = folderConstants;
         this.tableConstants = tableConstants;
         this.baseModel = BaseModel;
+        this.masterApiCommonService = masterApiCommonService;
 
-    }
+    } 
 
     /**
      *  Create job api 
@@ -527,7 +528,7 @@ class jobApiService {
 
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.CUSTOMER) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "DRIVER_DOES_NOT_PERMISSION")
+                return  this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "DRIVER_DOES_NOT_PERMISSION")
             }
 
             // Define query conditions when list type is pending 
@@ -572,7 +573,8 @@ class jobApiService {
             const category_ids = requestData.category_ids;
 
             //Convert id's into array
-            const categoryIdsArray = category_ids != undefined && category_ids != "" ? category_ids.split(",") : "";
+            const str = category_ids != undefined && category_ids != "" ? category_ids.replace(", ",","): "";
+            const categoryIdsArray = category_ids != undefined && category_ids != "" ? str.split(",") : "";
 
             const categoryArray = [];
             if (categoryIdsArray.length > 0) {
@@ -594,10 +596,10 @@ class jobApiService {
                 // Process each unique job ID
                 for (const jobId of uniqueJobs) {
                     const jobData = jobList.find(job => job.id === jobId);
-
-                    // Initialize subcategory object
+                   
+                    // Initialize subcategory object 
                     const subcategories = { name: jobData.subcategory, innerCategory: [] };
-
+                   
                     // Find all jobs with the same ID and subcategory (assuming duplicate subcategories have the same inner categories)
                     const jobItems = jobList.filter(job => job.id === jobId && job.subcategory === jobData.subcategory);
 
@@ -625,10 +627,10 @@ class jobApiService {
 
             //For job list manage response
             if (listType == this.commonConstants.JOB_LIST_TYPE.ALL) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: transformedJobs, loadMore: loadMore })
+                return  this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: transformedJobs, loadMore: loadMore })
             } else { // for other case
                 // return success response
-                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: transformedJobs })
+                return  this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: transformedJobs })
             }
 
         } catch (error) {
@@ -639,7 +641,159 @@ class jobApiService {
         }
     }
 
+    /*
+        Function to fetch job details 
+        @request
+    */
+    async jobDetail(reqParam, userData) {
+        try {
 
+            // Decrypt the job_id from the request parameters
+            const jobId = this.commonHelpers.decrypt(reqParam.job_id);
+
+            // Check user type
+            if (userData.user_role !== this.commonConstants.USER_TYPE.CUSTOMER) {
+                return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "DRIVER_DOES_NOT_PERMISSION")
+            }
+
+            const where = {
+                'user_id': userData.user_id,
+                'id': jobId
+            },
+                selectedColoumm = ["source_location", "source_latitude", "source_longitude", "destination_location", "destination_latitude", "destination_longitude", "availability_date", "availability_time", "source_floor_id", "destination_floor_id",
+                    "job_status", "request_status", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "estimated_time", "add_stop as stops", "driver_id", "payment_json as payment_summary"];
+
+            // Fetch job details based on the query conditions
+            const jobData = await this.jobApiModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);
+            let jobDetail = jobData[0]
+
+            // Get job item details
+            if (jobDetail) {
+                // Fetch master data from masterCommanService
+                const metaKeys = {
+                    ref_key: `${this.commonConstants.MASTER_DATA_TYPE.HEPLERS},${this.commonConstants.MASTER_DATA_TYPE.FLOORS},${this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES}, ${this.commonConstants.MASTER_DATA_TYPE.UNITS}`
+                };
+
+                // Extract response from master table
+                const { response } = await this.masterApiCommonService.masterDataList(metaKeys, "", this.commonConstants.FETCH_TYPE.COUNT);
+
+                //Get helper name
+                jobDetail.helper = response.helpers.find(
+                    (helpers) => helpers.id === jobDetail.helper_id
+                )?.value_name;
+
+                //Get source floor name
+                jobDetail.source_floor = response.floors.find(
+                    (floor) => floor.id === jobDetail.source_floor_id
+                )?.value_name;
+
+                //Get destination floor name
+                jobDetail.destination_floor = response.floors.find(
+                    (floor) => floor.id === jobDetail.destination_floor_id
+                )?.value_name;
+
+                //Get source property type name
+                const source_property = response.property_types.find(
+                    (property_types) => property_types.id === jobDetail.source_property_type_id
+                );
+                //Get destination property type name
+                const destination_property = response.property_types.find(
+                    (property_types) => property_types.id === jobDetail.destination_property_type_id
+                );
+
+                //Get source property type name
+                jobDetail.source_property_type = source_property ? source_property.value_name : "";
+                jobDetail.destination_property_type = destination_property ? destination_property.value_name : "";
+
+                //Parse the stop data and payment summary
+                jobDetail.stops = JSON.parse(jobDetail.stops);
+
+                //Parse the payment data
+                jobDetail.payment_summary = JSON.parse(jobDetail.payment_summary);
+
+                //Get category_name
+                const categoryName = await this.jobApiModel.fetchObjWithSingleRecord({ id: jobDetail.category_id }, ["name as category_name"], this.tableConstants.C2C_CATEGORIES);
+                //Get driver info
+                const driver = await this.jobApiModel.fetchObjWithSingleRecord({ id: jobDetail.driver_id }, ["first_name", "last_name", "email", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/', image), image) AS profile_image`)], this.tableConstants.C2C_USERS);
+                //Get vehicel Type info
+                const selectedColoumm = [
+                    "vehicle_name",
+                    `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.VEHICLE.FILE_UPLOAD_PATH}/', vehicle_image), vehicle_image) AS vehicle_image`
+                ]
+                const vehicelType = await this.jobApiModel.fetchObjWithSingleRecord({ id: jobDetail.vehicle_type_id }, selectedColoumm, this.tableConstants.C2C_VEHICLE_INFOS);
+
+                //Add category name, driver and vehicle info in job Details obj
+                jobDetail.category_name = categoryName.category_name
+                jobDetail.driver_vehicle = { ...driver, ...vehicelType }
+
+                //Remove unnessary data
+
+                delete jobDetail.source_floor_id,
+                    delete jobDetail.destination_floor_id,
+                    delete jobDetail.category_id,
+                    delete jobDetail.source_property_type_id,
+                    delete jobDetail.destination_property_type_id,
+                    delete jobDetail.helper_id,
+                    delete jobDetail.vehicle_type_id,
+                    delete jobDetail.driver_id
+
+                const jobItem = await this.jobApiModel.getJobItem({ job_id: jobId });
+
+                // Get the category data
+                const categoryData = {
+                    subcategory: jobItem.reduce((acc, item) => {
+                        const existing = acc.find(sub => sub.name === item.subcategory);
+                        if (existing) {
+                            existing.innerCategory.push({
+                                quantity: item.quantity,
+                                width: item.width,
+                                height: item.height,
+                                depth: item.depth,
+                                unit: response.units.find(
+                                    (units) => units.id === item.unit
+                                )?.value_name,
+                                estimated_weight: item.estimated_weight,
+                                weight_unit: response.units.find(
+                                    (units) => units.id === item.weight_unit
+                                )?.value_name,
+                                name: item.inner_sub_category,
+                            });
+                        } else {
+                            acc.push({
+                                name: item.subcategory,
+                                innerCategory: [
+                                    {
+                                        quantity: item.quantity,
+                                        width: item.width,
+                                        height: item.height,
+                                        depth: item.depth,
+                                        unit: response.units.find(
+                                            (units) => units.id === item.unit
+                                        )?.value_name,
+                                        estimated_weight: item.estimated_weight,
+                                        weight_unit: response.units.find(
+                                            (units) => units.id === item.weight_unit
+                                        )?.value_name,
+                                        name: item.inner_sub_category,
+                                    },
+                                ],
+                            });
+                        }
+                        return acc;
+                    }, []),
+                };
+
+                jobDetail.categoryData = categoryData
+            }
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobDetail )
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
 
 
 }

@@ -12,7 +12,7 @@ const schema = {
         }
     },
 
-    required: ["status"], //set required paramenter
+    required: ["type"], //set required paramenter
     additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
 }
 

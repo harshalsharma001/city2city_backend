@@ -85,6 +85,12 @@
             }
         },
 
+        "/customer-api/v1/job-details/{job_id}": {
+            "get": {
+                "$ref": "././customer_api/job_api/jobApiPath.json#/components/get-job-details"
+            }
+        },
+
         "/customer-api/v1/driver-list": {
             "get": {
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/driver-list"

@@ -314,7 +314,7 @@ class jobApiModel extends BaseModel {
       function to fetch job list
       @query  where condition
     */
-    async jobList(query = {}, whereinkey, wherein = [], categoryArray, date, offset = "") {
+    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, offset = "") {
 
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
@@ -352,7 +352,7 @@ class jobApiModel extends BaseModel {
             .where(query)
             .orderBy("job.created_at", "DESC")
         // .groupBy("job_item.id");
-
+       
         if (wherein.length > 0) {
             prepareQuery = prepareQuery.whereIn(whereinkey, wherein);
 
@@ -379,11 +379,32 @@ class jobApiModel extends BaseModel {
         return prepareQuery;
     }
 
+    async getJobItem(query) {
 
+        try {
+            
+            // Define the columns to be selected
+            const column = ["quantity", "width", "height", "depth", "unit", "estimated_weight", "weight_unit", "c1.name as subcategory", "c2.name as inner_sub_category"];
+      
+            const res = this.db(`${tableConstants.C2C_JOB_ITEMS} as job_item`)
+              .select(column)
+           
+            .innerJoin(`${tableConstants.C2C_CATEGORIES} as c1`, function () {
+                this.on("c1.id", "job_item.category_id");
+            })
 
-
-
-
+            .innerJoin(`${tableConstants.C2C_CATEGORIES} as c2`, function () {
+                this.on("c2.id", "job_item.item_id");
+            })
+              .where(query)
+      
+            const result = await res;
+            return result;
+      
+          } catch (error) {
+            return error;
+          }
+    }
 
 }
 module.exports = jobApiModel;
