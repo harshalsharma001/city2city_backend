@@ -47,6 +47,10 @@ const commonConstants = {
         IOS: 'ios',
         WEBSITE: 'web',
     },
+    USERPLACEHOLDER: {
+        FILE_UPLOAD_PATH : "user_placeholder"
+       
+    },
  
 
     VEHICLE: {
