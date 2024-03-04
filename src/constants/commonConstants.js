@@ -27,7 +27,9 @@ const commonConstants = {
     },
 
     CATEGORY_TYPES_ID: {
-        HOME_REMOVAL: 'mbk5ez',
+        FURNITUREOTHER: 1,
+        HOME_REMOVAL: 2,
+        B2B: 3,
       
     },
 

@@ -67,7 +67,7 @@ class jobApiService {
             }
 
 
-            if(req.body.category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL){
+            if(category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL){
 
                 /** Check source property type id */
                 const fetchExistingSourcePropertyId = await this.baseModel.fetchFirstObj({ "id": source_property_type_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
@@ -214,7 +214,7 @@ class jobApiService {
 
 
             /** If category type is home removal then  */
-            if(req.body.category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL){
+            if(category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL){
                 insertJobData.source_property_type_id = source_property_type_id,
                 insertJobData.destination_property_type_id = destination_property_type_id
 
@@ -319,7 +319,7 @@ class jobApiService {
 
             }
 
-            if(req.query.category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL){
+            if(category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL){
 
 
                 /** Check source property type id */
