@@ -222,12 +222,7 @@ class authApiService {
 
                 }else {
 
-                    if (userData.user_role != this.commonConstants.USER_TYPE.CUSTOMER) {
-               
-                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USERS_ALREADY_ASSOSIATED_WITH_DRIVER')
-        
-                    }
-
+                  
 
                     if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL && req.body.email == userData.email) {
                         return {
@@ -248,7 +243,14 @@ class authApiService {
                     };
                 }
             }
+            
+            /** Check user type   */
 
+            if (userData.user_role != this.commonConstants.USER_TYPE.CUSTOMER) {
+               
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USERS_ALREADY_ASSOSIATED_WITH_DRIVER')
+
+            }
 
 
 

@@ -107,7 +107,8 @@ const schema = {
         },
 
 
-        // /** category json validation pending json formate  */
+     
+        /** category json validation pending json formate  */
         // category_json: {
         //     type: "array",
         //     items: {
@@ -240,13 +241,6 @@ const schema = {
             },
            
         },
-
-    
-
-     
-
-      
-
     },
 
     if: {
@@ -259,7 +253,7 @@ const schema = {
     },
 
 
-    required: ["category_type_id", "source_location", "source_latitude","source_longitude", "source_floor_id", "is_source_lift","destination_location", "destination_latitude","destination_longitude", "destination_floor_id","is_destination_lift","vehicle_type_id","helper_id","availability_date","availability_time","estimated_time","is_packing"], /** Set required paramenter */
+    required: ["category_type_id", "source_location", "source_latitude","source_longitude", "source_floor_id", "is_source_lift","destination_location", "destination_latitude","destination_longitude", "destination_floor_id","is_destination_lift","category_json","vehicle_type_id","helper_id","availability_date","availability_time","estimated_time","is_packing"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true  */
 }
 

@@ -37,7 +37,11 @@ class jobApiModel extends BaseModel {
         let query = { "categories.id": 2, "dps.vehicle_type_id": vehicle_type_id};
 
         try {
-            // const folderPath = this.commonConstants.VEHICLE.FILE_UPLOAD_PATH;
+
+            const folderPath = this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH;
+            const folderPathDefault  = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
+            console.log('folderPath', folderPath);
+
 
             var source_latitude = req.query.source_latitude;
             var source_longitude = req.query.source_longitude;
@@ -45,7 +49,9 @@ class jobApiModel extends BaseModel {
             const distanceColumn = source_latitude && source_longitude ?
                 `HaversineDistance('${source_latitude}', '${source_longitude}', latitude, longitude) AS distance` :
                 'NULL AS distance';
-            const column = `driver_avail.start_time,driver_avail.end_time,users.email,users.id,users.first_name,users.last_name,radius,${distanceColumn}`;
+
+            const column = `(CASE WHEN(image != "" ) THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg'
+            END ) AS image,driver_avail.start_time,driver_avail.end_time,users.email,users.id,users.first_name,users.last_name,radius,${distanceColumn}`;
 
             const prepareQuery = this.db(`${tableConstants.C2C_DRIVER_SERVICES} as ds`)
 

@@ -16,6 +16,8 @@ const commonConstants = {
         NORMAL: 'normal',
         SOCIAL: 'social',
     },
+
+
     USER_TYPE: {
         CUSTOMER: 'customer',
         DRIVER: 'driver',
@@ -23,6 +25,15 @@ const commonConstants = {
         YES: 1,
         NO: 2
     },
+
+    CATEGORY_TYPES_ID: {
+        FURNITUREOTHER: 1,
+        HOME_REMOVAL: 2,
+        B2B: 3,
+      
+    },
+
+
 
 
     PARENTID :0,
@@ -46,6 +57,10 @@ const commonConstants = {
         ANDROID: 'android',
         IOS: 'ios',
         WEBSITE: 'web',
+    },
+    USERPLACEHOLDER: {
+        FILE_UPLOAD_PATH : "user_placeholder"
+       
     },
  
 
@@ -118,9 +133,7 @@ const commonConstants = {
     },
 
 
-   
-    
-    
+
     FETCH_TYPE: {
         COUNT: 1,
         LIST: 0,
