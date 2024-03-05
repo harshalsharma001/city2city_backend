@@ -1033,7 +1033,7 @@
 				{
 					"in": "query",
 					"name": "date",
-					"description": "please select data (When you want to filter list according to date)",
+					"description": "please enter date (When you want to filter list according to date)",
 					"type": "string",
 					"format": "date",
 					"example": "2024-03-29",
@@ -1044,7 +1044,7 @@
 				{
 					"in": "query",
 					"name": "category_ids",
-					"description": "please select encrypted comma sperated category ids when filter with category ids (lejRej,mbk5ez)",
+					"description": "please enter encrypted comma sperated category ids when filter with category ids (lejRej,mbk5ez)",
 					"schema": {
 						"type": "string"
 					}
@@ -1095,8 +1095,6 @@
 															"destination_floor_name": "2 floors",
 															"category_name": "furniture and all items",
 															"stopCount": 2,
-															"innercategory": "two sitter sofa",
-															"subcategory": "sofa",
 															"categoryData": {
 																"subcategory": [
 																	{
@@ -1148,8 +1146,6 @@
 															"destination_floor_name": "2 floors",
 															"category_name": "furniture and all items",
 															"stopCount": 2,
-															"innercategory": "two sitter sofa",
-															"subcategory": "sofa",
 															"categoryData": {
 																"subcategory": [
 																	{
@@ -1185,8 +1181,6 @@
 															"destination_floor_name": "2 floors",
 															"category_name": "furniture and all items",
 															"stopCount": 2,
-															"innercategory": "two sitter sofa",
-															"subcategory": "sofa",
 															"categoryData": {
 																"subcategory": [
 																	{
@@ -1428,7 +1422,11 @@
 																]
 															}
 														]
-													}
+													},
+													"pickup_image": null,
+													"delivery_image": null,
+													"rating": 0,
+													"rating_description": null
 												}
 											}
 										}

@@ -568,6 +568,8 @@ class jobApiService {
                 where = {
                     user_id: userData.user_id
                 }
+                whereInKey = "job_status"
+                whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER]
 
                 //manage pagination for job history
                 let page_no = requestData.page_no;
@@ -616,7 +618,7 @@ class jobApiService {
                     const jobData = jobList.find(job => job.id === jobId);
                    
                     // Initialize subcategory object 
-                    const subcategories = { name: jobData.subcategory, innerCategory: [] };
+                    const subcategories = { name: jobData.subcategory, inner_category: [] };
                    
                     // Find all jobs with the same ID and subcategory (assuming duplicate subcategories have the same inner categories)
                     const jobItems = jobList.filter(job => job.id === jobId && job.subcategory === jobData.subcategory);
@@ -626,16 +628,19 @@ class jobApiService {
 
                     // Add unique inner categories to the subcategory object
                     for (const innerCategory of uniqueInnerCategories) {
-                        subcategories.innerCategory.push({ name: innerCategory });
+                        subcategories.inner_category.push({ name: innerCategory });
                     }
 
+                    delete jobData.innercategory
+                    delete jobData.subcategory
+                
                     // Create the transformed job object with subcategories
                     transformedJobs.push({
                         ...jobData,
                         // Encrypt id using commonHelpers
                         id: this.commonHelpers.encrypt(jobData.id),
                         category_id: this.commonHelpers.encrypt(jobData.category_id),
-                        categoryData: {
+                        category_data: {
                             subcategory: [subcategories],
                         }
                     });
@@ -762,7 +767,7 @@ class jobApiService {
                     subcategory: jobItem.reduce((acc, item) => {
                         const existing = acc.find(sub => sub.name === item.subcategory);
                         if (existing) {
-                            existing.innerCategory.push({
+                            existing.inner_category.push({
                                 quantity: item.quantity,
                                 width: item.width,
                                 height: item.height,
@@ -779,7 +784,7 @@ class jobApiService {
                         } else {
                             acc.push({
                                 name: item.subcategory,
-                                innerCategory: [
+                                inner_category: [
                                     {
                                         quantity: item.quantity,
                                         width: item.width,
@@ -801,7 +806,13 @@ class jobApiService {
                     }, []),
                 };
 
-                jobDetail.categoryData = categoryData
+                jobDetail.category_data = categoryData
+
+                //after some time need to change values  
+                jobDetail.pickup_image = null
+                jobDetail.delivery_image = null
+                jobDetail.rating = 0
+                jobDetail.rating_description = null
             }
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobDetail )

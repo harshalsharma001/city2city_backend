@@ -244,6 +244,17 @@
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-location"
             }
         },
+        "/driver-api/v1/job-list": {
+            "get": {
+                "$ref": "././driver_api/job_api/jobApiPath.json#/components/get-job-list"
+            }
+        },
+
+        "/driver-api/v1/job-details/{job_id}": {
+            "get": {
+                "$ref": "././driver_api/job_api/jobApiPath.json#/components/get-job-details"
+            }
+        },
         "/admin/login": {
             "post": {
                 "$ref": "././admin_api/auth_api/authApiPath.json#/components/login"
