@@ -14,12 +14,12 @@ class jobModel extends BaseModel {
       function to fetch job list
       @query  where condition
     */
-      async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "") {
+      async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search) {
 
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
             "job.job_status", "job.request_status", "job.category_id", "md.value_name as helper", "c.name as category_name",
-            this.db.raw(`JSON_LENGTH(add_stop) as stopCount`), "amount", "payment_release"];
+            this.db.raw(`JSON_LENGTH(add_stop) as stopCount`), "amount", "payment_release", "u.first_name as customer_first_name", "u.last_name as customer_last_name" ];
 
         let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
             .select(column)
@@ -27,6 +27,8 @@ class jobModel extends BaseModel {
             .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md`, "md.id", "job.helper_id")
 
             .innerJoin(`${tableConstants.C2C_CATEGORIES} as c`, "c.id", "job.category_id")
+
+            .innerJoin(`${tableConstants.C2C_USERS} as u`, "u.id", "job.user_id")
 
             .where(query)
             .orderBy("job.created_at", "DESC")
@@ -60,6 +62,10 @@ class jobModel extends BaseModel {
             let limit = 10
             prepareQuery.offset(offset).limit(limit);
         }
+
+        if (search && search != "") {
+            prepareQuery.andWhere(this.db.raw(search));
+          }
 
         // console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {

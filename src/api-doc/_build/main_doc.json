@@ -2500,11 +2500,7 @@
                                   ]
                                 }
                               ]
-                            },
-                            "pickup_image": null,
-                            "delivery_image": null,
-                            "rating": 0,
-                            "rating_description": null
+                            }
                           }
                         }
                       }
@@ -8532,7 +8528,7 @@
             "name": "source_latitude",
             "description": "please enter source latitude when you want to filter data according to distance",
             "schema": {
-              "type": "integer"
+              "type": "string"
             }
           },
           {
@@ -8540,7 +8536,7 @@
             "name": "source_longitude",
             "description": "please enter source longitude when you want to filter data according to distance",
             "schema": {
-              "type": "integer"
+              "type": "string"
             }
           },
           {
@@ -8548,7 +8544,7 @@
             "name": "distance",
             "description": "please enter distance when you want to filter data according to distance",
             "schema": {
-              "type": "integer"
+              "type": "float"
             }
           },
           {
@@ -8556,7 +8552,15 @@
             "name": "location",
             "description": "please enter location",
             "schema": {
-              "type": "integer"
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "description": "please enter search value",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -8889,9 +8893,7 @@
                                   ]
                                 }
                               ]
-                            },
-                            "pickup_image": null,
-                            "delivery_image": null
+                            }
                           }
                         }
                       }

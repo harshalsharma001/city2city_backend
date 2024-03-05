@@ -807,12 +807,6 @@ class jobApiService {
                 };
 
                 jobDetail.category_data = categoryData
-
-                //after some time need to change values  
-                jobDetail.pickup_image = null
-                jobDetail.delivery_image = null
-                jobDetail.rating = 0
-                jobDetail.rating_description = null
             }
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobDetail )
