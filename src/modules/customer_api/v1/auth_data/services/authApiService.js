@@ -318,7 +318,7 @@ class authApiService {
             }
 
             let userDeviceQuery = {
-                'id': userData.id
+                'user_id': userData.id
             };
 
             // update device id and token in login user detail

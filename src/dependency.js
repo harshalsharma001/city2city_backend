@@ -83,6 +83,13 @@ container.register({
   profileModel: asClass(require('./modules/driver_api/v1/driver_profile/models/profileModel')).singleton()
 });
 
+// driver job module related classes
+container.register({
+  jobController: asClass(require('./modules/driver_api/v1/job_data/controllers/jobController')).singleton(),
+  jobService: asClass(require('./modules/driver_api/v1/job_data/services/jobService')).singleton(),
+  jobModel: asClass(require('./modules/driver_api/v1/job_data/models/jobModel')).singleton()
+});
+
 
 // global files
 container.register({

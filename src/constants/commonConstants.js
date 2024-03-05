@@ -186,6 +186,11 @@ const commonConstants = {
 
         FILE_UPLOAD_PATH: "vehicle_type",
 
+    },
+    JOB_LIST_TYPE: {
+        PENDING: "pending",
+        CURRENT: "current",
+        ALL: "all"
     }
 
     

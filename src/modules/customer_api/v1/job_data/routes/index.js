@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { createJobValidator } from "../validators/createJobValidator";
+import { jobListValidator } from "../validators/jobListValidator";
 import { createdriverListValidator } from "../validators/createdriverListValidator";
 import { saveJobValidation } from "../validators/saveJobValidation";
 
@@ -32,6 +33,18 @@ job.get('/driver-list',checkApiHeaders,createdriverListValidator,(req, res, next
 */
 
 job.post('/save-job',checkApiHeaders,jwtVerifyToken,saveJobValidation,(req, res, next) => { jobApiController.saveJob(req, res, next); });
+
+/*
+* Jobs routes for job list
+*/
+
+job.get('/job-list', checkApiHeaders, jwtVerifyToken, jobListValidator, (req, res, next) => { jobApiController.jobList(req, res, next); });
+
+/*
+* Jobs routes for job details
+*/
+
+job.get('/job-details/:job_id', checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobApiController.jobDetail(req, res, next); });
 
 
 
