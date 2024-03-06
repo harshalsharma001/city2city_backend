@@ -21,8 +21,7 @@
                                 "first_name",
                                 "last_name",
                                 "dial_code",
-                                "phone_number",
-                                "profile_image"
+                                "phone_number"
                             ],
                             "properties": {
                                 "first_name": {
