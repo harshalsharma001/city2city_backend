@@ -308,6 +308,11 @@
                 "$ref": "././admin_api/master_data/masterDataPath.json#/components/change-master-data-status"
             }
         },
+        "/admin/master-data/update-floor": {
+            "patch": {
+                "$ref": "././admin_api/master_data/masterDataPath.json#/components/update-floor"
+            }
+        },
         "/admin/category-list": {
             "get": {
                 "$ref": "././admin_api/category/categoryPath.json#/components/category-list"

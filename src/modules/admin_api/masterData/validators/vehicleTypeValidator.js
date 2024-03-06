@@ -24,15 +24,25 @@ const schema = {
                 maxLength: 'Description may have maximum 300 characters.'
             }
         },
+        time: {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1440,
+            "errorMessage": {
+                "type": "The time field must be an integer",
+                "minimum": "Time should not be negative.",
+                "maximum": "Time should not exceed 1440 minutes (24 hours)."
+            }
+        },
     },
 
-    required: ["vehicle_name","vehicle_description"], /** Set required paramenter */
+    required: ["vehicle_name", "vehicle_description", "time"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true **/
 }
 
 
 // save/update vehicle data field validation
-export const vehicleTypeValidator = function(req, res, next) {
+export const vehicleTypeValidator = function (req, res, next) {
 
     const isValid = validateSchema(req, schema);
     //check if isvalid status false return validation response

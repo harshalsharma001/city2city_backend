@@ -11,7 +11,7 @@ class masterDataModel extends BaseModel {
 
     async fetchMasterDataList(refKey, for_admin, tableName) {
         var prepQuery = this.db(tableName)
-            .select('id', 'data_ref_key', 'value_name', 'value_code')
+            .select('id', 'data_ref_key', 'value_name', 'time', 'value_code')
             .whereIn('data_ref_key', refKey);
         if (for_admin == 'true') {
             prepQuery.orderBy('id', 'desc')
@@ -29,25 +29,26 @@ class masterDataModel extends BaseModel {
         function to fetch vehicle list
         @query  where condition
     */
-        async getVehicleTypeList(query = {}) {
-            const folderPath = this.commonConstants.VEHICLE_TYPE.FILE_UPLOAD_PATH;
+    async getVehicleTypeList(query = {}) {
+        const folderPath = this.commonConstants.VEHICLE_TYPE.FILE_UPLOAD_PATH;
 
-            // Define the columns to be selected
-            const column = [
-                "id",
-                "vehicle_name",
-                "vehicle_description",
-                "is_active",
-                this.db.raw(`IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', vehicle_image), vehicle_image) AS vehicle_image`)
-            ];
+        // Define the columns to be selected
+        const column = [
+            "id",
+            "vehicle_name",
+            "vehicle_description",
+            "time",
+            "is_active",
+            this.db.raw(`IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', vehicle_image), vehicle_image) AS vehicle_image`)
+        ];
 
-            const res = this.db(`${this.tableConstants.C2C_VEHICLE_INFOS}`)
-                .select(column)
-                .where(query)
-                .orderBy("created_at", "DESC");
-                
-            const result = await res;
-            return result;
+        const res = this.db(`${this.tableConstants.C2C_VEHICLE_INFOS}`)
+            .select(column)
+            .where(query)
+            .orderBy("created_at", "DESC");
+
+        const result = await res;
+        return result;
     }
 
 }

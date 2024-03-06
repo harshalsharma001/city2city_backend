@@ -59,7 +59,13 @@ class masterDataController {
         const returnData = await this.masterDataService.changeMasterDataStatus(req.body, req.user, req.params);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
-    
+
+    // updated floor controller
+    async updateFloor(req, res, next) {
+        const returnData = await this.masterDataService.updateFloor(req.body, req.user, req.params);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 
 }
 

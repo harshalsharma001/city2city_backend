@@ -14,6 +14,16 @@ const schema = {
                 maxLength: "Category name may have maximum 25 characters."
             }
         },
+        time: {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1440,
+            "errorMessage": {
+                "type": "The time field must be an integer",
+                "minimum": "Time should not be negative.",
+                "maximum": "Time should not exceed 1440 minutes (24 hours)."
+            }
+        },
         category_id: {
             type: "string",
             minLength: 5,
@@ -50,6 +60,10 @@ export const addCategoryValidator = function (req, res, next) {
 
     if (req.body.category_id !== undefined && req.body.category_id.trim() == '') {
         delete req.body.category_id;
+    }
+
+    if (req.body.time !== undefined && req.body.time.trim() == '') {
+        delete req.body.time;
     }
 
     const isValid = validateSchema(req, schema);

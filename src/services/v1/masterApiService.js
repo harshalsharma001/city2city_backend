@@ -33,8 +33,8 @@ class masterApiService {
             const folderPath = this.commonConstants.VEHICLE_TYPE.FILE_UPLOAD_PATH;
 
 
-              // Define the columns to be selected
-              const column = [
+            // Define the columns to be selected
+            const column = [
                 "id",
                 "vehicle_image",
                 "vehicle_name",
@@ -45,7 +45,7 @@ class masterApiService {
 
 
             // get vehicle list data
-            let varicle_info = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': 1 },column, this.tableConstants.C2C_VEHICLE_INFOS, 'id', 'DESC')
+            let varicle_info = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': 1 }, column, this.tableConstants.C2C_VEHICLE_INFOS, 'id', 'DESC')
 
 
             // code for encrypt id (primary key)
@@ -75,7 +75,7 @@ class masterApiService {
      @requestHeader request header data
      */
 
-     async categoriesList(requestData) {
+    async categoriesList(requestData) {
         try {
             const folderPath = this.commonConstants.CATEGORY.icons.FILE_UPLOAD_PATH;
             // get parent id 
@@ -88,18 +88,18 @@ class masterApiService {
             let category_list = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': parent_id_decrypt }, ['id', 'parent_id', 'name', `IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon`, 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'DESC')
 
             if (category_list.length > 0) { // check category length 
-                
+
                 // if(requestData.query.is_level == 1){
 
-                    await Promise.all(category_list.map(async (obj, index) => {
-                    
-                        let allSubCatList = await this.subCatList(obj.id); // function for get subcategory  level
-                        obj.id = await this.commonHelpers.encrypt(obj.id);
-                        obj.subcategory = allSubCatList;
-    
-                    }));
+                await Promise.all(category_list.map(async (obj, index) => {
+
+                    let allSubCatList = await this.subCatList(obj.id); // function for get subcategory  level
+                    obj.id = await this.commonHelpers.encrypt(obj.id);
+                    obj.subcategory = allSubCatList;
+
+                }));
                 // }
-               
+
             }
 
             // retrun response 
@@ -116,9 +116,9 @@ class masterApiService {
     }
 
     // function for get subcategory 
-     async subCatList(id) {
+    async subCatList(id) {
         const folderPath = this.commonConstants.CATEGORY.icons.FILE_UPLOAD_PATH;
-       
+
         try {
             let subCatList = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': id }, ['id', 'parent_id', 'name', `IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon`, 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'ASE')
 
@@ -152,24 +152,24 @@ class masterApiService {
      @refkey : colours, helpers, fools, etc
      @requestHeader request header data
      */
-    
-     async masterDataList(requestData, userData = "", type = "") {
+
+    async masterDataList(requestData, userData = "", type = "") {
 
         try {
-            const str = requestData.ref_key.replace(", ",",");
+            const str = requestData.ref_key.replace(", ", ",");
             const refKey = str.split(',');
 
-            if( userData && userData.user_role == this.commonConstants.USER_TYPE.ADMIN ) {
-               // get data from baseModel
+            if (userData && userData.user_role == this.commonConstants.USER_TYPE.ADMIN) {
+                // get data from baseModel
                 var masterData = await this.baseModel.fetchObjWhereIn({}, 'data_ref_key', refKey, this.tableConstants.C2C_MASTER_DATA);
-            }else{
+            } else {
                 // get data from baseModel
                 var masterData = await this.baseModel.fetchObjWhereIn({ 'is_active': this.commonConstants.STATUS.ACTIVE }, 'data_ref_key', refKey, this.tableConstants.C2C_MASTER_DATA);
             }
 
             const groupedObjects = {};
             masterData.forEach(async obj => {
-                obj.id = !type ? await this.commonHelpers.encrypt(obj.id) : obj.id ;
+                obj.id = !type ? await this.commonHelpers.encrypt(obj.id) : obj.id;
                 const key = obj.data_ref_key;
 
                 if (!groupedObjects[key]) {
