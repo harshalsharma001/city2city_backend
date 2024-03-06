@@ -4413,7 +4413,7 @@
                   "social_id": {
                     "type": "string",
                     "description": "Enter social id (Min- 2, Max- 200)(normal- Not required, social- required)",
-                    "example": "SKSHJHDKSJHDKJSKKJDSKLD",
+                    "example": "",
                     "minLength": 2,
                     "maxLength": 200,
                     "errorMessage": {
@@ -9511,7 +9511,7 @@
                   "vehicle_id": {
                     "type": "string",
                     "description": "Enter encrypted vehicle id for updation",
-                    "example": "lejRej"
+                    "example": ""
                   },
                   "vehicle_name": {
                     "type": "string",

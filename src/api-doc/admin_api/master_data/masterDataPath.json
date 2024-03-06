@@ -181,7 +181,7 @@
                                 "vehicle_id": {
                                     "type": "string",
                                     "description": "Enter encrypted vehicle id for updation",
-                                    "example": "lejRej"
+                                    "example": ""
                                 },
                                 "vehicle_name": {
                                     "type": "string",
