@@ -175,7 +175,8 @@
                             "required": [
                                 "vehicle_name",
                                 "vehicle_description",
-                                "vehicle_image"
+                                "vehicle_image",
+                                "time"
                             ],
                             "properties": {
                                 "vehicle_id": {
@@ -211,6 +212,13 @@
                                     "type": "string",
                                     "format": "binary",
                                     "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
+                                },
+                                "time": {
+                                    "type": "integer",
+                                    "errorMessage": {
+                                        "type": "The time field must be an integer",
+                                        "description": "Enter minimum time"
+                                    }
                                 }
                             }
                         }
