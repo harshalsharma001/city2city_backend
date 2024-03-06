@@ -85,11 +85,7 @@ class masterApiService {
             let parent_id_decrypt = await this.commonHelpers.decrypt(parent_id);
 
             // get category list data
-<<<<<<< HEAD
-            let category_list = await this.baseModel.fetchObjWithSelectedFields({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': parent_id_decrypt }, ['id', 'parent_id', 'name', 'icon', 'time', 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'DESC')
-=======
             let category_list = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': parent_id_decrypt }, ['id', 'parent_id', 'name', `IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon`, 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'DESC')
->>>>>>> 783f81b1287f7c79eb7bccac5ccf9a9ed73b3435
 
             if (category_list.length > 0) { // check category length 
 
@@ -120,18 +116,11 @@ class masterApiService {
     }
 
     // function for get subcategory 
-<<<<<<< HEAD
     async subCatList(id) {
+        const folderPath = this.commonConstants.CATEGORY.icons.FILE_UPLOAD_PATH;
 
         try {
-            let subCatList = await this.baseModel.fetchObjWithSelectedFields({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': id }, ['id', 'parent_id', 'name', 'icon', 'time', 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'ASE')
-=======
-     async subCatList(id) {
-        const folderPath = this.commonConstants.CATEGORY.icons.FILE_UPLOAD_PATH;
-       
-        try {
             let subCatList = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': id }, ['id', 'parent_id', 'name', `IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon`, 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'ASE')
->>>>>>> 783f81b1287f7c79eb7bccac5ccf9a9ed73b3435
 
             if (subCatList.length > 0) { // check length
 
@@ -163,13 +152,8 @@ class masterApiService {
      @refkey : colours, helpers, fools, etc
      @requestHeader request header data
      */
-<<<<<<< HEAD
 
-    async masterDataList(requestData, userData = "") {
-=======
-    
-     async masterDataList(requestData, userData = "", type = "") {
->>>>>>> 783f81b1287f7c79eb7bccac5ccf9a9ed73b3435
+    async masterDataList(requestData, userData = "", type = "") {
 
         try {
             const str = requestData.ref_key.replace(", ", ",");
@@ -185,7 +169,7 @@ class masterApiService {
 
             const groupedObjects = {};
             masterData.forEach(async obj => {
-                obj.id = !type ? await this.commonHelpers.encrypt(obj.id) : obj.id ;
+                obj.id = !type ? await this.commonHelpers.encrypt(obj.id) : obj.id;
                 const key = obj.data_ref_key;
 
                 if (!groupedObjects[key]) {
