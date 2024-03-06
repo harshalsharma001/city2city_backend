@@ -334,7 +334,7 @@
             "in": "query",
             "name": "ref_key",
             "required": true,
-            "description": "<b>ref_key</b>: colours,property_types,helpers,floors,B2B",
+            "description": "<b>ref_key</b>: colours,property_types,helpers,floors,B2B,weight_units,dimension_units",
             "schema": {
               "type": "string",
               "example": "colours,property_types"
@@ -4194,7 +4194,7 @@
             "in": "query",
             "name": "ref_key",
             "required": true,
-            "description": "<b>ref_key</b>: colours,property_types,helpers,floors,B2B",
+            "description": "<b>ref_key</b>: colours,property_types,helpers,floors,B2B,weight_units,dimension_units",
             "schema": {
               "type": "string",
               "example": "colours,property_types"
@@ -9505,7 +9505,8 @@
                 "required": [
                   "vehicle_name",
                   "vehicle_description",
-                  "vehicle_image"
+                  "vehicle_image",
+                  "time"
                 ],
                 "properties": {
                   "vehicle_id": {
@@ -9541,6 +9542,13 @@
                     "type": "string",
                     "format": "binary",
                     "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
+                  },
+                  "time": {
+                    "type": "integer",
+                    "errorMessage": {
+                      "type": "The time field must be an integer",
+                      "description": "Enter minimum time"
+                    }
                   }
                 }
               }
@@ -10411,7 +10419,7 @@
             "in": "query",
             "name": "ref_key",
             "required": true,
-            "description": "<b>ref_key</b>: colours,property_types,helpers,floors,B2B",
+            "description": "<b>ref_key</b>: colours,property_types,helpers,floors,B2B,weight_units,dimension_units",
             "schema": {
               "type": "string",
               "example": "colours,property_types"

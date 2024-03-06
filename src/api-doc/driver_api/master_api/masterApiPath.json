@@ -12,7 +12,6 @@
             "produces": [
                 "application/json"
             ],
-           
             "responses": {
                 "200": {
                     "description": "When vehicle data list displayed successfully.",
@@ -86,7 +85,6 @@
                                             }
                                         }
                                     }
-                                   
                                 ]
                             }
                         }
@@ -110,14 +108,11 @@
                 }
             }
         },
-
-
         "category-list": {
             "summary": "Category data list",
             "description": "This API used to display category data list.",
             "tags": [
                 "Driver- MasterData"
-
             ],
             "consumes": [
                 "application/json"
@@ -127,16 +122,16 @@
             ],
             "parameters": [
                 {
-                  "in": "query",
-                  "name": "id",
-                  "required": false,
-                  "description": "id (encrypted)",
-                  "schema": {
-                    "type": "string",
-                    "example": "lejRej"
-                  }
+                    "in": "query",
+                    "name": "id",
+                    "required": false,
+                    "description": "id (encrypted)",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
                 }
-              ],
+            ],
             "responses": {
                 "200": {
                     "description": "When category list data list displayed successfully.",
@@ -153,7 +148,7 @@
                                             },
                                             "data": {
                                                 "type": "object",
-                                                "example":    [
+                                                "example": [
                                                     {
                                                         "id": "nel5aK",
                                                         "parent_id": 0,
@@ -284,8 +279,6 @@
                 }
             }
         },
-
-        
         "master-data-list": {
             "summary": "Master data list",
             "description": "This API used to display master data list.",
@@ -303,7 +296,7 @@
                     "in": "query",
                     "name": "ref_key",
                     "required": true,
-                    "description": "<b>ref_key</b>: colours,property_types,helpers,floors,B2B",
+                    "description": "<b>ref_key</b>: colours,property_types,helpers,floors,B2B,weight_units,dimension_units",
                     "schema": {
                         "type": "string",
                         "example": "colours,property_types"
