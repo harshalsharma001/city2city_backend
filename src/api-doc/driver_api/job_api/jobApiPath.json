@@ -1,0 +1,535 @@
+{
+    "components": {
+        "get-job-list": {
+            "summary": "Get job list.",
+            "description": "Get job list",
+            "tags": [
+                "Driver- Jobs"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "type",
+                    "description": "please select any one type (pending, current, all)",
+                    "required": true,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "pending",
+                            "current",
+                            "all"
+                        ]
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "date",
+                    "description": "please enter date (When you want to filter list according to date)",
+                    "type": "string",
+                    "format": "date",
+                    "example": "2024-03-29",
+                    "schema": {
+                        "type": "staring"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "category_ids",
+                    "description": "please enter encrypted comma sperated category ids when filter with category ids (lejRej,mbk5ez)",
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "page_no",
+                    "description": "page no (only need to when select type ALL)",
+                    "schema": {
+                        "type": "integer"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "source_latitude",
+                    "description": "please enter source latitude when you want to filter data according to distance",
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "source_longitude",
+                    "description": "please enter source longitude when you want to filter data according to distance",
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "distance",
+                    "description": "please enter distance when you want to filter data according to distance",
+                    "schema": {
+                        "type": "float"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "location",
+                    "description": "please enter location",
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "search",
+                    "description": "please enter search value",
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When job list get successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "jobList": [
+                                                        {
+                                                            "id": "mbk5ez",
+                                                            "source_location": "pipliyahana indore",
+                                                            "source_latitude": 22.7196,
+                                                            "source_longitude": 75.8577,
+                                                            "destination_location": "Dewas",
+                                                            "destination_latitude": 22.7196,
+                                                            "destination_longitude": 75.8577,
+                                                            "availability_date": "2024-03-01T00:00:00.000Z",
+                                                            "availability_time": "11:30:00",
+                                                            "job_status": "inprogress",
+                                                            "request_status": "accept",
+                                                            "category_id": "lejRej",
+                                                            "helper": "1 helper",
+                                                            "category_name": "furniture and all items",
+                                                            "stopCount": 2,
+                                                            "amount": 50,
+                                                            "payment_release": null,
+                                                            "categoryData": {
+                                                                "subcategory": [
+                                                                    {
+                                                                        "name": "sofa",
+                                                                        "innerCategory": [
+                                                                            {
+                                                                                "name": "two sitter sofa"
+                                                                            },
+                                                                            {
+                                                                                "name": "one sitter sofa"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "jobList": [
+                                                        {
+                                                            "id": "nel5aK",
+                                                            "source_location": "pipliyahana indore",
+                                                            "source_latitude": 22.7196,
+                                                            "source_longitude": 75.8577,
+                                                            "destination_location": "Dewas",
+                                                            "destination_latitude": 22.7196,
+                                                            "destination_longitude": 75.8577,
+                                                            "availability_date": "2024-03-01T00:00:00.000Z",
+                                                            "availability_time": "11:30:00",
+                                                            "job_status": "complete",
+                                                            "request_status": "accept",
+                                                            "category_id": "lejRej",
+                                                            "helper": "1 helper",
+                                                            "category_name": "furniture and all items",
+                                                            "stopCount": 2,
+                                                            "amount": 50,
+                                                            "payment_release": null,
+                                                            "categoryData": {
+                                                                "subcategory": [
+                                                                    {
+                                                                        "name": "sofa",
+                                                                        "innerCategory": [
+                                                                            {
+                                                                                "name": "one sitter sofa"
+                                                                            },
+                                                                            {
+                                                                                "name": "two sitter sofa"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    ],
+                                                    "loadMore": false
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "jobList": []
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 162
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "get-job-details": {
+            "summary": "Get job details.",
+            "description": "Get job details",
+            "tags": [
+                "Driver- Jobs"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "job_id",
+                    "required": true,
+                    "description": "job_id (encrypted)",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When job detail get successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "source_location": "pipliyahana indore",
+                                                    "source_latitude": 22.7196,
+                                                    "source_longitude": 75.8577,
+                                                    "destination_location": "Dewas",
+                                                    "destination_latitude": 22.7196,
+                                                    "destination_longitude": 75.8577,
+                                                    "availability_date": "2024-03-01T00:00:00.000Z",
+                                                    "availability_time": "11:30:00",
+                                                    "job_status": "complete",
+                                                    "request_status": "accept",
+                                                    "is_source_lift": 0,
+                                                    "is_destination_lift": 0,
+                                                    "estimated_time": "2",
+                                                    "stops": [
+                                                        {
+                                                            "location": "dewas",
+                                                            "latitude": "22.7196",
+                                                            "longitide": "22.7196"
+                                                        },
+                                                        {
+                                                            "location": "indore",
+                                                            "latitude": "22.7196",
+                                                            "longitide": "22.7196"
+                                                        }
+                                                    ],
+                                                    "payment_summary": {
+                                                        "amount": "318",
+                                                        "processing_fee": "10",
+                                                        "total_amount": "328"
+                                                    },
+                                                    "helper": "1 helper",
+                                                    "source_floor": "1 floors",
+                                                    "destination_floor": "2 floors",
+                                                    "source_property_type": "",
+                                                    "destination_property_type": "flat",
+                                                    "category_name": "furniture and all items",
+                                                    "customer_vehicle": {
+                                                        "first_name": "shivi",
+                                                        "last_name": "sinha",
+                                                        "email": "customer@mailinator.com",
+                                                        "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/jhrOgcwDyd.webp",
+                                                        "vehicle_name": "van",
+                                                        "vehicle_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/vehicle/3ll0qzpblrhoggpd.png"
+                                                    },
+                                                    "category_data": {
+                                                        "subcategory": [
+                                                            {
+                                                                "name": "sofa",
+                                                                "inner_category": [
+                                                                    {
+                                                                        "quantity": 1,
+                                                                        "width": 1,
+                                                                        "height": 2,
+                                                                        "depth": 1,
+                                                                        "unit": "CM",
+                                                                        "estimated_weight": 4,
+                                                                        "weight_unit": "Pound",
+                                                                        "name": "one sitter sofa"
+                                                                    },
+                                                                    {
+                                                                        "quantity": 2,
+                                                                        "width": 1,
+                                                                        "height": 2,
+                                                                        "depth": 1,
+                                                                        "unit": "KG",
+                                                                        "estimated_weight": 4,
+                                                                        "weight_unit": "Inch",
+                                                                        "name": "two sitter sofa"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 162
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

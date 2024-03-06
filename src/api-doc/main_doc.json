@@ -78,6 +78,19 @@
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/save-job"
             }
         },
+
+        "/customer-api/v1/job-list": {
+            "get": {
+                "$ref": "././customer_api/job_api/jobApiPath.json#/components/get-job-list"
+            }
+        },
+
+        "/customer-api/v1/job-details/{job_id}": {
+            "get": {
+                "$ref": "././customer_api/job_api/jobApiPath.json#/components/get-job-details"
+            }
+        },
+
         "/customer-api/v1/driver-list": {
             "get": {
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/driver-list"
@@ -229,6 +242,17 @@
         "/driver-api/v1/location": {
             "post": {
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-location"
+            }
+        },
+        "/driver-api/v1/job-list": {
+            "get": {
+                "$ref": "././driver_api/job_api/jobApiPath.json#/components/get-job-list"
+            }
+        },
+
+        "/driver-api/v1/job-details/{job_id}": {
+            "get": {
+                "$ref": "././driver_api/job_api/jobApiPath.json#/components/get-job-details"
             }
         },
         "/admin/login": {

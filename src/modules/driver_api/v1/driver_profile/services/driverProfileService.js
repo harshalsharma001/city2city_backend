@@ -246,7 +246,8 @@ class profileService {
                 category_ids = requestData.category_ids;
 
             //Convert id's into array
-            const categoryIdsArray = category_ids.split(",");
+            const str = category_ids != undefined && category_ids != "" ? category_ids.replace(", ",","): "";
+            const categoryIdsArray = str.split(",");
 
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
