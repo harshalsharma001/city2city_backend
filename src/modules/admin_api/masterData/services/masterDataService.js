@@ -69,6 +69,7 @@ class masterDataService {
         try {
             const currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
                 vehicle_name = requestData.vehicle_name,
+                time = requestData.time,
                 vehicle_description = requestData.vehicle_description;
 
             // Check user type
@@ -110,6 +111,7 @@ class masterDataService {
             /** Data for insert  **/
             const vehicleDataObj = {
                 'vehicle_image': uploadVehicleImage,
+                'time': time,
                 'vehicle_description': vehicle_description,
                 'vehicle_name': vehicle_name
             };
@@ -306,7 +308,7 @@ class masterDataService {
 
             // Fetch vehicle type details from the database
             const vehicleData = await this.masterDataModel.fetchObjWithSingleRecord(where, ["is_active", "vehicle_name"], this.tableConstants.C2C_VEHICLE_INFOS);
-    
+
             if (!vehicleData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_VEHICLE_ID')
             }
@@ -365,7 +367,7 @@ class masterDataService {
                     const decodedMasterDataId = this.commonHelpers.decrypt(requestData.master_id),
                         //Prepare query
                         whereNot = { id: decodedMasterDataId },
-                        where = { value_name: requestData.name};
+                        where = { value_name: requestData.name };
 
                     if (decodedMasterDataId == 0) {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_MASTER_DATA_ID')
@@ -373,7 +375,7 @@ class masterDataService {
 
                     //Check master data  exits in db or not
                     const masterData = await this.masterDataModel.fetchFirstObj(where, this.tableConstants.C2C_MASTER_DATA, {}, whereNot);
-                   
+
                     if (masterData) {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'MSATER_DATA_NAME_ALREADY_EXISTS')
                     }
@@ -541,8 +543,31 @@ class masterDataService {
             return error;
         }
     }
-    
 
+    async updateFloor(requestData) {
+        try {
+
+            let time = requestData.time,
+                floor_id = this.commonHelpers.decrypt(requestData.floor_id),
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
+
+            let floorData = await this.masterDataModel.fetchFirstObj({ 'id': floor_id, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.FLOORS }, this.tableConstants.C2C_MASTER_DATA);
+
+            if (!floorData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOURCE_FLOOR_ID_NOT_FOUND')
+            }
+
+            await this.masterDataModel.updateObj({ 'time': time, 'updated_at': currentTime }, { 'id': floor_id }, this.tableConstants.C2C_MASTER_DATA);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
 
 }
 

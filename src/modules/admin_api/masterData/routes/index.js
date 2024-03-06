@@ -3,6 +3,7 @@ import { masterDataValidator } from "../validators/masterDataValidator";
 import { vehicleTypeValidator } from "../validators/vehicleTypeValidator";
 import { changeStatusValidator } from "../validators/changeStatusValidator";
 import { saveMasterDataValidator } from "../validators/saveMasterDataValidator";
+import { updateFloorValidator } from "../validators/updateFloorValidator";
 
 
 // create object for master controller routes
@@ -30,7 +31,7 @@ master.get("/vehicle-type", checkApiHeaders, jwtVerifyToken, (req, res, next) =>
 master.delete("/vehicle-type/:vehicle_id", checkApiHeaders, jwtVerifyToken, (req, res, next) => { masterDataController.deleteVehicleType(req, res, next); });
 
 // Create routes for vehicle type status change method in masterDataController
-master.put("/vehicle-type/:vehicle_id/changeStatus", checkApiHeaders, jwtVerifyToken, changeStatusValidator,(req, res, next) => { masterDataController.changeVehicleStatus(req, res, next); });
+master.put("/vehicle-type/:vehicle_id/changeStatus", checkApiHeaders, jwtVerifyToken, changeStatusValidator, (req, res, next) => { masterDataController.changeVehicleStatus(req, res, next); });
 
 // Create routes for save master data masterDataController
 master.post("/save-master-data", checkApiHeaders, jwtVerifyToken, saveMasterDataValidator, (req, res, next) => { masterDataController.saveMasterData(req, res, next); });
@@ -43,5 +44,8 @@ master.delete("/master-data/:master_id", checkApiHeaders, jwtVerifyToken, (req, 
 
 // Create routes for master data status change method in masterDataController
 master.put("/master-data/:master_id/changeStatus", checkApiHeaders, jwtVerifyToken, changeStatusValidator, (req, res, next) => { masterDataController.changeMasterDataStatus(req, res, next); });
+
+// Create routes for update floor masterDataController
+master.patch("/master-data/update-floor", checkApiHeaders, jwtVerifyToken, updateFloorValidator, (req, res, next) => { masterDataController.updateFloor(req, res, next); });
 
 export { master };

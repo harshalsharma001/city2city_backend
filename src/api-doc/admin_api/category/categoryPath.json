@@ -46,6 +46,7 @@
                                                         "parent_id": 0,
                                                         "name": "Business to Business",
                                                         "icon": null,
+                                                        "time": null,
                                                         "created_at": "2024-02-20T12:09:47.000Z",
                                                         "subcategory": []
                                                     },
@@ -54,6 +55,7 @@
                                                         "parent_id": 0,
                                                         "name": "Home Removal",
                                                         "icon": null,
+                                                        "time": null,
                                                         "created_at": "2024-02-20T12:07:32.000Z",
                                                         "subcategory": []
                                                     },
@@ -62,6 +64,7 @@
                                                         "parent_id": 0,
                                                         "name": "Furniture & Other Items",
                                                         "icon": null,
+                                                        "time": null,
                                                         "created_at": "2024-02-20T12:07:32.000Z",
                                                         "subcategory": [
                                                             {
@@ -69,12 +72,14 @@
                                                                 "parent_id": 1,
                                                                 "name": "Sofa",
                                                                 "icon": null,
+                                                                "time": null,
                                                                 "created_at": "2024-02-20T13:06:31.000Z",
                                                                 "subcategory": [
                                                                     {
                                                                         "id": "penRe7",
                                                                         "parent_id": 4,
                                                                         "name": "Two Seater Sofa",
+                                                                        "time": 25,
                                                                         "icon": null,
                                                                         "created_at": "2024-02-20T13:07:17.000Z",
                                                                         "subcategory": []
@@ -195,6 +200,13 @@
                                     "type": "string",
                                     "format": "binary",
                                     "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
+                                },
+                                "time": {
+                                    "type": "integer",
+                                    "errorMessage": {
+                                        "type": "The time field must be an integer",
+                                        "description": "Enter minimum time"
+                                    }
                                 }
                             }
                         }

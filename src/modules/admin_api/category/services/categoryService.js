@@ -24,6 +24,7 @@ class categoryService {
             let category_id = this.commonHelpers.decrypt(req.body.category_id),
                 parent_id = this.commonHelpers.decrypt(req.body.parent_id),
                 category_name = req.body.category_name,
+                time = req.body.time,
                 currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
 
             //Update category
@@ -38,6 +39,16 @@ class categoryService {
                     'name': category_name,
                     'updated_at': currentTime
                 };
+
+                let parentIdCheck = await this.categoryModel.fetchFirstObj({ 'id': categoryIdCheck.parent_id }, this.tableConstants.C2C_CATEGORIES);
+
+                if (parentIdCheck.parent_id != 0) {
+                    if (time == '', time == undefined) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "TIME_IS_REQUIRED_FOR_CATEGORY_ITEMS");
+                    } else {
+                        updateData.time = time;
+                    }
+                }
 
                 // Checking icon 
                 if (req.files && req.files.category_icon) {
@@ -72,7 +83,15 @@ class categoryService {
                     'created_at': currentTime
                 };
 
-                if (parentIdCheck == 0) {
+                if (parentIdCheck.parent_id != 0) {
+                    if (time == '', time == undefined) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "TIME_IS_REQUIRED_FOR_CATEGORY_ITEMS");
+                    } else {
+                        insertData.time = time;
+                    }
+                }
+
+                if (parentIdCheck.parent_id == 0) {
 
                     // Checking icon 
                     if (req.files && req.files.category_icon) {

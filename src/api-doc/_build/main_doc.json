@@ -10870,6 +10870,162 @@
         }
       }
     },
+    "/admin/master-data/update-floor": {
+      "patch": {
+        "summary": "update floor data.",
+        "description": "update floor data",
+        "tags": [
+          "Admin- MasterData"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "time",
+                  "floor_id"
+                ],
+                "properties": {
+                  "floor_id": {
+                    "type": "string",
+                    "description": "Enter encrypted floor id for updation",
+                    "example": "lejRej"
+                  },
+                  "time": {
+                    "type": "integer",
+                    "errorMessage": {
+                      "type": "The time field must be an integer",
+                      "description": "Enter minimum time"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When floor data updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "User does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 179
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Invalid floor id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 151
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/admin/category-list": {
       "get": {
         "summary": "Category data list",
@@ -10917,6 +11073,7 @@
                               "parent_id": 0,
                               "name": "Business to Business",
                               "icon": null,
+                              "time": null,
                               "created_at": "2024-02-20T12:09:47.000Z",
                               "subcategory": []
                             },
@@ -10925,6 +11082,7 @@
                               "parent_id": 0,
                               "name": "Home Removal",
                               "icon": null,
+                              "time": null,
                               "created_at": "2024-02-20T12:07:32.000Z",
                               "subcategory": []
                             },
@@ -10933,6 +11091,7 @@
                               "parent_id": 0,
                               "name": "Furniture & Other Items",
                               "icon": null,
+                              "time": null,
                               "created_at": "2024-02-20T12:07:32.000Z",
                               "subcategory": [
                                 {
@@ -10940,12 +11099,14 @@
                                   "parent_id": 1,
                                   "name": "Sofa",
                                   "icon": null,
+                                  "time": null,
                                   "created_at": "2024-02-20T13:06:31.000Z",
                                   "subcategory": [
                                     {
                                       "id": "penRe7",
                                       "parent_id": 4,
                                       "name": "Two Seater Sofa",
+                                      "time": 25,
                                       "icon": null,
                                       "created_at": "2024-02-20T13:07:17.000Z",
                                       "subcategory": []
@@ -11068,6 +11229,13 @@
                     "type": "string",
                     "format": "binary",
                     "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
+                  },
+                  "time": {
+                    "type": "integer",
+                    "errorMessage": {
+                      "type": "The time field must be an integer",
+                      "description": "Enter minimum time"
+                    }
                   }
                 }
               }
