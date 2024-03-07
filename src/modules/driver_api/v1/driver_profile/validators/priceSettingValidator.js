@@ -10,14 +10,6 @@ const schema = {
             items: {
                 type: "object",
                 properties: {
-                    vehicle_type_id: {
-                        type: "string",
-                        minLength: 1,
-                        errorMessage: {
-                            type: "The vehicle type id field must be a string",
-                            minLength: "Must have required property vehicle type id"
-                        }
-                    },
                     price_type: {
                         enum: ["miles_before_running_mileage", "arrvival_running_milleage", "milleage", "out_of_hours_charge", "stoppage", "no_help_required", "driver_assistance", "driver_helper", "driver_2_helper", "stair_charge", "packing_price"],
                         errorMessage: {
@@ -33,10 +25,9 @@ const schema = {
                         },
                     },
                 },
-                required: ["vehicle_type_id", "price_type", "price_value"],
+                required: ["price_type", "price_value"],
                 errorMessage: {
                     required: {
-                        vehicle_type_id: "Vehicle type id is required",
                         price_type: "Price type is required",
                         price_value: "Price value is required"
                     }
@@ -49,7 +40,16 @@ const schema = {
                 maxItems: "Price setting inforamtion can't be greater then 11",
                 type: "Price setting has invalid json format"
             }
+        },
+        vehicle_type_id: {
+            type: "string",
+            minLength: 1,
+            errorMessage: {
+                type: "The vehicle type id field must be a string",
+                minLength: "Must have required property vehicle type id"
+            }
         }
+
     },
     required: ["price_setting"], //set required paramenter
     additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true, 

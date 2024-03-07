@@ -22,24 +22,34 @@ const schema = {
                             enum: "is_available status must be equal to one of the allowed values (0,1)."
                         }
                     },
-                    start_time: {
-                        type: "string",
-                        format: "time" // Ensure HH:mm:ss format (without seconds)
-                    },
-                    end_time: {
-                        type: "string",
-                        format: "time" // Ensure HH:mm:ss format (without seconds)
-                    },
-                },
-                required: ["days", "is_available"],
-                if: {
-                    properties: {
-                        is_available: { "const": "1" } // Validate start_time and end_time only if available
+                    time_slots: {
+                        type: 'array',
+                        items: {
+                            type: 'object',
+                            properties: {
+                                start_time: {
+                                    type: 'string',
+                                    pattern: '^([0-1][0-9]|2[0-3]):([0-5][0-9]):00$', // Validate time format (HH:MM:SS)
+                                },
+                                end_time: {
+                                    type: 'string',
+                                    pattern: '^([0-1][0-9]|2[0-3]):([0-5][0-9]):00$', // Validate time format (HH:MM:SS)
+                                },
+                            },
+                            required: ['start_time', 'end_time'],
+                            additionalProperties: false, // Restrict properties to defined ones
+                        },
                     }
                 },
-                then: {
-                    required: ["start_time", "end_time"]
-                },
+                required: ["days", "is_available", "time_slots"],
+                // if: {
+                //     properties: {
+                //         is_available: { "const": "1" } // Validate start_time and end_time only if available
+                //     }
+                // },
+                // then: {
+                //     required: ["time_slots"]
+                // },
 
                 errorMessage: {
                     required: {
@@ -49,7 +59,7 @@ const schema = {
                 }
             },
             minItems: 7,
-            maxItems: 14,
+            maxItems: 7,
             errorMessage: {
                 minItems: "All keys are required",
                 maxItems: "Schedule inforamtion can't be greater then 14",

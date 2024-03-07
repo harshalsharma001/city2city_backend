@@ -253,11 +253,11 @@ class jobApiModel extends BaseModel {
             /** Get Amount of stairs for source floors */
             if (getSourceFloorId != undefined && getSourceFloorId != "") {
 
-                let getSourceStairsAmountData = await this.fetchObjWithSingleRecord({ "vehicle_type_id": 1, 'price_type':  this.commonConstants.PRICE_TYPE.STAIR_CHARGE, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
+                let getSourceStairsAmountData = await this.fetchObjWithSingleRecord({ "vehicle_type_id": vehicle_type_id, 'price_type':  this.commonConstants.PRICE_TYPE.STAIR_CHARGE, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
 
                 if (getSourceStairsAmountData != undefined && getSourceStairsAmountData != "") {
 
-                    getSourceStairsAmount = getSourceFloorId.value_name * getSourceStairsAmountData.price_value;
+                    getSourceStairsAmount = getSourceFloorId.value_code * getSourceStairsAmountData.price_value;
 
 
                 }
@@ -277,7 +277,7 @@ class jobApiModel extends BaseModel {
 
                 if (getDestinationStairsAmountData != undefined && getDestinationStairsAmountData != "") {
 
-                    getDestibationStairsAmount = getDestinationFloorId.value_name * getDestinationStairsAmountData.price_value;
+                    getDestibationStairsAmount = getDestinationFloorId.value_code * getDestinationStairsAmountData.price_value;
 
 
                 }
