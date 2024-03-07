@@ -109,6 +109,7 @@ class profileService {
                     'dial_code',
                     'phone_number',
                     'email',
+                    'country_code',
                     (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', image), image) AS profile_image`),
                     'notification_enable'
                 ]

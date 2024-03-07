@@ -249,6 +249,7 @@
                                             "first_name": "joy",
                                             "last_name": "sinha",
                                             "email": "joy@mailinator.com",
+                                            "country_code": "IN",
                                             "dial_code": "91",
                                             "phone_number": "789456123",
                                             "profile_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/profile/fnQfSDBbim.webp",
