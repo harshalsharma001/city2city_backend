@@ -95,8 +95,9 @@ class profileService {
 
                     //Update driver document data
                     let updateResult = await this.profileModel.updateObj(documentDataObj, where, this.tableConstants.C2C_USER_DOCUMENTS);
+                  
                     //Fetch document image
-                    const document = await this.profileModel.fetchObjWithSelectedFieldsRow({id: updateResult}, [`IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', ducument), ducument) AS document_image`], this.tableConstants.C2C_USER_DOCUMENTS);
+                    const document = await this.profileModel.fetchObjWithSelectedFieldsRow( where, [`IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', ducument), ducument) AS document_image`], this.tableConstants.C2C_USER_DOCUMENTS);
 
                     if (updateResult) {
                         // return success response
