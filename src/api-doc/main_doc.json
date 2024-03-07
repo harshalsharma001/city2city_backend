@@ -251,6 +251,12 @@
                 "$ref": "././driver_api/job_api/jobApiPath.json#/components/get-job-details"
             }
         },
+
+        "/driver-api/v1/job-request-status/{job_id}": {
+            "put": {
+                "$ref": "././driver_api/job_api/jobApiPath.json#/components/change-job-request-status"
+            }
+        },
         "/admin/login": {
             "post": {
                 "$ref": "././admin_api/auth_api/authApiPath.json#/components/login"

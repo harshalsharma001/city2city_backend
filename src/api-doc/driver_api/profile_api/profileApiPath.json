@@ -21,8 +21,7 @@
                                 "first_name",
                                 "last_name",
                                 "dial_code",
-                                "phone_number",
-                                "profile_image"
+                                "phone_number"
                             ],
                             "properties": {
                                 "first_name": {
@@ -250,6 +249,7 @@
                                             "first_name": "joy",
                                             "last_name": "sinha",
                                             "email": "joy@mailinator.com",
+                                            "country_code": "IN",
                                             "dial_code": "91",
                                             "phone_number": "789456123",
                                             "profile_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/profile/fnQfSDBbim.webp",
@@ -570,6 +570,12 @@
                                     "code": {
                                         "type": "integer",
                                         "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "document_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/documents/2UDna20Nke.webp"
+                                        }
                                     }
                                 }
                             }
@@ -899,21 +905,21 @@
                                 },
                                 "latitude": {
                                     "type": "string",
-									"example": "22.7196",
-									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
-									"errorMessage": {
-										"type": "The latitude field must be a string",
-										"pattern": "Latitude not valid"
-									}
+                                    "example": "22.7196",
+                                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                                    "errorMessage": {
+                                        "type": "The latitude field must be a string",
+                                        "pattern": "Latitude not valid"
+                                    }
                                 },
                                 "longitude": {
                                     "type": "string",
-									"example": "75.8577",
-									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
-									"errorMessage": {
-										"type": "The longitude field must be a string",
-										"pattern": "Longitude not valid"
-									}
+                                    "example": "75.8577",
+                                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                                    "errorMessage": {
+                                        "type": "The longitude field must be a string",
+                                        "pattern": "Longitude not valid"
+                                    }
                                 }
                             }
                         }
@@ -1169,7 +1175,8 @@
                         "schema": {
                             "type": "object",
                             "required": [
-                                "price_setting"
+                                "price_setting",
+                                "vehicle_type_id"
                             ],
                             "properties": {
                                 "price_setting": {
@@ -1177,61 +1184,60 @@
                                     "description": "Enter valid price setting items JSON object",
                                     "example": [
                                         {
-                                            "vehicle_type_id": "lejRej",
                                             "price_type": "miles_before_running_mileage",
                                             "price_value": "5"
                                         },
                                         {
-                                            "vehicle_type_id": "lejRej",
                                             "price_type": "arrvival_running_milleage",
                                             "price_value": "6.5"
                                         },
                                         {
-                                            "vehicle_type_id": "lejRej",
                                             "price_type": "milleage",
                                             "price_value": "5.5"
                                         },
                                         {
-                                            "vehicle_type_id": "lejRej",
                                             "price_type": "out_of_hours_charge",
                                             "price_value": "2.5"
                                         },
                                         {
-                                            "vehicle_type_id": "lejRej",
                                             "price_type": "stoppage",
                                             "price_value": "3"
                                         },
                                         {
-                                            "vehicle_type_id": "lejRej",
                                             "price_type": "no_help_required",
                                             "price_value": "5.5"
                                         },
                                         {
-                                            "vehicle_type_id": "lejRej",
                                             "price_type": "driver_assistance",
                                             "price_value": "4.5"
                                         },
                                         {
-                                            "vehicle_type_id": "lejRej",
                                             "price_type": "driver_helper",
                                             "price_value": "4.5"
                                         },
                                         {
-                                            "vehicle_type_id": "lejRej",
                                             "price_type": "driver_2_helper",
                                             "price_value": "0"
                                         },
                                         {
-                                            "vehicle_type_id": "lejRej",
                                             "price_type": "stair_charge",
                                             "price_value": "5"
                                         },
                                         {
-                                            "vehicle_type_id": "lejRej",
                                             "price_type": "packing_price",
                                             "price_value": "4"
                                         }
                                     ]
+                                },
+                                "vehicle_type_id": {
+                                    "type": "string",
+                                    "description": "Enter vehicle id (get from vechicle list api",
+                                    "example": "lejRej",
+                                    "minLength": 1,
+                                    "errorMessage": {
+                                        "type": "The vehicle id field must be a string",
+                                        "minLength": "vehicle id should have minimum 1 digits."
+                                    }
                                 }
                             }
                         }
@@ -1814,54 +1820,95 @@
                                     "description": "Enter valid schedule items JSON object",
                                     "example": [
                                         {
-                                          "days": "monday",
-                                          "start_time": "13:15:00",
-                                          "end_time": "14:15:10",
-                                          "is_available": "1"
-                                        },
-                                         {
-                                          "days": "monday",
-                                          "start_time": "20:15:00",
-                                          "end_time": "21:15:10",
-                                          "is_available": "1"
-                                        },
-                                        {
-                                          "days": "tuesday",
-                                          "start_time": "18:30:00",
-                                          "end_time": "19:15:10",
-                                          "is_available": "1"
-                                        },
-                                        {
-                                          "days": "wednesday",
-                                          "start_time": "11:30:00",
-                                          "end_time": "12:15:10",
-                                          "is_available": "1"
-                                        },
-                                        {
-                                          "days": "thursday",
-                                          "start_time": "11:30:00",
-                                          "end_time": "13:15:10",
-                                          "is_available": "1"
-                                        },
-                                        {
-                                          "days": "friday",
-                                          "start_time": "11:30:00",
-                                          "end_time": "13:15:10",
-                                          "is_available": "1"
-                                        },
-                                        {
-                                          "days": "saturday",
-                                          "start_time": "11:30:00",
-                                          "end_time": "13:15:10",
-                                          "is_available": "1"
-                                        },
-                                        {
-                                          "days": "sunday",
-                                         "start_time": "11:30:00",
-                                          "end_time": "13:15:10",
-                                          "is_available": "1"
-                                        }
-                                      ]
+                                            "days": "monday",
+                                              "is_available": "1",
+                                            "time_slots":[
+                                              {
+                                               "start_time": "09:00:00",
+                                                "end_time": "10:30:00"
+                                              },
+                                              {
+                                               "start_time": "13:00:00",
+                                                "end_time": "14:30:00"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "days": "tuesday",
+                                            "is_available": "1",
+                                           "time_slots":[
+                                              {
+                                               "start_time": "09:00:00",
+                                                "end_time": "11:30:00"
+                                              },
+                                              {
+                                               "start_time": "14:00:00",
+                                                "end_time": "15:30:00"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "days": "wednesday",
+                                            "is_available": "0",
+                                            "time_slots":[]
+                                          },
+                                          {
+                                            "days": "thursday",
+                                            "is_available": "1",
+                                           "time_slots":[
+                                              {
+                                               "start_time": "09:00:00",
+                                                "end_time": "11:30:00"
+                                              },
+                                              {
+                                               "start_time": "12:00:00",
+                                                "end_time": "14:30:00"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "days": "friday",
+                                            "is_available": "1",
+                                            "time_slots":[
+                                                {
+                                               "start_time": "09:00:00",
+                                                "end_time": "11:30:00"
+                                              },
+                                              {
+                                               "start_time": "12:00:00",
+                                                "end_time": "14:30:00"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "days": "saturday",
+                                            "is_available": "1",
+                                           "time_slots":[
+                                              {
+                                               "start_time": "09:00:00",
+                                                "end_time": "11:30:00"
+                                              },
+                                              {
+                                               "start_time": "12:00:00",
+                                                "end_time": "14:30:00"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "days": "sunday",
+                                           "time_slots":[
+                                              {
+                                               "start_time": "09:00:00",
+                                                "end_time": "11:30:00"
+                                              },
+                                              {
+                                               "start_time": "12:00:00",
+                                                "end_time": "14:30:00"
+                                              }
+                                            ],
+                                            "is_available": "1"
+                                          }
+                                    ]
                                 }
                             }
                         }
@@ -2021,65 +2068,103 @@
                                     "data": {
                                         "type": "object",
                                         "example": {
-                                            "monday": [
+                                            "scheduleList": [
                                                 {
                                                     "days": "monday",
-                                                    "start_time": "08:15:00",
-                                                    "end_time": "09:15:10",
+                                                    "time_slots": [
+                                                        {
+                                                            "start_time": "09:00:00",
+                                                            "end_time": "10:30:00"
+                                                        },
+                                                        {
+                                                            "start_time": "13:00:00",
+                                                            "end_time": "14:30:00"
+                                                        }
+                                                    ],
                                                     "is_available": 1
                                                 },
                                                 {
-                                                    "days": "monday",
-                                                    "start_time": "16:15:00",
-                                                    "end_time": "17:15:10",
-                                                    "is_available": 0
-                                                }
-                                            ],
-                                            "tuesday": [
-                                                {
                                                     "days": "tuesday",
-                                                    "start_time": "13:30:00",
-                                                    "end_time": "15:15:10",
+                                                    "time_slots": [
+                                                        {
+                                                            "start_time": "09:00:00",
+                                                            "end_time": "11:30:00"
+                                                        },
+                                                        {
+                                                            "start_time": "14:00:00",
+                                                            "end_time": "15:30:00"
+                                                        }
+                                                    ],
                                                     "is_available": 1
-                                                }
-                                            ],
-                                            "wednesday": [
+                                                },
                                                 {
                                                     "days": "wednesday",
-                                                    "start_time": "08:30:00",
-                                                    "end_time": "10:15:10",
+                                                    "time_slots": [
+                                                        {
+                                                            "start_time": "09:00:00",
+                                                            "end_time": "11:30:00"
+                                                        },
+                                                        {
+                                                            "start_time": "13:00:00",
+                                                            "end_time": "15:30:00"
+                                                        }
+                                                    ],
                                                     "is_available": 1
-                                                }
-                                            ],
-                                            "thursday": [
+                                                },
                                                 {
                                                     "days": "thursday",
-                                                    "start_time": "08:30:00",
-                                                    "end_time": "10:15:10",
+                                                    "time_slots": [
+                                                        {
+                                                            "start_time": "09:00:00",
+                                                            "end_time": "11:30:00"
+                                                        },
+                                                        {
+                                                            "start_time": "12:00:00",
+                                                            "end_time": "14:30:00"
+                                                        }
+                                                    ],
                                                     "is_available": 1
-                                                }
-                                            ],
-                                            "friday": [
+                                                },
                                                 {
                                                     "days": "friday",
-                                                    "start_time": "08:30:00",
-                                                    "end_time": "10:15:10",
+                                                    "time_slots": [
+                                                        {
+                                                            "start_time": "09:00:00",
+                                                            "end_time": "11:30:00"
+                                                        },
+                                                        {
+                                                            "start_time": "12:00:00",
+                                                            "end_time": "14:30:00"
+                                                        }
+                                                    ],
                                                     "is_available": 1
-                                                }
-                                            ],
-                                            "saturday": [
+                                                },
                                                 {
                                                     "days": "saturday",
-                                                    "start_time": "08:30:00",
-                                                    "end_time": "10:15:10",
+                                                    "time_slots": [
+                                                        {
+                                                            "start_time": "09:00:00",
+                                                            "end_time": "11:30:00"
+                                                        },
+                                                        {
+                                                            "start_time": "12:00:00",
+                                                            "end_time": "14:30:00"
+                                                        }
+                                                    ],
                                                     "is_available": 1
-                                                }
-                                            ],
-                                            "sunday": [
+                                                },
                                                 {
                                                     "days": "sunday",
-                                                    "start_time": "08:30:00",
-                                                    "end_time": "10:15:10",
+                                                    "time_slots": [
+                                                        {
+                                                            "start_time": "09:00:00",
+                                                            "end_time": "11:30:00"
+                                                        },
+                                                        {
+                                                            "start_time": "12:00:00",
+                                                            "end_time": "14:30:00"
+                                                        }
+                                                    ],
                                                     "is_available": 1
                                                 }
                                             ]
@@ -2207,7 +2292,6 @@
                                         "minLength": "category id should have minimum 1 characters"
                                     }
                                 }
-                                
                             }
                         }
                     }
@@ -2749,12 +2833,12 @@
             ],
             "parameters": [
                 {
-                  "in": "query",
-                  "name": "page_no",
-                  "description": "page no",
-                  "schema": {
-                      "type": "integer"
-                  }
+                    "in": "query",
+                    "name": "page_no",
+                    "description": "page no",
+                    "schema": {
+                        "type": "integer"
+                    }
                 }
             ],
             "responses": {
@@ -3267,6 +3351,5 @@
                 }
             }
         }
-
     }
 }

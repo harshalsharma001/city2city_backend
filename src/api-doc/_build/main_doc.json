@@ -2623,252 +2623,332 @@
         "produces": [
           "application/json"
         ],
-        "requestBody": {
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "category_type_id",
-                  "source_location",
-                  "source_latitude",
-                  "source_longitude",
-                  "source_floor_id",
-                  "is_source_lift",
-                  "destination_location",
-                  "destination_latitude",
-                  "destination_longitude",
-                  "destination_floor_id",
-                  "is_destination_lift",
-                  "category_json",
-                  "vehicle_type_id",
-                  "availability_date",
-                  "availability_time",
-                  "estimated_time",
-                  "is_packing",
-                  "helper_id",
-                  "totalmilleage"
-                ],
-                "properties": {
-                  "category_type_id": {
-                    "type": "string",
-                    "description": "Enter category type id (get from category list api)",
-                    "example": "lejRej",
-                    "minLength": 1,
-                    "errorMessage": {
-                      "type": "The categoty type id field must be a string",
-                      "minLength": "vehicle id should have minimum 1 digits."
-                    }
-                  },
-                  "source_location": {
-                    "type": "string",
-                    "minLength": 2,
-                    "example": "pipliyahana indore",
-                    "errorMessage": {
-                      "type": "The source location field must be a string",
-                      "minLength": "Source location should have minimum 2 characters"
-                    }
-                  },
-                  "source_latitude": {
-                    "type": "string",
-                    "example": "22.7196",
-                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
-                    "errorMessage": {
-                      "type": "The source latitude field must be a string",
-                      "pattern": "Source latitude not valid"
-                    }
-                  },
-                  "source_longitude": {
-                    "type": "string",
-                    "example": "75.8577",
-                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
-                    "errorMessage": {
-                      "type": "The source longitude field must be a string",
-                      "pattern": "Source longitude not valid"
-                    }
-                  },
-                  "source_floor_id": {
-                    "type": "string",
-                    "example": "lejRej",
-                    "description": "Enter source type id (get from master data list api)",
-                    "errorMessage": {
-                      "type": "The source floor id field must be a string"
-                    }
-                  },
-                  "is_source_lift": {
-                    "type": "boolean",
-                    "example": "ture",
-                    "errorMessage": {
-                      "type": "The source lift field must be a boolean"
-                    }
-                  },
-                  "destination_location": {
-                    "type": "string",
-                    "example": "Dewas",
-                    "minLength": 2,
-                    "errorMessage": {
-                      "type": "The  destination location field must be a string",
-                      "minLength": "Destination location should have minimum 2 characters"
-                    }
-                  },
-                  "destination_latitude": {
-                    "type": "string",
-                    "example": "22.7196",
-                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
-                    "errorMessage": {
-                      "type": "The destination latitude field must be a string",
-                      "pattern": "Destination latitude not valid"
-                    }
-                  },
-                  "destination_longitude": {
-                    "type": "string",
-                    "example": "75.8577",
-                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
-                    "errorMessage": {
-                      "type": "The destination longitude field must be a string",
-                      "pattern": "Destination longitude not valid"
-                    }
-                  },
-                  "destination_floor_id": {
-                    "type": "string",
-                    "example": "lejRej",
-                    "description": "Enter destination floor id (get from master data list api)",
-                    "errorMessage": {
-                      "type": "The destination floor id field must be a string"
-                    }
-                  },
-                  "is_destination_lift": {
-                    "type": "boolean",
-                    "example": "false",
-                    "errorMessage": {
-                      "type": "The destination lift field must be a boolean"
-                    }
-                  },
-                  "add_stop": {
-                    "type": "object",
-                    "description": "Enter valid add stop JSON object",
-                    "example": [
-                      {
-                        "location": "dewas",
-                        "latitude": "22.7196",
-                        "longitide": "22.7196"
-                      },
-                      {
-                        "location": "indore",
-                        "latitude": "22.7196",
-                        "longitide": "22.7196"
-                      }
-                    ]
-                  },
-                  "category_json": {
-                    "type": "object",
-                    "description": "Enter valid category JSON object (required)",
-                    "example": [
-                      {
-                        "category_id": "vbmOeY",
-                        "item_id": "penRe7",
-                        "quantity": "2",
-                        "width": "1",
-                        "height": "2",
-                        "depth": "1",
-                        "unit_id": "lejRej",
-                        "estimated_weight": "4",
-                        "estimated_weight_unit_id": "mbk5ez"
-                      }
-                    ]
-                  },
-                  "vehicle_type_id": {
-                    "example": "lejRej",
-                    "type": "string",
-                    "description": "Enter vehicle type id (get from vehicle data list api)",
-                    "errorMessage": {
-                      "type": "The vehicle type id field must be a string"
-                    }
-                  },
-                  "helper_id": {
-                    "example": "lejRej",
-                    "type": "string",
-                    "description": "Enter helper id (get from master data list api)",
-                    "errorMessage": {
-                      "type": "The helper id field must be a string"
-                    }
-                  },
-                  "availability_date": {
-                    "type": "string",
-                    "format": "date",
-                    "example": "2024-03-28",
-                    "errorMessage": {
-                      "type": "The availability date field must be a string",
-                      "format": "The availability date field must match format YYYY-MM-DD"
-                    }
-                  },
-                  "availability_time": {
-                    "type": "string",
-                    "example": "11:30:00",
-                    "minLength": 1,
-                    "maxLength": 20,
-                    "errorMessage": {
-                      "type": "The estimated arrival time field must be a string",
-                      "minLength": "Estimated arrival time should have minimum 1 characters.",
-                      "maxLength": "Estimated arrival time may have maximum 20 characters."
-                    }
-                  },
-                  "estimated_time": {
-                    "type": "string",
-                    "example": "2",
-                    "minLength": 1,
-                    "maxLength": 20,
-                    "errorMessage": {
-                      "type": "The estimated arrival time field must be a string",
-                      "minLength": "Estimated arrival time should have minimum 1 characters.",
-                      "maxLength": "Estimated arrival time may have maximum 20 characters."
-                    }
-                  },
-                  "is_packing": {
-                    "type": "boolean",
-                    "example": "true",
-                    "errorMessage": {
-                      "type": "The packing field must be a boolean"
-                    }
-                  },
-                  "totalmilleage": {
-                    "type": "number",
-                    "example": "60",
-                    "description": "Enter totalmilleage (get from google place api)",
-                    "errorMessage": {
-                      "type": "The totalmilleage field must be a number"
-                    }
-                  },
-                  "source_property_type_id": {
-                    "type": "string",
-                    "example": "lejRej",
-                    "description": "Required for Home removal (get from master data list api)",
-                    "errorMessage": {
-                      "type": "The source property type id field must be a string"
-                    }
-                  },
-                  "destination_property_type_id": {
-                    "type": "string",
-                    "example": "lejRej",
-                    "description": "Required for Home removal (get from master data list api)",
-                    "errorMessage": {
-                      "type": "The destination property type id field must be a string"
-                    }
-                  },
-                  "id": {
-                    "type": "string",
-                    "example": "lejRej",
-                    "description": "Enter id (for get driver detail)",
-                    "errorMessage": {
-                      "type": "The driver id field must be a string"
-                    }
-                  }
-                }
-              }
+        "parameters": [
+          {
+            "in": "query",
+            "name": "category_type_id",
+            "required": true,
+            "description": "Enter category type id (get from category list api)",
+            "schema": {
+              "type": "string",
+              "example": "lejRej"
+            },
+            "minLength": 1,
+            "errorMessage": {
+              "type": "The categoty type id field must be a string",
+              "minLength": "vehicle id should have minimum 1 digits."
             }
           },
-          "required": true
-        },
+          {
+            "in": "query",
+            "name": "source_location",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "pipliyahana indore"
+            },
+            "minLength": 2,
+            "errorMessage": {
+              "type": "The source location field must be a string",
+              "minLength": "Source location should have minimum 2 characters"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source_latitude",
+            "required": true,
+            "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+            "schema": {
+              "type": "string",
+              "example": "22.7196"
+            },
+            "errorMessage": {
+              "type": "The source latitude field must be a string",
+              "pattern": "Source latitude not valid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source_longitude",
+            "required": true,
+            "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+            "schema": {
+              "type": "string",
+              "example": "75.8577"
+            },
+            "errorMessage": {
+              "type": "The source longitude field must be a string",
+              "pattern": "Source longitude not valid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source_floor_id",
+            "required": true,
+            "description": "Enter source type id (get from master data list api)",
+            "schema": {
+              "type": "string",
+              "example": "lejRej"
+            },
+            "errorMessage": {
+              "type": "The source floor id field must be a string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "is_source_lift",
+            "required": true,
+            "schema": {
+              "type": "boolean",
+              "example": "ture"
+            },
+            "errorMessage": {
+              "type": "The source lift field must be a boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "destination_location",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Dewas"
+            },
+            "minLength": 2,
+            "errorMessage": {
+              "type": "The  destination location field must be a string",
+              "minLength": "Destination location should have minimum 2 characters"
+            }
+          },
+          {
+            "in": "query",
+            "name": "destination_latitude",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "22.7196"
+            },
+            "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+            "errorMessage": {
+              "type": "The destination latitude field must be a string",
+              "pattern": "Destination latitude not valid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "destination_longitude",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "75.8577"
+            },
+            "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+            "errorMessage": {
+              "type": "The destination longitude field must be a string",
+              "pattern": "Destination longitude not valid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "destination_floor_id",
+            "description": "Enter destination floor id (get from master data list api)",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "lejRej"
+            },
+            "errorMessage": {
+              "type": "The destination floor id field must be a string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "is_destination_lift",
+            "required": true,
+            "schema": {
+              "type": "boolean",
+              "example": "false"
+            },
+            "errorMessage": {
+              "type": "The destination lift field must be a boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "add_stop",
+            "description": "Enter valid add stop JSON object",
+            "schema": {
+              "type": "object",
+              "example": [
+                {
+                  "location": "dewas",
+                  "latitude": "22.7196",
+                  "longitide": "22.7196"
+                },
+                {
+                  "location": "indore",
+                  "latitude": "22.7196",
+                  "longitide": "22.7196"
+                }
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "category_json",
+            "required": true,
+            "description": "Enter valid category JSON object (required)",
+            "schema": {
+              "type": "object",
+              "example": [
+                {
+                  "category_id": "vbmOeY",
+                  "item_id": "penRe7",
+                  "quantity": "2",
+                  "width": "1",
+                  "height": "2",
+                  "depth": "1",
+                  "unit_id": "lejRej",
+                  "estimated_weight": "4",
+                  "estimated_weight_unit_id": "mbk5ez"
+                }
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "vehicle_type_id",
+            "required": true,
+            "schema": {
+              "example": "lejRej",
+              "type": "string"
+            },
+            "description": "Enter vehicle type id (get from vehicle data list api)",
+            "errorMessage": {
+              "type": "The vehicle type id field must be a string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "helper_id",
+            "required": true,
+            "schema": {
+              "example": "lejRej",
+              "type": "string"
+            },
+            "description": "Enter helper id (get from master data list api)",
+            "errorMessage": {
+              "type": "The helper id field must be a string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "availability_date",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "example": "2024-03-28"
+            },
+            "errorMessage": {
+              "type": "The availability date field must be a string",
+              "format": "The availability date field must match format YYYY-MM-DD"
+            }
+          },
+          {
+            "in": "query",
+            "name": "availability_time",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "11:30:00"
+            },
+            "minLength": 1,
+            "maxLength": 20,
+            "errorMessage": {
+              "type": "The estimated arrival time field must be a string",
+              "minLength": "Estimated arrival time should have minimum 1 characters.",
+              "maxLength": "Estimated arrival time may have maximum 20 characters."
+            }
+          },
+          {
+            "in": "query",
+            "name": "estimated_time",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2"
+            },
+            "minLength": 1,
+            "maxLength": 20,
+            "errorMessage": {
+              "type": "The estimated arrival time field must be a string",
+              "minLength": "Estimated arrival time should have minimum 1 characters.",
+              "maxLength": "Estimated arrival time may have maximum 20 characters."
+            }
+          },
+          {
+            "in": "query",
+            "name": "is_packing",
+            "required": true,
+            "schema": {
+              "type": "boolean",
+              "example": "true"
+            },
+            "errorMessage": {
+              "type": "The packing field must be a boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "totalmilleage",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "example": "60"
+            },
+            "description": "Enter totalmilleage (get from google place api)",
+            "errorMessage": {
+              "type": "The totalmilleage field must be a number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source_property_type_id",
+            "schema": {
+              "type": "string",
+              "example": ""
+            },
+            "description": "Required for Home removal (get from master data list api)",
+            "errorMessage": {
+              "type": "The source property type id field must be a string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "destination_property_type_id",
+            "schema": {
+              "type": "string",
+              "example": ""
+            },
+            "description": "Required for Home removal (get from master data list api)",
+            "errorMessage": {
+              "type": "The destination property type id field must be a string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "example": ""
+            },
+            "description": "Enter id (for get driver detail)",
+            "errorMessage": {
+              "type": "The driver id field must be a string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "When driver list get successfully.",
@@ -3304,8 +3384,7 @@
                   "first_name",
                   "last_name",
                   "dial_code",
-                  "phone_number",
-                  "profile_image"
+                  "phone_number"
                 ],
                 "properties": {
                   "first_name": {
@@ -5610,50 +5689,91 @@
                     "example": [
                       {
                         "days": "monday",
-                        "start_time": "13:15:00",
-                        "end_time": "14:15:10",
-                        "is_available": "1"
-                      },
-                      {
-                        "days": "monday",
-                        "start_time": "20:15:00",
-                        "end_time": "21:15:10",
-                        "is_available": "1"
+                        "is_available": "1",
+                        "time_slots": [
+                          {
+                            "start_time": "09:00:00",
+                            "end_time": "10:30:00"
+                          },
+                          {
+                            "start_time": "13:00:00",
+                            "end_time": "14:30:00"
+                          }
+                        ]
                       },
                       {
                         "days": "tuesday",
-                        "start_time": "18:30:00",
-                        "end_time": "19:15:10",
-                        "is_available": "1"
+                        "is_available": "1",
+                        "time_slots": [
+                          {
+                            "start_time": "09:00:00",
+                            "end_time": "11:30:00"
+                          },
+                          {
+                            "start_time": "14:00:00",
+                            "end_time": "15:30:00"
+                          }
+                        ]
                       },
                       {
                         "days": "wednesday",
-                        "start_time": "11:30:00",
-                        "end_time": "12:15:10",
-                        "is_available": "1"
+                        "is_available": "0",
+                        "time_slots": []
                       },
                       {
                         "days": "thursday",
-                        "start_time": "11:30:00",
-                        "end_time": "13:15:10",
-                        "is_available": "1"
+                        "is_available": "1",
+                        "time_slots": [
+                          {
+                            "start_time": "09:00:00",
+                            "end_time": "11:30:00"
+                          },
+                          {
+                            "start_time": "12:00:00",
+                            "end_time": "14:30:00"
+                          }
+                        ]
                       },
                       {
                         "days": "friday",
-                        "start_time": "11:30:00",
-                        "end_time": "13:15:10",
-                        "is_available": "1"
+                        "is_available": "1",
+                        "time_slots": [
+                          {
+                            "start_time": "09:00:00",
+                            "end_time": "11:30:00"
+                          },
+                          {
+                            "start_time": "12:00:00",
+                            "end_time": "14:30:00"
+                          }
+                        ]
                       },
                       {
                         "days": "saturday",
-                        "start_time": "11:30:00",
-                        "end_time": "13:15:10",
-                        "is_available": "1"
+                        "is_available": "1",
+                        "time_slots": [
+                          {
+                            "start_time": "09:00:00",
+                            "end_time": "11:30:00"
+                          },
+                          {
+                            "start_time": "12:00:00",
+                            "end_time": "14:30:00"
+                          }
+                        ]
                       },
                       {
                         "days": "sunday",
-                        "start_time": "11:30:00",
-                        "end_time": "13:15:10",
+                        "time_slots": [
+                          {
+                            "start_time": "09:00:00",
+                            "end_time": "11:30:00"
+                          },
+                          {
+                            "start_time": "12:00:00",
+                            "end_time": "14:30:00"
+                          }
+                        ],
                         "is_available": "1"
                       }
                     ]
@@ -5818,65 +5938,103 @@
                     "data": {
                       "type": "object",
                       "example": {
-                        "monday": [
+                        "scheduleList": [
                           {
                             "days": "monday",
-                            "start_time": "08:15:00",
-                            "end_time": "09:15:10",
+                            "time_slots": [
+                              {
+                                "start_time": "09:00:00",
+                                "end_time": "10:30:00"
+                              },
+                              {
+                                "start_time": "13:00:00",
+                                "end_time": "14:30:00"
+                              }
+                            ],
                             "is_available": 1
                           },
                           {
-                            "days": "monday",
-                            "start_time": "16:15:00",
-                            "end_time": "17:15:10",
-                            "is_available": 0
-                          }
-                        ],
-                        "tuesday": [
-                          {
                             "days": "tuesday",
-                            "start_time": "13:30:00",
-                            "end_time": "15:15:10",
+                            "time_slots": [
+                              {
+                                "start_time": "09:00:00",
+                                "end_time": "11:30:00"
+                              },
+                              {
+                                "start_time": "14:00:00",
+                                "end_time": "15:30:00"
+                              }
+                            ],
                             "is_available": 1
-                          }
-                        ],
-                        "wednesday": [
+                          },
                           {
                             "days": "wednesday",
-                            "start_time": "08:30:00",
-                            "end_time": "10:15:10",
+                            "time_slots": [
+                              {
+                                "start_time": "09:00:00",
+                                "end_time": "11:30:00"
+                              },
+                              {
+                                "start_time": "13:00:00",
+                                "end_time": "15:30:00"
+                              }
+                            ],
                             "is_available": 1
-                          }
-                        ],
-                        "thursday": [
+                          },
                           {
                             "days": "thursday",
-                            "start_time": "08:30:00",
-                            "end_time": "10:15:10",
+                            "time_slots": [
+                              {
+                                "start_time": "09:00:00",
+                                "end_time": "11:30:00"
+                              },
+                              {
+                                "start_time": "12:00:00",
+                                "end_time": "14:30:00"
+                              }
+                            ],
                             "is_available": 1
-                          }
-                        ],
-                        "friday": [
+                          },
                           {
                             "days": "friday",
-                            "start_time": "08:30:00",
-                            "end_time": "10:15:10",
+                            "time_slots": [
+                              {
+                                "start_time": "09:00:00",
+                                "end_time": "11:30:00"
+                              },
+                              {
+                                "start_time": "12:00:00",
+                                "end_time": "14:30:00"
+                              }
+                            ],
                             "is_available": 1
-                          }
-                        ],
-                        "saturday": [
+                          },
                           {
                             "days": "saturday",
-                            "start_time": "08:30:00",
-                            "end_time": "10:15:10",
+                            "time_slots": [
+                              {
+                                "start_time": "09:00:00",
+                                "end_time": "11:30:00"
+                              },
+                              {
+                                "start_time": "12:00:00",
+                                "end_time": "14:30:00"
+                              }
+                            ],
                             "is_available": 1
-                          }
-                        ],
-                        "sunday": [
+                          },
                           {
                             "days": "sunday",
-                            "start_time": "08:30:00",
-                            "end_time": "10:15:10",
+                            "time_slots": [
+                              {
+                                "start_time": "09:00:00",
+                                "end_time": "11:30:00"
+                              },
+                              {
+                                "start_time": "12:00:00",
+                                "end_time": "14:30:00"
+                              }
+                            ],
                             "is_available": 1
                           }
                         ]
@@ -5993,7 +6151,8 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "price_setting"
+                  "price_setting",
+                  "vehicle_type_id"
                 ],
                 "properties": {
                   "price_setting": {
@@ -6001,61 +6160,60 @@
                     "description": "Enter valid price setting items JSON object",
                     "example": [
                       {
-                        "vehicle_type_id": "lejRej",
                         "price_type": "miles_before_running_mileage",
                         "price_value": "5"
                       },
                       {
-                        "vehicle_type_id": "lejRej",
                         "price_type": "arrvival_running_milleage",
                         "price_value": "6.5"
                       },
                       {
-                        "vehicle_type_id": "lejRej",
                         "price_type": "milleage",
                         "price_value": "5.5"
                       },
                       {
-                        "vehicle_type_id": "lejRej",
                         "price_type": "out_of_hours_charge",
                         "price_value": "2.5"
                       },
                       {
-                        "vehicle_type_id": "lejRej",
                         "price_type": "stoppage",
                         "price_value": "3"
                       },
                       {
-                        "vehicle_type_id": "lejRej",
                         "price_type": "no_help_required",
                         "price_value": "5.5"
                       },
                       {
-                        "vehicle_type_id": "lejRej",
                         "price_type": "driver_assistance",
                         "price_value": "4.5"
                       },
                       {
-                        "vehicle_type_id": "lejRej",
                         "price_type": "driver_helper",
                         "price_value": "4.5"
                       },
                       {
-                        "vehicle_type_id": "lejRej",
                         "price_type": "driver_2_helper",
                         "price_value": "0"
                       },
                       {
-                        "vehicle_type_id": "lejRej",
                         "price_type": "stair_charge",
                         "price_value": "5"
                       },
                       {
-                        "vehicle_type_id": "lejRej",
                         "price_type": "packing_price",
                         "price_value": "4"
                       }
                     ]
+                  },
+                  "vehicle_type_id": {
+                    "type": "string",
+                    "description": "Enter vehicle id (get from vechicle list api",
+                    "example": "lejRej",
+                    "minLength": 1,
+                    "errorMessage": {
+                      "type": "The vehicle id field must be a string",
+                      "minLength": "vehicle id should have minimum 1 digits."
+                    }
                   }
                 }
               }
@@ -7516,8 +7674,7 @@
                   "first_name",
                   "last_name",
                   "dial_code",
-                  "phone_number",
-                  "profile_image"
+                  "phone_number"
                 ],
                 "properties": {
                   "first_name": {
@@ -8022,6 +8179,12 @@
                     "code": {
                       "type": "integer",
                       "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {
+                        "document_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/documents/2UDna20Nke.webp"
+                      }
                     }
                   }
                 }
@@ -8955,6 +9118,176 @@
           },
           "401": {
             "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/driver-api/v1/job-request-status/{job_id}": {
+      "put": {
+        "summary": "Change request status accpet/reject",
+        "description": "This API used to change request status accpet/reject.",
+        "tags": [
+          "Driver- Jobs"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "description": "job_id (encrypted)",
+            "schema": {
+              "type": "string",
+              "example": "lejRej"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "request_status"
+                ],
+                "properties": {
+                  "request_status": {
+                    "type": "string",
+                    "enum": [
+                      "accept",
+                      "reject_driver"
+                    ],
+                    "description": "Select accpet or reject status"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When job request status change successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Customer does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 162
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Invalid job id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 187
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Already exists this status in db",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 188
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key or token",
             "content": {
               "application/json": {
                 "schema": {

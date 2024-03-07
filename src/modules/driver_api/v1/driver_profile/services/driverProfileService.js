@@ -29,7 +29,8 @@ class profileService {
         try {
 
             const currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
-                userId = userData.user_id
+                userId = userData.user_id,
+                folderPath = this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH;
 
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
@@ -94,10 +95,13 @@ class profileService {
 
                     //Update driver document data
                     let updateResult = await this.profileModel.updateObj(documentDataObj, where, this.tableConstants.C2C_USER_DOCUMENTS);
+                  
+                    //Fetch document image
+                    const document = await this.profileModel.fetchObjWithSelectedFieldsRow( where, [`IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', ducument), ducument) AS document_image`], this.tableConstants.C2C_USER_DOCUMENTS);
 
                     if (updateResult) {
                         // return success response
-                        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', {document_image: document[0].document_image})
                     }
                 } catch (error) {
                     // Log any errors that occur
@@ -114,10 +118,13 @@ class profileService {
 
                 // Insert documeny data
                 const documentData = await this.profileModel.createObj(documentDataObj, this.tableConstants.C2C_USER_DOCUMENTS);
+               
+                //Fetch document image
+                const document = await this.profileModel.fetchObjWithSelectedFieldsRow({id: documentData[0]}, [`IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', ducument), ducument) AS document_image`], this.tableConstants.C2C_USER_DOCUMENTS);
 
                 if (documentData) {
                     // return success response
-                    return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                    return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS',  {document_image: document[0].document_image})
                 }
             } catch (error) {
                 // Log any errors that occur
@@ -639,7 +646,7 @@ class profileService {
 
             //parse the price setting json data
             const jsonData = JSON.parse(requestData.price_setting),
-                vehicleTypeId = this.commonHelpers.decrypt(jsonData[0].vehicle_type_id),
+                vehicleTypeId = this.commonHelpers.decrypt(requestData.vehicle_type_id),
 
                 //prepare query for fetch driver vehicle data
                 whereVehicle = { vehicle_type_id: vehicleTypeId, user_id: userId, is_deleted: this.commonConstants.STATUS.NOT_DELETED };
@@ -674,7 +681,7 @@ class profileService {
                 //add driver_id, created_at keys in driver price setting object
                 driver_id: userId,
                 created_at: currentTime,
-                vehicle_type_id: this.commonHelpers.decrypt(item.vehicle_type_id)
+                vehicle_type_id: vehicleTypeId
             }));
 
             //Save driver price setting data into db
@@ -736,163 +743,142 @@ class profileService {
     Function to save driver schedule data
     @requestData userData data
   */
-  async saveSchedule(requestData, userData) {
-    try {
+    async saveSchedule(requestData, userData) {
+        try {
 
-      const currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
-        userId = userData.user_id;
+            const currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
+                userId = userData.user_id;
 
-      // Check user type
-      if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
-        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
-      }
-      // Check if availability_json is a valid JSON
-      let isJson = await this.commonHelpers.isValidJson(
-        requestData.availability_json
-      );
-
-      // Return response if schedule_items is not in a valid JSON format
-      if (!isJson) {
-        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "SCHEDULE_DATA_NOT_JSON_FORMAT")
-      }
-
-      //parse the availability json data
-      const jsonData = JSON.parse(requestData.availability_json);
-
-      //Get slot count according to per days 
-      const daysCount = jsonData.reduce((ind, row) => {
-        const day = row.days.toLowerCase();
-        ind[day] = (ind[day] || 0) + 1;
-        return ind;
-      }, {});
-
-
-      // // Check according to day how much slot exits in db
-      if (daysCount) {
-        const exceededDay = Object.keys(daysCount).find(day => daysCount[day] > this.commonConstants.DRIVER_AVAILABILITY.ALLOW_ENTRIES);
-        if (exceededDay) {
-          return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "SAME_DAY_TWO_ENTRY_AVAILABLE");
-        }
-      }
-
-      // Prepare query
-      const where = { driver_id: userId };
-
-      // Get exitsting data of driver schedule 
-      const checkExistingSchedule = await this.profileModel.fetchObjWithSelectedFields(where, ['id', 'days', 'start_time', 'end_time'], this.tableConstants.C2C_DRIVER_AVAILABILITY);
-
-      //Update schedule data
-      if (checkExistingSchedule.length > 0) {
-        const seenTimeSlots = new Map();
-
-        for (const data of jsonData) {
-
-          const day = data.days.toLowerCase();
-          const startTime = data.start_time;
-          const endTime = data.end_time;
-
-          const key = `${day}-${startTime}-${endTime}`;
-
-          // Check if duplicate slot exists for the same day
-          if (seenTimeSlots.has(key) && seenTimeSlots.get(key).days === day) {
-            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USE_ANOTHER_START_TIME_FOR_SAME_DAYE");
-          }
-
-          seenTimeSlots.set(key, data);
-
-          // Check if next slot's start time is greater than current slot's end time (for same day)
-          const nextObjIndex = jsonData.findIndex(nextObj => nextObj.days.toLowerCase() === day && nextObj !== data);
-
-          if (nextObjIndex !== -1) {
-            const nextStartTime = jsonData[nextObjIndex].start_time;
-
-            if (nextStartTime < endTime && startTime < jsonData[nextObjIndex].end_time) {
-              return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USE_ANOTHER_START_TIME_FOR_SAME_DAYE");
+            // Check user type
+            if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
             }
-          }
+            // Check if availability_json is a valid JSON
+            let isJson = await this.commonHelpers.isValidJson(
+                requestData.availability_json
+            );
 
+            // Return response if schedule_items is not in a valid JSON format
+            if (!isJson) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "SCHEDULE_DATA_NOT_JSON_FORMAT")
+            }
+
+            //parse the availability json data
+            const jsonData = JSON.parse(requestData.availability_json);
+
+            //Check slot according to per days 
+            for (const day of jsonData) {
+                // Check if the day has more than two time slots
+                if (day.time_slots.length > this.commonConstants.DRIVER_AVAILABILITY.ALLOW_ENTRIES) {
+                    return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "SAME_DAY_TWO_ENTRY_AVAILABLE");
+                }
+            }
+
+            // Prepare query
+            const where = { driver_id: userId };
+
+            // Get exitsting data of driver schedule 
+            const checkExistingSchedule = await this.profileModel.fetchObjWithSelectedFields(where, ['id', 'days', 'time_slots'], this.tableConstants.C2C_DRIVER_AVAILABILITY);
+
+            //Update schedule data
+            if (checkExistingSchedule.length > 0) {
+              
+                for (const dayObject of jsonData) {
+                    const timeSlots = dayObject.time_slots;
+    
+                    for (let i = 0; i < timeSlots.length - 1; i++) {
+                        const currentSlot = timeSlots[i];
+                        const nextSlot = timeSlots[i + 1];
+    
+                        // Check if next slot's start time is greater than current slot's end time (for same day)
+                        if (nextSlot.start_time < currentSlot.end_time) {
+                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USE_ANOTHER_START_TIME_FOR_SAME_DAYE");
+                        }
+    
+                        // Check if next slot's start time is greater than current slot's end time (for same day)
+                        if (currentSlot.start_time > currentSlot.end_time) {
+                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USE_ANOTHER_START_TIME_FOR_SAME_DAYE");
+                        }
+    
+                        if (nextSlot.start_time > nextSlot.end_time) {
+                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USE_ANOTHER_START_TIME_FOR_SAME_DAYE");
+                        }
+                    }
+                }
+
+                //Deleted existing record 
+                await this.profileModel.deleteObj(where, this.tableConstants.C2C_DRIVER_AVAILABILITY);
+
+            }
+           
+            const scheduleData = jsonData.map((item) => ({
+                ...item,
+                //add driver_id, created_at keys in driver availability object
+                driver_id: userId,
+                created_at: currentTime,
+                time_slots: JSON.stringify(item.time_slots) // Convert each slot object to a string
+            }));
+
+            //Save driver availability data into db
+            const saveScheduleData = await this.profileModel.batchinsertObjWithIds(scheduleData, this.tableConstants.C2C_DRIVER_AVAILABILITY);
+
+            if (saveScheduleData) {
+                // return success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            } else {
+                // error response
+                return await this.commonHelpers.prepareResponse()
+            }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
         }
-
-        //Deleted existing record 
-        await this.profileModel.deleteObj(where, this.tableConstants.C2C_DRIVER_AVAILABILITY);
-      }
-
-      const scheduleData = jsonData.map((item) => ({
-        ...item,
-        //add driver_id, created_at keys in driver availability object
-        driver_id: userId,
-        created_at: currentTime
-      }));
-
-      //Save driver availability data into db
-      const saveScheduleData = await this.profileModel.batchinsertObjWithIds(scheduleData, this.tableConstants.C2C_DRIVER_AVAILABILITY);
-
-      if (saveScheduleData) {
-        // return success response
-        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-      } else {
-        // error response
-        return await this.commonHelpers.prepareResponse()
-      }
-
-    } catch (error) {
-      // Log any errors that occur
-      this.logger.error(error);
-      // Return the error object
-      return error;
     }
-  }
 
   /*
     Function to fetch order
     @requestData request company id
     @reqQuery request page_no
   */
-  async getScheduleList(userData) {
-    try {
-      const driverId = userData.user_id;
+    async getScheduleList(userData) {
+        try {
+            const driverId = userData.user_id;
 
-      // Check user type
-      if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
-        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
-      }
+            // Check user type
+            if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
+            }
 
-      // Define conditions for fetching schedule data
-      const where = { driver_id: driverId },
-        selectColumn = [
-          "days",
-          "start_time",
-          "end_time",
-          "is_available"
-        ];
+            // Define conditions for fetching schedule data
+            const where = { driver_id: driverId },
+                selectColumn = [
+                    "days",
+                    "time_slots",
+                    "is_available"
+                ];
 
-      // Fetch schedule details from the database
-      const scheduleList = await this.profileModel.fetchObjWithSelectedFields(where, selectColumn, this.tableConstants.C2C_DRIVER_AVAILABILITY);
+            // Fetch schedule details from the database
+            const scheduleList = await this.profileModel.fetchObjWithSelectedFields(where, selectColumn, this.tableConstants.C2C_DRIVER_AVAILABILITY);
 
-      const scheduleDataList = {};
-      for (const entry of scheduleList) {
+            const scheduleDataList = scheduleList.map((item) => ({
+                ...item,
+                //add driver_id, created_at keys in driver price setting object
+                time_slots: JSON.parse(item.time_slots)
+            }));
 
-        // Destructure the data
-        const { ...restList } = entry;
-        const day = restList.days.toLowerCase();
+            // return success response
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', {scheduleList:scheduleDataList})
 
-        // Create or update day array in scheduleDataList
-        if (!scheduleDataList[day]) {
-          scheduleDataList[day] = [];
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
         }
-        scheduleDataList[day].push(restList);
-      }
-
-      // return success response
-      return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', scheduleDataList)
-
-    } catch (error) {
-      // Log any errors that occur
-      this.logger.error(error);
-      // Return the error object
-      return error;
     }
-  }
 
 }
 

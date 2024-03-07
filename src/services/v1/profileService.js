@@ -28,26 +28,44 @@ class profileService {
 
             // Define query conditions
             const where = { id: userId };
+            let uploadProfileImage;
+             /** Data for update  **/
+             let userDataObj = {
+                'first_name': requestData.first_name,
+                'last_name': requestData.last_name,
+                'dial_code': requestData.dial_code,
+                'phone_number': requestData.phone_number,
+                'updated_at': currentTime
+            };
 
             // Check file is empty or not 
-            if (!requestFiles) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PROFILE_IMAGE_REQUIRED')
-            }
+            if (requestFiles) {
 
-            // Handle file uploading
-            const profileImage = requestFiles?.profile_image;
+                // Handle file uploading
+                const profileImage = requestFiles?.profile_image;
 
-            //Checking image size 
-            if (Math.round(profileImage.size) >= this.commonConstants.USER_PROFILE.MAX_ALLOW_SIZE) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PROFILE_PICTURE_SIZE_LIMIT')
-            }
+                //Checking image size 
+                if (Math.round(profileImage.size) >= this.commonConstants.USER_PROFILE.MAX_ALLOW_SIZE) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PROFILE_PICTURE_SIZE_LIMIT')
+                }
 
-            /** Checking extension for vehicle image */
-            const extensionName = Path.extname(profileImage.name).toLowerCase(),
-                allowedExtention = this.commonConstants.USER_PROFILE.ALLOW_EXTENSIONS;
+                /** Checking extension for vehicle image */
+                const extensionName = Path.extname(profileImage.name).toLowerCase(),
+                    allowedExtention = this.commonConstants.USER_PROFILE.ALLOW_EXTENSIONS;
 
-            if (!allowedExtention.includes(extensionName)) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PROFILE_INVALID_EXTENTION')
+                if (!allowedExtention.includes(extensionName)) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PROFILE_INVALID_EXTENTION')
+                }
+                /** Upload profile image **/
+                uploadProfileImage = await this.FileUpload.uploadToS3(profileImage, this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH);
+
+                /** If profile image not uploded then return error **/
+                if (!uploadProfileImage) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
+                }
+
+                userDataObj.image = uploadProfileImage
+
             }
 
             // Get user data 
@@ -57,25 +75,7 @@ class profileService {
             if (!userDetail) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_NOT_FOUND")
             }
-
-            /** Upload profile image **/
-            const uploadProfileImage = await this.FileUpload.uploadToS3(profileImage, this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH);
-
-            /** If profile image not uploded then return error **/
-            if (!uploadProfileImage) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
-            }
-
-            /** Data for update  **/
-            const userDataObj = {
-                'first_name': requestData.first_name,
-                'last_name': requestData.last_name,
-                'dial_code': requestData.dial_code,
-                'phone_number': requestData.phone_number,
-                'image': uploadProfileImage,
-                'updated_at': currentTime
-            };
-
+            
             //Update data of in user table
             const userResult = await this.baseModel.updateObj(userDataObj, where, this.tableConstants.C2C_USERS);
 
@@ -109,6 +109,7 @@ class profileService {
                     'dial_code',
                     'phone_number',
                     'email',
+                    'country_code',
                     (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', image), image) AS profile_image`),
                     'notification_enable'
                 ]

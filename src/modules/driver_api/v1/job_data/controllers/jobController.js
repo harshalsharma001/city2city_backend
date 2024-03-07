@@ -18,6 +18,12 @@ class jobController {
         const returnData = await this.jobService.jobDetail(req.params, req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
+
+    // job request accept/reject controller
+    async changeRequestStatus(req, res, next) {
+        const returnData = await this.jobService.changeRequestStatus(req.params, req.user, req.body);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 }
 
 module.exports = jobController; // export module 
