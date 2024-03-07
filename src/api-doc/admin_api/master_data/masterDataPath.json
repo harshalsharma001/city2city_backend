@@ -17,7 +17,7 @@
                     "in": "query",
                     "name": "ref_key",
                     "required": true,
-                    "description": "<b>ref_key</b>: colours,property_types,helpers,floors,B2B",
+                    "description": "<b>ref_key</b>: colours,property_types,helpers,floors,B2B,weight_units,dimension_units",
                     "schema": {
                         "type": "string",
                         "example": "colours,property_types"
