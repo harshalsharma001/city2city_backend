@@ -1,6 +1,5 @@
 {
   "tags": [
-   
     {
       "name": "Customer- MasterData",
       "description": "This is Customer meta data module."
@@ -9,7 +8,6 @@
       "name": "Customer- Auth",
       "description": "This is Customer meta data module."
     },
-
     {
       "name": "Customer- Jobs",
       "description": "This is Customer job module."
@@ -29,9 +27,14 @@
     {
       "name": "Driver- priceSetting",
       "description": "This is Driver price setting module."
+    },
+    {
+      "name": "Admin- Driver",
+      "description": "This is Driver list admin module."
+    },
+    {
+      "name": "Admin- Customer",
+      "description": "This is Customer list admin module."
     }
-
-
-   
   ]
 }
