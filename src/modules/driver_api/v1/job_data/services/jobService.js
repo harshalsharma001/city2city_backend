@@ -315,6 +315,58 @@ class jobService {
             return error;
         }
     }
+
+     /*
+     Function to change the status of job
+     @requestData request req body
+    */
+     async changeRequestStatus(reqParam, userData, requestData) {
+        try {
+
+            // Decrypt the job_id from the request parameters
+            const jobId = this.commonHelpers.decrypt(reqParam.job_id);
+
+            // Check user type
+            if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
+            }
+
+            // Define conditions for fetching job data details
+            const where = { id: jobId, driver_id: userData.user_id};
+
+            // Fetch job details from the database
+            const jobData = await this.jobModel.fetchObjWithSingleRecord(where, ["request_status"], this.tableConstants.C2C_JOBS);
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            //Check if already status exits in db then return error
+            if (jobData.request_status == requestData.request_status) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "REQUEST_STATUS_ALREADY_EXISTS")
+            }
+
+            //Check if already status exits in db then return error
+            if (jobData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT || jobData.request_status == this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CAN_NOT_CHANGE_REQUEST_STATUS")
+            }
+  
+            
+            // Update request status 
+            let updateResult = await this.jobModel.updateObj({ request_status: requestData.request_status }, where, this.tableConstants.C2C_JOBS);
+
+            if (updateResult) {
+                // return login success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
     
 }
 

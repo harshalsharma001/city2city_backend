@@ -28,13 +28,14 @@ class jobApiModel extends BaseModel {
         /** Get the current day of the week (0 = Sunday, 1 = Monday, ..., 6 = Saturday) */
 
         var currentDayIndex = currentDate.getDay();
-
+        
         /** Get the name of the day using the current day index */
         var currentDayName = daysOfWeek[currentDayIndex];
-
-
+        
         let vehicle_type_id = await this.commonHelpers.decrypt(req.query.vehicle_type_id);
-        let query = { "categories.id": 2, "dps.vehicle_type_id": vehicle_type_id};
+        let categories_type_id = await this.commonHelpers.decrypt(req.query.category_type_id);
+       
+        let query = { "categories.id": categories_type_id, "dps.vehicle_type_id": vehicle_type_id};
 
         try {
 
@@ -51,7 +52,7 @@ class jobApiModel extends BaseModel {
                 'NULL AS distance';
 
             const column = `(CASE WHEN(image != "" ) THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg'
-            END ) AS image,driver_avail.start_time,driver_avail.end_time,users.email,users.id,users.first_name,users.last_name,radius,${distanceColumn}`;
+            END ) AS image,driver_avail.time_slots,users.email,users.id,users.first_name,users.last_name,users.radius,${distanceColumn}`;
 
             const prepareQuery = this.db(`${tableConstants.C2C_DRIVER_SERVICES} as ds`)
 
@@ -70,8 +71,9 @@ class jobApiModel extends BaseModel {
             prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_AVAILABILITY} as driver_avail`, "driver_avail.driver_id", "users.id");
             prepareQuery.where(query)
             prepareQuery.andWhere({ "days": currentDayName })
-            prepareQuery.andWhere('start_time', '<', req.query.availability_time);
-            prepareQuery.andWhere('end_time', '>', req.query.availability_time);
+            // prepareQuery.andWhere('start_time', '<', req.query.availability_time);
+            // prepareQuery.andWhere('end_time', '>', req.query.availability_time);
+           
             prepareQuery.groupBy('users.id')
             prepareQuery.havingRaw('distance <= radius');
 
@@ -163,6 +165,8 @@ class jobApiModel extends BaseModel {
             Arrivalmiles = sourceToDrivermiles - beforeMilesData.price_value;
 
         }
+        console.log('Arrivalmiles', Arrivalmiles);
+
         /** Get amount of arrival miles */
         let arrivalMilesAmountData = await this.fetchObjWithSingleRecord({ "vehicle_type_id": vehicle_type_id, 'price_type': this.commonConstants.PRICE_TYPE.ARRVIVAL_RUNNING_MILLEAGE, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
 
@@ -182,12 +186,13 @@ class jobApiModel extends BaseModel {
 
         }
 
-        console.log('result', result.start_time);
+        // console.log('result', result.start_time);
         /** Out of hours charge 07:00 AM to after 19:00 PM */
 
         console.log('req.query.availability_time', req.query.availability_time);
 
-        if (req.query.availability_time > '19:00:00' && result.start_time > '19:00:00') {  
+        // if (req.query.availability_time > '19:00:00' && result.start_time > '19:00:00') {  
+            if (req.query.availability_time > '19:00:00') {  
 
             /** Get Amount of out of hours */
             let getOutOfHoursAmountData = await this.fetchObjWithSingleRecord({ "vehicle_type_id":vehicle_type_id , 'price_type':this.commonConstants.PRICE_TYPE.Out_Of_HOURS, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
