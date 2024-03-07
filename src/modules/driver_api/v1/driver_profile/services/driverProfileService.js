@@ -29,7 +29,8 @@ class profileService {
         try {
 
             const currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
-                userId = userData.user_id
+                userId = userData.user_id,
+                folderPath = this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH;
 
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
@@ -94,10 +95,12 @@ class profileService {
 
                     //Update driver document data
                     let updateResult = await this.profileModel.updateObj(documentDataObj, where, this.tableConstants.C2C_USER_DOCUMENTS);
+                    //Fetch document image
+                    const document = await this.profileModel.fetchObjWithSelectedFieldsRow({id: updateResult}, [`IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', ducument), ducument) AS document_image`], this.tableConstants.C2C_USER_DOCUMENTS);
 
                     if (updateResult) {
                         // return success response
-                        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', {document_image: document[0].document_image})
                     }
                 } catch (error) {
                     // Log any errors that occur
@@ -114,10 +117,13 @@ class profileService {
 
                 // Insert documeny data
                 const documentData = await this.profileModel.createObj(documentDataObj, this.tableConstants.C2C_USER_DOCUMENTS);
+               
+                //Fetch document image
+                const document = await this.profileModel.fetchObjWithSelectedFieldsRow({id: documentData[0]}, [`IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', ducument), ducument) AS document_image`], this.tableConstants.C2C_USER_DOCUMENTS);
 
                 if (documentData) {
                     // return success response
-                    return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                    return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS',  {document_image: document[0].document_image})
                 }
             } catch (error) {
                 // Log any errors that occur

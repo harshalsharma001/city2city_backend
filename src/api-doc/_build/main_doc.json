@@ -6151,7 +6151,8 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "price_setting"
+                  "price_setting",
+                  "vehicle_type_id"
                 ],
                 "properties": {
                   "price_setting": {
@@ -8178,6 +8179,12 @@
                     "code": {
                       "type": "integer",
                       "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {
+                        "document_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/documents/2UDna20Nke.webp"
+                      }
                     }
                   }
                 }
@@ -9661,7 +9668,8 @@
                 "required": [
                   "vehicle_name",
                   "vehicle_description",
-                  "vehicle_image"
+                  "vehicle_image",
+                  "time"
                 ],
                 "properties": {
                   "vehicle_id": {
@@ -9697,6 +9705,13 @@
                     "type": "string",
                     "format": "binary",
                     "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
+                  },
+                  "time": {
+                    "type": "integer",
+                    "errorMessage": {
+                      "type": "The time field must be an integer",
+                      "description": "Enter minimum time"
+                    }
                   }
                 }
               }
