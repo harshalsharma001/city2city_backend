@@ -24,20 +24,22 @@ class profileService {
                 requestFiles = request.files,
                 userData = request.user,
                 userId = userData.user_id,
-                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
+                folderPath = this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH;
 
             // Define query conditions
             const where = { id: userId };
             let uploadProfileImage;
-             /** Data for update  **/
-             let userDataObj = {
+            /** Data for update  **/
+            let userDataObj = {
                 'first_name': requestData.first_name,
                 'last_name': requestData.last_name,
                 'dial_code': requestData.dial_code,
                 'phone_number': requestData.phone_number,
+                'country_code': requestData.country_code,
                 'updated_at': currentTime
             };
-
+          
             // Check file is empty or not 
             if (requestFiles) {
 
@@ -70,18 +72,32 @@ class profileService {
 
             // Get user data 
             const userDetail = await this.baseModel.fetchObjWithSingleRecord(where, ['id'], this.tableConstants.C2C_USERS);
-
+          
             // user not found response
             if (!userDetail) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_NOT_FOUND")
             }
-            
+
             //Update data of in user table
             const userResult = await this.baseModel.updateObj(userDataObj, where, this.tableConstants.C2C_USERS);
 
+            //select cloumns
+            const selectColumn = [
+                'first_name',
+                'last_name',
+                'dial_code',
+                'phone_number',
+                'email',
+                'country_code',
+                (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', image), image) AS profile_image`)
+            ]
+
+            // Get user data 
+            const userInfo = await this.baseModel.fetchObjWithSelectedFieldsRow(where, selectColumn, this.tableConstants.C2C_USERS);
+
             if (userResult) {
                 // return login success response
-                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', userInfo)
             }
         } catch (error) {
             // Log any errors that occur
@@ -138,7 +154,7 @@ class profileService {
       Function to change password data
       @requestData userData data
     */
-    
+
     async changePassword(requestData, userData) {
         try {
             // Get user id 
