@@ -35,8 +35,8 @@
   "paths": {
     "/customer-api/v1/vehicle-info-list": {
       "get": {
-        "summary": "Vehicle data list",
-        "description": "This API used to display vehicle data list.",
+        "summary": "Vehicle category/type list",
+        "description": "This API used to display vehicle category/type list.",
         "tags": [
           "Customer- MasterData"
         ],
@@ -48,7 +48,7 @@
         ],
         "responses": {
           "200": {
-            "description": "When vehicle data list displayed successfully.",
+            "description": "When vehicle category/type list displayed successfully.",
             "content": {
               "application/json": {
                 "schema": {
@@ -161,20 +161,18 @@
             "in": "query",
             "name": "id",
             "required": false,
-            "description": "id (encrypted) if get data according to id",
+            "description": "id (encrypted) to fetch data according to parent category id",
             "schema": {
-              "type": "string",
-              "example": "lejRej"
+              "type": "string"
             }
           },
           {
             "in": "query",
             "name": "is_level",
             "required": false,
-            "description": "is_level true if get data with level",
+            "description": "is_level true ( to fetch data with it's level or sub-category)",
             "schema": {
-              "type": "string",
-              "example": "true"
+              "type": "string"
             }
           }
         ],
@@ -4171,8 +4169,8 @@
     },
     "/driver-api/v1/vehicle-info-list": {
       "get": {
-        "summary": "Vehicle data list",
-        "description": "This API used to display vehicle data list.",
+        "summary": "Vehicle category/type list",
+        "description": "This API used to display vehicle category/type list.",
         "tags": [
           "Driver- MasterData"
         ],
@@ -4184,7 +4182,7 @@
         ],
         "responses": {
           "200": {
-            "description": "When vehicle data list displayed successfully.",
+            "description": "When vehicle category/type list displayed successfully.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10109,8 +10107,8 @@
         }
       },
       "get": {
-        "summary": "Get vehicle type list.",
-        "description": "Get vehicle type list",
+        "summary": "Get vehicle category/type list.",
+        "description": "Get vehicle category/type list",
         "tags": [
           "Admin- MasterData"
         ],
@@ -10122,7 +10120,7 @@
         ],
         "responses": {
           "200": {
-            "description": "When vehicle type list get successfully",
+            "description": "When vehicle category/type list get successfully",
             "content": {
               "application/json": {
                 "schema": {
@@ -10615,8 +10613,7 @@
                 "properties": {
                   "master_id": {
                     "type": "string",
-                    "description": "Enter encrypted master id for updation",
-                    "example": "lejRej"
+                    "description": "Enter encrypted master id for updation"
                   },
                   "keyName": {
                     "type": "string",
@@ -10631,7 +10628,6 @@
                   "name": {
                     "type": "string",
                     "description": "Enter master data name (minLength :2, maxLength : 100 )",
-                    "example": "Red",
                     "minLength": 2,
                     "maxLength": 100,
                     "errorMessage": {
@@ -10650,7 +10646,6 @@
                   "value_code": {
                     "type": "string",
                     "description": "Enter master data value code (minLength :2, maxLength : 100 ) Only for colours",
-                    "example": "F00000",
                     "minLength": 2,
                     "maxLength": 100,
                     "errorMessage": {
@@ -11297,10 +11292,18 @@
             "in": "query",
             "name": "id",
             "required": false,
-            "description": "id (encrypted)",
+            "description": "id (encrypted) to fetch data according to parent category id",
             "schema": {
-              "type": "string",
-              "example": "lejRej"
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "is_level",
+            "required": false,
+            "description": "is_level true ( to fetch data with it's level or sub-category)",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -11458,8 +11461,7 @@
                 "properties": {
                   "category_id": {
                     "type": "string",
-                    "description": "Enter encrypted category id for updation",
-                    "example": "lejRej"
+                    "description": "Enter encrypted category id for updation"
                   },
                   "category_name": {
                     "type": "string",
@@ -11475,16 +11477,16 @@
                   },
                   "parent_id": {
                     "type": "string",
-                    "description": "Enter encrypted category id for adding new category",
-                    "example": "lejRej"
+                    "description": "Enter encrypted category id for adding new category"
                   },
                   "category_icon": {
                     "type": "string",
                     "format": "binary",
-                    "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
+                    "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB) Only for sub-category"
                   },
                   "time": {
                     "type": "integer",
+                    "description": "Only for items",
                     "errorMessage": {
                       "type": "The time field must be an integer",
                       "description": "Enter minimum time"
