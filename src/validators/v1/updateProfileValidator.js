@@ -44,9 +44,19 @@ const updateProfileSchema = {
                 maxLength: 'Phone number may have maximum 15 digits.'
             },
         },
+        country_code: {
+            type: "string",
+            minLength: 2,
+            maxLength: 4,
+            errorMessage: {
+                type: 'The country code field must be a string',
+                minLength: 'Country code should have minimum 2 characters',
+                maxLength: 'Country code may have maximum 4 characters.'
+            },
+        },
     },
 
-    required: ["first_name", "last_name", "dial_code", "phone_number"], /** Set required paramenter */
+    required: ["first_name", "last_name", "dial_code", "phone_number", "country_code"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true */
 }
 
