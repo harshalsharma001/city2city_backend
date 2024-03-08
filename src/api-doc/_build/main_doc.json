@@ -161,7 +161,7 @@
             "in": "query",
             "name": "id",
             "required": false,
-            "description": "id (encrypted) if get data according to id",
+            "description": "id (encrypted) to fetch data according to id",
             "schema": {
               "type": "string",
               "example": "lejRej"
@@ -171,7 +171,7 @@
             "in": "query",
             "name": "is_level",
             "required": false,
-            "description": "is_level true if get data with level",
+            "description": "is_level true ( to fetch data with it's level)",
             "schema": {
               "type": "string",
               "example": "true"
@@ -1688,15 +1688,15 @@
                     "description": "Enter valid category JSON object (required)",
                     "example": [
                       {
-                        "category_id": "vbmOeY",
-                        "item_id": "penRe7",
+                        "category_id": "7ax9by",
+                        "item_id": "9aAOdv",
                         "quantity": "2",
                         "width": "1",
                         "height": "2",
                         "depth": "1",
-                        "unit_id": "lejRej",
+                        "unit_id": "negZ9d",
                         "estimated_weight": "4",
-                        "estimated_weight_unit_id": "mbk5ez"
+                        "estimated_weight_unit_id": "mbk8xd"
                       }
                     ]
                   },
@@ -2812,15 +2812,15 @@
               "type": "object",
               "example": [
                 {
-                  "category_id": "vbmOeY",
-                  "item_id": "penRe7",
+                  "category_id": "7ax9by",
+                  "item_id": "9aAOdv",
                   "quantity": "2",
                   "width": "1",
                   "height": "2",
                   "depth": "1",
-                  "unit_id": "lejRej",
+                  "unit_id": "negZ9d",
                   "estimated_weight": "4",
-                  "estimated_weight_unit_id": "mbk5ez"
+                  "estimated_weight_unit_id": "mbk8xd"
                 }
               ]
             }
