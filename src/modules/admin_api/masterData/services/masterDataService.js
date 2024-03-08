@@ -364,6 +364,15 @@ class masterDataService {
                     metaUpdateObj.value_name = requestData.name.trim();
                     metaUpdateObj.updated_at = currentTime;
 
+                    if (refKey == 'colours') {
+                        metaUpdateObj.value_code = requestData.value_code
+                    }
+
+                    if (refKey == 'floors') {
+                        delete metaUpdateObj.value_name;
+                        metaUpdateObj.time = requestData.time
+                    }
+
                     const decodedMasterDataId = this.commonHelpers.decrypt(requestData.master_id),
                         //Prepare query
                         whereNot = { id: decodedMasterDataId },
@@ -402,13 +411,15 @@ class masterDataService {
                     data_ref_key: refKey
                 });
 
-                const autoValCode = masterDataCount == 0 ? 1 : masterDataCount + 1;
                 const metaObj = {
                     data_ref_key: refKey,
                     value_name: requestData.name,
-                    value_code: autoValCode,
                     created_at: currentTime
                 };
+
+                if (refKey == 'colours') {
+                    metaObj.value_code = requestData.value_code
+                }
 
                 //Check name is unique or not
                 const checkMasterData = await this.masterDataModel.fetchObjWithSingleRecord({ "value_name": requestData.name, data_ref_key: refKey }, ["id"], this.tableConstants.C2C_MASTER_DATA);
@@ -535,31 +546,6 @@ class masterDataService {
                 // return login success response
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
             }
-
-        } catch (error) {
-            // Log any errors that occur
-            this.logger.error(error);
-            // Return the error object
-            return error;
-        }
-    }
-
-    async updateFloor(requestData) {
-        try {
-
-            let time = requestData.time,
-                floor_id = this.commonHelpers.decrypt(requestData.floor_id),
-                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
-
-            let floorData = await this.masterDataModel.fetchFirstObj({ 'id': floor_id, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.FLOORS }, this.tableConstants.C2C_MASTER_DATA);
-
-            if (!floorData) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOURCE_FLOOR_ID_NOT_FOUND')
-            }
-
-            await this.masterDataModel.updateObj({ 'time': time, 'updated_at': currentTime }, { 'id': floor_id }, this.tableConstants.C2C_MASTER_DATA);
-
-            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 
         } catch (error) {
             // Log any errors that occur

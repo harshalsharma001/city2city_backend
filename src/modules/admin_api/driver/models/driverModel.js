@@ -33,9 +33,9 @@ class driverModel extends BaseModel {
         }
 
         result.where(query)
-            .groupBy(`${tableName}.id`)
         if (!count) {
             result
+                .groupBy(`${tableName}.id`)
                 .orderBy(`${tableName}.id`, 'desc')
                 .limit(limit)
                 .offset(offset)
@@ -51,7 +51,6 @@ class driverModel extends BaseModel {
         }
 
         return result.then((res) => {
-            console.log('result', result.toString());
             if (count === 1) {
                 return res.length == 0 ? 0 : res[0].driver_count
             } else {
