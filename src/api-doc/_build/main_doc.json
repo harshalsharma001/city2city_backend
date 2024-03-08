@@ -161,10 +161,20 @@
             "in": "query",
             "name": "id",
             "required": false,
-            "description": "id (encrypted)",
+            "description": "id (encrypted) if get data according to id",
             "schema": {
               "type": "string",
               "example": "lejRej"
+            }
+          },
+          {
+            "in": "query",
+            "name": "is_level",
+            "required": false,
+            "description": "is_level true if get data with level",
+            "schema": {
+              "type": "string",
+              "example": "true"
             }
           }
         ],
