@@ -21,7 +21,8 @@
                                 "first_name",
                                 "last_name",
                                 "dial_code",
-                                "phone_number"
+                                "phone_number",
+                                "country_code"
                             ],
                             "properties": {
                                 "first_name": {
@@ -76,6 +77,18 @@
                                     "type": "string",
                                     "format": "binary",
                                     "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
+                                },
+                                "country_code": {
+                                    "type": "string",
+                                    "description": "Enter country code (minLength : 2, maxLength : 4 )",
+                                    "example": "IN",
+                                    "minLength": 2,
+                                    "maxLength": 4,
+                                    "errorMessage": {
+                                        "type": "The country code field must be a string",
+                                        "minLength": "Country code should have minimum 2 characters",
+                                        "maxLength": "Country code may have maximum 4 characters."
+                                    }
                                 }
                             }
                         }
@@ -94,6 +107,18 @@
                                     "code": {
                                         "type": "integer",
                                         "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "first_name": "joy",
+                                            "last_name": "sinha",
+                                            "email": "joy@mailinator.com",
+                                            "country_code": "IN",
+                                            "dial_code": "91",
+                                            "phone_number": "789456123",
+                                            "profile_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/profile/fnQfSDBbim.webp"
+                                        }
                                     }
                                 }
                             }
