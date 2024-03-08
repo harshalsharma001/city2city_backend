@@ -36,10 +36,10 @@ class customerModel extends BaseModel {
         }
 
         result.where(query)
-            .groupBy(`${tableName}.id`)
 
         if (!count) {
             result
+                .groupBy(`${tableName}.id`)
                 .orderBy(`${tableName}.id`, 'desc')
                 .limit(limit)
                 .offset(offset)

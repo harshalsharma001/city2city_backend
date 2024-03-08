@@ -45,7 +45,4 @@ master.delete("/master-data/:master_id", checkApiHeaders, jwtVerifyToken, (req, 
 // Create routes for master data status change method in masterDataController
 master.put("/master-data/:master_id/changeStatus", checkApiHeaders, jwtVerifyToken, changeStatusValidator, (req, res, next) => { masterDataController.changeMasterDataStatus(req, res, next); });
 
-// Create routes for update floor masterDataController
-master.patch("/master-data/update-floor", checkApiHeaders, jwtVerifyToken, updateFloorValidator, (req, res, next) => { masterDataController.updateFloor(req, res, next); });
-
 export { master };

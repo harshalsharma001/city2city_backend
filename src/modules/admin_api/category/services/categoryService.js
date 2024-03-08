@@ -61,7 +61,7 @@ class categoryService {
                     if (uploadedIcon == undefined) {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
                     }
-                    updateData.icon = uploadedIcon.name;
+                    updateData.icon = uploadedIcon;
                 }
 
                 await this.categoryModel.updateObj(updateData, { 'id': category_id }, this.tableConstants.C2C_CATEGORIES);
@@ -92,7 +92,6 @@ class categoryService {
                 }
 
                 if (parentIdCheck.parent_id == 0) {
-
                     // Checking icon 
                     if (req.files && req.files.category_icon) {
                         const uploadedIcon = await this.FileUpload.uploadToS3(req.files.category_icon, this.commonConstants.CATEGORY.FILE_UPLOAD_PATH);
@@ -101,7 +100,8 @@ class categoryService {
                         if (uploadedIcon == undefined) {
                             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
                         }
-                        insertData.icon = uploadedIcon.name;
+
+                        insertData.icon = uploadedIcon;
                     } else {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CATEGORY_ICON_REQUIRED');
                     }

@@ -251,7 +251,6 @@
                 "$ref": "././driver_api/job_api/jobApiPath.json#/components/get-job-details"
             }
         },
-
         "/driver-api/v1/job-request-status/{job_id}": {
             "put": {
                 "$ref": "././driver_api/job_api/jobApiPath.json#/components/change-job-request-status"
@@ -308,11 +307,6 @@
         "/admin/master-data/{master_id}/changeStatus": {
             "put": {
                 "$ref": "././admin_api/master_data/masterDataPath.json#/components/change-master-data-status"
-            }
-        },
-        "/admin/master-data/update-floor": {
-            "patch": {
-                "$ref": "././admin_api/master_data/masterDataPath.json#/components/update-floor"
             }
         },
         "/admin/category-list": {
