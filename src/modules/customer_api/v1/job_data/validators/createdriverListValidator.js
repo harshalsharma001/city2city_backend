@@ -106,85 +106,86 @@ const schema = {
            
         },
 
+        category_json: {
+            type: "array",
+            items: {
+                type: "object",
+                properties: {
+                    category_id: {
+                        type: "string",
+                        errorMessage: {
+                            type: 'The category id field must be a string',
+                        },
+                    },
+                    item_id: {
+                        type: "string",
+                        errorMessage: {
+                            type: 'The item id field must be a string',
+                        },
+                    },
+                    quantity: {
+                        type: "string",
+                        errorMessage: {
+                            type: "The quantity field must be a integer"
+                        }
+                    },
+                    width: {
+                        type: "string",
+                        errorMessage: {
+                            type: "Width is not valid "
+                        }
+                    },
+                    height: {
+                        type: "string",
+                        errorMessage: {
+                            type: "Height is not valid "
+                        }
+                    },
 
-     
-        /** category json validation pending json formate  */
-        // category_json: {
-        //     type: "array",
-        //     items: {
-        //         type: "object",
-        //         properties: {
-
-        //             category_id: {
-        //                 type: "string",
-        //                 errorMessage: {
-        //                     type: 'The category id field must be a string',
-        //                 },
-        //             },
-
-        //             item_id: {
-        //                 type: "string",
-        //                 errorMessage: {
-        //                     type: 'The item id field must be a string',
-        //                 },
-        //             },
-
-
-        //             quantity: {
-        //                 type: "string",
-        //                 errorMessage: {
-        //                     type: "The quantity field must be a integer"
-        //                 }
-        //             },
-
-        //             width: {
-        //                 type: "string",
-        //                 errorMessage: {
-        //                     type: "Width is not valid "
-        //                 }
-        //             },
-        //             height: {
-        //                 type: "string",
-        //                 errorMessage: {
-        //                     type: "Height is not valid "
-        //                 }
-        //             },
-
-        //             depth: {
-        //                 type: "string",
-        //                 errorMessage: {
-        //                     type: "Depth is not valid "
-        //                 }
-        //             },
-        //             unit_id: {
-        //                 type: "string",
-        //                 errorMessage: {
-        //                     type: 'The unit id field must be a string',
-        //                 },
-        //             },
-        //             estimated_weight: {
-        //                 type: "string",
-        //                 errorMessage: {
-        //                     type: "Estimated weight is not valid "
-        //                 }
-        //             },
-        //             estimated_weight_unit_id: {
-        //                 type: "string",
-        //                 errorMessage: {
-        //                     type: 'The estimated weight unit id field must be a string',
-        //                 },
-        //             },
-        //         },
-
-        //         required: ["category_id","item_id","quantity","width","height","depth","unit_id","estimated_weight", "estimated_weight_unit_id"],
-               
-        //     },
-        //     errorMessage: {
-        //         type: "Category has invalid json format"
-        //     }
-        // },
-
-
+                    depth: {
+                        type: "string",
+                        errorMessage: {
+                            type: "Depth is not valid "
+                        }
+                    },
+                    unit_id: {
+                        type: "string",
+                        errorMessage: {
+                            type: 'The unit id field must be a string',
+                        },
+                    },
+                    estimated_weight: {
+                        type: "string",
+                        errorMessage: {
+                            type: "Estimated weight is not valid "
+                        }
+                    },
+                    estimated_weight_unit_id: {
+                        type: "string",
+                        errorMessage: {
+                            type: 'The estimated weight unit id field must be a string',
+                        },
+                    },
+                },
+                required: ["category_id","item_id","quantity","width","height","depth","unit_id","estimated_weight", "estimated_weight_unit_id"],
+                errorMessage: {
+                    required: {
+                        category_id: "category id is required",
+                        item_id: "Item id is required",
+                        quantity: "Qunatity is required",
+                        width: "Width is required",
+                        height: "Height is required",
+                        depth: "Depth is required",
+                        unit_id: "Unit id id is required",
+                        estimated_weight: "Estimated weight is required",
+                        estimated_weight_unit_id: "Estimated weight unit id is required"
+                    }
+                }
+            },
+            errorMessage: {
+                type: "Category has invalid json format"
+            }
+        },
         vehicle_type_id: {
             type: "string",
             errorMessage: {
@@ -192,8 +193,6 @@ const schema = {
             },
            
         },
-
-
         helper_id: {
             type: "string",
             errorMessage: {
@@ -201,7 +200,6 @@ const schema = {
             },
            
         },
-
         availability_date: {
             type: "string",
             format: "date",
@@ -211,7 +209,6 @@ const schema = {
             },
            
         },
-
         availability_time: {
             type: "string",
             format :"time",
@@ -221,7 +218,6 @@ const schema = {
 
             },
         },
-
         estimated_time: {
             type: "string",
             minLength : 1,
@@ -233,7 +229,6 @@ const schema = {
             
             },
         },
-
         is_packing: {
             type: "boolean",
             errorMessage: {
@@ -324,9 +319,9 @@ const addStopSchema = {
 export const createdriverListValidator = async function (req, res, next) {
 
     /**Check if category json is a valid JSON */
-    if (req.body.category_json && (await commonHelpers.isValidJson(req.body.category_json) != false)) {
+    if (req.query.category_json && (await commonHelpers.isValidJson(req.query.category_json) != false)) {
         /** Parse the category json data */
-        req.body.category_json = JSON.parse(req.body.category_json)
+        req.query.category_json = JSON.parse(req.query.category_json)
     }
 
     const isValid = validateSchema(req, schema);
@@ -338,7 +333,7 @@ export const createdriverListValidator = async function (req, res, next) {
     }
    
     /** Stringify the price setting json data */
-    req.body.category_json = JSON.stringify(req.body.category_json)
+    req.query.category_json = JSON.stringify(req.query.category_json)
 
     next();
 }

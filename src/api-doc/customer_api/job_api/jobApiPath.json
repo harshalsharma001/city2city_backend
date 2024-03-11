@@ -139,14 +139,14 @@
 									"description": "Enter valid add stop JSON object",
 									"example": [
 										{
-											"location": "dewas",
+											"location": "vijay nagar indore",
 											"latitude": "22.7196",
-											"longitide": "22.7196"
+											"longitide": "52.7196"
 										},
 										{
-											"location": "indore",
-											"latitude": "22.7196",
-											"longitide": "22.7196"
+											"location": "dewas bypass",
+											"latitude": "12.7196",
+											"longitide": "72.7196"
 										}
 									]
 								},
@@ -445,8 +445,8 @@
 			}
 		},
 		"driver-list": {
-			"summary": "Driver list API.",
-			"description": "Driver list",
+			"summary": "Driver quotation list.",
+			"description": "This api is used to get driver list with amount",
 			"tags": [
 				"Customer- Jobs"
 			],
@@ -610,19 +610,38 @@
                     "in": "query",
                     "name": "add_stop",
 					"description": "Enter valid add stop JSON object",
-                    "schema": {
-						"type": "object",
+					"schema": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"location": {
+									"type": "string"
+								},
+								"latitude": {
+									"type": "string"
+								},
+								"longitide": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"location",
+								"latitude",
+								"longitide"
+							]
+						},
 						"example": [
-							{
-								"location": "dewas",
+							[{
+								"location": "vijay nagar indore",
 								"latitude": "22.7196",
-								"longitide": "22.7196"
+								"longitide": "72.7196"
 							},
 							{
-								"location": "indore",
-								"latitude": "22.7196",
-								"longitide": "22.7196"
-							}
+								"location": "dewas bypass",
+								"latitude": "25.7196",
+								"longitide": "30.7196"
+							}]
 						]
                     }
 					
@@ -633,10 +652,52 @@
                     "required": true,
 					"description": "Enter valid category JSON object (required)",
                     "schema": {
-						"type": "object",
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"category_id": {
+									"type": "string"
+								},
+								"item_id": {
+									"type": "string"
+								},
+								"quantity": {
+									"type": "string"
+								},
+								"width": {
+									"type": "string"
+								},
+								"height": {
+									"type": "string"
+								},
+								"depth": {
+									"type": "string"
+								},
+								"unit_id": {
+									"type": "string"
+								},
+								"estimated_weight": {
+									"type": "string"
+								},
+								"estimated_weight_unit_id": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"category_id",
+								"item_id",
+								"quantity",
+								"width",
+								"height",
+								"depth",
+								"unit_id",
+								"estimated_weight",
+								"estimated_weight_unit_id"
+							]
+						},
 						"example": [
-							
-							{
+							[{
 								"category_id":"7ax9by",
 								"item_id":"9aAOdv",
 								"quantity":"2",
@@ -646,12 +707,12 @@
 								"unit_id":"negZ9d",
 								"estimated_weight":"4",
 								"estimated_weight_unit_id":"mbk8xd"
-								
-							}
+							}]
 						]
                     }
 					
                 },
+				
 				{
                     "in": "query",
                     "name": "vehicle_type_id",
