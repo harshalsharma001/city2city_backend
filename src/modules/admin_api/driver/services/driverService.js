@@ -30,7 +30,7 @@ class driverService {
                 offset = (page_no - 1) * limit,
                 search = req.query.search;
 
-            const totalData = offset + limit,
+            let totalData = offset + limit,
                 loadMore = false;
 
             const [driverList, driverCount] = await Promise.all([

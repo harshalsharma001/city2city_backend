@@ -34,17 +34,13 @@ const schema = {
         },
     },
 
-    required: ["keyName"], /** Set required paramenter */
+    required: ["keyName", "name"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true **/
 }
 
 
 // save/update vehicle data field validation
 export const saveMasterDataValidator = function (req, res, next) {
-
-    if (req.body.name !== undefined && req.body.name.trim() == '') {
-        delete req.body.name;
-    }
 
     if (req.body.time !== undefined && req.body.time.trim() == '') {
         delete req.body.time;
