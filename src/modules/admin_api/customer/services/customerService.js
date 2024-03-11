@@ -30,7 +30,7 @@ class customerService {
                 offset = (page_no - 1) * limit,
                 search = req.query.search;
 
-            const totalData = offset + limit,
+            let totalData = offset + limit,
                 loadMore = false;
 
             const [customerList, customerCount] = await Promise.all([

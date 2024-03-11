@@ -77,44 +77,48 @@ class masterDataService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_DOES_NOT_PERMISSION")
             }
 
-            // Check file is empty or not 
-            if (!requestFiles) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_IMAGE_REQUIRED')
-            }
-
-            // Handle file uploading
-            const vehicle_image = requestFiles?.vehicle_image;
-
-            //Checking image size 
-            if (Math.round(vehicle_image.size) >= this.commonConstants.VEHICLE.MAX_ALLOW_SIZE) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_PICTURE_SIZE_LIMIT')
-            }
-
-            /** Checking extension for vehicle image */
-
-            const extensionName = Path.extname(vehicle_image.name).toLowerCase(),
-                allowedExtention = this.commonConstants.VEHICLE.ALLOW_EXTENSIONS;
-
-            if (!allowedExtention.includes(extensionName)) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_INVALID_EXTENTION')
-            }
-
-
-            /** Upload vehicle image **/
-            const uploadVehicleImage = await this.FileUpload.uploadToS3(vehicle_image, this.commonConstants.VEHICLE_TYPE.FILE_UPLOAD_PATH);
-
-            /** If vehicle image not uploded then return error **/
-            if (!uploadVehicleImage) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
-            }
-
             /** Data for insert  **/
-            const vehicleDataObj = {
-                'vehicle_image': uploadVehicleImage,
+            let vehicleDataObj = {
                 'time': time,
                 'vehicle_description': vehicle_description,
                 'vehicle_name': vehicle_name
             };
+
+            if (!requestData.vehicle_id) {
+
+
+                // Check file is empty or not 
+                if (!requestFiles) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_IMAGE_REQUIRED')
+                }
+
+                // Handle file uploading
+                const vehicle_image = requestFiles?.vehicle_image;
+
+                //Checking image size 
+                if (Math.round(vehicle_image.size) >= this.commonConstants.VEHICLE.MAX_ALLOW_SIZE) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_PICTURE_SIZE_LIMIT')
+                }
+
+                /** Checking extension for vehicle image */
+
+                const extensionName = Path.extname(vehicle_image.name).toLowerCase(),
+                    allowedExtention = this.commonConstants.VEHICLE.ALLOW_EXTENSIONS;
+
+                if (!allowedExtention.includes(extensionName)) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_INVALID_EXTENTION')
+                }
+
+
+                /** Upload vehicle image **/
+                const uploadVehicleImage = await this.FileUpload.uploadToS3(vehicle_image, this.commonConstants.VEHICLE_TYPE.FILE_UPLOAD_PATH);
+
+                /** If vehicle image not uploded then return error **/
+                if (!uploadVehicleImage) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
+                }
+                vehicleDataObj.vehicle_image = uploadVehicleImage
+            }
 
             //Update vehicle data
             if (requestData.vehicle_id) {
@@ -369,6 +373,11 @@ class masterDataService {
                     }
 
                     if (refKey == 'floors') {
+
+                        if (requestData.time) {
+                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'TIME_REQUIRED_TO_UPDATED_FLOOR')
+                        }
+
                         delete metaUpdateObj.value_name;
                         metaUpdateObj.time = requestData.time
                     }

@@ -76,7 +76,7 @@ class masterApiService {
 
     async categoriesList(requestData) {
         try {
-            const folderPath = this.commonConstants.CATEGORY.icons.FILE_UPLOAD_PATH;
+            const folderPath = this.commonConstants.CATEGORY.ICONS.FILE_UPLOAD_PATH;
             // get parent id 
             let parent_id = requestData.query.id && requestData.query.id == "" ? 0 : requestData.query.id;
             console.log(requestData.query.id);
@@ -89,19 +89,19 @@ class masterApiService {
             if (category_list.length > 0) { // check category length 
 
 
-                    await Promise.all(category_list.map(async (obj, index) => {
+                await Promise.all(category_list.map(async (obj, index) => {
 
-                        if(requestData.query.is_level == "true"){
+                    if (requestData.query.is_level == "true") {
 
-                            let allSubCatList = await this.subCatList(obj.id,requestData.query.is_level); // function for get subcategory  level
-                            obj.subcategory = allSubCatList;
-                        }
+                        let allSubCatList = await this.subCatList(obj.id, requestData.query.is_level); // function for get subcategory  level
+                        obj.subcategory = allSubCatList;
+                    }
 
 
-                        obj.id = await this.commonHelpers.encrypt(obj.id);
+                    obj.id = await this.commonHelpers.encrypt(obj.id);
 
-                    }));
-                
+                }));
+
 
             }
 
@@ -120,7 +120,7 @@ class masterApiService {
 
     // function for get subcategory 
     async subCatList(id, is_level = 0) {
-        const folderPath = this.commonConstants.CATEGORY.icons.FILE_UPLOAD_PATH;
+        const folderPath = this.commonConstants.CATEGORY.ICONS.FILE_UPLOAD_PATH;
 
         try {
             let subCatList = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': id }, ['id', 'parent_id', 'name', `IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon`, 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'ASE')
@@ -129,9 +129,9 @@ class masterApiService {
 
                 await Promise.all(subCatList.map(async (objsub, index) => {
 
-                    if(is_level == "true"){
+                    if (is_level == "true") {
 
-                        let subcat = await this.subCatList(objsub.id, is_level= 0);
+                        let subcat = await this.subCatList(objsub.id, is_level = 0);
                         console.log('subcat', subcat);
                         objsub.subcategory = subcat
 
