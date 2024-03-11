@@ -1,8 +1,8 @@
 {
     "components": {
         "vehicle-info-list": {
-            "summary": "Vehicle data list",
-            "description": "This API used to display vehicle data list.",
+            "summary": "Vehicle category/type list",
+            "description": "This API used to display vehicle category/type list.",
             "tags": [
                 "Customer- MasterData"
             ],
@@ -14,7 +14,7 @@
             ],
             "responses": {
                 "200": {
-                    "description": "When vehicle data list displayed successfully.",
+                    "description": "When vehicle category/type list displayed successfully.",
                     "content": {
                         "application/json": {
                             "schema": {
@@ -125,10 +125,18 @@
                     "in": "query",
                     "name": "id",
                     "required": false,
-                    "description": "id (encrypted)",
+                    "description": "id (encrypted) to fetch data according to parent category id",
                     "schema": {
-                        "type": "string",
-                        "example": "lejRej"
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "is_level",
+                    "required": false,
+                    "description": "is_level true ( to fetch data with it's level or sub-category)",
+                    "schema": {
+                        "type": "string"
                     }
                 }
             ],

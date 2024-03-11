@@ -17,10 +17,18 @@
                     "in": "query",
                     "name": "id",
                     "required": false,
-                    "description": "id (encrypted)",
+                    "description": "id (encrypted) to fetch data according to parent category id",
                     "schema": {
-                        "type": "string",
-                        "example": "lejRej"
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "is_level",
+                    "required": false,
+                    "description": "is_level true ( to fetch data with it's level or sub-category)",
+                    "schema": {
+                        "type": "string"
                     }
                 }
             ],
@@ -176,8 +184,7 @@
                             "properties": {
                                 "category_id": {
                                     "type": "string",
-                                    "description": "Enter encrypted category id for updation",
-                                    "example": "lejRej"
+                                    "description": "Enter encrypted category id for updation"
                                 },
                                 "category_name": {
                                     "type": "string",
@@ -193,16 +200,16 @@
                                 },
                                 "parent_id": {
                                     "type": "string",
-                                    "description": "Enter encrypted category id for adding new category",
-                                    "example": "lejRej"
+                                    "description": "Enter encrypted category id for adding new category"
                                 },
                                 "category_icon": {
                                     "type": "string",
                                     "format": "binary",
-                                    "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
+                                    "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB) Only for sub-category"
                                 },
                                 "time": {
                                     "type": "integer",
+                                    "description": "Only for items",
                                     "errorMessage": {
                                         "type": "The time field must be an integer",
                                         "description": "Enter minimum time"

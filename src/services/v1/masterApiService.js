@@ -32,17 +32,16 @@ class masterApiService {
 
             const folderPath = this.commonConstants.VEHICLE_TYPE.FILE_UPLOAD_PATH;
 
-
             // Define the columns to be selected
             const column = [
                 "id",
                 "vehicle_image",
                 "vehicle_name",
                 "vehicle_description",
+                "time",
                 "created_at",
                 `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', vehicle_image), vehicle_image) AS vehicle_image`
             ];
-
 
             // get vehicle list data
             let varicle_info = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': 1 }, column, this.tableConstants.C2C_VEHICLE_INFOS, 'id', 'DESC')
@@ -85,20 +84,24 @@ class masterApiService {
             let parent_id_decrypt = await this.commonHelpers.decrypt(parent_id);
 
             // get category list data
-            let category_list = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': parent_id_decrypt }, ['id', 'parent_id', 'name', `IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon`, 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'DESC')
+            let category_list = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': parent_id_decrypt }, ['id', 'parent_id', 'name', 'time', `IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon`, 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'DESC')
 
             if (category_list.length > 0) { // check category length 
 
-                // if(requestData.query.is_level == 1){
 
-                await Promise.all(category_list.map(async (obj, index) => {
+                    await Promise.all(category_list.map(async (obj, index) => {
 
-                    let allSubCatList = await this.subCatList(obj.id); // function for get subcategory  level
-                    obj.id = await this.commonHelpers.encrypt(obj.id);
-                    obj.subcategory = allSubCatList;
+                        if(requestData.query.is_level == "true"){
 
-                }));
-                // }
+                            let allSubCatList = await this.subCatList(obj.id,requestData.query.is_level); // function for get subcategory  level
+                            obj.subcategory = allSubCatList;
+                        }
+
+
+                        obj.id = await this.commonHelpers.encrypt(obj.id);
+
+                    }));
+                
 
             }
 
@@ -116,7 +119,7 @@ class masterApiService {
     }
 
     // function for get subcategory 
-    async subCatList(id) {
+    async subCatList(id, is_level = 0) {
         const folderPath = this.commonConstants.CATEGORY.icons.FILE_UPLOAD_PATH;
 
         try {
@@ -125,10 +128,16 @@ class masterApiService {
             if (subCatList.length > 0) { // check length
 
                 await Promise.all(subCatList.map(async (objsub, index) => {
-                    let subcat = await this.subCatList(objsub.id)
+
+                    if(is_level == "true"){
+
+                        let subcat = await this.subCatList(objsub.id, is_level= 0);
+                        console.log('subcat', subcat);
+                        objsub.subcategory = subcat
+
+                    }
                     objsub.id = await this.commonHelpers.encrypt(objsub.id);
 
-                    objsub.subcategory = subcat
 
                 }));
 

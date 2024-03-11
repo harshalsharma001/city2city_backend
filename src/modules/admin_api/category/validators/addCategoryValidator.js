@@ -30,8 +30,8 @@ const schema = {
             maxLength: 10,
             errorMessage: {
                 type: 'The category id field must be a string',
-                minLength: "Category id should have minimum 2 characters.",
-                maxLength: "Category id may have maximum 25 characters."
+                minLength: "Category id should have minimum 5 characters.",
+                maxLength: "Category id may have maximum 10 characters."
             },
         },
         parent_id: {
@@ -40,8 +40,8 @@ const schema = {
             maxLength: 10,
             errorMessage: {
                 type: 'The parent id field must be a string',
-                minLength: "Parent id should have minimum 2 characters.",
-                maxLength: "Parent id may have maximum 25 characters."
+                minLength: "Parent id should have minimum 5 characters.",
+                maxLength: "Parent id may have maximum 10 characters."
             },
         }
     },

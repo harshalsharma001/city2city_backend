@@ -23,6 +23,20 @@ container.register({
   categoryModel: asClass(require('./modules/admin_api/category/models/categoryModel')).singleton()
 });
 
+// Admin customer api related classes 
+container.register({
+  customerController: asClass(require('./modules/admin_api/customer/controllers/customerController')).singleton(),
+  customerService: asClass(require('./modules/admin_api/customer/services/customerService')).singleton(),
+  customerModel: asClass(require('./modules/admin_api/customer/models/customerModel')).singleton()
+});
+
+// Admin driver api related classes 
+container.register({
+  driverController: asClass(require('./modules/admin_api/driver/controllers/driverController')).singleton(),
+  driverService: asClass(require('./modules/admin_api/driver/services/driverService')).singleton(),
+  driverModel: asClass(require('./modules/admin_api/driver/models/driverModel')).singleton()
+});
+
 // customer master api related classes 
 
 
