@@ -29,11 +29,11 @@ const schema = {
                             properties: {
                                 start_time: {
                                     type: 'string',
-                                    pattern: '^([0-1][0-9]|2[0-3]):([0-5][0-9]):00$', // Validate time format (HH:MM:SS)
+                                    pattern: '^([0-1][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])$', // Validate time format (HH:MM:SS)
                                 },
                                 end_time: {
                                     type: 'string',
-                                    pattern: '^([0-1][0-9]|2[0-3]):([0-5][0-9]):00$', // Validate time format (HH:MM:SS)
+                                    pattern: '^([0-1][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])$', // Validate time format (HH:MM:SS)
                                 },
                             },
                             required: ['start_time', 'end_time'],

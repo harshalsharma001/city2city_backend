@@ -780,6 +780,15 @@ class profileService {
                 if (day.time_slots.length > this.commonConstants.DRIVER_AVAILABILITY.ALLOW_ENTRIES) {
                     return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "SAME_DAY_TWO_ENTRY_AVAILABLE");
                 }
+
+                 // Check start time and end time valid or not
+                 if (day.time_slots.length > 0) {
+                     for (const time of day.time_slots) {
+                         if (time.start_time > time.end_time) {
+                             return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "START_TIME_NOT_GREATER_THAN_END_TIME");
+                         }
+                     }
+                }
             }
 
             // Prepare query
