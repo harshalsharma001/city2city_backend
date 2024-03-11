@@ -55,7 +55,7 @@ class categoryService {
 
                     await this.FileUpload.unlinkFile(categoryIdCheck.icon, this.commonConstants.CATEGORY.FILE_UPLOAD_PATH);
 
-                    const uploadedIcon = await this.FileUpload.uploadToS3(req.files.category_icon, this.commonConstants.CATEGORY.FILE_UPLOAD_PATH);
+                    const uploadedIcon = await this.FileUpload.uploadToS3(req.files.category_icon, this.commonConstants.CATEGORY.ICONS.FILE_UPLOAD_PATH);
 
                     /** If icon updation failed*/
                     if (uploadedIcon == undefined) {
@@ -94,7 +94,9 @@ class categoryService {
                 if (parentIdCheck.parent_id == 0) {
                     // Checking icon 
                     if (req.files && req.files.category_icon) {
-                        const uploadedIcon = await this.FileUpload.uploadToS3(req.files.category_icon, this.commonConstants.CATEGORY.FILE_UPLOAD_PATH);
+
+                        const uploadedIcon = await this.FileUpload.uploadToS3(req.files.category_icon, this.commonConstants.CATEGORY.ICONS.FILE_UPLOAD_PATH);
+                        console.log(uploadedIcon);
 
                         /** If icon updation failed*/
                         if (uploadedIcon == undefined) {

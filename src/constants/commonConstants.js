@@ -30,13 +30,13 @@ const commonConstants = {
         FURNITUREOTHER: 1,
         HOME_REMOVAL: 2,
         B2B: 3,
-      
+
     },
 
 
 
 
-    PARENTID :0,
+    PARENTID: 0,
 
     STATUS: {
         NO: 0,
@@ -46,8 +46,8 @@ const commonConstants = {
         LOGGED_IN: 1,
         UNBLOCK: 0,
         BLOCKED: 1,
-        ACTIVE : 1,
-        INACTIVE : 0
+        ACTIVE: 1,
+        INACTIVE: 0
     },
     ORDER_STATUS: {
         CREATED: 0,
@@ -59,10 +59,10 @@ const commonConstants = {
         WEBSITE: 'web',
     },
     USERPLACEHOLDER: {
-        FILE_UPLOAD_PATH : "user_placeholder"
-       
+        FILE_UPLOAD_PATH: "user_placeholder"
+
     },
- 
+
 
     VEHICLE: {
         MAX_ALLOW_SIZE: 10485760, // 10MB
@@ -72,14 +72,14 @@ const commonConstants = {
 
 
     DOCUMENTS_TYPE: {
-        DRIVING_LINCENCE : 'driving_lincence',
-        GOODS_IN_TRANSIT_INSURANCE : 'goods_in_transit_insurance',
-        HIRE_REWARD_INSURANCE : 'hire_reward_insurance',
-        PUBLIC_LIABILITY_INSURANCE : 'public_liability_insurance'
+        DRIVING_LINCENCE: 'driving_lincence',
+        GOODS_IN_TRANSIT_INSURANCE: 'goods_in_transit_insurance',
+        HIRE_REWARD_INSURANCE: 'hire_reward_insurance',
+        PUBLIC_LIABILITY_INSURANCE: 'public_liability_insurance'
     },
 
 
-    VEHICLE_TYPE :{
+    VEHICLE_TYPE: {
         FILE_UPLOAD_PATH: "vehicle_type",
 
     },
@@ -88,7 +88,7 @@ const commonConstants = {
 
     DOCUMENTS: {
         MAX_ALLOW_SIZE: 10485760, // 10MB
-        ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp",".pdf"],
+        ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp", ".pdf"],
         FILE_UPLOAD_PATH: "documents",
         ALLOW_FILES: ['driving_lincence', 'goods_in_transit_insurance', 'hire_reward_insurance', 'public_liability_insurance'],
         STATUS: {
@@ -109,25 +109,25 @@ const commonConstants = {
     },
 
 
-    DRIVER_TYPE :{
+    DRIVER_TYPE: {
 
-        DRIVER_HELPER : 'driver_helper',
-        DRIVER_2_HELPER : 'driver_2_helper',
-        NO_HELP_REQUIRED : 'no_help_required',
-        DRIVER_ASSISTANCE : 'driver_assistance',
+        DRIVER_HELPER: 'driver_helper',
+        DRIVER_2_HELPER: 'driver_2_helper',
+        NO_HELP_REQUIRED: 'no_help_required',
+        DRIVER_ASSISTANCE: 'driver_assistance',
 
 
     },
 
-    PRICE_TYPE :{
-        
-        MILES_BEFORE_RUNNING_MILEAGE : 'miles_before_running_mileage',
-        ARRVIVAL_RUNNING_MILLEAGE : 'arrvival_running_milleage',
-        MILLEAGE : 'milleage',
-        STOPPAGE : 'stoppage',
-        STAIR_CHARGE : 'stair_charge',
-        PACKING_PRICE : 'packing_price',
-        Out_Of_HOURS : 'out_of_hours_charge',
+    PRICE_TYPE: {
+
+        MILES_BEFORE_RUNNING_MILEAGE: 'miles_before_running_mileage',
+        ARRVIVAL_RUNNING_MILLEAGE: 'arrvival_running_milleage',
+        MILLEAGE: 'milleage',
+        STOPPAGE: 'stoppage',
+        STAIR_CHARGE: 'stair_charge',
+        PACKING_PRICE: 'packing_price',
+        Out_Of_HOURS: 'out_of_hours_charge',
 
 
     },
@@ -143,16 +143,16 @@ const commonConstants = {
     MASTER_DATA_TYPE: {
         COLOURS: 'colours',
         FLOORS: 'floors',
-        HEPLERS :'helpers',
-        UNITS :'units',
-        PROPERTY_TYPES : 'property_types'
+        HEPLERS: 'helpers',
+        UNITS: 'units',
+        PROPERTY_TYPES: 'property_types'
     },
-    
+
     DRIVER_AVAILABILITY: {
         ALLOW_ENTRIES: 2
     },
     CATEGORY: {
-        icons:{
+        ICONS: {
             FILE_UPLOAD_PATH: "icons"
         },
         STATUS: {
@@ -161,7 +161,7 @@ const commonConstants = {
         }
     },
     JOB: {
-        REQUEST_STATUS:{
+        REQUEST_STATUS: {
             PENDING: "pending",
             ACCEPT: "accept",
             REJECT_DRIVER: "reject_driver",
@@ -172,7 +172,7 @@ const commonConstants = {
             PENDING: "pending",
             INPROGRESS: "inprogress",
             COMPLETE: "complete",
-            CANCEL_DRIVER:"cancel_driver",
+            CANCEL_DRIVER: "cancel_driver",
             CANCLE_CUSTOMER: "cancel_customer"
         }
     },
@@ -181,8 +181,8 @@ const commonConstants = {
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
         FILE_UPLOAD_PATH: "profile"
     },
-    MASTER_DATA_KEY: ["colours", "property_types", "B2B"],
-    VEHICLE_TYPE :{
+    MASTER_DATA_KEY: ["colours", "property_types", "B2B", "floors"],
+    VEHICLE_TYPE: {
 
         FILE_UPLOAD_PATH: "vehicle_type",
 
@@ -193,7 +193,7 @@ const commonConstants = {
         ALL: "all"
     }
 
-    
+
 };
 
 export default commonConstants;

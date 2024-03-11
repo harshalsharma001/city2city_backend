@@ -9952,7 +9952,6 @@
                 "required": [
                   "vehicle_name",
                   "vehicle_description",
-                  "vehicle_image",
                   "time"
                 ],
                 "properties": {
@@ -10674,7 +10673,8 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "keyName"
+                  "keyName",
+                  "name"
                 ],
                 "properties": {
                   "master_id": {
@@ -10683,7 +10683,7 @@
                   },
                   "keyName": {
                     "type": "string",
-                    "description": "Enter ref key name (Min- 2) (Please select any one of these ref keys property_types, colours, B2B)",
+                    "description": "Enter ref key name (Min- 2) (Please select any one of these ref keys property_types, colours, B2B, floors)",
                     "example": "property_types",
                     "minLength": 2,
                     "errorMessage": {
