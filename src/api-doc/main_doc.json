@@ -68,6 +68,11 @@
                 "$ref": "././customer_api/auth_api/authApiPath.json#/components/update-password"
             }
         },
+        "/customer-api/v1/driver-list": {
+            "get": {
+                "$ref": "././customer_api/job_api/jobApiPath.json#/components/driver-list"
+            }
+        },
         "/customer-api/v1/accept-job": {
             "post": {
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/create-job"
@@ -88,12 +93,6 @@
         "/customer-api/v1/job-details/{job_id}": {
             "get": {
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/get-job-details"
-            }
-        },
-
-        "/customer-api/v1/driver-list": {
-            "get": {
-                "$ref": "././customer_api/job_api/jobApiPath.json#/components/driver-list"
             }
         },
         "/customer-api/v1/delete-account": {

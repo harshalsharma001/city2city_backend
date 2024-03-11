@@ -261,6 +261,14 @@ class profileService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
             }
 
+            for (const data of categoryIdsArray) {
+                const categoryId = this.commonHelpers.decrypt(data)
+                const checkCategory = await this.profileModel.fetchObjWithSelectedFields({ id: categoryId }, ['id', 'name'], this.tableConstants.C2C_CATEGORIES);
+                if (checkCategory.length <= 0) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CATEGORY_ID_NOT_FOUND")
+                }
+            }
+           
             // Prepare query
             const where = { driver_id: userId };
 
