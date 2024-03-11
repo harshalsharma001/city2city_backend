@@ -170,7 +170,7 @@ class jobApiService {
             });
 
             /**If add stop not empty then check it's  formate valid or not */
-            if (req.body.add_stop != undefined) {
+            if (req.body.add_stop != undefined && req.body.add_stop != "") {
 
                 /** Check if add stop json is valid JSON */
                 let isAddStopJson = await this.commonHelpers.isValidJson(add_stop);
@@ -409,7 +409,7 @@ class jobApiService {
             });
 
             /**If add stop not empty then check it's  formate valid or not */
-            if (req.query.add_stop != undefined) {
+            if (req.query.add_stop != undefined && req.query.add_stop != "" ) {
 
                 /** Check if add stop json is valid JSON */
                 let isAddStopJson = await this.commonHelpers.isValidJson(add_stop);
@@ -508,6 +508,7 @@ class jobApiService {
                     }
 
                     var categoriesJsons = await this.baseModel.createObj(InsertcategoriesJson, this.tableConstants.C2C_JOB_ITEMS);
+                   
                     if(categoriesJsons){
 
                     let fetchExistingTempId = await this.baseModel.deleteObj({ "id": temp_id }, this.tableConstants.C2C_TEMP_JOBS);

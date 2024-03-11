@@ -28,22 +28,20 @@ class jobApiModel extends BaseModel {
         /** Get the current day of the week (0 = Sunday, 1 = Monday, ..., 6 = Saturday) */
 
         var currentDayIndex = currentDate.getDay();
-        
+
         /** Get the name of the day using the current day index */
         var currentDayName = daysOfWeek[currentDayIndex];
-        
+
         let vehicle_type_id = await this.commonHelpers.decrypt(req.query.vehicle_type_id);
         let categories_type_id = await this.commonHelpers.decrypt(req.query.category_type_id);
-       
-        let query = { "categories.id": categories_type_id, "dps.vehicle_type_id": vehicle_type_id};
+
+        let query = { "categories.id": categories_type_id, "dps.vehicle_type_id": vehicle_type_id };
 
         try {
 
             const folderPath = this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH;
-            const folderPathDefault  = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
-            console.log('folderPath', folderPath);
-
-
+            const folderPathDefault = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
+          
             var source_latitude = req.query.source_latitude;
             var source_longitude = req.query.source_longitude;
 
@@ -52,8 +50,9 @@ class jobApiModel extends BaseModel {
                 'NULL AS distance';
 
             const column = `(CASE WHEN(image != "" ) THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg'
-            END ) AS image,driver_avail.time_slots,users.email,users.id,users.first_name,users.last_name,users.radius,${distanceColumn}`;
+                END ) AS image,driver_avail.time_slots,users.email,users.id,users.first_name,users.last_name,users.radius,${distanceColumn}`;
 
+           
             const prepareQuery = this.db(`${tableConstants.C2C_DRIVER_SERVICES} as ds`)
 
             prepareQuery.select(this.db.raw(column))
@@ -73,60 +72,71 @@ class jobApiModel extends BaseModel {
             prepareQuery.andWhere({ "days": currentDayName })
             // prepareQuery.andWhere('start_time', '<', req.query.availability_time);
             // prepareQuery.andWhere('end_time', '>', req.query.availability_time);
-           
+
+            // prepareQuery.whereRaw(`JSON_EXTRACT(driver_avail.time_slots, '$[*].start_time') <= ?`, [req.query.availability_time])
+            // prepareQuery.whereRaw(`JSON_EXTRACT(driver_avail.time_slots, '$[*].end_time') >= ?`, [req.query.availability_time])
+
+
+            prepareQuery.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= '${req.query.availability_time}'
+            AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= '${req.query.availability_time}'
+        OR (JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= '${req.query.availability_time}'
+            AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= '${req.query.availability_time}')`)
+
+
             prepareQuery.groupBy('users.id')
             prepareQuery.havingRaw('distance <= radius');
 
+            console.log("query", prepareQuery.toString())
+            if (id == undefined) {
 
+                let resultData = prepareQuery.then(async (res) => {
 
-            if(id == undefined){
-
-            let resultData = prepareQuery.then(async (res) => {
-
-                if (resultData != undefined) {
+                    if (resultData != undefined) {
 
                         for (let index = 0; index < res.length; index++) {
-                            console.log('checkData', res);
-                           res[index].amount = await this.driverCalculation(res[index], req);
-                           res[index].avg_rating =  0;
-                           delete res[index].radius;
-                           delete res[index].distance;
+                            
+                            res[index].amount = await this.driverCalculation(res[index], req);
+                            res[index].avg_rating = 0;
+                            res[index].id = await this.commonHelpers.encrypt(res[index].id);
+                            delete res[index].radius;
+                            delete res[index].distance;
+                            delete res[index].time_slots;
                         }
-                        
+
                         return await res;
-                } else {
-                    return resultData;
+                    } else {
+                        return resultData;
 
-                }
-            });
+                    }
+                });
 
-            
-            return resultData;
-        }else{
-            console.log('id', id);
-                console.log('else')
-                prepareQuery.andWhere({ "ds.driver_id": 5 })
+
+                return resultData;
+            } else {
+                prepareQuery.andWhere({ "ds.driver_id": await this.commonHelpers.decrypt(id)})
                 prepareQuery.first()
-                let resultData  = prepareQuery.then(async (row) => {
+                let resultData = prepareQuery.then(async (row) => {
                     if (resultData != undefined) {
                         row.amount = await this.driverCalculation(row, req);
                         row.avg_rating = 0;
                         row.rating_array = [];
 
 
-                           delete row.radius;
-                           delete row.distance;
-                        
-                        
-                        return await row;
-                } else {
-                    return resultData;
+                        delete row.radius;
+                        delete row.distance;
+                        delete row.time_slots;
+                        delete row.id;
 
-                }
+
+                        return await row;
+                    } else {
+                        return resultData;
+
+                    }
                 });
 
                 return resultData;
-        }
+            }
 
         } catch (error) {
             return error;
@@ -189,11 +199,17 @@ class jobApiModel extends BaseModel {
         // console.log('result', result.start_time);
         /** Out of hours charge 07:00 AM to after 19:00 PM */
 
-        console.log('req.query.availability_time', req.query.availability_time);
-
+        // Parse the time_slots JSON string to JavaScript array
+        let timeSlots = JSON.parse(result.time_slots);
+       
+        // Check if any time slot satisfies the condition
+        let hasMatchingSlot = timeSlots.some(slot => {
+            return slot.start_time > '19:00:00';
+        });
+        
         // if (req.query.availability_time > '19:00:00' && result.start_time > '19:00:00') {  
-            if (req.query.availability_time > '19:00:00') {  
-
+            if (req.query.availability_time > '19:00:00' && hasMatchingSlot) {  
+              
             /** Get Amount of out of hours */
             let getOutOfHoursAmountData = await this.fetchObjWithSingleRecord({ "vehicle_type_id":vehicle_type_id , 'price_type':this.commonConstants.PRICE_TYPE.Out_Of_HOURS, 'driver_id': id }, ["price_value"], tableConstants.C2C_DRIVER_PRICE_SETTING);
 
