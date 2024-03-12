@@ -65,9 +65,16 @@ class driverService {
             driverData.rating = JSON.parse(driverData.rating);
 
             [driverData.user_doc, driverData.user_vehicle] = await Promise.all([
-                this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['document_type', `IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathDoc}/', ducument), ducument) AS document_image`, 'status'], this.tableConstants.C2C_USER_DOCUMENTS),
-                this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['licence_plate_number', 'vehicle_description', `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathVeh}/', vehicle_image), vehicle_image) AS vehicle_image`, 'is_active', 'is_deleted'], this.tableConstants.C2C_USER_VEHICLES, 'id', 'desc')
+                this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['id', 'document_type', `IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathDoc}/', ducument), ducument) AS document_image`, 'status'], this.tableConstants.C2C_USER_DOCUMENTS),
+                this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['id', 'licence_plate_number', 'vehicle_description', `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathVeh}/', vehicle_image), vehicle_image) AS vehicle_image`, 'is_active', 'is_deleted'], this.tableConstants.C2C_USER_VEHICLES, 'id', 'desc')
             ]);
+
+            driverData.user_doc.forEach(element => {
+                element.id = this.commonHelpers.encrypt(element.id)
+            });
+            driverData.user_vehicle.forEach(element => {
+                element.id = this.commonHelpers.encrypt(element.id)
+            });
 
             return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { driverData })
 
