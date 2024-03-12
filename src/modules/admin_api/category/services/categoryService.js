@@ -96,7 +96,6 @@ class categoryService {
                     if (req.files && req.files.category_icon) {
 
                         const uploadedIcon = await this.FileUpload.uploadToS3(req.files.category_icon, this.commonConstants.CATEGORY.ICONS.FILE_UPLOAD_PATH);
-                        console.log(uploadedIcon);
 
                         /** If icon updation failed*/
                         if (uploadedIcon == undefined) {

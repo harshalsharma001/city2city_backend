@@ -79,7 +79,6 @@ class masterApiService {
             const folderPath = this.commonConstants.CATEGORY.ICONS.FILE_UPLOAD_PATH;
             // get parent id 
             let parent_id = requestData.query.id && requestData.query.id == "" ? 0 : requestData.query.id;
-            console.log(requestData.query.id);
 
             let parent_id_decrypt = await this.commonHelpers.decrypt(parent_id);
 
@@ -87,7 +86,6 @@ class masterApiService {
             let category_list = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': parent_id_decrypt }, ['id', 'parent_id', 'name', 'time', `IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon`, 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'DESC')
 
             if (category_list.length > 0) { // check category length 
-
 
                 await Promise.all(category_list.map(async (obj, index) => {
 
@@ -97,11 +95,10 @@ class masterApiService {
                         obj.subcategory = allSubCatList;
                     }
 
-
                     obj.id = await this.commonHelpers.encrypt(obj.id);
+                    obj.parent_id = await this.commonHelpers.encrypt(obj.parent_id);
 
                 }));
-
 
             }
 
@@ -137,10 +134,9 @@ class masterApiService {
 
                     }
                     objsub.id = await this.commonHelpers.encrypt(objsub.id);
-
+                    objsub.parent_id = await this.commonHelpers.encrypt(objsub.parent_id);
 
                 }));
-
 
                 return subCatList;
 

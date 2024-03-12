@@ -131,6 +131,11 @@
                 "$ref": "././driver_api/master_api/masterApiPath.json#/components/vehicle-info-list"
             }
         },
+        "/driver-api/v1/category-list": {
+            "get": {
+                "$ref": "././driver_api/master_api/masterApiPath.json#/components/category-list"
+            }
+        },
         "/driver-api/v1/master-data-list": {
             "get": {
                 "$ref": "././driver_api/master_api/masterApiPath.json#/components/master-data-list"

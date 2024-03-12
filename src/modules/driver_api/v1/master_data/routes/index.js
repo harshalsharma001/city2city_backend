@@ -24,6 +24,12 @@ master.get('/vehicle-info-list', checkApiHeaders, (req, res, next) => { driverMa
 * create routes for master data list method in masterApiController
 */
 
-master.get('/master-data-list', checkApiHeaders,masterApiValidator,(req, res, next) => { driverMasterApiController.masterList(req, res, next); });
+master.get('/master-data-list', checkApiHeaders, masterApiValidator, (req, res, next) => { driverMasterApiController.masterList(req, res, next); });
+
+/*
+* create routes for category data list method in masterApiController
+*/
+
+master.get('/category-list', checkApiHeaders, (req, res, next) => { driverMasterApiController.categoriesList(req, res, next); });
 
 export { master };
