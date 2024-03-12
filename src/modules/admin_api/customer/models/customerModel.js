@@ -79,6 +79,7 @@ class customerModel extends BaseModel {
             `${tableName}.is_active`
         )
             .where('id', customer_id)
+            .first()
 
         return result.then((res) => {
             return res
