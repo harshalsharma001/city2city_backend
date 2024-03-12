@@ -1862,16 +1862,10 @@
             "name": "estimated_time",
             "required": true,
             "schema": {
-              "type": "string",
-              "example": "2"
+              "type": "number",
+              "example": "180"
             },
-            "minLength": 1,
-            "maxLength": 20,
-            "errorMessage": {
-              "type": "The estimated arrival time field must be a string",
-              "minLength": "Estimated arrival time should have minimum 1 characters.",
-              "maxLength": "Estimated arrival time may have maximum 20 characters."
-            }
+            "description": "Enter estimated time (in minutes)"
           },
           {
             "in": "query",
@@ -1887,15 +1881,28 @@
           },
           {
             "in": "query",
-            "name": "totalmilleage",
+            "name": "total_distance",
             "required": true,
             "schema": {
               "type": "number",
               "example": "60"
             },
-            "description": "Enter totalmilleage (get from google place api)",
+            "description": "Enter total distance (get from google place api)",
             "errorMessage": {
-              "type": "The totalmilleage field must be a number"
+              "type": "The total distance field must be a number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "arrival_distance",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "example": "15"
+            },
+            "description": "Enter arrival distance (distance of driver location to pickup location)",
+            "errorMessage": {
+              "type": "The arrival distance field must be a number"
             }
           },
           {
@@ -2330,15 +2337,14 @@
                     }
                   },
                   "estimated_time": {
-                    "type": "string",
-                    "example": "2",
-                    "minLength": 1,
-                    "maxLength": 20,
-                    "errorMessage": {
-                      "type": "The estimated arrival time field must be a string",
-                      "minLength": "Estimated arrival time should have minimum 1 characters.",
-                      "maxLength": "Estimated arrival time may have maximum 20 characters."
-                    }
+                    "in": "query",
+                    "name": "estimated_time",
+                    "required": true,
+                    "schema": {
+                      "type": "number",
+                      "example": "180"
+                    },
+                    "description": "Enter estimated time (in minutes)"
                   },
                   "is_packing": {
                     "type": "boolean",

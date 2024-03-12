@@ -155,15 +155,15 @@
 									"description": "Enter valid category JSON object (required)",
 									"example": [
 										{
-										"category_id":"7ax9by",
-										"item_id":"9aAOdv",
-										"quantity":"2",
-										"width":"1",
-										"height":"2",
-										"depth":"1",
-										"unit_id":"negZ9d",
-										"estimated_weight":"4",
-										"estimated_weight_unit_id":"mbk8xd"
+											"category_id": "7ax9by",
+											"item_id": "9aAOdv",
+											"quantity": "2",
+											"width": "1",
+											"height": "2",
+											"depth": "1",
+											"unit_id": "negZ9d",
+											"estimated_weight": "4",
+											"estimated_weight_unit_id": "mbk8xd"
 										}
 									]
 								},
@@ -204,15 +204,14 @@
 									}
 								},
 								"estimated_time": {
-									"type": "string",
-									"example": "2",
-									"minLength": 1,
-									"maxLength": 20,
-									"errorMessage": {
-										"type": "The estimated arrival time field must be a string",
-										"minLength": "Estimated arrival time should have minimum 1 characters.",
-										"maxLength": "Estimated arrival time may have maximum 20 characters."
-									}
+									"in": "query",
+									"name": "estimated_time",
+									"required": true,
+									"schema": {
+										"type": "number",
+										"example": "180"
+									},
+									"description": "Enter estimated time (in minutes)"
 								},
 								"is_packing": {
 									"type": "boolean",
@@ -457,158 +456,158 @@
 				"application/json"
 			],
 			"parameters": [
-                {
-                    "in": "query",
-                    "name": "category_type_id",
-                    "required": true,
-                    "description": "Enter category type id (get from category list api)",
-                    "schema": {
-                        "type": "string",
-                        "example": "lejRej"
-                    },
-					"minLength": 1,
-						"errorMessage": {
-							"type": "The categoty type id field must be a string",
-							"minLength": "vehicle id should have minimum 1 digits."
-						}
-                },
 				{
-                    "in": "query",
-                    "name": "source_location",
-                    "required": true,
-                    "schema": {
-                        "type": "string",
-                        "example": "pipliyahana indore"
-                    },
+					"in": "query",
+					"name": "category_type_id",
+					"required": true,
+					"description": "Enter category type id (get from category list api)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					},
+					"minLength": 1,
+					"errorMessage": {
+						"type": "The categoty type id field must be a string",
+						"minLength": "vehicle id should have minimum 1 digits."
+					}
+				},
+				{
+					"in": "query",
+					"name": "source_location",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"example": "pipliyahana indore"
+					},
 					"minLength": 2,
 					"errorMessage": {
 						"type": "The source location field must be a string",
 						"minLength": "Source location should have minimum 2 characters"
 					}
-                },
+				},
 				{
-                    "in": "query",
-                    "name": "source_latitude",
-                    "required": true,
+					"in": "query",
+					"name": "source_latitude",
+					"required": true,
 					"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
-                    "schema": {
-                        "type": "string",
-                        "example": "22.7196"
-                    },
+					"schema": {
+						"type": "string",
+						"example": "22.7196"
+					},
 					"errorMessage": {
 						"type": "The source latitude field must be a string",
 						"pattern": "Source latitude not valid"
 					}
-                },
+				},
 				{
-                    "in": "query",
-                    "name": "source_longitude",
-                    "required": true,
-                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
-                    "schema": {
-                        "type": "string",
+					"in": "query",
+					"name": "source_longitude",
+					"required": true,
+					"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+					"schema": {
+						"type": "string",
 						"example": "75.8577"
-                    },
+					},
 					"errorMessage": {
 						"type": "The source longitude field must be a string",
 						"pattern": "Source longitude not valid"
 					}
-                },
+				},
 				{
-                    "in": "query",
-                    "name": "source_floor_id",
-                    "required": true,
-                    "description": "Enter source type id (get from master data list api)",
-                    "schema": {
-                        "type": "string",
-                        "example": "lejRej"
-                    },
+					"in": "query",
+					"name": "source_floor_id",
+					"required": true,
+					"description": "Enter source type id (get from master data list api)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					},
 					"errorMessage": {
 						"type": "The source floor id field must be a string"
 					}
-                },
+				},
 				{
-                    "in": "query",
-                    "name": "is_source_lift",
-                    "required": true,
-                    "schema": {
-                        "type": "boolean",
+					"in": "query",
+					"name": "is_source_lift",
+					"required": true,
+					"schema": {
+						"type": "boolean",
 						"example": "ture"
-                    },
+					},
 					"errorMessage": {
 						"type": "The source lift field must be a boolean"
 					}
-                },
+				},
 				{
-                    "in": "query",
-                    "name": "destination_location",
-                    "required": true,
-                    "schema": {
-                        "type": "string",
+					"in": "query",
+					"name": "destination_location",
+					"required": true,
+					"schema": {
+						"type": "string",
 						"example": "Dewas"
-                    },
+					},
 					"minLength": 2,
-									"errorMessage": {
-										"type": "The  destination location field must be a string",
-										"minLength": "Destination location should have minimum 2 characters"
-									}
-                },
+					"errorMessage": {
+						"type": "The  destination location field must be a string",
+						"minLength": "Destination location should have minimum 2 characters"
+					}
+				},
 				{
-                    "in": "query",
-                    "name": "destination_latitude",
-                    "required": true,
-                    "schema": {
-                        "type": "string",
+					"in": "query",
+					"name": "destination_latitude",
+					"required": true,
+					"schema": {
+						"type": "string",
 						"example": "22.7196"
-                    },
+					},
 					"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
-									"errorMessage": {
-										"type": "The destination latitude field must be a string",
-										"pattern": "Destination latitude not valid"
-									}
-                },
+					"errorMessage": {
+						"type": "The destination latitude field must be a string",
+						"pattern": "Destination latitude not valid"
+					}
+				},
 				{
-                    "in": "query",
-                    "name": "destination_longitude",
-                    "required": true,
-                    "schema": {
+					"in": "query",
+					"name": "destination_longitude",
+					"required": true,
+					"schema": {
 						"type": "string",
 						"example": "75.8577"
-                    },
+					},
 					"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
-									"errorMessage": {
-										"type": "The destination longitude field must be a string",
-										"pattern": "Destination longitude not valid"
-									}
-                },
+					"errorMessage": {
+						"type": "The destination longitude field must be a string",
+						"pattern": "Destination longitude not valid"
+					}
+				},
 				{
-                    "in": "query",
-                    "name": "destination_floor_id",
+					"in": "query",
+					"name": "destination_floor_id",
 					"description": "Enter destination floor id (get from master data list api)",
-                    "required": true,
-                    "schema": {
+					"required": true,
+					"schema": {
 						"type": "string",
 						"example": "lejRej"
-                    },
+					},
 					"errorMessage": {
 						"type": "The destination floor id field must be a string"
 					}
-                },
+				},
 				{
-                    "in": "query",
-                    "name": "is_destination_lift",
-                    "required": true,
-                    "schema": {
+					"in": "query",
+					"name": "is_destination_lift",
+					"required": true,
+					"schema": {
 						"type": "boolean",
 						"example": "false"
-                    },
+					},
 					"errorMessage": {
 						"type": "The destination lift field must be a boolean"
 					}
-                },
+				},
 				{
-                    "in": "query",
-                    "name": "add_stop",
+					"in": "query",
+					"name": "add_stop",
 					"description": "Enter valid add stop JSON object",
 					"schema": {
 						"type": "array",
@@ -632,26 +631,27 @@
 							]
 						},
 						"example": [
-							[{
-								"location": "vijay nagar indore",
-								"latitude": "22.7196",
-								"longitide": "72.7196"
-							},
-							{
-								"location": "dewas bypass",
-								"latitude": "25.7196",
-								"longitide": "30.7196"
-							}]
+							[
+								{
+									"location": "vijay nagar indore",
+									"latitude": "22.7196",
+									"longitide": "72.7196"
+								},
+								{
+									"location": "dewas bypass",
+									"latitude": "25.7196",
+									"longitide": "30.7196"
+								}
+							]
 						]
-                    }
-					
-                },
+					}
+				},
 				{
-                    "in": "query",
-                    "name": "category_json",
-                    "required": true,
+					"in": "query",
+					"name": "category_json",
+					"required": true,
 					"description": "Enter valid category JSON object (required)",
-                    "schema": {
+					"schema": {
 						"type": "array",
 						"items": {
 							"type": "object",
@@ -697,159 +697,163 @@
 							]
 						},
 						"example": [
-							[{
-								"category_id":"7ax9by",
-								"item_id":"9aAOdv",
-								"quantity":"2",
-								"width":"1",
-								"height":"2",
-								"depth":"1",
-								"unit_id":"negZ9d",
-								"estimated_weight":"4",
-								"estimated_weight_unit_id":"mbk8xd"
-							}]
+							[
+								{
+									"category_id": "7ax9by",
+									"item_id": "9aAOdv",
+									"quantity": "2",
+									"width": "1",
+									"height": "2",
+									"depth": "1",
+									"unit_id": "negZ9d",
+									"estimated_weight": "4",
+									"estimated_weight_unit_id": "mbk8xd"
+								}
+							]
 						]
-                    }
-					
-                },
-				
+					}
+				},
 				{
-                    "in": "query",
-                    "name": "vehicle_type_id",
-                    "required": true,
-                    "schema": {
+					"in": "query",
+					"name": "vehicle_type_id",
+					"required": true,
+					"schema": {
 						"example": "lejRej",
-									"type": "string"
-                    },
+						"type": "string"
+					},
 					"description": "Enter vehicle type id (get from vehicle data list api)",
-									"errorMessage": {
-										"type": "The vehicle type id field must be a string"
-									}
-                },
+					"errorMessage": {
+						"type": "The vehicle type id field must be a string"
+					}
+				},
 				{
-                    "in": "query",
-                    "name": "helper_id",
-                    "required": true,
-                    "schema": {
+					"in": "query",
+					"name": "helper_id",
+					"required": true,
+					"schema": {
 						"example": "lejRej",
-									"type": "string"
-                    },
+						"type": "string"
+					},
 					"description": "Enter helper id (get from master data list api)",
-									"errorMessage": {
-										"type": "The helper id field must be a string"
-									}
-                },
+					"errorMessage": {
+						"type": "The helper id field must be a string"
+					}
+				},
 				{
-                    "in": "query",
-                    "name": "availability_date",
-                    "required": true,
-                    "schema": {
+					"in": "query",
+					"name": "availability_date",
+					"required": true,
+					"schema": {
 						"type": "string",
 						"format": "date",
 						"example": "2024-03-28"
-                    },
+					},
 					"errorMessage": {
 						"type": "The availability date field must be a string",
 						"format": "The availability date field must match format YYYY-MM-DD"
 					}
-                },
+				},
 				{
-                    "in": "query",
-                    "name": "availability_time",
-                    "required": true,
-                    "schema": {
+					"in": "query",
+					"name": "availability_time",
+					"required": true,
+					"schema": {
 						"type": "string",
-									"example": "11:30:00"
-                    },
+						"example": "11:30:00"
+					},
 					"minLength": 1,
-									"maxLength": 20,
-									"errorMessage": {
-										"type": "The estimated arrival time field must be a string",
-										"minLength": "Estimated arrival time should have minimum 1 characters.",
-										"maxLength": "Estimated arrival time may have maximum 20 characters."
-									}
-                },
+					"maxLength": 20,
+					"errorMessage": {
+						"type": "The estimated arrival time field must be a string",
+						"minLength": "Estimated arrival time should have minimum 1 characters.",
+						"maxLength": "Estimated arrival time may have maximum 20 characters."
+					}
+				},
 				{
-                    "in": "query",
-                    "name": "estimated_time",
-                    "required": true,
-                    "schema": {
-						"type": "string",
-									"example": "2"
-                    },
-					"minLength": 1,
-									"maxLength": 20,
-									"errorMessage": {
-										"type": "The estimated arrival time field must be a string",
-										"minLength": "Estimated arrival time should have minimum 1 characters.",
-										"maxLength": "Estimated arrival time may have maximum 20 characters."
-									}
-                },
+					"in": "query",
+					"name": "estimated_time",
+					"required": true,
+					"schema": {
+						"type": "number",
+						"example": "180"
+					},
+					"description": "Enter estimated time (in minutes)"
+				},
 				{
-                    "in": "query",
-                    "name": "is_packing",
-                    "required": true,
-                    "schema": {
+					"in": "query",
+					"name": "is_packing",
+					"required": true,
+					"schema": {
 						"type": "boolean",
 						"example": "true"
-                    },
+					},
 					"errorMessage": {
 						"type": "The packing field must be a boolean"
 					}
-                },
+				},
 				{
-                    "in": "query",
-                    "name": "totalmilleage",
-                    "required": true,
-                    "schema": {
+					"in": "query",
+					"name": "total_distance",
+					"required": true,
+					"schema": {
 						"type": "number",
 						"example": "60"
-                    },
-					"description": "Enter totalmilleage (get from google place api)",
-									"errorMessage": {
-										"type": "The totalmilleage field must be a number"
-									}
-                },
+					},
+					"description": "Enter total distance (get from google place api)",
+					"errorMessage": {
+						"type": "The total distance field must be a number"
+					}
+				},
 				{
-                    "in": "query",
-                    "name": "source_property_type_id",
-                    "schema": {
-						"type": "string",
-									"example": ""
-                    },
-					"description": "Required for Home removal (get from master data list api)",
-									"errorMessage": {
-										"type": "The source property type id field must be a string"
-									}
-                },
+					"in": "query",
+					"name": "arrival_distance",
+					"required": true,
+					"schema": {
+						"type": "number",
+						"example": "15"
+					},
+					"description": "Enter arrival distance (distance of driver location to pickup location)",
+					"errorMessage": {
+						"type": "The arrival distance field must be a number"
+					}
+				},
 				{
-                    "in": "query",
-                    "name": "destination_property_type_id",
-                    "schema": {
+					"in": "query",
+					"name": "source_property_type_id",
+					"schema": {
 						"type": "string",
 						"example": ""
-                    },
+					},
 					"description": "Required for Home removal (get from master data list api)",
-									"errorMessage": {
-										"type": "The destination property type id field must be a string"
-									}
-                },
+					"errorMessage": {
+						"type": "The source property type id field must be a string"
+					}
+				},
 				{
-                    "in": "query",
-                    "name": "id",
-                    "schema": {
+					"in": "query",
+					"name": "destination_property_type_id",
+					"schema": {
 						"type": "string",
-									"example": ""
-                    },
+						"example": ""
+					},
+					"description": "Required for Home removal (get from master data list api)",
+					"errorMessage": {
+						"type": "The destination property type id field must be a string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "id",
+					"schema": {
+						"type": "string",
+						"example": ""
+					},
 					"description": "Enter id (for get driver detail)",
-									"errorMessage": {
-										"type": "The driver id field must be a string"
-									}
-                }
-				
-
-            ],
-			
+					"errorMessage": {
+						"type": "The driver id field must be a string"
+					}
+				}
+			],
 			"responses": {
 				"200": {
 					"description": "When driver list get successfully.",
@@ -871,7 +875,7 @@
 													"id": 5,
 													"first_name": "Back",
 													"last_name": "Camera",
-													"email" : "neha@mailinator.com",
+													"email": "neha@mailinator.com",
 													"amount": 209
 												}
 											]
@@ -1058,7 +1062,6 @@
 							"type": "object",
 							"required": [
 								"temp_id"
-								
 							],
 							"properties": {
 								"temp_id": {
@@ -1069,7 +1072,6 @@
 										"type": "The temp id field must be a string"
 									}
 								}
-								
 							}
 						}
 					}
@@ -1569,7 +1571,6 @@
 															}
 														]
 													}
-													
 												}
 											}
 										}
