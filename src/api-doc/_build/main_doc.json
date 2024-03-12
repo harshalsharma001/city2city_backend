@@ -4343,6 +4343,189 @@
         }
       }
     },
+    "/driver-api/v1/category-list": {
+      "get": {
+        "summary": "Category data list",
+        "description": "This API used to display category data list.",
+        "tags": [
+          "Driver- MasterData"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "id",
+            "required": false,
+            "description": "id (encrypted) to fetch data according to id",
+            "schema": {
+              "type": "string",
+              "example": "lejRej"
+            }
+          },
+          {
+            "in": "query",
+            "name": "is_level",
+            "required": false,
+            "description": "is_level true (to fetch data with it's level)",
+            "schema": {
+              "type": "string",
+              "example": "true"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When category list data list displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": [
+                            {
+                              "id": "nel5aK",
+                              "parent_id": 0,
+                              "name": "Business to Business",
+                              "icon": null,
+                              "created_at": "2024-02-20T12:09:47.000Z",
+                              "subcategory": []
+                            },
+                            {
+                              "id": "mbk5ez",
+                              "parent_id": 0,
+                              "name": "Home Removal",
+                              "icon": null,
+                              "created_at": "2024-02-20T12:07:32.000Z",
+                              "subcategory": []
+                            },
+                            {
+                              "id": "lejRej",
+                              "parent_id": 0,
+                              "name": "Furniture & Other Items",
+                              "icon": null,
+                              "created_at": "2024-02-20T12:07:32.000Z",
+                              "subcategory": [
+                                {
+                                  "id": "vbmOeY",
+                                  "parent_id": 1,
+                                  "name": "Sofa",
+                                  "icon": null,
+                                  "created_at": "2024-02-20T13:06:31.000Z",
+                                  "subcategory": [
+                                    {
+                                      "id": "penRe7",
+                                      "parent_id": 4,
+                                      "name": "Two Seater Sofa",
+                                      "icon": null,
+                                      "created_at": "2024-02-20T13:07:17.000Z",
+                                      "subcategory": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {}
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 105
+                        },
+                        "message": {
+                          "type": "string",
+                          "example": "Must have required property 'ref_key'"
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "fields": {
+                              "": [
+                                "Must have required property 'ref_key'"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/driver-api/v1/master-data-list": {
       "get": {
         "summary": "Master data list",
@@ -11907,6 +12090,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "filter_by_doc",
+            "description": "Enter signup type (approved,pending, rejected)",
+            "required": false,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                "approved",
+                "pending",
+                "rejected"
+              ]
+            }
           }
         ],
         "responses": {
@@ -11937,7 +12134,12 @@
                                 "country_code": "IN",
                                 "phone_number": "997702134",
                                 "is_active": 1,
-                                "jobs_count": 0
+                                "user_doc_status": "pending",
+                                "jobs_count": 0,
+                                "rating": {
+                                  "average_rating": "0",
+                                  "rating_count": "0"
+                                }
                               },
                               {
                                 "id": "mbk5ez",
@@ -11949,7 +12151,12 @@
                                 "country_code": "IN",
                                 "phone_number": "4454545454",
                                 "is_active": 1,
-                                "jobs_count": 0
+                                "user_doc_status": "pending",
+                                "jobs_count": 0,
+                                "rating": {
+                                  "average_rating": "0",
+                                  "rating_count": "0"
+                                }
                               },
                               {
                                 "id": "lejRej",
@@ -11961,11 +12168,16 @@
                                 "country_code": "in",
                                 "phone_number": "7854122211",
                                 "is_active": 1,
-                                "jobs_count": 0
+                                "user_doc_status": "approved",
+                                "jobs_count": 0,
+                                "rating": {
+                                  "average_rating": "0",
+                                  "rating_count": "0"
+                                }
                               }
                             ],
                             "loadMore": false,
-                            "driverCount": 1
+                            "driverCount": 3
                           }
                         }
                       }
@@ -12081,14 +12293,41 @@
                       "type": "object",
                       "example": {
                         "driverData": {
-                          "first_name": "Neha",
+                          "first_name": "Jack",
                           "last_name": "sharma",
-                          "email": "neha@mailinator.com",
+                          "email": "joy@mailinator.com",
                           "dial_code": "+91",
-                          "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
-                          "country_code": "IN",
-                          "phone_number": "997702134",
-                          "is_active": 1
+                          "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/jhrOgcwDyd.webp",
+                          "country_code": "in",
+                          "phone_number": "7854122211",
+                          "is_active": 1,
+                          "user_doc_status": "approved",
+                          "rating": {
+                            "average_rating": "0",
+                            "rating_count": "0"
+                          },
+                          "categories": null,
+                          "user_doc": [
+                            {
+                              "document_type": "goods_in_transit_insurance",
+                              "document_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/documents/v4BBLELjcG.webp",
+                              "status": "approved"
+                            },
+                            {
+                              "document_type": "driving_lincence",
+                              "document_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/documents/SVOpcRfoKg.webp",
+                              "status": "approved"
+                            }
+                          ],
+                          "user_vehicle": [
+                            {
+                              "licence_plate_number": "MP09 TY145454",
+                              "vehicle_description": "This is my van",
+                              "vehicle_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/vehicle/QBFQ6mRlKu.webp",
+                              "is_active": 1,
+                              "is_deleted": 0
+                            }
+                          ]
                         }
                       }
                     }

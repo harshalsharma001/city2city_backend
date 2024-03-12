@@ -262,7 +262,7 @@ class FileUpload {
 			const fileName = `${commonHelpers.getRandomString(10)}.pdf`,
 				fileNameWithPath = `${storageDirectory}/${directory}/${fileName}`;
 
-
+			console.log('fileNameWithPath', fileNameWithPath);
 			return new Promise((resolve, reject) => {
 
 				const params = {
@@ -287,6 +287,8 @@ class FileUpload {
 		} else {
 			const fileName = `${commonHelpers.getRandomString(10)}.webp`,
 				fileNameWithPath = `${storageDirectory}/${directory}/${fileName}`;
+			console.log('storageDirectory', storageDirectory);
+			console.log('fileNameWithPath', fileNameWithPath);
 			return new Promise((resolve, reject) => {
 				//Convert img to webp 
 				sharp(file.data)
