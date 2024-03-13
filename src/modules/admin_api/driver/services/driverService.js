@@ -84,6 +84,64 @@ class driverService {
         }
     }
 
+    async changeDriverDocStatus(req) {
+        try {
+
+            let doc_id = this.commonHelpers.decrypt(req.body.doc_id),
+                status = req.body.status,
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
+
+            let docData = await this.driverModel.fetchFirstObj({ 'id': doc_id }, this.tableConstants.C2C_USER_DOCUMENTS);
+
+            if (docData) {
+
+                if (docData.status != 'pending') {
+                    return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, docData.status == 'rejected' ? 'DOCUMENT_ALREADY_REJECTED' : 'DOCUMENT_ALREADY_APPROVED')
+                }
+
+                await this.driverModel.updateObj({ 'status': status, 'updated_at': currentTime }, { 'id': doc_id }, this.tableConstants.C2C_USER_DOCUMENTS);
+
+                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+            } else {
+                return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_DOC_ID')
+            }
+
+        } catch (error) {
+            this.logger.error(error); // error case 
+            return error;
+        }
+    }
+
+    async changeUserStatus(req) {
+        try {
+
+            let user_id = this.commonHelpers.decrypt(req.body.user_id),
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
+
+            let userData = await this.driverModel.fetchFirstObj({ 'id': user_id }, this.tableConstants.C2C_USERS);
+
+            if (userData) {
+
+                if (userData.is_active == this.commonConstants.STATUS.YES) {
+                    await this.driverModel.updateObj({ 'is_active': this.commonConstants.STATUS.NO, 'updated_at': currentTime }, { 'id': user_id }, this.tableConstants.C2C_USERS);
+                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                }
+                else {
+                    await this.driverModel.updateObj({ 'is_active': this.commonConstants.STATUS.YES, 'updated_at': currentTime }, { 'id': user_id }, this.tableConstants.C2C_USERS);
+                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                }
+
+            } else {
+                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'USER_NOT_FOUND')
+            }
+
+        } catch (error) {
+            this.logger.error(error); // error case 
+            return error;
+        }
+    }
+
 }
 
 module.exports = driverService;
