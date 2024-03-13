@@ -9,13 +9,42 @@ class driverModel extends BaseModel {
         this.tableConstants = tableConstants;
     }
 
-    fetchDriverList(query = {}, search, limit, offset, tableName = this.table, count) {
+    async fetchDriverList(query = {}, filter_by_doc, search, limit, offset, tableName = this.table, count) {
         const folderPath = this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH;
         const folderPathDefault = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
-        var result = this.db(tableName)
+        let result = this.db(tableName);
+        const self = this;
 
         if (count === 1) {
-            result.count(`${tableName}.id as driver_count`)
+            result
+                .select(self.db.raw('COUNT(*) AS driver_count'))
+                .from(function (sel) {
+                    sel.select(`${tableName}.id`)
+                        .select(self.db.raw(`CASE WHEN COUNT(DISTINCT user_doc.status) = 1 AND MAX(user_doc.status) = 'approved' THEN 'approved' WHEN 'rejected' IN (SELECT DISTINCT status FROM c2c_user_documents WHERE user_id = '${tableName}.id') THEN 'rejected' ELSE 'pending' END AS user_doc_status`))
+                        .select(`${tableName}.first_name`,
+                            `${tableName}.last_name`,
+                            `${tableName}.email`,
+                            `${tableName}.phone_number`,
+                            self.db.raw(`CalculateUserRating(${tableName}.id) as rating`))
+                        .from(`${tableName}`)
+                        .leftJoin('c2c_user_documents AS user_doc', 'user_doc.user_id', `${tableName}.id`)
+                        .where(query)
+                    if (search) {
+                        sel.where(builder => {
+                            builder.where(`${tableName}.first_name`, 'like', `%${search}%`)
+                                .orWhere(`${tableName}.last_name`, 'like', `%${search}%`)
+                                .orWhere(`${tableName}.email`, 'like', `%${search}%`)
+                                .orWhere(`${tableName}.phone_number`, 'like', `%${search}%`);
+                        });
+                    }
+                    sel.groupBy(`${tableName}.id`)
+                        .as('subquery');
+                })
+
+            if (filter_by_doc) {
+                result.where('user_doc_status', filter_by_doc)
+            }
+
         } else {
             result.select(
                 `${tableName}.id`,
@@ -26,37 +55,46 @@ class driverModel extends BaseModel {
                 this.db.raw(`CASE WHEN ${tableName}.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS profile_image`),
                 `${tableName}.country_code`,
                 `${tableName}.phone_number`,
-                `${tableName}.is_active`
+                `${tableName}.is_active`,
+                this.db.raw(`(
+                    CASE
+                        WHEN COUNT(DISTINCT user_doc.status) = 1 AND MAX(user_doc.status) = 'approved' THEN 'approved'
+                        WHEN 'rejected' IN (SELECT DISTINCT status FROM ${this.tableConstants.C2C_USER_DOCUMENTS} WHERE user_id = ${tableName}.id) THEN 'rejected'
+                        ELSE 'pending' 
+                    END
+                ) AS user_doc_status`),
+                this.db.raw('COUNT(DISTINCT jobs.id) AS jobs_count'),
+                this.db.raw(`CalculateUserRating(${tableName}.id) as rating`)
             )
-            result.select(this.db.raw('COUNT(DISTINCT jobs.id) AS jobs_count'))
-            result.leftJoin(`${this.tableConstants.C2C_JOBS} as jobs`, `jobs.user_id`, `${tableName}.id`)
-        }
-
-        result.where(query)
-        if (!count) {
-            result
+                .leftJoin(`${self.tableConstants.C2C_JOBS} as jobs`, `jobs.user_id`, `${tableName}.id`)
+                .leftJoin(`${self.tableConstants.C2C_USER_DOCUMENTS} as user_doc`, `user_doc.user_id`, `${tableName}.id`)
+                .where(query)
                 .groupBy(`${tableName}.id`)
                 .orderBy(`${tableName}.id`, 'desc')
                 .limit(limit)
-                .offset(offset)
-        }
+                .offset(offset);
 
-        if (search) {
-            result.where(builder => {
-                builder.where(`${tableName}.first_name`, 'like', `%${search}%`)
-                    .orWhere(`${tableName}.last_name`, 'like', `%${search}%`)
-                    .orWhere(`${tableName}.email`, 'like', `%${search}%`)
-                    .orWhere(`${tableName}.phone_number`, 'like', `%${search}%`)
-            })
-        }
-
-        return result.then((res) => {
-            if (count === 1) {
-                return res.length == 0 ? 0 : res[0].driver_count
-            } else {
-                return res
+            if (filter_by_doc) {
+                result.havingRaw('user_doc_status = ?', [filter_by_doc]);
             }
-        })
+            if (search) {
+                result.where(builder => {
+                    builder.where(`${tableName}.first_name`, 'like', `%${search}%`)
+                        .orWhere(`${tableName}.last_name`, 'like', `%${search}%`)
+                        .orWhere(`${tableName}.email`, 'like', `%${search}%`)
+                        .orWhere(`${tableName}.phone_number`, 'like', `%${search}%`);
+                });
+            }
+        }
+
+
+        if (count === 1) {
+            const res = await result;
+            return res.length == 0 ? 0 : res[0].driver_count;
+        } else {
+            return await result;
+        }
+
     }
 
     fetchDriverDetails(driver_id, tableName = this.table) {
@@ -72,9 +110,22 @@ class driverModel extends BaseModel {
             this.db.raw(`CASE WHEN ${tableName}.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS profile_image`),
             `${tableName}.country_code`,
             `${tableName}.phone_number`,
-            `${tableName}.is_active`
+            `${tableName}.is_active`,
+            this.db.raw(`(
+                CASE
+                    WHEN COUNT(DISTINCT user_doc.status) = 1 AND MAX(user_doc.status) = 'approved' THEN 'approved'
+                    WHEN 'rejected' IN (SELECT DISTINCT status FROM ${this.tableConstants.C2C_USER_DOCUMENTS} WHERE user_id = ${tableName}.id) THEN 'rejected'
+                    ELSE 'pending' 
+                END
+            ) AS user_doc_status`),
+            this.db.raw(`CalculateUserRating(${driver_id}) as rating`),
+            this.db.raw(`GROUP_CONCAT(cat.name separator ',') as categories`)
         )
-            .where('id', driver_id)
+            .leftJoin(`${this.tableConstants.C2C_USER_DOCUMENTS} as user_doc`, `user_doc.user_id`, `${tableName}.id`)
+            .leftJoin(`${this.tableConstants.C2C_DRIVER_SERVICES} as u_service`, `u_service.driver_id`, `${tableName}.id`)
+            .leftJoin(`${this.tableConstants.C2C_CATEGORIES} as cat`, `cat.id`, `u_service.category_id`)
+            .where(`${tableName}.id`, driver_id)
+            .first()
 
         return result.then((res) => {
             return res

@@ -28,18 +28,20 @@ class driverService {
 
             let limit = 10,
                 offset = (page_no - 1) * limit,
-                search = req.query.search;
+                search = req.query.search,
+                filter_by_doc = req.query.filter_by_doc;
 
             let totalData = offset + limit,
                 loadMore = false;
 
             const [driverList, driverCount] = await Promise.all([
-                this.driverModel.fetchDriverList({ 'user_role': this.commonConstants.USER_TYPE.DRIVER }, search, limit, offset, this.tableConstants.C2C_USERS),
-                this.driverModel.fetchDriverList({ 'user_role': this.commonConstants.USER_TYPE.DRIVER }, search, limit, offset, this.tableConstants.C2C_USERS, 1)
+                this.driverModel.fetchDriverList({ 'user_role': this.commonConstants.USER_TYPE.DRIVER }, filter_by_doc, search, limit, offset, this.tableConstants.C2C_USERS),
+                this.driverModel.fetchDriverList({ 'user_role': this.commonConstants.USER_TYPE.DRIVER }, filter_by_doc, search, limit, offset, this.tableConstants.C2C_USERS, 1)
             ]);
 
             driverList.forEach(element => {
                 element.id = this.commonHelpers.encrypt(element.id)
+                element.rating = JSON.parse(element.rating)
             });
 
             if (totalData <= driverCount) {
@@ -56,11 +58,83 @@ class driverService {
 
     async driverDetails(req) {
         try {
-            let driver_id = this.commonHelpers.decrypt(req.body.driver_id);
-
+            let driver_id = this.commonHelpers.decrypt(req.body.driver_id),
+                folderPathDoc = this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH,
+                folderPathVeh = this.commonConstants.VEHICLE.FILE_UPLOAD_PATH;
             let driverData = await this.driverModel.fetchDriverDetails(driver_id, this.tableConstants.C2C_USERS);
+            driverData.rating = JSON.parse(driverData.rating);
+
+            [driverData.user_doc, driverData.user_vehicle] = await Promise.all([
+                this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['id', 'document_type', `IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathDoc}/', ducument), ducument) AS document_image`, 'status'], this.tableConstants.C2C_USER_DOCUMENTS),
+                this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['id', 'licence_plate_number', 'vehicle_description', `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathVeh}/', vehicle_image), vehicle_image) AS vehicle_image`, 'is_active', 'is_deleted'], this.tableConstants.C2C_USER_VEHICLES, 'id', 'desc')
+            ]);
+
+            driverData.user_doc.forEach(element => {
+                element.id = this.commonHelpers.encrypt(element.id)
+            });
+            driverData.user_vehicle.forEach(element => {
+                element.id = this.commonHelpers.encrypt(element.id)
+            });
 
             return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { driverData })
+
+        } catch (error) {
+            this.logger.error(error); // error case 
+            return error;
+        }
+    }
+
+    async changeDriverDocStatus(req) {
+        try {
+
+            let doc_id = this.commonHelpers.decrypt(req.body.doc_id),
+                status = req.body.status,
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
+
+            let docData = await this.driverModel.fetchFirstObj({ 'id': doc_id }, this.tableConstants.C2C_USER_DOCUMENTS);
+
+            if (docData) {
+
+                if (docData.status != 'pending') {
+                    return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, docData.status == 'rejected' ? 'DOCUMENT_ALREADY_REJECTED' : 'DOCUMENT_ALREADY_APPROVED')
+                }
+
+                await this.driverModel.updateObj({ 'status': status, 'updated_at': currentTime }, { 'id': doc_id }, this.tableConstants.C2C_USER_DOCUMENTS);
+
+                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+            } else {
+                return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_DOC_ID')
+            }
+
+        } catch (error) {
+            this.logger.error(error); // error case 
+            return error;
+        }
+    }
+
+    async changeUserStatus(req) {
+        try {
+
+            let user_id = this.commonHelpers.decrypt(req.body.user_id),
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
+
+            let userData = await this.driverModel.fetchFirstObj({ 'id': user_id }, this.tableConstants.C2C_USERS);
+
+            if (userData) {
+
+                if (userData.is_active == this.commonConstants.STATUS.YES) {
+                    await this.driverModel.updateObj({ 'is_active': this.commonConstants.STATUS.NO, 'updated_at': currentTime }, { 'id': user_id }, this.tableConstants.C2C_USERS);
+                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                }
+                else {
+                    await this.driverModel.updateObj({ 'is_active': this.commonConstants.STATUS.YES, 'updated_at': currentTime }, { 'id': user_id }, this.tableConstants.C2C_USERS);
+                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                }
+
+            } else {
+                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'USER_NOT_FOUND')
+            }
 
         } catch (error) {
             this.logger.error(error); // error case 
