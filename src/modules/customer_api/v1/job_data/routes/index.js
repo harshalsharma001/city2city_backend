@@ -18,21 +18,21 @@ const container = require('~/dependency'),
 */
 
 
-job.post('/accept-job',checkApiHeaders,jwtVerifyToken, createJobValidator,(req, res, next) => { jobApiController.createJob(req, res, next); });
+job.post('/accept-job', checkApiHeaders, jwtVerifyToken, createJobValidator, (req, res, next) => { jobApiController.createJob(req, res, next); });
 
 
 /*
 * Jobs routes for driver list method in jobApiController
 */
 
-job.get('/driver-list',checkApiHeaders,createdriverListValidator,(req, res, next) => { jobApiController.driverList(req, res, next); });
+job.get('/driver-list', checkApiHeaders, createdriverListValidator, (req, res, next) => { jobApiController.driverList(req, res, next); });
 
 
 /*
 * Jobs routes for save job
 */
 
-job.post('/save-job',checkApiHeaders,jwtVerifyToken,saveJobValidation,(req, res, next) => { jobApiController.saveJob(req, res, next); });
+job.post('/save-job', checkApiHeaders, jwtVerifyToken, saveJobValidation, (req, res, next) => { jobApiController.saveJob(req, res, next); });
 
 /*
 * Jobs routes for job list
@@ -47,7 +47,11 @@ job.get('/job-list', checkApiHeaders, jwtVerifyToken, jobListValidator, (req, re
 job.get('/job-details/:job_id', checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobApiController.jobDetail(req, res, next); });
 
 
+/*
+* Jobs routes for save b2b enquiry
+*/
 
+job.post('/save-b2b-enquiry', checkApiHeaders, (req, res, next) => { jobApiController.saveB2bEnquiry(req, res, next); });
 
 
 

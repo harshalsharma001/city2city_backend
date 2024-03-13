@@ -20,27 +20,29 @@ class jobApiController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
-     /** Save job api  */
-     async saveJob(req, res, next) {
+    /** Save job api  */
+    async saveJob(req, res, next) {
         const returnData = await this.jobApiService.saveJob(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
     /** job list api  */
-     async jobList(req, res, next) {
+    async jobList(req, res, next) {
         const returnData = await this.jobApiService.jobList(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
     /** job detail api  */
-     async jobDetail(req, res, next) {
+    async jobDetail(req, res, next) {
         const returnData = await this.jobApiService.jobDetail(req.params, req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
-
-
-
+    /** Save b2b enquiry api  */
+    async saveB2bEnquiry(req, res, next) {
+        const returnData = await this.jobApiService.saveB2bEnquiry(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 
 }
 

@@ -9,7 +9,7 @@ class driverModel extends BaseModel {
         this.tableConstants = tableConstants;
     }
 
-    async fetchDriverList(query = {}, filter_by_doc, search, limit, offset, tableName = this.table, count) {
+    async fetchDriverList(query = {}, filter_by_doc, rating_from, rating_to, search, limit, offset, tableName = this.table, count) {
         const folderPath = this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH;
         const folderPathDefault = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
         let result = this.db(tableName);
@@ -29,6 +29,7 @@ class driverModel extends BaseModel {
                         .from(`${tableName}`)
                         .leftJoin('c2c_user_documents AS user_doc', 'user_doc.user_id', `${tableName}.id`)
                         .where(query)
+
                     if (search) {
                         sel.where(builder => {
                             builder.where(`${tableName}.first_name`, 'like', `%${search}%`)
@@ -37,6 +38,11 @@ class driverModel extends BaseModel {
                                 .orWhere(`${tableName}.phone_number`, 'like', `%${search}%`);
                         });
                     }
+
+                    if (rating_from !== undefined && rating_to !== undefined && rating_from !== '' && rating_to !== '') {
+                        sel.andWhereBetween(self.db.raw(`CAST(JSON_UNQUOTE(JSON_EXTRACT(CalculateUserRating(${tableName}.id), "$.average_rating")) AS DECIMAL)`), [rating_from, rating_to]);
+                    }
+
                     sel.groupBy(`${tableName}.id`)
                         .as('subquery');
                 })
@@ -85,11 +91,16 @@ class driverModel extends BaseModel {
                         .orWhere(`${tableName}.phone_number`, 'like', `%${search}%`);
                 });
             }
-        }
 
+            if (rating_from !== undefined && rating_to !== undefined && rating_from !== '' && rating_to !== '') {
+                result.whereBetween(this.db.raw(`CAST(JSON_UNQUOTE(JSON_EXTRACT(CalculateUserRating(${tableName}.id), "$.average_rating")) AS DECIMAL)`), [rating_from, rating_to]);
+            }
+
+        }
 
         if (count === 1) {
             const res = await result;
+            console.log(result.toString());
             return res.length == 0 ? 0 : res[0].driver_count;
         } else {
             return await result;

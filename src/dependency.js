@@ -37,6 +37,13 @@ container.register({
   driverModel: asClass(require('./modules/admin_api/driver/models/driverModel')).singleton()
 });
 
+// B2bEnquiry api related classes 
+container.register({
+  b2bEnquiryController: asClass(require('./modules/admin_api/b2b_enquiry/controllers/b2bEnquiryController')).singleton(),
+  b2bEnquiryService: asClass(require('./modules/admin_api/b2b_enquiry/services/b2bEnquiryService')).singleton(),
+  b2bEnquiryModel: asClass(require('./modules/admin_api/b2b_enquiry/models/b2bEnquiryModel')).singleton()
+});
+
 // customer master api related classes 
 
 

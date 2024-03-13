@@ -12100,7 +12100,7 @@
           {
             "in": "query",
             "name": "filter_by_doc",
-            "description": "Enter signup type (approved,pending, rejected)",
+            "description": "Enter filter type (approved,pending, rejected)",
             "required": false,
             "schema": {
               "type": "enum",
@@ -12110,11 +12110,29 @@
                 "rejected"
               ]
             }
+          },
+          {
+            "in": "query",
+            "name": "rating_from",
+            "required": false,
+            "description": "Minimum rating value",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "rating_to",
+            "required": false,
+            "description": "Maximum rating value",
+            "schema": {
+              "type": "integer"
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "When driver list list displayed successfully.",
+            "description": "When driver list displayed successfully.",
             "content": {
               "application/json": {
                 "schema": {
