@@ -348,6 +348,16 @@
             "post": {
                 "$ref": "././admin_api/customer/customerPath.json#/components/customer-details"
             }
+        },
+        "/admin/change-driver-document-status": {
+            "patch": {
+                "$ref": "././admin_api/driver/driverPath.json#/components/change-driver-document-status"
+            }
+        },
+        "/admin/change-user-status": {
+            "patch": {
+                "$ref": "././admin_api/driver/driverPath.json#/components/change-user-status"
+            }
         }
     },
     "tags": {

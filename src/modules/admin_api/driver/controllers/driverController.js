@@ -17,6 +17,18 @@ class driverController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    //Change driver documents status controller
+    async changeDriverDocStatus(req, res, next) {
+        const returnData = await this.driverService.changeDriverDocStatus(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    //Change user status controller
+    async changeUserStatus(req, res, next) {
+        const returnData = await this.driverService.changeUserStatus(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 }
 
 module.exports = driverController;
