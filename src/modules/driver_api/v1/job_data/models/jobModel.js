@@ -51,9 +51,7 @@ class jobModel extends BaseModel {
         }
 
         if (source_latitude !== undefined && source_latitude !== "" && source_longitude !== undefined && source_longitude !== "" && redius != undefined && redius != "" ) {
-            const distanceColumn = source_latitude && source_longitude ?
-            `HaversineDistance('${source_latitude}', '${source_longitude}', latitude, longitude) AS distance` :
-            'NULL AS distance';
+            const distanceColumn = `HaversineDistance(job.source_latitude, job.source_latitude, '${source_longitude}', '${source_longitude}') AS distance`;
             prepareQuery.select( this.db.raw(distanceColumn))
             prepareQuery.havingRaw(`distance <= ${redius}`)
         }
@@ -136,14 +134,12 @@ class jobModel extends BaseModel {
       function to fetch cancel job list
       @query  where condition
     */
-    async cancelJobList(query = {}, wherNot = {}, categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search ="") {
+    async cancelJobList(query = {}, wherNot = {}, categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search ="", driverId) {
 
         const currentDate = new Date(),
             formattedDate = this.DateTimeUtil.changeFormat(currentDate, 'YYYY-MM-DD');
 
-        const distanceColumn = source_latitude && source_longitude ?
-            `HaversineDistance('${source_latitude}', '${source_longitude}', latitude, longitude) AS distance` :
-            'NULL AS distance';
+        const distanceColumn = `HaversineDistance(job.source_latitude, job.source_latitude, latitude, longitude) AS distance`;
 
         // Define the columns to be selected
         const column = `job.id, job.source_location, job.source_latitude, job.source_longitude, job.destination_location, job.destination_latitude, job.destination_longitude, job.availability_date, job.availability_time,
@@ -164,7 +160,7 @@ class jobModel extends BaseModel {
             })
 
             .innerJoin(`${tableConstants.C2C_USERS} as u2`, function () {
-                this.on("u2.id", "job.driver_id");
+                this.on("u2.id", driverId);
             })
 
             .innerJoin(`${tableConstants.C2C_DRIVER_PRICE_SETTING} as dps`, "dps.driver_id", "u2.id")
@@ -185,14 +181,22 @@ class jobModel extends BaseModel {
             .whereNot(wherNot)
             .whereRaw(`days = DAYNAME(availability_date) AND availability_date >= '${formattedDate}' AND c2.id = job.category_id AND dps.vehicle_type_id = job.vehicle_type_id`)
             .havingRaw(`distance <= u2.radius AND distance <= ${this.commonConstants.DEFAULT_REDIUS}`)
-            .havingRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= job.availability_time
+
+            if (source_latitude !== undefined && source_latitude !== "" && source_longitude !== undefined && source_longitude !== "" && redius != undefined && redius != "") {
+                const distance = source_latitude && source_longitude ?
+               `HaversineDistance(job.source_latitude, job.source_longitude, '${source_latitude}', '${source_longitude}') AS dis` :
+               'NULL AS dis';
+               prepareQuery.select(this.db.raw(distance))
+               prepareQuery.havingRaw(`dis <= ${redius}`)
+           }
+           prepareQuery.havingRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= job.availability_time
                 AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= job.availability_time
             OR (JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= job.availability_time
                 AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= job.availability_time)`)
             .orderBy("job.created_at", "DESC")
             .groupBy('job.id', 'u2.id')
         //     prepareQuery.groupBy('users.id')
-        console.log("query", prepareQuery.toString())
+        // console.log("query", prepareQuery.toString())
 
         //For date filter
         if (date !== undefined && date !== "") {
@@ -201,10 +205,6 @@ class jobModel extends BaseModel {
         // For category filter
         if (categoryArray.length > 0) {
             prepareQuery.whereIn('job.category_id', categoryArray);
-        }
-
-        if (source_latitude !== undefined && source_latitude !== "" && source_longitude !== undefined && source_longitude !== "" && redius != undefined && redius != "") {
-            prepareQuery.havingRaw(`distance <= ${redius}`)
         }
 
         //If offset not empty
@@ -222,7 +222,7 @@ class jobModel extends BaseModel {
             prepareQuery.andWhere(this.db.raw(search_query));
         }
 
-        // console.log(prepareQuery.toString());
+        // console.log("aaaaaaaaaaaaaaaaaaaaa",prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });

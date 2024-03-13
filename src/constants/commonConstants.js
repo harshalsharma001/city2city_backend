@@ -199,7 +199,9 @@ const commonConstants = {
         CURRENT: "current",
         ALL: "all"
     },
-    DEFAULT_REDIUS: 5
+    DEFAULT_REDIUS: 70,
+
+    TIME_FRAME: 24
 
 
 };

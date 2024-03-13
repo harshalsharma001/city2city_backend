@@ -253,13 +253,13 @@ class jobApiModel extends BaseModel {
 
             /** Get the price_value if the driver_helper object exists */
             const driverHelperPrice = helperType ? helperType.price_value : 0;
-
+        
             /**  Find the helper count */
-            if (helperType.value_code == this.commonConstants.DRIVER_TYPE.DRIVER_HELPER) {
+            if (helperType.price_type == this.commonConstants.DRIVER_TYPE.DRIVER_HELPER) {
                 helperCount = this.commonConstants.HELPER_TYPE.DRIVER_HELPER_COUNT;
-            } else if (helperType.value_code == this.commonConstants.DRIVER_TYPE.DRIVER_2_HELPER) {
+            } else if (helperType.price_type == this.commonConstants.DRIVER_TYPE.DRIVER_2_HELPER) {
                 helperCount = this.commonConstants.HELPER_TYPE.DRIVER_2_HELPER_COUNT;
-            } else if (helperType.value_code == this.commonConstants.DRIVER_TYPE.NO_HELP_REQUIRED) {
+            } else if (helperType.price_type == this.commonConstants.DRIVER_TYPE.NO_HELP_REQUIRED) {
                 helperCount = this.commonConstants.HELPER_TYPE.NO_HELP_REQUIRED_COUNT;
             } else {
                 helperCount = this.commonConstants.HELPER_TYPE.DRIVER_ASSISTANCE_COUNT;
@@ -271,7 +271,7 @@ class jobApiModel extends BaseModel {
 
             /** Get Amount according to per hour */
             const perHourAmount = helperAmount.toFixed(2) / perHourValue.toFixed(2);
-
+        
             /** Get final amount of helper according to per person*/
             getDriverHelpAmount = perHourAmount.toFixed(2) * helperCount.toFixed(2);
 

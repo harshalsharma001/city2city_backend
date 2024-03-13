@@ -23,7 +23,7 @@ class jobService {
             const requestData = request.query,
                 userData = request.user,
                 listType = requestData.type;
-             
+
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
                 return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
@@ -64,17 +64,17 @@ class jobService {
                     job_status: this.commonConstants.JOB.JOB_STATUS.PENDING,
                     request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER
                 },
-                whereNot = {
-                    'job.driver_id': userData.user_id
-                }
-               
+                    whereNot = {
+                        'job.driver_id': userData.user_id
+                    }
+
                 // Fetch cancel job list based on the query conditions
-                const cancelList = await this.jobModel.cancelJobList(whereCancel, whereNot, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, requestData.search);
+                const cancelList = await this.jobModel.cancelJobList(whereCancel, whereNot, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, requestData.search, userData.user_id);
                 var cancelJobList = cancelList.map(job => {
                     const { radius, distance, time_slots, ...rest } = job;
                     return rest;
                 });
-               
+
             } else if (listType == this.commonConstants.JOB_LIST_TYPE.CURRENT) { // For current job list
                 where = {
                     driver_id: userData.user_id,
@@ -82,13 +82,14 @@ class jobService {
                 }
                 whereInKey = "job_status"
                 whereInReq = [this.commonConstants.JOB.JOB_STATUS.PENDING, this.commonConstants.JOB.JOB_STATUS.INPROGRESS]
+                var cancelJobList = [];
             } else { // For job history list
                 where = {
                     driver_id: userData.user_id
                 }
                 whereInKey = "job_status"
                 whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER]
-
+                var cancelJobList = [];
                 //manage pagination for job history
                 let page_no = requestData.page_no;
                 if (page_no <= 0 || page_no == undefined) {
@@ -112,7 +113,7 @@ class jobService {
             const list = await this.jobModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query);
 
             let jobList = [...cancelJobList, ...list];
-          
+
             let jobListData = [];
             if (jobList.length > 0) { // check job list length 
 
@@ -123,10 +124,23 @@ class jobService {
                     // Push other service is's
                     jobIds.push(row.id);
                 }
-             
+
                 // Fetch job item based on the query conditions
                 const jobItems = await this.jobModel.getJobItem(jobIds, whereKey);
                 jobListData = jobList.reduce((acc, job) => {
+
+                    if (job.request_status == this.commonConstants.JOB.REQUEST_STATUS.PENDING || job.request_status == this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER) {
+                        //Get time diffrence
+                        const timeDiffernce = this.DateTimeUtil.getTimeDiffernce(job.availability_time, job.availability_date);
+                        if ((timeDiffernce - 1) > this.commonConstants.TIME_FRAME) {
+                            job.time_frame = this.commonConstants.TIME_FRAME
+                        } else {
+                            job.time_frame = timeDiffernce
+                        }
+                    } else {
+                        job.time_frame = ""
+                    }
+
                     let subcategory
                     const jobItem = jobItems && jobItems.filter(item => item.job_id === job.id); // Check if jobItems exists
                     const subcategoriesMap = new Map(); // Map subcategory name to innerCategory array
@@ -148,18 +162,18 @@ class jobService {
                         })),
                     };
 
-                    acc.push({ 
-                        ...job, 
+                    acc.push({
+                        ...job,
                         // Encrypt id using commonHelpers
                         id: this.commonHelpers.encrypt(job.id),
                         category_id: this.commonHelpers.encrypt(job.category_id),
-                        category_data 
+                        category_data
                     });
 
                     return acc;
                 }, []);
             }
-
+            
 
             //For job list manage response
             if (listType == this.commonConstants.JOB_LIST_TYPE.ALL) {
@@ -177,10 +191,10 @@ class jobService {
         }
     }
 
-     /*
-        Function to fetch job details 
-        @request
-    */
+    /*
+       Function to fetch job details 
+       @request
+   */
     async jobDetail(reqParam, userData) {
         try {
 
@@ -322,7 +336,7 @@ class jobService {
                 };
 
                 jobDetail.category_data = categoryData
-                
+
             }
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobDetail)
@@ -334,11 +348,11 @@ class jobService {
         }
     }
 
-     /*
-     Function to change the status of job
-     @requestData request req body
-    */
-     async changeRequestStatus(reqParam, userData, requestData) {
+    /*
+    Function to change the status of job
+    @requestData request req body
+   */
+    async changeRequestStatus(reqParam, userData, requestData) {
         try {
 
             // Decrypt the job_id from the request parameters
@@ -368,8 +382,8 @@ class jobService {
             if (jobData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CAN_NOT_CHANGE_REQUEST_STATUS")
             }
-  
-            
+
+
             // Update request status 
             let updateResult = await this.jobModel.updateObj({ request_status: requestData.request_status, driver_id: userData.user_id }, where, this.tableConstants.C2C_JOBS);
 
@@ -385,7 +399,7 @@ class jobService {
             return error;
         }
     }
-    
+
 }
 
 module.exports = jobService;

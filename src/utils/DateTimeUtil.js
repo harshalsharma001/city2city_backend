@@ -103,6 +103,39 @@ class DateTimeUtil {
             .utc()
             .format( format );
     }
+
+     /**
+     * Get differnce between time
+     *
+     * @returns {Object} 
+     */
+    getTimeDiffernce(times, dates) {
+
+        // Current date and time
+        const currentTime = moment();
+
+        // date and time
+        const date = moment(dates);
+        const time = moment(times, 'HH:mm:ss');
+
+        // Combine the date and time
+        const dateTime = moment({
+            year: date.year(),
+            month: date.month(),
+            day: date.date(),
+            hour: time.hours(),
+            minute: time.minutes(),
+            second: time.seconds()
+        });
+
+        // Calculate the difference in milliseconds
+        const differenceInMilliseconds = dateTime.diff(currentTime);
+
+        // Convert milliseconds to hours
+        const differenceInHours = moment.duration(differenceInMilliseconds).asHours();
+        
+        return Math.round(differenceInHours);
+    }
 }
 
 /**
