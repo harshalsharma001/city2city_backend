@@ -152,9 +152,9 @@ class jobApiModel extends BaseModel {
             sourceToDrivermiles = result.distance.toFixed(),
             totalmilleageData = req.query.total_distance, /** Total distance */
             arrivalDistance = req.query.arrival_distance, /** arival distance */
-            totalStopaageCount = JSON.parse(req.query.add_stop).length, /** Total count of stop  */
+            totalStopaageCount = req.query.add_stop != undefined && req.query.add_stop != "" ? JSON.parse(req.query.add_stop).length : 0, /** Total count of stop  */
             totalEstimatedTime = Number(req.query.estimated_time), /** Total estimated time in minutes */
-            totalItemCount = JSON.parse(req.query.category_json).length; /** Total count of stop  */
+            totalItemCount =  req.query.category_json != undefined && req.query.category_json != "" ? JSON.parse(req.query.category_json).length : 0; /** Total count of stop  */
 
         //Get price data
         let priceData = await this.fetchObjWithSelectedFields({ 'vehicle_type_id': vehicle_type_id, 'driver_id': id }, ["price_value", "price_type", "driver_id"], tableConstants.C2C_DRIVER_PRICE_SETTING);

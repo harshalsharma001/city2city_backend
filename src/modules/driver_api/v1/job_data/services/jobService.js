@@ -22,52 +22,11 @@ class jobService {
         try {
             const requestData = request.query,
                 userData = request.user,
-                listType = requestData.type
-
+                listType = requestData.type;
+             
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
                 return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
-            }
-
-            // Define query conditions when list type is pending 
-            let where, whereInKey, whereInReq, offset, loadMore;
-            if (listType == this.commonConstants.JOB_LIST_TYPE.PENDING) { // For pending job list
-                where = {
-                    driver_id: userData.user_id,
-                    job_status: this.commonConstants.JOB.JOB_STATUS.PENDING,
-                    request_status: this.commonConstants.JOB.REQUEST_STATUS.PENDING
-                }
-            } else if (listType == this.commonConstants.JOB_LIST_TYPE.CURRENT) { // For current job list
-                where = {
-                    driver_id: userData.user_id,
-                    request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT
-                }
-                whereInKey = "job_status"
-                whereInReq = [this.commonConstants.JOB.JOB_STATUS.PENDING, this.commonConstants.JOB.JOB_STATUS.INPROGRESS]
-            } else { // For job history list
-                where = {
-                    driver_id: userData.user_id
-                }
-                whereInKey = "job_status"
-                whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER]
-
-                //manage pagination for job history
-                let page_no = requestData.page_no;
-                if (page_no <= 0 || page_no == undefined) {
-                    page_no = 1;
-                }
-
-                let limit = 10;
-                offset = (page_no - 1) * limit;
-
-                // Fetch total count of job 
-                const jobCount = await this.jobModel.getCount(this.tableConstants.C2C_JOBS, where);
-
-                const totalData = offset + limit;
-                loadMore = false;
-                if (totalData <= jobCount) {
-                    loadMore = true;
-                }
             }
 
             const category_ids = requestData.category_ids;
@@ -92,9 +51,68 @@ class jobService {
                 var search_query = "";
             }
 
-            // Fetch job list based on the query conditions
-            const jobList = await this.jobModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query);
+            // Define query conditions when list type is pending 
+            let where, whereInKey, whereInReq, offset, loadMore;
+            if (listType == this.commonConstants.JOB_LIST_TYPE.PENDING) { // For pending job list
+                where = {
+                    driver_id: userData.user_id,
+                    job_status: this.commonConstants.JOB.JOB_STATUS.PENDING,
+                    request_status: this.commonConstants.JOB.REQUEST_STATUS.PENDING
+                }
 
+                const whereCancel = {
+                    job_status: this.commonConstants.JOB.JOB_STATUS.PENDING,
+                    request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER
+                },
+                whereNot = {
+                    'job.driver_id': userData.user_id
+                }
+               
+                // Fetch cancel job list based on the query conditions
+                const cancelList = await this.jobModel.cancelJobList(whereCancel, whereNot, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, requestData.search);
+                var cancelJobList = cancelList.map(job => {
+                    const { radius, distance, time_slots, ...rest } = job;
+                    return rest;
+                });
+               
+            } else if (listType == this.commonConstants.JOB_LIST_TYPE.CURRENT) { // For current job list
+                where = {
+                    driver_id: userData.user_id,
+                    request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT
+                }
+                whereInKey = "job_status"
+                whereInReq = [this.commonConstants.JOB.JOB_STATUS.PENDING, this.commonConstants.JOB.JOB_STATUS.INPROGRESS]
+            } else { // For job history list
+                where = {
+                    driver_id: userData.user_id
+                }
+                whereInKey = "job_status"
+                whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER]
+
+                //manage pagination for job history
+                let page_no = requestData.page_no;
+                if (page_no <= 0 || page_no == undefined) {
+                    page_no = 1;
+                }
+
+                let limit = 10;
+                offset = (page_no - 1) * limit;
+
+                // Fetch total count of job 
+                const jobCount = await this.jobModel.getCount(this.tableConstants.C2C_JOBS, where);
+
+                const totalData = offset + limit;
+                loadMore = false;
+                if (totalData <= jobCount) {
+                    loadMore = true;
+                }
+            }
+
+            // Fetch job list based on the query conditions
+            const list = await this.jobModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query);
+
+            let jobList = [...cancelJobList, ...list];
+          
             let jobListData = [];
             if (jobList.length > 0) { // check job list length 
 
@@ -105,7 +123,7 @@ class jobService {
                     // Push other service is's
                     jobIds.push(row.id);
                 }
-
+             
                 // Fetch job item based on the query conditions
                 const jobItems = await this.jobModel.getJobItem(jobIds, whereKey);
                 jobListData = jobList.reduce((acc, job) => {
@@ -332,7 +350,7 @@ class jobService {
             }
 
             // Define conditions for fetching job data details
-            const where = { id: jobId, driver_id: userData.user_id};
+            const where = { id: jobId };
 
             // Fetch job details from the database
             const jobData = await this.jobModel.fetchObjWithSingleRecord(where, ["request_status"], this.tableConstants.C2C_JOBS);
@@ -347,13 +365,13 @@ class jobService {
             }
 
             //Check if already status exits in db then return error
-            if (jobData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT || jobData.request_status == this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER) {
+            if (jobData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CAN_NOT_CHANGE_REQUEST_STATUS")
             }
   
             
             // Update request status 
-            let updateResult = await this.jobModel.updateObj({ request_status: requestData.request_status }, where, this.tableConstants.C2C_JOBS);
+            let updateResult = await this.jobModel.updateObj({ request_status: requestData.request_status, driver_id: userData.user_id }, where, this.tableConstants.C2C_JOBS);
 
             if (updateResult) {
                 // return login success response

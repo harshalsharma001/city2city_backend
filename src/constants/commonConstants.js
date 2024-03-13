@@ -198,7 +198,8 @@ const commonConstants = {
         PENDING: "pending",
         CURRENT: "current",
         ALL: "all"
-    }
+    },
+    DEFAULT_REDIUS: 5
 
 
 };
