@@ -118,6 +118,13 @@ const commonConstants = {
 
 
     },
+    HELPER_TYPE: {
+        DRIVER_HELPER_COUNT: 2,
+        DRIVER_2_HELPER_COUNT: 3,
+        NO_HELP_REQUIRED_COUNT: 0,
+        DRIVER_ASSISTANCE_COUNT: 1,
+    },
+    PER_HOUR_VALUE: 60,
 
     PRICE_TYPE: {
 
