@@ -23,6 +23,7 @@ const tableConstants = {
     C2C_ADMIN: "c2c_admin",
     C2C_USER_LOCATION: "c2c_user_location",
     C2C_TEMP_JOBS: "c2c_temp_jobs",
-   
+    C2C_B2B_ENQUIRES: "c2c_B2B_enquires",
+
 };
 export default tableConstants;
