@@ -198,7 +198,17 @@ const commonConstants = {
         PENDING: "pending",
         CURRENT: "current",
         ALL: "all"
-    }
+    },
+    DEFAULT_REDIUS: 70,
+
+    TIME_FRAME: 30,
+
+    JOB_DIRECT_STATUS: {
+        DIRECT: 1,
+        INDIRECT: 0
+    },
+    
+    MINUTES: 60
 
 
 };

@@ -1894,19 +1894,6 @@
           },
           {
             "in": "query",
-            "name": "arrival_distance",
-            "required": true,
-            "schema": {
-              "type": "number",
-              "example": "15"
-            },
-            "description": "Enter arrival distance (distance of driver location to pickup location)",
-            "errorMessage": {
-              "type": "The arrival distance field must be a number"
-            }
-          },
-          {
-            "in": "query",
             "name": "source_property_type_id",
             "schema": {
               "type": "string",
@@ -1940,6 +1927,14 @@
             "errorMessage": {
               "type": "The driver id field must be a string"
             }
+          },
+          {
+            "in": "query",
+            "name": "page_no",
+            "description": "page no (only need to when select type ALL)",
+            "schema": {
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -1948,28 +1943,100 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "code": {
-                      "type": "integer",
-                      "example": 200
-                    },
-                    "data": {
+                  "oneOf": [
+                    {
                       "type": "object",
-                      "example": {
-                        "code": 200,
-                        "data": [
-                          {
-                            "id": 5,
-                            "first_name": "Back",
-                            "last_name": "Camera",
-                            "email": "neha@mailinator.com",
-                            "amount": 209
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": [
+                            {
+                              "id": "lejRej",
+                              "first_name": "Back",
+                              "last_name": "Camera",
+                              "email": "xxx@mailinator.com",
+                              "dial_code": "+91",
+                              "phone_number": "xxxxxx8745",
+                              "image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
+                              "amount": 209,
+                              "rating": {
+                                "average_rating": "4.7",
+                                "rating_count": "1"
+                              }
+                            },
+                            {
+                              "id": "lejRej",
+                              "first_name": "jake",
+                              "last_name": "Camera",
+                              "email": "xxx@gmail.com",
+                              "dial_code": "+91",
+                              "phone_number": "xxxxxx9655",
+                              "image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
+                              "amount": 1035.22,
+                              "rating": {
+                                "average_rating": "3.3",
+                                "rating_count": "3"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
+                            "email": "xxx@mailinator.com",
+                            "first_name": "Joyy.....",
+                            "last_name": "Singh",
+                            "dial_code": "+91",
+                            "phone_number": "xxxxxx8745",
+                            "rating": {
+                              "average_rating": "4.5",
+                              "rating_count": "2"
+                            },
+                            "amount": "667.50",
+                            "reviews": [
+                              {
+                                "review": "Lorem Ipsum is simply dummy text of the printing and typesetting industry",
+                                "rating": 4,
+                                "created_at": "2024-03-14T11:23:25.000Z",
+                                "first_name": "shivay",
+                                "last_name": "test",
+                                "email": "shivay@mailinator.com",
+                                "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp"
+                              }
+                            ],
+                            "loadMore": true
                           }
-                        ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {}
+                        }
                       }
                     }
-                  }
+                  ]
                 }
               }
             }
@@ -9066,6 +9133,8 @@
                                 "stopCount": 2,
                                 "amount": 50,
                                 "payment_release": null,
+                                "is_direct_job": 1,
+                                "time_frame": 480,
                                 "categoryData": {
                                   "subcategory": [
                                     {
