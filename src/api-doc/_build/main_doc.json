@@ -9708,6 +9708,198 @@
         }
       }
     },
+    "/driver-api/v1/save-b2b-enquiry": {
+      "post": {
+        "summary": "Save b2b enquiry data.",
+        "description": "Save b2b enquiry data",
+        "tags": [
+          "Driver- Jobs"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "category_id",
+                  "description",
+                  "full_name",
+                  "email",
+                  "dial_code",
+                  "country_code",
+                  "phone_number"
+                ],
+                "properties": {
+                  "category_id": {
+                    "type": "string",
+                    "description": "Enter encrypted b2b category id"
+                  },
+                  "full_name": {
+                    "type": "string",
+                    "description": "Enter full name (minLength : 2, maxLength : 50 )",
+                    "example": "Raj",
+                    "errorMessage": {
+                      "type": "The full name field must be a string"
+                    }
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Enter description (minLength : 2, maxLength : 500 )",
+                    "example": "Testing",
+                    "errorMessage": {
+                      "type": "The description field must be a string"
+                    }
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Enter email (minLength : 50, maxLength : 100 )",
+                    "example": "driver@mailinator.com",
+                    "format": "email",
+                    "errorMessage": {
+                      "type": "The email field must be a string",
+                      "format": "Invalid email format."
+                    }
+                  },
+                  "dial_code": {
+                    "type": "string",
+                    "description": "Enter dial code (minLength : 2, maxLength : 4 )(normal- required, social- optional)",
+                    "example": "+91",
+                    "errorMessage": {
+                      "type": "The dial code field must be a string"
+                    }
+                  },
+                  "country_code": {
+                    "type": "string",
+                    "description": "Enter country code (minLength : 2, maxLength : 4 )(normal- required, social- optional)",
+                    "example": "IN",
+                    "errorMessage": {
+                      "type": "The phone country code field must be a string"
+                    }
+                  },
+                  "phone_number": {
+                    "type": "string",
+                    "description": "Enter phone number (minLength : 5, maxLength : 15 )",
+                    "example": "997702134",
+                    "errorMessage": {
+                      "type": "The phone number field must be a string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When b2b enquiry saved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid category id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 148
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/admin/login": {
       "post": {
         "summary": "Login API.",
@@ -12169,7 +12361,7 @@
           {
             "in": "query",
             "name": "filter_by_doc",
-            "description": "Enter signup type (approved,pending, rejected)",
+            "description": "Enter filter type (approved,pending, rejected)",
             "required": false,
             "schema": {
               "type": "enum",
@@ -12179,11 +12371,29 @@
                 "rejected"
               ]
             }
+          },
+          {
+            "in": "query",
+            "name": "rating_from",
+            "required": false,
+            "description": "Minimum rating value",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "rating_to",
+            "required": false,
+            "description": "Maximum rating value",
+            "schema": {
+              "type": "integer"
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "When driver list list displayed successfully.",
+            "description": "When driver list displayed successfully.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13068,6 +13278,137 @@
           }
         }
       }
+    },
+    "/admin/b2bEnquiry-list": {
+      "get": {
+        "summary": "B2b Enquiry list",
+        "description": "This API used to display B2b Enquiry list.",
+        "tags": [
+          "Admin- B2BEnquiry"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page_no",
+            "required": false,
+            "description": "Page no",
+            "schema": {
+              "type": "integer",
+              "example": "1"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "description": "Enter search value",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When B2b Enquiry displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "b2bEnquiryList": [
+                              {
+                                "id": "6dBXa7",
+                                "full_name": "Test",
+                                "description": "Testing data",
+                                "email": "test@mailinator.com",
+                                "dial_code": "+91",
+                                "country_code": "IN",
+                                "phone_number": "989675643",
+                                "category": "Prescription & medicinal Delivery Service"
+                              }
+                            ],
+                            "loadMore": false,
+                            "b2bEnquiryCount": 5
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {}
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "tags": {
@@ -13107,6 +13448,10 @@
       {
         "name": "Admin- Customer",
         "description": "This is Customer list admin module."
+      },
+      {
+        "name": "Admin- B2BEnquiry",
+        "description": "This is b2b enquiry list admin module."
       }
     ]
   },

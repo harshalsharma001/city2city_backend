@@ -86,12 +86,13 @@ class masterDataService {
 
             if (!requestData.vehicle_id) {
 
-
                 // Check file is empty or not 
                 if (!requestFiles) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_IMAGE_REQUIRED')
                 }
+            }
 
+            if (requestFiles) {
                 // Handle file uploading
                 const vehicle_image = requestFiles?.vehicle_image;
 
@@ -119,7 +120,6 @@ class masterDataService {
                 }
                 vehicleDataObj.vehicle_image = uploadVehicleImage
             }
-
             //Update vehicle data
             if (requestData.vehicle_id) {
                 try {

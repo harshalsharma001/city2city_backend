@@ -819,6 +819,77 @@ class jobApiService {
         }
     }
 
+    async saveB2bEnquiry(req) {
+
+        try {
+
+            let category_id = this.commonHelpers.decrypt(req.body.category_id),
+                checkCatData = await this.jobApiModel.fetchFirstObj({ 'id': category_id }, this.tableConstants.C2C_MASTER_DATA),
+                currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear();
+
+            if (!checkCatData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CATEGORY_ID_NOT_FOUND')
+            }
+
+            let insertData = {
+                'B2B_category_id': category_id,
+                'description ': req.body.description,
+                'full_name ': req.body.full_name,
+                'email ': req.body.email,
+                'dial_code ': req.body.dial_code,
+                'country_code ': req.body.country_code,
+                'phone_number ': req.body.phone_number,
+                'created_at ': this.DateTimeUtil.getCurrentTimeObjForDB(),
+            };
+
+            await this.jobApiModel.createObj(insertData, this.tableConstants.C2C_B2B_ENQUIRES);
+
+            let adminMails = await this.jobApiModel.fetchObjWithSelectedFields({ 'is_active': this.commonConstants.STATUS.YES }, ['email'], this.tableConstants.C2C_ADMIN);
+
+            let adminEmailArr = [];
+
+            adminMails.forEach(element => {
+                adminEmailArr.push(element.email)
+            });
+
+            console.log(adminEmailArr);
+            /** Code for email  */
+            const mailOptions = {
+                from: process.env.SMTP_FROM_MAIL, // Sender address 
+                to: adminEmailArr, // Receiver email
+                subject: 'B2B Enquiry ' + process.env.APP_NAME,
+                template: 'b2bEnquiry', // The name of the template file i.e support.handlebars
+                context: {
+                    admin: true,
+                    full_name: req.body.full_name,
+                    appName: process.env.APP_NAME,
+                    logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                    email: req.body.email,
+                    description: req.body.description,
+                    currentYear: currentYear,
+                    nextYear: nextYear
+                }
+            };
+            console.log(mailOptions);
+
+            /** Send email code  */
+            await this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+                console.log(emailReturn);
+                if (!emailReturn.status) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+                }
+            })
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
 
 }
 

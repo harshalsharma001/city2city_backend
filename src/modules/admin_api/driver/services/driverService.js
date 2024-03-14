@@ -29,14 +29,16 @@ class driverService {
             let limit = 10,
                 offset = (page_no - 1) * limit,
                 search = req.query.search,
-                filter_by_doc = req.query.filter_by_doc;
+                filter_by_doc = req.query.filter_by_doc,
+                rating_from = req.query.rating_from,
+                rating_to = req.query.rating_to;
 
             let totalData = offset + limit,
                 loadMore = false;
 
             const [driverList, driverCount] = await Promise.all([
-                this.driverModel.fetchDriverList({ 'user_role': this.commonConstants.USER_TYPE.DRIVER }, filter_by_doc, search, limit, offset, this.tableConstants.C2C_USERS),
-                this.driverModel.fetchDriverList({ 'user_role': this.commonConstants.USER_TYPE.DRIVER }, filter_by_doc, search, limit, offset, this.tableConstants.C2C_USERS, 1)
+                this.driverModel.fetchDriverList({ 'user_role': this.commonConstants.USER_TYPE.DRIVER }, filter_by_doc, rating_from, rating_to, search, limit, offset, this.tableConstants.C2C_USERS),
+                this.driverModel.fetchDriverList({ 'user_role': this.commonConstants.USER_TYPE.DRIVER }, filter_by_doc, rating_from, rating_to, search, limit, offset, this.tableConstants.C2C_USERS, 1)
             ]);
 
             driverList.forEach(element => {
