@@ -18,7 +18,7 @@ class jobApiService {
         this.baseModel = BaseModel;
         this.masterApiCommonService = masterApiCommonService;
 
-    } 
+    }
 
     /**
      *  Create job api 
@@ -56,7 +56,7 @@ class jobApiService {
                 amount = req.body.amount,
                 source_property_type_id = this.commonHelpers.decrypt(req.body.source_property_type_id),
                 destination_property_type_id = this.commonHelpers.decrypt(req.body.destination_property_type_id)
-            
+
 
 
             /** Check category id */
@@ -68,7 +68,7 @@ class jobApiService {
             }
 
 
-            if(category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL){
+            if (category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL) {
 
                 /** Check source property type id */
                 const fetchExistingSourcePropertyId = await this.baseModel.fetchFirstObj({ "id": source_property_type_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
@@ -85,14 +85,14 @@ class jobApiService {
                 if (fetchExistingDestinationPropertyId == undefined) {
                     /** If floor id not found then return error */
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DESTINATION_PROPRTY_TYPE_ID_NOT_FOUND')
-    
+
                 }
 
             }
 
-        
 
-          
+
+
 
             /** Check source floor id */
             const fetchExistingSourceFloorId = await this.baseModel.fetchFirstObj({ "id": source_floor_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.FLOORS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
@@ -215,9 +215,9 @@ class jobApiService {
 
 
             /** If category type is home removal then  */
-            if(category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL){
+            if (category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL) {
                 insertJobData.source_property_type_id = source_property_type_id,
-                insertJobData.destination_property_type_id = destination_property_type_id
+                    insertJobData.destination_property_type_id = destination_property_type_id
 
 
             }
@@ -320,7 +320,7 @@ class jobApiService {
 
             }
 
-            if(category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL){
+            if (category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL) {
 
 
                 /** Check source property type id */
@@ -377,7 +377,7 @@ class jobApiService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'HELPER_ID_NOT_FOUND')
 
             }
-           
+
             /** Check if category json is valid JSON */
             let isJson = await this.commonHelpers.isValidJson(category_json);
             /** Return response if category json is not in valid JSON format */
@@ -409,7 +409,7 @@ class jobApiService {
             });
 
             /**If add stop not empty then check it's  formate valid or not */
-            if (req.query.add_stop != undefined && req.query.add_stop != "" ) {
+            if (req.query.add_stop != undefined && req.query.add_stop != "") {
 
                 /** Check if add stop json is valid JSON */
                 let isAddStopJson = await this.commonHelpers.isValidJson(add_stop);
@@ -422,7 +422,7 @@ class jobApiService {
             }
 
 
-            var jobData = await this.jobApiModel.getDriverList(req,req.query.id);
+            var jobData = await this.jobApiModel.getDriverList(req, req.query.id);
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobData)
 
@@ -467,8 +467,8 @@ class jobApiService {
                 'is_source_lift': fetchExistingTempId.is_source_lift,
                 'destination_location': fetchExistingTempId.destination_location,
                 'destination_latitude': fetchExistingTempId.destination_latitude,
-                'destination_longitude':fetchExistingTempId. destination_longitude,
-                'destination_property_type_id':fetchExistingTempId. destination_property_type_id,
+                'destination_longitude': fetchExistingTempId.destination_longitude,
+                'destination_property_type_id': fetchExistingTempId.destination_property_type_id,
                 'destination_floor_id': fetchExistingTempId.destination_floor_id,
                 'is_destination_lift': fetchExistingTempId.is_destination_lift,
                 'add_stop': fetchExistingTempId.add_stop,
@@ -508,10 +508,10 @@ class jobApiService {
                     }
 
                     var categoriesJsons = await this.baseModel.createObj(InsertcategoriesJson, this.tableConstants.C2C_JOB_ITEMS);
-                   
-                    if(categoriesJsons){
 
-                    let fetchExistingTempId = await this.baseModel.deleteObj({ "id": temp_id }, this.tableConstants.C2C_TEMP_JOBS);
+                    if (categoriesJsons) {
+
+                        let fetchExistingTempId = await this.baseModel.deleteObj({ "id": temp_id }, this.tableConstants.C2C_TEMP_JOBS);
                     }
 
 
@@ -547,7 +547,7 @@ class jobApiService {
 
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.CUSTOMER) {
-                return  this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "DRIVER_DOES_NOT_PERMISSION")
+                return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "DRIVER_DOES_NOT_PERMISSION")
             }
 
             // Define query conditions when list type is pending 
@@ -594,7 +594,7 @@ class jobApiService {
             const category_ids = requestData.category_ids;
 
             //Convert id's into array
-            const str = category_ids != undefined && category_ids != "" ? category_ids.replace(", ",","): "";
+            const str = category_ids != undefined && category_ids != "" ? category_ids.replace(", ", ",") : "";
             const categoryIdsArray = category_ids != undefined && category_ids != "" ? str.split(",") : "";
 
             const categoryArray = [];
@@ -617,10 +617,10 @@ class jobApiService {
                 // Process each unique job ID
                 for (const jobId of uniqueJobs) {
                     const jobData = jobList.find(job => job.id === jobId);
-                   
+
                     // Initialize subcategory object 
                     const subcategories = { name: jobData.subcategory, inner_category: [] };
-                   
+
                     // Find all jobs with the same ID and subcategory (assuming duplicate subcategories have the same inner categories)
                     const jobItems = jobList.filter(job => job.id === jobId && job.subcategory === jobData.subcategory);
 
@@ -634,7 +634,7 @@ class jobApiService {
 
                     delete jobData.innercategory
                     delete jobData.subcategory
-                
+
                     // Create the transformed job object with subcategories
                     transformedJobs.push({
                         ...jobData,
@@ -651,10 +651,10 @@ class jobApiService {
 
             //For job list manage response
             if (listType == this.commonConstants.JOB_LIST_TYPE.ALL) {
-                return  this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: transformedJobs, loadMore: loadMore })
+                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: transformedJobs, loadMore: loadMore })
             } else { // for other case
                 // return success response
-                return  this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: transformedJobs })
+                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: transformedJobs })
             }
 
         } catch (error) {
@@ -810,7 +810,7 @@ class jobApiService {
                 jobDetail.category_data = categoryData
             }
 
-            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobDetail )
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobDetail)
         } catch (error) {
             // Log any errors that occur
             this.logger.error(error);

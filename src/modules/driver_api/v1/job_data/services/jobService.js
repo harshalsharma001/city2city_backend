@@ -71,10 +71,11 @@ class jobService {
                 // Fetch cancel job list based on the query conditions
                 const cancelList = await this.jobModel.cancelJobList(whereCancel, whereNot, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, requestData.search, userData.user_id);
                 var cancelJobList = cancelList.map(job => {
+                    job.is_direct_job = this.commonConstants.JOB_DIRECT_STATUS.INDIRECT
                     const { radius, distance, time_slots, ...rest } = job;
                     return rest;
                 });
-
+              
             } else if (listType == this.commonConstants.JOB_LIST_TYPE.CURRENT) { // For current job list
                 where = {
                     driver_id: userData.user_id,
@@ -111,8 +112,9 @@ class jobService {
 
             // Fetch job list based on the query conditions
             const list = await this.jobModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query);
-
-            let jobList = [...cancelJobList, ...list];
+            const updatedJobList = list.map(job => ({ ...job, is_direct_job: this.commonConstants.JOB_DIRECT_STATUS.DIRECT }));
+           
+            let jobList = [...cancelJobList, ...updatedJobList];
 
             let jobListData = [];
             if (jobList.length > 0) { // check job list length 
@@ -132,7 +134,7 @@ class jobService {
                     if (job.request_status == this.commonConstants.JOB.REQUEST_STATUS.PENDING || job.request_status == this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER) {
                         //Get time diffrence
                         const timeDiffernce = this.DateTimeUtil.getTimeDiffernce(job.availability_time, job.availability_date);
-                        if ((timeDiffernce - 1) > this.commonConstants.TIME_FRAME) {
+                        if ((timeDiffernce - this.commonConstants.MINUTES) > this.commonConstants.TIME_FRAME) {
                             job.time_frame = this.commonConstants.TIME_FRAME
                         } else {
                             job.time_frame = timeDiffernce

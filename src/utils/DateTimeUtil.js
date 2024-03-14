@@ -110,7 +110,7 @@ class DateTimeUtil {
      * @returns {Object} 
      */
     getTimeDiffernce(times, dates) {
-
+      
         // Current date and time
         const currentTime = moment();
 
@@ -131,10 +131,10 @@ class DateTimeUtil {
         // Calculate the difference in milliseconds
         const differenceInMilliseconds = dateTime.diff(currentTime);
 
-        // Convert milliseconds to hours
-        const differenceInHours = moment.duration(differenceInMilliseconds).asHours();
+        // Convert milliseconds to minutes
+        const differenceInMinutes = moment.duration(differenceInMilliseconds).asMinutes();
         
-        return Math.round(differenceInHours);
+        return Math.round(differenceInMinutes);
     }
 }
 

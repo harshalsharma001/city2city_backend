@@ -131,6 +131,8 @@
                                                             "stopCount": 2,
                                                             "amount": 50,
                                                             "payment_release": null,
+                                                            "is_direct_job": 1,
+                                                            "time_frame": 480,
                                                             "categoryData": {
                                                                 "subcategory": [
                                                                     {
