@@ -374,7 +374,7 @@ class masterDataService {
 
                     if (refKey == 'floors') {
 
-                        if (requestData.time) {
+                        if (!requestData.time) {
                             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'TIME_REQUIRED_TO_UPDATED_FLOOR')
                         }
 
