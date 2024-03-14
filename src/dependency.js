@@ -111,6 +111,13 @@ container.register({
   jobModel: asClass(require('./modules/driver_api/v1/job_data/models/jobModel')).singleton()
 });
 
+// driver cron module related classes
+container.register({
+  cronController: asClass(require('./modules/driver_api/v1/crons/controllers/cronController')).singleton(),
+  cronService: asClass(require('./modules/driver_api/v1/crons/services/cronService')).singleton(),
+  cronModel: asClass(require('./modules/driver_api/v1/crons/models/cronModel')).singleton()
+});
+
 
 // global files
 container.register({

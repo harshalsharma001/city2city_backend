@@ -49,9 +49,10 @@ class jobApiModel extends BaseModel {
                 `HaversineDistance('${source_latitude}', '${source_longitude}', latitude, longitude) AS distance` :
                 'NULL AS distance';
 
-            const column = `(CASE WHEN(image != "" ) THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg'
-                END ) AS image,driver_avail.time_slots,users.email,users.id,users.first_name,users.last_name,users.radius,${distanceColumn}`;
+            const rating = `CalculateUserRating(ds.driver_id) AS rating`
 
+            const column = `(CASE WHEN(image != "" ) THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg'
+                END ) AS image,driver_avail.time_slots,users.email,users.id,users.first_name,users.last_name,users.radius,users.dial_code,users.phone_number,${distanceColumn}, ${rating}`;
 
             const prepareQuery = this.db(`${tableConstants.C2C_DRIVER_SERVICES} as ds`)
 
@@ -87,13 +88,36 @@ class jobApiModel extends BaseModel {
             prepareQuery.havingRaw('distance <= radius');
 
             console.log("query", prepareQuery.toString())
-            console.log("id", id)
+
             if (id == undefined || id == "") {
                 let resultData = prepareQuery.then(async (res) => {
+
                     if (resultData != undefined) {
                         for (let index = 0; index < res.length; index++) {
+
+                            //Manage email visible like that xxx@mailinator.com
+                            if (res[index].email != undefined && res[index].email != "") {
+                                const emailIndex = res[index].email.indexOf('@');
+                                if (emailIndex !== -1) {
+                                    const beforeText = res[index].email.slice(0, emailIndex);
+                                    const replacText = 'x'.repeat(beforeText.length);
+                                    const domainPart = res[index].email.slice(emailIndex);
+                                    res[index].email = replacText + domainPart;
+                                } else {
+                                    res[index].email = res[index].email; // Return the original email if '@' is not found
+                                }
+                            }
+
+                            //manage phone number like that xxxxxxx2134
+                            if (res[index].phone_number != undefined && res[index].phone_number != "") {
+                                const visibleDigits = 4;
+                                const lastFourDigits = res[index].phone_number.slice(-visibleDigits);
+                                const obfuscatedPart = 'x'.repeat(res[index].phone_number.length - visibleDigits);
+                                res[index].phone_number = obfuscatedPart + lastFourDigits;
+                            }
+
                             res[index].amount = await this.driverCalculation(res[index], req);
-                            res[index].avg_rating = 0;
+                            res[index].rating = JSON.parse(res[index].rating)
                             res[index].id = await this.commonHelpers.encrypt(res[index].id);
                             delete res[index].radius;
                             delete res[index].distance;
@@ -114,16 +138,54 @@ class jobApiModel extends BaseModel {
                 prepareQuery.first()
                 let resultData = prepareQuery.then(async (row) => {
                     if (resultData != undefined) {
-                        row.amount = await this.driverCalculation(row, req);
-                        row.avg_rating = 0;
-                        row.rating_array = [];
 
+                        //Manage email visible like that xxx@mailinator.com
+                        if (row.email != undefined && row.email != "") {
+                            const emailIndex = row.email.indexOf('@');
+                            if (emailIndex !== -1) {
+                                const beforeText = row.email.slice(0, emailIndex);
+                                const replacText = 'x'.repeat(beforeText.length);
+                                const domainPart = row.email.slice(emailIndex);
+                                row.email = replacText + domainPart;
+                            } else {
+                                row.email = row.email; // Return the original email if '@' is not found
+                            }
+                        }
+
+                        //manage phone number like that xxxxxxx2134
+                        if (row.phone_number != undefined && row.phone_number != "") {
+                            const visibleDigits = 4;
+                            const lastFourDigits = row.phone_number.slice(-visibleDigits);
+                            const obfuscatedPart = 'x'.repeat(row.phone_number.length - visibleDigits);
+                            row.phone_number = obfuscatedPart + lastFourDigits;
+                        }
+
+                        row.amount = await this.driverCalculation(row, req);
+                        row.rating = JSON.parse(row.rating)
+
+                        let page_no = req.query.page_no;
+                        if (page_no <= 0 || page_no == undefined) {
+                            page_no = 1;
+                        }
+
+                        let limit = 1,
+                            offset = (page_no - 1) * limit;
+
+                        let reviewData = await this.driverReviews(row.id, limit, offset);
+                        row.reviews = reviewData.reviews
+
+                        const totalData = offset + limit;
+
+                        let loadMore = false;
+                        if (totalData <= reviewData.review_count) {
+                            loadMore = true;
+                        }
+                        row.loadMore = loadMore;
 
                         delete row.radius;
                         delete row.distance;
                         delete row.time_slots;
                         delete row.id;
-
 
                         return await row;
                     } else {
@@ -141,6 +203,46 @@ class jobApiModel extends BaseModel {
 
     }
 
+    //Get review data
+    async driverReviews(id, limit, offset) {
+        try {
+
+            const folderPath = this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH;
+            let count;
+
+            // Define the columns to be selected
+            const column = [
+                "review",
+                "rating",
+                "rating.created_at",
+                "first_name",
+                "last_name",
+                "email",
+                this.db.raw(`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', image), image) AS profile_image`)
+            ];
+
+            const res = this.db(`${tableConstants.C2C_REVIEWS_RATINGS} as rating`)
+                .select(column)
+                .innerJoin(`${tableConstants.C2C_USERS} as u`, "u.id", "rating.customer_id")
+                .where({ "driver_id": id })
+                .offset(offset)
+                .limit(limit)
+                .orderBy("rating.created_at", "DESC");
+
+            const response = res.then(async (result) => {
+                const where = { "driver_id": id }
+                count = await this.getCount(tableConstants.C2C_REVIEWS_RATINGS, where);
+                return { reviews: result, review_count: count };
+            })
+
+            return response;
+
+        } catch (error) {
+            return error;
+        }
+    }
+
+
     async driverCalculation(result, req) {
 
         //Assing values
@@ -151,10 +253,10 @@ class jobApiModel extends BaseModel {
             id = result.id,
             sourceToDrivermiles = result.distance.toFixed(),
             totalmilleageData = req.query.total_distance, /** Total distance */
-            arrivalDistance = req.query.arrival_distance, /** arival distance */
-            totalStopaageCount = JSON.parse(req.query.add_stop).length, /** Total count of stop  */
+            // arrivalDistance = req.query.arrival_distance, /** arival distance */
+            totalStopaageCount = req.query.add_stop != undefined && req.query.add_stop != "" ? JSON.parse(req.query.add_stop).length : 0, /** Total count of stop  */
             totalEstimatedTime = Number(req.query.estimated_time), /** Total estimated time in minutes */
-            totalItemCount = JSON.parse(req.query.category_json).length; /** Total count of stop  */
+            totalItemCount = req.query.category_json != undefined && req.query.category_json != "" ? JSON.parse(req.query.category_json).length : 0; /** Total count of stop  */
 
         //Get price data
         let priceData = await this.fetchObjWithSelectedFields({ 'vehicle_type_id': vehicle_type_id, 'driver_id': id }, ["price_value", "price_type", "driver_id"], tableConstants.C2C_DRIVER_PRICE_SETTING);
@@ -220,7 +322,7 @@ class jobApiModel extends BaseModel {
             });
 
             //Get the arrival distance 
-            Arrivalmiles = Number(arrivalDistance).toFixed(2) - miles_before_running_mileage.toFixed(2);
+            Arrivalmiles = Number(sourceToDrivermiles).toFixed(2) - miles_before_running_mileage.toFixed(2);
 
             /** Get amount of arrival miles */
             arrivalMilesAmount = Arrivalmiles.toFixed(2) * arrvival_running_milleage.toFixed(2);
@@ -255,11 +357,11 @@ class jobApiModel extends BaseModel {
             const driverHelperPrice = helperType ? helperType.price_value : 0;
 
             /**  Find the helper count */
-            if (helperType.value_code == this.commonConstants.DRIVER_TYPE.DRIVER_HELPER) {
+            if (helperType.price_type == this.commonConstants.DRIVER_TYPE.DRIVER_HELPER) {
                 helperCount = this.commonConstants.HELPER_TYPE.DRIVER_HELPER_COUNT;
-            } else if (helperType.value_code == this.commonConstants.DRIVER_TYPE.DRIVER_2_HELPER) {
+            } else if (helperType.price_type == this.commonConstants.DRIVER_TYPE.DRIVER_2_HELPER) {
                 helperCount = this.commonConstants.HELPER_TYPE.DRIVER_2_HELPER_COUNT;
-            } else if (helperType.value_code == this.commonConstants.DRIVER_TYPE.NO_HELP_REQUIRED) {
+            } else if (helperType.price_type == this.commonConstants.DRIVER_TYPE.NO_HELP_REQUIRED) {
                 helperCount = this.commonConstants.HELPER_TYPE.NO_HELP_REQUIRED_COUNT;
             } else {
                 helperCount = this.commonConstants.HELPER_TYPE.DRIVER_ASSISTANCE_COUNT;
@@ -300,7 +402,7 @@ class jobApiModel extends BaseModel {
             }
             /** Get total floors */
             totalFloor = sourceFloorValue + destinationFloorValue;
-            
+
             /** Get total floors amount*/
             const totalFloorAmount = totalFloor * stair_charge;
 
