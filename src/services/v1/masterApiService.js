@@ -120,7 +120,7 @@ class masterApiService {
         const folderPath = this.commonConstants.CATEGORY.ICONS.FILE_UPLOAD_PATH;
 
         try {
-            let subCatList = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': id }, ['id', 'parent_id', 'name', `IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon`, 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'ASE')
+            let subCatList = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': id }, ['id', 'parent_id', 'name', 'time', `IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon`, 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'ASE')
 
             if (subCatList.length > 0) { // check length
 

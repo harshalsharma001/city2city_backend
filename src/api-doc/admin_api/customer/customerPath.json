@@ -269,6 +269,135 @@
                     }
                 }
             }
+        },
+        "b2bEnquiry-list": {
+            "summary": "B2b Enquiry list",
+            "description": "This API used to display B2b Enquiry list.",
+            "tags": [
+                "Admin- B2BEnquiry"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "page_no",
+                    "required": false,
+                    "description": "Page no",
+                    "schema": {
+                        "type": "integer",
+                        "example": "1"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "search",
+                    "required": false,
+                    "description": "Enter search value",
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When B2b Enquiry displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "b2bEnquiryList": [
+                                                        {
+                                                            "id": "6dBXa7",
+                                                            "full_name": "Test",
+                                                            "description": "Testing data",
+                                                            "email": "test@mailinator.com",
+                                                            "dial_code": "+91",
+                                                            "country_code": "IN",
+                                                            "phone_number": "989675643",
+                                                            "category": "Prescription & medicinal Delivery Service"
+                                                        }
+                                                    ],
+                                                    "loadMore": false,
+                                                    "b2bEnquiryCount": 5
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 102
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
