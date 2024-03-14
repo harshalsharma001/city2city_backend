@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 
 <head>
@@ -7,15 +8,14 @@
 </head>
 
 <body style="font-family: 'Source Sans Pro', sans-serif; padding:0; margin:0;">
-    <table
-        style="max-width: 750px; margin: 0px auto; width: 100% ! important; background: #F3F3F3; padding:30px 30px 30px 30px;"
-        width="100% !important" border="0" cellpadding="0" cellspacing="0">
+    <table style="max-width: 750px; margin: 0px auto; width: 100% !important; background: #F3F3F3; padding:30px;"
+        width="100%" border="0" cellpadding="0" cellspacing="0">
         <tr>
-            <td style="text-align: center; background: #3b83e2ed;">
+            <td style="text-align: center; background: #3b83e2;">
                 <table style="margin: -20px;" width="100%" border="0" cellpadding="0" cellspacing="0">
                     <tr>
                         <td>
-                            <img height="50" width="50" src="{{logo_img}}">
+                            <img height="50" width="50" src="{{logo_img}}" alt="Logo">
                         </td>
                     </tr>
                 </table>
@@ -26,25 +26,26 @@
                 <table width="100%" border="0" cellpadding="30" cellspacing="0" bgcolor="#fff">
                     <tr>
                         <td>
-                            {% if adminName == true %}
+                            {{#if adminName}}
+                            <p style="text-align: left; color: #333; font-size: 16px; line-height: 1.5;">Hello, admin
+                            </p>
+                            <br>
+                            <p style="text-align: left; color: #333; font-size: 16px; line-height: 1.5;">{{userName}}
+                                user
+                                sent a B2B Enquiry request. Please check.</p>
+                            {{else}}
                             <p style="text-align: left; color: #333; font-size: 16px; line-height: 1.5;">Hello,
-                                admin </p><br>
-
-                            <p style="text-align: left; color: #333; font-size: 16px; line-height: 1.5;">
-                                {{userName}} user sent a B2B Enquiry request please check </p>
-                            {% else %}
-                            <p style="text-align: left; color: #333; font-size: 16px; line-height: 1.5;">Hello,
-                                {{userName}}</p><br>
-
-                            <p style="text-align: left; color: #333; font-size: 16px; line-height: 1.5;">
-                                You sent a B2B Enquiry </p>
-                            {% endif %}
+                                {{userName}}</p>
+                            <br>
+                            <p style="text-align: left; color: #333; font-size: 16px; line-height: 1.5;">You sent a
+                                B2B Enquiry.</p>
+                            {{/if}}
                         </td>
                     </tr>
                     <tr>
                         <td data-text="Message Text" data-font="Primary" valign="middle"
                             style="font-family:'Poppins', sans-serif;color:#595959;font-size:16px;line-height:1.5;font-weight:400;letter-spacing:0px;padding: 30px; background-color: #f9f7f7; text-align: left;">
-                            <strong>Category :</strong> {{category}}<br><strong>Description :</strong>
+                            <strong>Email :</strong> {{email}}<br><strong>Description :</strong>
                             {{description}}<br>
                         </td>
                     </tr>

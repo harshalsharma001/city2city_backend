@@ -828,7 +828,6 @@ class jobApiService {
                 currentYear = this.DateTimeUtil.getCurrentYear(),
                 nextYear = this.DateTimeUtil.getNextYear();
 
-
             if (!checkCatData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CATEGORY_ID_NOT_FOUND')
             }
@@ -854,25 +853,25 @@ class jobApiService {
                 adminEmailArr.push(element.email)
             });
 
-            // console.log(adminEmailArr);
-            // /** Code for email  */
-            // const mailOptions = {
-            //     from: process.env.SMTP_FROM_MAIL, // Sender address 
-            //     to: adminEmailArr, // Receiver email
-            //     subject: 'B2B Enquiry ' + process.env.APP_NAME,
-            //     template: 'b2bEnquiry', // The name of the template file i.e support.handlebars
-            //     context: {
-            //         admin: true,
-            //         full_name: req.body.full_name,
-            //         appName: process.env.APP_NAME,
-            //         logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
-            //         category: req.body.category,
-            //         description: req.body.description,
-            //         currentYear: currentYear,
-            //         nextYear: nextYear
-            //     }
-            // };
-            // console.log(mailOptions);
+            console.log(adminEmailArr);
+            /** Code for email  */
+            const mailOptions = {
+                from: process.env.SMTP_FROM_MAIL, // Sender address 
+                to: adminEmailArr, // Receiver email
+                subject: 'B2B Enquiry ' + process.env.APP_NAME,
+                template: 'b2bEnquiry', // The name of the template file i.e support.handlebars
+                context: {
+                    admin: true,
+                    full_name: req.body.full_name,
+                    appName: process.env.APP_NAME,
+                    logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                    email: req.body.email,
+                    description: req.body.description,
+                    currentYear: currentYear,
+                    nextYear: nextYear
+                }
+            };
+            console.log(mailOptions);
 
             /** Send email code  */
             await this.Email.sendEmail(mailOptions).then(async (emailReturn) => {

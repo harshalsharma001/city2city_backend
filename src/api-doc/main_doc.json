@@ -261,6 +261,11 @@
                 "$ref": "././driver_api/job_api/jobApiPath.json#/components/change-job-request-status"
             }
         },
+        "/driver-api/v1/save-b2b-enquiry": {
+            "post": {
+                "$ref": "././driver_api/job_api/jobApiPath.json#/components/save-b2b-enquiry"
+            }
+        },
         "/admin/login": {
             "post": {
                 "$ref": "././admin_api/auth_api/authApiPath.json#/components/login"
@@ -357,6 +362,11 @@
         "/admin/change-user-status": {
             "patch": {
                 "$ref": "././admin_api/driver/driverPath.json#/components/change-user-status"
+            }
+        },
+        "/admin/b2bEnquiry-list": {
+            "get": {
+                "$ref": "././admin_api/customer/customerPath.json#/components/b2bEnquiry-list"
             }
         }
     },
