@@ -1620,7 +1620,7 @@
             "required": true,
             "schema": {
               "type": "boolean",
-              "example": "ture"
+              "example": "false"
             },
             "errorMessage": {
               "type": "The source lift field must be a boolean"
@@ -1931,7 +1931,7 @@
           {
             "in": "query",
             "name": "page_no",
-            "description": "page no (only need to when select type ALL)",
+            "description": "page no (only need to detail)",
             "schema": {
               "type": "integer"
             }
@@ -3158,7 +3158,7 @@
                                       "width": 1,
                                       "height": 2,
                                       "depth": 1,
-                                      "unit": "CM",
+                                      "dimension_units": "CM",
                                       "estimated_weight": 4,
                                       "weight_unit": "KG",
                                       "name": "one sitter sofa"
@@ -3168,7 +3168,7 @@
                                       "width": 1,
                                       "height": 2,
                                       "depth": 1,
-                                      "unit": "CM",
+                                      "dimension_units": "CM",
                                       "estimated_weight": 4,
                                       "weight_unit": "KG",
                                       "name": "two sitter sofa"
@@ -9410,7 +9410,7 @@
                                       "width": 1,
                                       "height": 2,
                                       "depth": 1,
-                                      "unit": "CM",
+                                      "dimension_units": "CM",
                                       "estimated_weight": 4,
                                       "weight_unit": "Pound",
                                       "name": "one sitter sofa"
@@ -9420,7 +9420,7 @@
                                       "width": 1,
                                       "height": 2,
                                       "depth": 1,
-                                      "unit": "KG",
+                                      "dimension_units": "KG",
                                       "estimated_weight": 4,
                                       "weight_unit": "Inch",
                                       "name": "two sitter sofa"
