@@ -200,7 +200,7 @@ const commonConstants = {
         CURRENT: "current",
         ALL: "all"
     },
-    DEFAULT_REDIUS: 70,
+    DEFAULT_REDIUS: 5,
 
     TIME_FRAME: 30,
 
@@ -209,7 +209,12 @@ const commonConstants = {
         INDIRECT: 0
     },
     
-    MINUTES: 60
+    MINUTES: 60,
+
+    PAYMENT_MODE: {
+        STRIPE: 1,
+        PAYPAL: 2
+    }
 
 
 };

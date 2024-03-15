@@ -154,14 +154,14 @@ class jobApiService {
             JSON.parse(category_json).map(async element => {
 
                 /** Check units id in database */
-                const fetchExistingUnitrId = await this.baseModel.fetchFirstObj({ "id": await this.commonHelpers.decrypt(element.unit_id), "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.UNITS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+                const fetchExistingUnitrId = await this.baseModel.fetchFirstObj({ "id": await this.commonHelpers.decrypt(element.unit_id), "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.DEMENSION_UNIT, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
                 if (fetchExistingUnitrId == undefined) {
                     /** If unit id  id not found then return error */
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'UNIT_ID_NOT_FOUND');
                 }
                 /** Check estimated unit id  */
-                const fetchExistingWeightUnitrId = await this.baseModel.fetchFirstObj({ "id": await this.commonHelpers.decrypt(element.estimated_weight_unit_id), "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.UNITS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+                const fetchExistingWeightUnitrId = await this.baseModel.fetchFirstObj({ "id": await this.commonHelpers.decrypt(element.estimated_weight_unit_id), "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.WEIGHT_UNITS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
                 if (fetchExistingWeightUnitrId == undefined) {
                     /** If  estimated unit id not found then return error */
@@ -222,6 +222,15 @@ class jobApiService {
 
             }
 
+            //Get processing fee 
+            const processingFee = await this.jobApiModel.fetchObjWithSingleRecord({pay_mode: this.commonConstants.PAYMENT_MODE.STRIPE},['flat_value', 'percent_value', 'id'], this.tableConstants.C2C_SERVICE_CHARGES);
+          
+            const flatValue = processingFee.flat_value,
+            percentValue = processingFee.percent_value
+
+            //calculate processing fee
+            const applyProcessingFee = ( amount * (percentValue / 100)) + Number(flatValue);
+
             var jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_TEMP_JOBS);
 
             if (jobData) {
@@ -256,12 +265,12 @@ class jobApiService {
                  });
                  */
 
-                let total_amount = Number(amount) + Number("0");
+                let total_amount = Number(amount) + Number(applyProcessingFee);
 
                 let response = {
                     temp_id: this.commonHelpers.encrypt(jobData[0]),
                     amount: amount,
-                    processing_fee: "0",
+                    processing_fee: applyProcessingFee,
                     total_amount: total_amount.toFixed(2)
 
                 };
