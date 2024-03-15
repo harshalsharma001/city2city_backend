@@ -8,8 +8,8 @@ const schema = {
             type: "string",
             minLength: 2,
             errorMessage: {
-                type: 'The first name field must be a string',
-                minLength: 'First name should have minimum 2 characters.',
+                type: 'The location field must be a string',
+                minLength: 'Location should have minimum 2 characters.',
             }
         },
         latitude: {
@@ -32,13 +32,13 @@ const schema = {
         },
     },
 
-    required: ["location","latitude", "longitude"], /** Set required paramenter */
+    required: ["location", "latitude", "longitude"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true **/
 }
 
 
 // save location data field validation
-export const userLocationValidator = function(req, res, next) {
+export const userLocationValidator = function (req, res, next) {
 
     const isValid = validateSchema(req, schema);
     //check if isvalid status false return validation response
