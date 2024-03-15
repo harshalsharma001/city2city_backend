@@ -13409,6 +13409,283 @@
           }
         }
       }
+    },
+    "/admin/service-charge-data": {
+      "get": {
+        "summary": "Service charge data",
+        "description": "This API used to display Service charge data.",
+        "tags": [
+          "Admin- Setting"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "When service charge data displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": [
+                            {
+                              "id": "lejRej",
+                              "pay_mode": 1,
+                              "flat_value": 12,
+                              "percent_value": 100,
+                              "is_active": 0,
+                              "updated_on": "2024-03-15T07:11:42.000Z"
+                            },
+                            {
+                              "id": "mbk5ez",
+                              "pay_mode": 2,
+                              "flat_value": 50,
+                              "percent_value": 5,
+                              "is_active": 1,
+                              "updated_on": "2024-03-15T12:39:02.000Z"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": []
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/update-service-charge-data": {
+      "patch": {
+        "summary": "Update service charge data.",
+        "description": "Update service charge data",
+        "tags": [
+          "Admin- Setting"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "status",
+                  "flat_value",
+                  "percent_value"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Enter encrypted id for updation",
+                    "example": "lejRej"
+                  },
+                  "status": {
+                    "type": "number",
+                    "enum": [
+                      1,
+                      0
+                    ],
+                    "example": "1",
+                    "description": "Select 1 for Active, 0 for Inactive"
+                  },
+                  "flat_value": {
+                    "type": "number",
+                    "description": "Enter flat value here",
+                    "example": "12",
+                    "errorMessage": {
+                      "type": "The flat value field must be an integer"
+                    }
+                  },
+                  "percent_value": {
+                    "type": "number",
+                    "description": "Enter percent value here",
+                    "example": "1.2",
+                    "errorMessage": {
+                      "type": "The percent value field must be an integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When service charge data updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "When id is invalid",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 107
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "tags": {
@@ -13452,6 +13729,10 @@
       {
         "name": "Admin- B2BEnquiry",
         "description": "This is b2b enquiry list admin module."
+      },
+      {
+        "name": "Admin- Setting",
+        "description": "This is setting admin module."
       }
     ]
   },
