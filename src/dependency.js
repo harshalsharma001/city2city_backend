@@ -44,6 +44,13 @@ container.register({
   b2bEnquiryModel: asClass(require('./modules/admin_api/b2b_enquiry/models/b2bEnquiryModel')).singleton()
 });
 
+// Setting api related classes 
+container.register({
+  settingController: asClass(require('./modules/admin_api/setting/controllers/settingController')).singleton(),
+  settingService: asClass(require('./modules/admin_api/setting/services/settingService')).singleton(),
+  settingModel: asClass(require('./modules/admin_api/setting/models/settingModel')).singleton()
+});
+
 // customer master api related classes 
 
 

@@ -39,6 +39,10 @@
     {
       "name": "Admin- B2BEnquiry",
       "description": "This is b2b enquiry list admin module."
+    },
+    {
+      "name": "Admin- Setting",
+      "description": "This is setting admin module."
     }
   ]
 }

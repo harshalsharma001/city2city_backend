@@ -1,0 +1,62 @@
+import { StatusCodes } from "http-status-codes";
+
+//setting service
+class settingService {
+
+    constructor({ settingModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants }) {
+        this.settingModel = settingModel;
+        this.DateTimeUtil = DateTimeUtil;
+        this.passwordHash = passwordHash;
+        this.logger = logger;
+        this.Email = Email;
+        this.JwtAuthSecurity = JwtAuthSecurity;
+        this.FileUpload = FileUpload;
+        this.commonHelpers = commonHelpers;
+        this.commonConstants = commonConstants;
+        this.folderConstants = folderConstants;
+        this.tableConstants = tableConstants;
+
+    }
+
+    async serviceChargeData(req) {
+        try {
+            let serviceChargeData = await this.settingModel.fetchObj({}, this.tableConstants.C2C_SERVICE_CHARGES);
+
+            serviceChargeData.forEach(element => {
+                element.id = this.commonHelpers.encrypt(element.id);
+            });
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', serviceChargeData);
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+    }
+
+    async updateServiceChargeData(req) {
+        try {
+
+            let flat_value = req.body.flat_value,
+                percent_value = req.body.percent_value,
+                is_active = req.body.status,
+                id = this.commonHelpers.decrypt(req.body.id),
+                checkServiceChargeData = await this.settingModel.fetchFirstObj({ 'id': id }, this.tableConstants.C2C_SERVICE_CHARGES);
+
+            if (!checkServiceChargeData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USER_NOT_FOUND')
+            }
+
+            await this.settingModel.updateObj({ 'flat_value': flat_value, 'percent_value': percent_value, 'is_active': is_active, 'updated_on': this.DateTimeUtil.getCurrentTimeObjForDB() }, { 'id': id }, this.tableConstants.C2C_SERVICE_CHARGES);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+    }
+
+}
+
+module.exports = settingService;

@@ -368,6 +368,16 @@
             "get": {
                 "$ref": "././admin_api/customer/customerPath.json#/components/b2bEnquiry-list"
             }
+        },
+        "/admin/service-charge-data": {
+            "get": {
+                "$ref": "././admin_api/setting/settingPath.json#/components/service-charge-data"
+            }
+        },
+        "/admin/update-service-charge-data": {
+            "patch": {
+                "$ref": "././admin_api/setting/settingPath.json#/components/update-service-charge-data"
+            }
         }
     },
     "tags": {
