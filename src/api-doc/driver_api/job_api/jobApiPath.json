@@ -406,7 +406,7 @@
                                                                         "width": 1,
                                                                         "height": 2,
                                                                         "depth": 1,
-                                                                        "unit": "CM",
+                                                                        "dimension_units": "CM",
                                                                         "estimated_weight": 4,
                                                                         "weight_unit": "Pound",
                                                                         "name": "one sitter sofa"
@@ -416,7 +416,7 @@
                                                                         "width": 1,
                                                                         "height": 2,
                                                                         "depth": 1,
-                                                                        "unit": "KG",
+                                                                        "dimension_units": "KG",
                                                                         "estimated_weight": 4,
                                                                         "weight_unit": "Inch",
                                                                         "name": "two sitter sofa"

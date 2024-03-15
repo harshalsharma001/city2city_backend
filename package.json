@@ -42,6 +42,7 @@
     "moment": "^2.29.4",
     "moment-timezone": "^0.5.43",
     "mysql": "^2.18.1",
+    "node-cron": "^3.0.3",
     "node-localstorage": "^3.0.5",
     "nodemailer": "^6.9.7",
     "nodemailer-express-handlebars": "^6.1.0",

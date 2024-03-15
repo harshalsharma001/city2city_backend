@@ -223,7 +223,7 @@ class jobService {
             if (jobDetail) {
                 // Fetch master data from masterCommanService
                 const metaKeys = {
-                    ref_key: `${this.commonConstants.MASTER_DATA_TYPE.HEPLERS},${this.commonConstants.MASTER_DATA_TYPE.FLOORS},${this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES}, ${this.commonConstants.MASTER_DATA_TYPE.UNITS}`
+                    ref_key: `${this.commonConstants.MASTER_DATA_TYPE.HEPLERS},${this.commonConstants.MASTER_DATA_TYPE.FLOORS},${this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES}, ${this.commonConstants.MASTER_DATA_TYPE.DEMENSION_UNIT},${this.commonConstants.MASTER_DATA_TYPE.WEIGHT_UNITS}`
                 };
 
                 // Extract response from master table
@@ -303,12 +303,12 @@ class jobService {
                                 width: item.width,
                                 height: item.height,
                                 depth: item.depth,
-                                unit: response.units.find(
-                                    (units) => units.id === item.unit
+                                dimension_units: response.dimension_units.find(
+                                    (dimension_units) => dimension_units.id === item.unit
                                 )?.value_name,
                                 estimated_weight: item.estimated_weight,
-                                weight_unit: response.units.find(
-                                    (units) => units.id === item.weight_unit
+                                weight_unit: response.weight_units.find(
+                                    (weight_unit) => weight_unit.id === item.weight_unit
                                 )?.value_name,
                                 name: item.inner_sub_category,
                             });
@@ -321,12 +321,12 @@ class jobService {
                                         width: item.width,
                                         height: item.height,
                                         depth: item.depth,
-                                        unit: response.units.find(
-                                            (units) => units.id === item.unit
+                                        dimension_units: response.dimension_units.find(
+                                            (dimension_units) => dimension_units.id === item.unit
                                         )?.value_name,
                                         estimated_weight: item.estimated_weight,
-                                        weight_unit: response.units.find(
-                                            (units) => units.id === item.weight_unit
+                                        weight_unit: response.weight_units.find(
+                                            (weight_unit) => weight_unit.id === item.weight_unit
                                         )?.value_name,
                                         name: item.inner_sub_category,
                                     },

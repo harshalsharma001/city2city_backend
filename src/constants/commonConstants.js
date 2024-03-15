@@ -151,7 +151,8 @@ const commonConstants = {
         COLOURS: 'colours',
         FLOORS: 'floors',
         HEPLERS: 'helpers',
-        UNITS: 'units',
+        DEMENSION_UNIT: 'dimension_units',
+        WEIGHT_UNITS: 'weight_units',
         PROPERTY_TYPES: 'property_types'
     },
 

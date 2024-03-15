@@ -393,14 +393,14 @@ class jobApiService {
             JSON.parse(category_json).map(async element => {
 
                 /** Check units id in database */
-                const fetchExistingUnitrId = await this.baseModel.fetchFirstObj({ "id": await this.commonHelpers.decrypt(element.unit_id), "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.UNITS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+                const fetchExistingUnitrId = await this.baseModel.fetchFirstObj({ "id": await this.commonHelpers.decrypt(element.unit_id), "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.DEMENSION_UNIT, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
                 if (fetchExistingUnitrId == undefined) {
                     /** If unit id  id not found then return error */
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'UNIT_ID_NOT_FOUND');
                 }
                 /** Check estimated unit id  */
-                const fetchExistingWeightUnitrId = await this.baseModel.fetchFirstObj({ "id": await this.commonHelpers.decrypt(element.estimated_weight_unit_id), "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.UNITS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+                const fetchExistingWeightUnitrId = await this.baseModel.fetchFirstObj({ "id": await this.commonHelpers.decrypt(element.estimated_weight_unit_id), "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.WEIGHT_UNITS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
                 if (fetchExistingWeightUnitrId == undefined) {
                     /** If  estimated unit id not found then return error */
@@ -440,11 +440,8 @@ class jobApiService {
     async saveJob(req) {
 
         let userId = req.user.user_id;
-        console.log('body data', req.body);
 
         try {
-            console.log('check');
-
             const temp_id = await this.commonHelpers.decrypt(req.body.temp_id),
                 amount = req.body.amount;
 
@@ -539,6 +536,7 @@ class jobApiService {
         Function to fetch job list 
         @request
     */
+
     async jobList(request) {
         try {
             const requestData = request.query,
@@ -558,7 +556,7 @@ class jobApiService {
                     job_status: this.commonConstants.JOB.JOB_STATUS.PENDING
                 }
                 whereInKey = "request_status"
-                whereInReq = [this.commonConstants.JOB.REQUEST_STATUS.PENDING, this.commonConstants.JOB.REQUEST_STATUS.ACCEPT]
+                whereInReq = [this.commonConstants.JOB.REQUEST_STATUS.PENDING, this.commonConstants.JOB.REQUEST_STATUS.ACCEPT, this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER]
             } else if (listType == this.commonConstants.JOB_LIST_TYPE.CURRENT) { // For current job list
                 where = {
                     user_id: userData.user_id,
@@ -567,7 +565,8 @@ class jobApiService {
                 }
             } else { // For job history list
                 where = {
-                    user_id: userData.user_id
+                    user_id: userData.user_id,
+                    request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_CUSTOMER
                 }
                 whereInKey = "job_status"
                 whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER]
@@ -608,53 +607,72 @@ class jobApiService {
             // Fetch job list based on the query conditions
             const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset);
 
-            let transformedJobs = [];
+            let jobListData = [];
             if (jobList.length > 0) { // check category length 
+                const uniqueIds = new Set();
+                // Filter out duplicate objects based on the ID property
+                const uniqueJobList = jobList.filter(job => {
+                    if (uniqueIds.has(job.id)) {
+                        // If the ID is already in the Set, return false to filter out the duplicate
+                        return false;
+                    } else {
+                        // If the ID is not in the Set, add it and return true to keep the object
+                        uniqueIds.add(job.id);
+                        return true;
+                    }
+                });
 
-                // Use a Set to remove duplicates based on job ID
-                const uniqueJobs = new Set(jobList.map(job => job.id));
+                const [jobIds] = [[]],
+                    whereKey = "job_id";
 
-                // Process each unique job ID
-                for (const jobId of uniqueJobs) {
-                    const jobData = jobList.find(job => job.id === jobId);
+                for (const row of uniqueJobList) {
+                    // Push other service is's
+                    jobIds.push(row.id);
+                }
 
-                    // Initialize subcategory object 
-                    const subcategories = { name: jobData.subcategory, inner_category: [] };
+                // Fetch job item based on the query conditions
+                const jobItems = await this.jobApiModel.getItem(jobIds, whereKey);
+                jobListData = uniqueJobList.reduce((acc, job) => {
+                    let subcategory
+                    const jobItem = jobItems && jobItems.filter(item => item.job_id === job.id); // Check if jobItems exists
 
-                    // Find all jobs with the same ID and subcategory (assuming duplicate subcategories have the same inner categories)
-                    const jobItems = jobList.filter(job => job.id === jobId && job.subcategory === jobData.subcategory);
+                    const subcategoriesMap = new Map(); // Map subcategory name to innerCategory array
 
-                    // Extract unique inner categories for this subcategory
-                    const uniqueInnerCategories = new Set(jobItems.map(item => item.innercategory));
-
-                    // Add unique inner categories to the subcategory object
-                    for (const innerCategory of uniqueInnerCategories) {
-                        subcategories.inner_category.push({ name: innerCategory });
+                    if (jobItem) {
+                        for (const item of jobItem) {
+                            subcategory = item.subcategory;
+                            if (!subcategoriesMap.has(subcategory)) {
+                                subcategoriesMap.set(subcategory, []);
+                            }
+                            subcategoriesMap.get(subcategory).push({ name: item.inner_sub_category }); // Add innerCategory objects
+                        }
                     }
 
-                    delete jobData.innercategory
-                    delete jobData.subcategory
+                    const category_data = {
+                        subcategory: Array.from(subcategoriesMap.values()).map(innerCategories => ({
+                            name: subcategory, // Use first element's name for subcategory
+                            inner_category: innerCategories, // Include all innerCategory objects
+                        })),
+                    };
 
-                    // Create the transformed job object with subcategories
-                    transformedJobs.push({
-                        ...jobData,
+                    acc.push({
+                        ...job,
                         // Encrypt id using commonHelpers
-                        id: this.commonHelpers.encrypt(jobData.id),
-                        category_id: this.commonHelpers.encrypt(jobData.category_id),
-                        category_data: {
-                            subcategory: [subcategories],
-                        }
+                        id: this.commonHelpers.encrypt(job.id),
+                        category_id: this.commonHelpers.encrypt(job.category_id),
+                        category_data
                     });
 
-                }
+                    return acc;
+                }, []);
             }
 
             //For job list manage response
             if (listType == this.commonConstants.JOB_LIST_TYPE.ALL) {
-                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: transformedJobs, loadMore: loadMore })
+                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: jobListData, loadMore: loadMore })
             } else { // for other case
                 // return success response
-                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: transformedJobs })
+                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: jobListData })
             }
 
         } catch (error) {
@@ -690,17 +708,18 @@ class jobApiService {
             // Fetch job details based on the query conditions
             const jobData = await this.jobApiModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);
             let jobDetail = jobData[0]
-
+         
             // Get job item details
             if (jobDetail) {
+               
                 // Fetch master data from masterCommanService
                 const metaKeys = {
-                    ref_key: `${this.commonConstants.MASTER_DATA_TYPE.HEPLERS},${this.commonConstants.MASTER_DATA_TYPE.FLOORS},${this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES}, ${this.commonConstants.MASTER_DATA_TYPE.UNITS}`
+                    ref_key: `${this.commonConstants.MASTER_DATA_TYPE.HEPLERS},${this.commonConstants.MASTER_DATA_TYPE.FLOORS},${this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES}, ${this.commonConstants.MASTER_DATA_TYPE.DEMENSION_UNIT},${this.commonConstants.MASTER_DATA_TYPE.WEIGHT_UNITS}`
                 };
 
                 // Extract response from master table
                 const { response } = await this.masterApiCommonService.masterDataList(metaKeys, "", this.commonConstants.FETCH_TYPE.COUNT);
-
+           
                 //Get helper name
                 jobDetail.helper = response.helpers.find(
                     (helpers) => helpers.id === jobDetail.helper_id
@@ -773,12 +792,12 @@ class jobApiService {
                                 width: item.width,
                                 height: item.height,
                                 depth: item.depth,
-                                unit: response.units.find(
-                                    (units) => units.id === item.unit
+                                dimension_units: response.dimension_units.find(
+                                    (dimension_units) => dimension_units.id === item.unit
                                 )?.value_name,
                                 estimated_weight: item.estimated_weight,
-                                weight_unit: response.units.find(
-                                    (units) => units.id === item.weight_unit
+                                weight_unit: response.weight_units.find(
+                                    (weight_unit) => weight_unit.id === item.weight_unit
                                 )?.value_name,
                                 name: item.inner_sub_category,
                             });
@@ -791,12 +810,12 @@ class jobApiService {
                                         width: item.width,
                                         height: item.height,
                                         depth: item.depth,
-                                        unit: response.units.find(
-                                            (units) => units.id === item.unit
+                                        dimension_units: response.dimension_units.find(
+                                            (dimension_units) => dimension_units.id === item.unit
                                         )?.value_name,
                                         estimated_weight: item.estimated_weight,
-                                        weight_unit: response.units.find(
-                                            (units) => units.id === item.weight_unit
+                                        weight_unit: response.weight_units.find(
+                                            (weight_unit) => weight_unit.id === item.weight_unit
                                         )?.value_name,
                                         name: item.inner_sub_category,
                                     },
