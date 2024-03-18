@@ -26,7 +26,7 @@ job.post('/accept-job', checkApiHeaders, jwtVerifyToken, createJobValidator, (re
 * Jobs routes for driver list method in jobApiController
 */
 
-job.get('/driver-list', checkApiHeaders, createdriverListValidator, (req, res, next) => { jobApiController.driverList(req, res, next); });
+job.post('/driver-list', checkApiHeaders, createdriverListValidator, (req, res, next) => { jobApiController.driverList(req, res, next); });
 
 
 /*

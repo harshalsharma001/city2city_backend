@@ -25,7 +25,8 @@ const tableConstants = {
     C2C_TEMP_JOBS: "c2c_temp_jobs",
     C2C_REVIEWS_RATINGS: "c2c_reviews_ratings",
     C2C_B2B_ENQUIRES: "c2c_B2B_enquires",
-    C2C_SERVICE_CHARGES: "c2c_service_charges"
+    C2C_SERVICE_CHARGES: "c2c_service_charges",
+    C2C_CRON_JOBS: "c2c_cron_jobs"
 
 };
 export default tableConstants;

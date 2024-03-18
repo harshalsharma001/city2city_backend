@@ -69,7 +69,7 @@
             }
         },
         "/customer-api/v1/driver-list": {
-            "get": {
+            "post": {
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/driver-list"
             }
         },

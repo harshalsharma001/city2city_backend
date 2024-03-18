@@ -1,15 +1,31 @@
 import cron from 'node-cron';
 const cronService = require("./modules/driver_api/v1/crons/services/cronService");
+import BaseModel from '~/models/BaseModel';
 const { default: tableConstants } = require("./constants/tableConstants");
 import DateTimeUtil from "./utils/DateTimeUtil";
 
-var cronServiceObj = new cronService();
+const cronServiceObj = new cronService(),
+    baseModellObj = new BaseModel(),
+    DateTimeUtilObj = new DateTimeUtil();
+
 
 function cronRun() {
     // At every minutes.
     cron.schedule('*/5 * * * *', async function () {
-        console.log("aaaa")
+
+        const currentTime = DateTimeUtilObj.getCurrentTimeObjForDB();
+
         await cronServiceObj.automaticCancelJobRequest();
+        
+        const cronRecord = {
+            'name': 'Cancel automatic job request status',
+            'function': 'automaticCancelJobRequest',
+            'comment': 'Cancel job request status if driver not accept request in given time.',
+            'created_at': currentTime
+        }
+
+        await baseModellObj.createObj(cronRecord, tableConstants.C2C_CRON_JOBS);
+
     });
 
 }

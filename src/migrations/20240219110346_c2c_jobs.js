@@ -47,7 +47,7 @@ exports.up = function(knex) {
 
         table.json('payment_json');
 
-        table.enum('payment_status', ['pending', 'failed', 'complete']).defaultTo(null).comment('pending', 'failed', 'failed', 'complete');
+        table.enum('payment_status', ['pending', 'failed', 'complete']).defaultTo('pending').comment('pending', 'failed', 'failed', 'complete');
 
         table.enum('payment_release', ['request_payment', 'release_payment']).defaultTo(null).comment('request_payment', 'release_payment');
 
