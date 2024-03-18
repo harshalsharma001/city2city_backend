@@ -43,6 +43,10 @@
     {
       "name": "Admin- Setting",
       "description": "This is setting admin module."
+    },
+    {
+      "name": "Admin- Job",
+      "description": "This is job admin module."
     }
   ]
 }

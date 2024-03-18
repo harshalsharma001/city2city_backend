@@ -378,6 +378,16 @@
             "patch": {
                 "$ref": "././admin_api/setting/settingPath.json#/components/update-service-charge-data"
             }
+        },
+        "/admin/job-list": {
+            "get": {
+                "$ref": "././admin_api/job/jobPath.json#/components/job-list"
+            }
+        },
+        "/admin/job-detail": {
+            "post": {
+                "$ref": "././admin_api/job/jobPath.json#/components/job-detail"
+            }
         }
     },
     "tags": {
