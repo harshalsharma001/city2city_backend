@@ -51,6 +51,13 @@ container.register({
   settingModel: asClass(require('./modules/admin_api/setting/models/settingModel')).singleton()
 });
 
+// Setting api related classes 
+container.register({
+  jobAdminController: asClass(require('./modules/admin_api/job/controllers/jobController')).singleton(),
+  jobAdminService: asClass(require('./modules/admin_api/job/services/jobService')).singleton(),
+  jobAdminModel: asClass(require('./modules/admin_api/job/models/jobModel')).singleton()
+});
+
 // customer master api related classes 
 
 

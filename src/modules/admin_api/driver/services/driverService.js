@@ -3,8 +3,9 @@ import { StatusCodes } from "http-status-codes";
 //Driver service
 class driverService {
 
-    constructor({ driverModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants }) {
+    constructor({ jobAdminService, driverModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants }) {
         this.driverModel = driverModel;
+        this.jobAdminService = jobAdminService;
         this.DateTimeUtil = DateTimeUtil;
         this.passwordHash = passwordHash;
         this.logger = logger;

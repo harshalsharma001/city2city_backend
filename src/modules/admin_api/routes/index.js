@@ -6,6 +6,7 @@ import { customer } from "../customer/routes";
 import { driver } from "../driver/routes";
 import { b2bEnquiry } from "../b2b_enquiry/routes";
 import { setting } from "../setting/routes";
+import { job } from "../job/routes";
 
 const adminApiRoutes = new Router();
 adminApiRoutes.use("/", master);
@@ -15,5 +16,6 @@ adminApiRoutes.use("/", customer);
 adminApiRoutes.use("/", driver);
 adminApiRoutes.use("/", b2bEnquiry);
 adminApiRoutes.use("/", setting);
+adminApiRoutes.use("/", job);
 
 export { adminApiRoutes };
