@@ -1659,7 +1659,7 @@
                   },
                   "is_destination_lift": {
                     "type": "boolean",
-                    "example": "false",
+                    "example": "ture",
                     "errorMessage": {
                       "type": "The destination lift field must be a boolean"
                     }

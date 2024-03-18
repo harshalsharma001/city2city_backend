@@ -487,7 +487,7 @@ class jobApiModel extends BaseModel {
         }
         //For date filter
         if (date !== undefined && date !== "") {
-            prepareQuery.whereRaw(`date(job.created_at) = '${date}'`)
+            prepareQuery.whereRaw(`date(job.availability_date) = '${date}'`)
         }
         // For category filter
         if (categoryArray.length > 0) {
@@ -500,7 +500,7 @@ class jobApiModel extends BaseModel {
             prepareQuery.offset(offset).limit(limit);
         }
 
-        // console.log(prepareQuery.toString());
+        console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
