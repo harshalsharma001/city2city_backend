@@ -9,6 +9,8 @@ import swaggerUI from "swagger-ui-express";
 import { adminApiRoutes } from "./modules/admin_api/routes";
 import { customerV1ApiRoutes } from "./modules/customer_api/v1/routes";
 import { driverV1ApiRoutes } from "./modules/driver_api/v1/routes";
+import { cronRun } from "~/cron";
+
 const swaggerDefination = require('~/api-doc/_build/main_doc.json');
 const cors = require('cors');
 
@@ -52,6 +54,8 @@ app.use("/admin", adminApiRoutes);
 
 /*set error middleware*/
 app.use(notFound); //return default error message not found
+
+cronRun();
 
 global.errorObj = { "status_code": 500, "message": "Internal server error" };
 if (process.env.NODE_ENV !== 'test') {

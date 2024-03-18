@@ -78,16 +78,21 @@ class jobApiModel extends BaseModel {
             // prepareQuery.whereRaw(`JSON_EXTRACT(driver_avail.time_slots, '$[*].end_time') >= ?`, [req.query.availability_time])
 
 
-            prepareQuery.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= '${req.query.availability_time}'
-            AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= '${req.query.availability_time}'
-        OR (JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= '${req.query.availability_time}'
-            AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= '${req.query.availability_time}')`)
+            prepareQuery.andWhere(function() {
+                this.where(function() {
+                  this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= '12:30:00'`)
+                    .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= '12:30:00'`);
+                }).orWhere(function() {
+                  this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= '12:30:00'`)
+                    .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= '12:30:00'`);
+                });
+              })
 
 
             prepareQuery.groupBy('users.id')
             prepareQuery.havingRaw('distance <= radius');
 
-            console.log("query", prepareQuery.toString())
+            // console.log("query.................", prepareQuery.toString())
 
             if (id == undefined || id == "") {
                 let resultData = prepareQuery.then(async (res) => {
@@ -134,7 +139,7 @@ class jobApiModel extends BaseModel {
 
                 return resultData;
             } else {
-                prepareQuery.andWhere({ "ds.driver_id": await this.commonHelpers.decrypt(id) })
+                prepareQuery.andWhere({ "users.id": await this.commonHelpers.decrypt(id) })
                 prepareQuery.first()
                 let resultData = prepareQuery.then(async (row) => {
                     if (resultData != undefined) {
@@ -244,7 +249,6 @@ class jobApiModel extends BaseModel {
 
 
     async driverCalculation(result, req) {
-
         //Assing values
         const vehicle_type_id = await this.commonHelpers.decrypt(req.query.vehicle_type_id),
             helper_id = await this.commonHelpers.decrypt(req.query.helper_id),
@@ -374,8 +378,8 @@ class jobApiModel extends BaseModel {
             /** Get Amount according to per hour */
             const perHourAmount = helperAmount.toFixed(2) / perHourValue.toFixed(2);
 
-            /** Get final amount of helper according to per person*/
-            getDriverHelpAmount = perHourAmount.toFixed(2) * helperCount.toFixed(2);
+            /** Get final amount of helper */
+            getDriverHelpAmount = perHourAmount.toFixed(2);
 
             /** Get stair amount */
             if (!req.query.is_source_lift) {
@@ -441,7 +445,7 @@ class jobApiModel extends BaseModel {
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
             "job.job_status", "job.request_status", "v.vehicle_name as vehicle_type_name", "job.category_id", "md1.value_name as helper", "md2.value_name as source_floor_name", "md3.value_name as destination_floor_name", "c.name as category_name",
-            this.db.raw(`JSON_LENGTH(add_stop) as stopCount`), "c1.name as innercategory", "c2.name as subcategory"];
+            this.db.raw(`JSON_LENGTH(add_stop) as stopCount`)];
 
         let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
             .select(column)
@@ -463,13 +467,13 @@ class jobApiModel extends BaseModel {
             .innerJoin(`${tableConstants.C2C_JOB_ITEMS} as job_item`, "job_item.job_id", "job.id")
 
 
-            .innerJoin(`${tableConstants.C2C_CATEGORIES} as c1`, function () {
-                this.on("c1.parent_id", "job_item.category_id");
-            })
+            // .innerJoin(`${tableConstants.C2C_CATEGORIES} as c1`, function () {
+            //     this.on("c1.parent_id", "job_item.category_id");
+            // })
 
-            .innerJoin(`${tableConstants.C2C_CATEGORIES} as c2`, function () {
-                this.on("c2.parent_id", "job.category_id");
-            })
+            // .innerJoin(`${tableConstants.C2C_CATEGORIES} as c2`, function () {
+            //     this.on("c2.parent_id", "job.category_id");
+            // })
 
             .where(query)
             .orderBy("job.created_at", "DESC")
@@ -526,6 +530,34 @@ class jobApiModel extends BaseModel {
         } catch (error) {
             return error;
         }
+    }
+
+    //Get job item according to job id
+    async getItem(whereIn, whereKey) {
+
+        try {
+            
+            // Define the columns to be selected
+            const column = ["c1.name as subcategory", "c2.name as inner_sub_category", "job_item.job_id"];
+      
+            const res = this.db(`${tableConstants.C2C_JOB_ITEMS} as job_item`)
+              .select(column)
+           
+            .innerJoin(`${tableConstants.C2C_CATEGORIES} as c1`, function () {
+                this.on("c1.id", "job_item.category_id");
+            })
+
+            .innerJoin(`${tableConstants.C2C_CATEGORIES} as c2`, function () {
+                this.on("c2.id", "job_item.item_id");
+            })
+            .whereIn(whereKey, whereIn)
+      
+            const result = await res;
+            return result;
+      
+          } catch (error) {
+            return error;
+          }
     }
 
 }

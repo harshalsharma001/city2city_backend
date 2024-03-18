@@ -1,7 +1,6 @@
 import BaseModel from '~/models/BaseModel';
 import tableConstants from '~/constants/tableConstants';
 
-
 class cronModel extends BaseModel {
     
     constructor({ db, logger, commonConstants }) {

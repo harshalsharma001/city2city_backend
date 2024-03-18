@@ -139,7 +139,7 @@ class jobModel extends BaseModel {
         const currentDate = new Date(),
             formattedDate = this.DateTimeUtil.changeFormat(currentDate, 'YYYY-MM-DD');
 
-        const distanceColumn = `HaversineDistance(job.source_latitude, job.source_latitude, latitude, longitude) AS distance`;
+        const distanceColumn = `HaversineDistance(job.source_latitude, job.source_longitude, latitude, longitude) AS distance`;
 
         // Define the columns to be selected
         const column = `job.id, job.source_location, job.source_latitude, job.source_longitude, job.destination_location, job.destination_latitude, job.destination_longitude, job.availability_date, job.availability_time,
