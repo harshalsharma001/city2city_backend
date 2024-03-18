@@ -129,8 +129,9 @@ class jobService {
 
                 // Fetch job item based on the query conditions
                 const jobItems = await this.jobModel.getJobItem(jobIds, whereKey);
+               
                 jobListData = jobList.reduce((acc, job) => {
-
+                  
                     if (job.request_status == this.commonConstants.JOB.REQUEST_STATUS.PENDING || job.request_status == this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER) {
                         //Get time diffrence
                         const timeDiffernce = this.DateTimeUtil.getTimeDiffernce(job.availability_time, job.availability_date);
@@ -145,20 +146,22 @@ class jobService {
 
                     let subcategory
                     const jobItem = jobItems && jobItems.filter(item => item.job_id === job.id); // Check if jobItems exists
+                   
                     const subcategoriesMap = new Map(); // Map subcategory name to innerCategory array
 
                     if (jobItem) {
                         for (const item of jobItem) {
                             subcategory = item.subcategory;
+                          
                             if (!subcategoriesMap.has(subcategory)) {
                                 subcategoriesMap.set(subcategory, []);
                             }
                             subcategoriesMap.get(subcategory).push({ name: item.inner_sub_category }); // Add innerCategory objects
                         }
                     }
-
+    
                     const category_data = {
-                        subcategory: Array.from(subcategoriesMap.values()).map(innerCategories => ({
+                        subcategory: Array.from(subcategoriesMap.entries()).map(([subcategory, innerCategories]) => ({
                             name: subcategory, // Use first element's name for subcategory
                             inner_category: innerCategories, // Include all innerCategory objects
                         })),

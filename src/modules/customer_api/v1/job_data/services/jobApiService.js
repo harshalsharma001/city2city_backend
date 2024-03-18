@@ -667,7 +667,7 @@ class jobApiService {
                     }
 
                     const category_data = {
-                        subcategory: Array.from(subcategoriesMap.values()).map(innerCategories => ({
+                        subcategory: Array.from(subcategoriesMap.entries()).map(([subcategory, innerCategories]) => ({
                             name: subcategory, // Use first element's name for subcategory
                             inner_category: innerCategories, // Include all innerCategory objects
                         })),

@@ -43,7 +43,7 @@ class jobModel extends BaseModel {
         }
         //For date filter
         if (date !== undefined && date !== "") {
-            prepareQuery.whereRaw(`date(job.created_at) = '${date}'`)
+            prepareQuery.whereRaw(`date(job.availability_date) = '${date}'`)
         }
         // For category filter
         if (categoryArray.length > 0) {
