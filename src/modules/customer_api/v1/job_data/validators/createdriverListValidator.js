@@ -323,9 +323,9 @@ const addStopSchema = {
 export const createdriverListValidator = async function (req, res, next) {
 
     /**Check if category json is a valid JSON */
-    if (req.query.category_json && (await commonHelpers.isValidJson(req.query.category_json) != false)) {
+    if (req.body.category_json && (await commonHelpers.isValidJson(req.body.category_json) != false)) {
         /** Parse the category json data */
-        req.query.category_json = JSON.parse(req.query.category_json)
+        req.body.category_json = JSON.parse(req.body.category_json)
 
     }
 
@@ -338,7 +338,7 @@ export const createdriverListValidator = async function (req, res, next) {
     }
 
     /** Stringify the price setting json data */
-    req.query.category_json = JSON.stringify(req.query.category_json)
+    req.body.category_json = JSON.stringify(req.body.category_json)
 
     next();
 }

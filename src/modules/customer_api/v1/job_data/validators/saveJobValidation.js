@@ -1,4 +1,6 @@
 import validateSchema from '~/utils/validate'
+import commonHelpers from '~/helpers/commonHelpers';
+
 
 /** Create schema for request opt api */
 const schema = {
@@ -13,13 +15,47 @@ const schema = {
            
         },
 
-    //    amount :  {
-    //         type: "number",
-    //         // maximum: 1000000, // Maximum value allowed for the amount (adjust as needed)
-    //         errorMessage: {
-    //             type: 'The amount field must be a number',
-    //         },
-    //     }
+        payment_summery: {
+            type: "array",
+            items: {
+                type: "object",
+                properties: {
+
+                    amount: {
+                        type: "number",
+                        errorMessage: {
+                            type: 'The amount field must be a number',
+                        },
+                    },
+
+                    processing_fee: {
+                        type: "number",
+                        errorMessage: {
+                            type: 'The processing fee field must be a number',
+                        },
+                    },
+
+                    total_amount: {
+                        type: "number",
+                        errorMessage: {
+                            type: "The quantity field must be a number"
+                        }
+                    },
+                    payment_mode:{
+                        type: "string",
+                        errorMessage: {
+                            type: "The payment mode field must be a string"
+                        }
+                    }
+                },
+
+                required: ["amount","processing_fee","total_amount","payment_mode"],
+               
+            },
+            errorMessage: {
+                type: "Payment summery has invalid json format"
+            }
+        }
     },
 
     required: ["temp_id"], /** Set required paramenter */
@@ -28,8 +64,13 @@ const schema = {
 
 
 // Update password field validation 
-export const saveJobValidation = function (req, res, next) {
+export const saveJobValidation = async function (req, res, next) {
 
+    /**Check if category json is a valid JSON */
+    if (req.body.payment_summery && (await commonHelpers.isValidJson(req.body.payment_summery) != false)) {
+        /** Parse the category json data */
+        req.body.payment_summery = JSON.parse(req.body.payment_summery)
+    }
     const isValid = validateSchema(req, schema);
     /** Check if isvalid status false return validation response */
 
@@ -37,6 +78,7 @@ export const saveJobValidation = function (req, res, next) {
         /**  Return response */
         return res.status(isValid.status_code).json(isValid.error);
     }
-
+    /** Stringify the price setting json data */
+    req.body.payment_summery = JSON.stringify(req.body.payment_summery)
     next();
 }

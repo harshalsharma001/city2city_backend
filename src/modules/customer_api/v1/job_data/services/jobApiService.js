@@ -181,7 +181,19 @@ class jobApiService {
 
                 }
             }
+           
+            const categoryData = JSON.parse(category_json).map((item) => ({
+                ...item,
+                // Decrypt category id using commonHelpers
+                category_id: this.commonHelpers.decrypt(item.category_id),
+                // Decrypt item id using commonHelpers
+                item_id: this.commonHelpers.decrypt(item.item_id),
+                // Decrypt unit id using commonHelpers
+                unit_id: this.commonHelpers.decrypt(item.unit_id),
+                // Decrypt estimated weight unit id using commonHelpers
+                estimated_weight_unit_id: this.commonHelpers.decrypt(item.estimated_weight_unit_id)
 
+            }));
 
             /** Data for insert  **/
             var insertJobData = {
@@ -206,7 +218,7 @@ class jobApiService {
                 'is_packing': is_packing,
                 'driver_id': driver_id,
                 'amount': amount,
-                'items_json': category_json,
+                'items_json':  JSON.stringify(categoryData),
                 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
 
 
@@ -230,7 +242,18 @@ class jobApiService {
 
             //calculate processing fee
             const applyProcessingFee = ( amount * (percentValue / 100)) + Number(flatValue);
+            let total_amount = Number(amount) + Number(applyProcessingFee);
 
+            // Create a JSON object
+            const jsonObject = [{
+                amount: amount.toFixed(2),
+                processing_fee: applyProcessingFee.toFixed(2),
+                total_amount: total_amount.toFixed(2),
+                payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE
+            }];
+
+            insertJobData.payment_summary = JSON.stringify(jsonObject)
+          
             var jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_TEMP_JOBS);
 
             if (jobData) {
@@ -265,14 +288,12 @@ class jobApiService {
                  });
                  */
 
-                let total_amount = Number(amount) + Number(applyProcessingFee);
-
                 let response = {
                     temp_id: this.commonHelpers.encrypt(jobData[0]),
-                    amount: amount,
-                    processing_fee: applyProcessingFee,
-                    total_amount: total_amount.toFixed(2)
-
+                    amount: amount.toFixed(2),
+                    processing_fee: applyProcessingFee.toFixed(2),
+                    total_amount: total_amount.toFixed(2),
+                    payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE
                 };
 
 
@@ -295,30 +316,17 @@ class jobApiService {
     async driverList(req) {
 
         try {
-
+            const requestData = req.body;
             /** Get requestion body */
-            const category_type_id = await this.commonHelpers.decrypt(req.query.category_type_id),
-                source_location = req.query.source_location,
-                source_latitude = req.query.source_latitude,
-                source_longitude = req.query.source_longitude,
-                source_floor_id = await this.commonHelpers.decrypt(req.query.source_floor_id),
-                is_source_lift = req.query.is_source_lift,
-                destination_location = req.query.destination_location,
-                destination_latitude = req.query.destination_latitude,
-                destination_longitude = req.query.destination_longitude,
-                destination_floor_id = await this.commonHelpers.decrypt(req.query.destination_floor_id),
-                is_destination_lift = req.query.is_destination_lift,
-                vehicle_type_id = this.commonHelpers.decrypt(req.query.vehicle_type_id),
-                availability_date = req.query.availability_date,
-                availability_time = req.query.availability_time,
-                estimated_time = req.query.estimated_time,
-                is_packing = req.query.is_packing,
-                category_json = req.query.category_json,
-                helper_id = this.commonHelpers.decrypt(req.query.helper_id),
-                add_stop = req.query.add_stop,
-                amount = req.query.amount,
-                source_property_type_id = this.commonHelpers.decrypt(req.query.source_property_type_id),
-                destination_property_type_id = this.commonHelpers.decrypt(req.query.destination_property_type_id)
+            const category_type_id = await this.commonHelpers.decrypt(requestData.category_type_id),
+                source_floor_id = await this.commonHelpers.decrypt(requestData.source_floor_id),
+                destination_floor_id = await this.commonHelpers.decrypt(requestData.destination_floor_id),
+                vehicle_type_id = this.commonHelpers.decrypt(requestData.vehicle_type_id),
+                category_json = requestData.category_json,
+                helper_id = this.commonHelpers.decrypt(requestData.helper_id),
+                add_stop = requestData.add_stop,
+                source_property_type_id = this.commonHelpers.decrypt(requestData.source_property_type_id),
+                destination_property_type_id = this.commonHelpers.decrypt(requestData.destination_property_type_id)
 
 
             /** Check category id */
@@ -418,7 +426,7 @@ class jobApiService {
             });
 
             /**If add stop not empty then check it's  formate valid or not */
-            if (req.query.add_stop != undefined && req.query.add_stop != "") {
+            if (add_stop != undefined && add_stop != "") {
 
                 /** Check if add stop json is valid JSON */
                 let isAddStopJson = await this.commonHelpers.isValidJson(add_stop);
@@ -431,7 +439,7 @@ class jobApiService {
             }
 
 
-            var jobData = await this.jobApiModel.getDriverList(req, req.query.id);
+            var jobData = await this.jobApiModel.getDriverList(requestData, requestData.id);
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobData)
 
@@ -452,7 +460,7 @@ class jobApiService {
 
         try {
             const temp_id = await this.commonHelpers.decrypt(req.body.temp_id),
-                amount = req.body.amount;
+                payment_summary = req.body.payment_summary;
 
 
             let fetchExistingTempId = await this.baseModel.fetchFirstObj({ "id": temp_id }, this.tableConstants.C2C_TEMP_JOBS);
@@ -461,6 +469,7 @@ class jobApiService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_TEMP_ID_NOT_FOUND')
 
             }
+         
             /** Data for insert  **/
             var insertJobData = {
                 'user_id': userId,
@@ -486,6 +495,7 @@ class jobApiService {
                 'is_packing': fetchExistingTempId.is_packing,
                 'driver_id': fetchExistingTempId.driver_id,
                 'amount': fetchExistingTempId.amount,
+                'payment_summary': fetchExistingTempId.payment_summary,
                 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
 
 
@@ -499,17 +509,16 @@ class jobApiService {
                     /**Data for insert */
                     var InsertcategoriesJson = {
                         'job_id': jobData,
-                        'category_id': await this.commonHelpers.decrypt(element.category_id),
-                        'item_id': await this.commonHelpers.decrypt(element.item_id),
+                        'category_id': element.category_id,
+                        'item_id': element.item_id,
                         'quantity': element.quantity,
                         'width': element.width,
                         'height': element.height,
                         'depth': element.depth,
-                        'unit': await this.commonHelpers.decrypt(element.unit_id),
+                        'unit': element.unit_id,
                         'estimated_weight': element.estimated_weight,
-                        'weight_unit': await this.commonHelpers.decrypt(element.estimated_weight_unit_id),
+                        'weight_unit': element.estimated_weight_unit_id,
                         'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
-
 
                     }
 
@@ -712,10 +721,12 @@ class jobApiService {
                 'id': jobId
             },
                 selectedColoumm = ["source_location", "source_latitude", "source_longitude", "destination_location", "destination_latitude", "destination_longitude", "availability_date", "availability_time", "source_floor_id", "destination_floor_id",
-                    "job_status", "request_status", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "estimated_time", "add_stop as stops", "driver_id", "payment_json as payment_summary"];
+                    "job_status", "request_status", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "estimated_time", "add_stop as stops", "driver_id", "payment_summary", "CalculateUserRating(driver_id) AS rating"];
 
             // Fetch job details based on the query conditions
             const jobData = await this.jobApiModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);
+            const ratingData = await this.jobApiModel.fetchObjWithSingleRecord({customer_id: userData.user_id, job_id: jobId}, ['review'], this.tableConstants.C2C_REVIEWS_RATINGS);
+           
             let jobDetail = jobData[0]
          
             // Get job item details
@@ -762,6 +773,11 @@ class jobApiService {
 
                 //Parse the payment data
                 jobDetail.payment_summary = JSON.parse(jobDetail.payment_summary);
+
+                //Parse the rating data
+                jobDetail.rating = JSON.parse(jobDetail.rating);
+
+                jobDetail.rating_review = ratingData != undefined ? ratingData.review : "";
 
                 //Get category_name
                 const categoryName = await this.jobApiModel.fetchObjWithSingleRecord({ id: jobDetail.category_id }, ["name as category_name"], this.tableConstants.C2C_CATEGORIES);

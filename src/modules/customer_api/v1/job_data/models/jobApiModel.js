@@ -18,9 +18,10 @@ class jobApiModel extends BaseModel {
         @query  Where condition
     */
 
-    async getDriverList(req, id) {
-        var currentDate = new Date(req.query.availability_date);
-
+    async getDriverList(requestData, id) {
+       
+        var currentDate = new Date(requestData.availability_date);
+        
         /** Create an array to store the names of the days */
         var daysOfWeek = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 
@@ -32,8 +33,8 @@ class jobApiModel extends BaseModel {
         /** Get the name of the day using the current day index */
         var currentDayName = daysOfWeek[currentDayIndex];
 
-        let vehicle_type_id = await this.commonHelpers.decrypt(req.query.vehicle_type_id);
-        let categories_type_id = await this.commonHelpers.decrypt(req.query.category_type_id);
+        let vehicle_type_id = await this.commonHelpers.decrypt(requestData.vehicle_type_id);
+        let categories_type_id = await this.commonHelpers.decrypt(requestData.category_type_id);
 
         let query = { "categories.id": categories_type_id, "dps.vehicle_type_id": vehicle_type_id };
 
@@ -42,8 +43,8 @@ class jobApiModel extends BaseModel {
             const folderPath = this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH;
             const folderPathDefault = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
 
-            var source_latitude = req.query.source_latitude;
-            var source_longitude = req.query.source_longitude;
+            var source_latitude = requestData.source_latitude;
+            var source_longitude = requestData.source_longitude;
 
             const distanceColumn = source_latitude && source_longitude ?
                 `HaversineDistance('${source_latitude}', '${source_longitude}', latitude, longitude) AS distance` :
@@ -80,11 +81,11 @@ class jobApiModel extends BaseModel {
 
             prepareQuery.andWhere(function() {
                 this.where(function() {
-                  this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= '12:30:00'`)
-                    .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= '12:30:00'`);
+                  this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= '${requestData.availability_time}'`)
+                    .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= '${requestData.availability_time}'`);
                 }).orWhere(function() {
-                  this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= '12:30:00'`)
-                    .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= '12:30:00'`);
+                  this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= '${requestData.availability_time}'`)
+                    .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= '${requestData.availability_time}'`);
                 });
               })
 
@@ -121,7 +122,7 @@ class jobApiModel extends BaseModel {
                                 res[index].phone_number = obfuscatedPart + lastFourDigits;
                             }
 
-                            res[index].amount = await this.driverCalculation(res[index], req);
+                            res[index].amount = await this.driverCalculation(res[index], requestData);
                             res[index].rating = JSON.parse(res[index].rating)
                             res[index].id = await this.commonHelpers.encrypt(res[index].id);
                             delete res[index].radius;
@@ -142,6 +143,7 @@ class jobApiModel extends BaseModel {
                 prepareQuery.andWhere({ "users.id": await this.commonHelpers.decrypt(id) })
                 prepareQuery.first()
                 let resultData = prepareQuery.then(async (row) => {
+        
                     if (resultData != undefined) {
 
                         //Manage email visible like that xxx@mailinator.com
@@ -165,10 +167,10 @@ class jobApiModel extends BaseModel {
                             row.phone_number = obfuscatedPart + lastFourDigits;
                         }
 
-                        row.amount = await this.driverCalculation(row, req);
+                        row.amount = await this.driverCalculation(row, requestData);
                         row.rating = JSON.parse(row.rating)
 
-                        let page_no = req.query.page_no;
+                        let page_no = requestData.page_no;
                         if (page_no <= 0 || page_no == undefined) {
                             page_no = 1;
                         }
@@ -248,19 +250,19 @@ class jobApiModel extends BaseModel {
     }
 
 
-    async driverCalculation(result, req) {
+    async driverCalculation(result, requestData) {
         //Assing values
-        const vehicle_type_id = await this.commonHelpers.decrypt(req.query.vehicle_type_id),
-            helper_id = await this.commonHelpers.decrypt(req.query.helper_id),
-            source_floor_id = await this.commonHelpers.decrypt(req.query.source_floor_id),
-            destination_floor_id = await this.commonHelpers.decrypt(req.query.destination_floor_id),
+        const vehicle_type_id = await this.commonHelpers.decrypt(requestData.vehicle_type_id),
+            helper_id = await this.commonHelpers.decrypt(requestData.helper_id),
+            source_floor_id = await this.commonHelpers.decrypt(requestData.source_floor_id),
+            destination_floor_id = await this.commonHelpers.decrypt(requestData.destination_floor_id),
             id = result.id,
             sourceToDrivermiles = result.distance.toFixed(),
-            totalmilleageData = req.query.total_distance, /** Total distance */
-            // arrivalDistance = req.query.arrival_distance, /** arival distance */
-            totalStopaageCount = req.query.add_stop != undefined && req.query.add_stop != "" ? JSON.parse(req.query.add_stop).length : 0, /** Total count of stop  */
-            totalEstimatedTime = Number(req.query.estimated_time), /** Total estimated time in minutes */
-            totalItemCount = req.query.category_json != undefined && req.query.category_json != "" ? JSON.parse(req.query.category_json).length : 0; /** Total count of stop  */
+            totalmilleageData = requestData.total_distance, /** Total distance */
+            // arrivalDistance = requestData.arrival_distance, /** arival distance */
+            totalStopaageCount = requestData.add_stop != undefined && requestData.add_stop != "" ? JSON.parse(requestData.add_stop).length : 0, /** Total count of stop  */
+            totalEstimatedTime = Number(requestData.estimated_time), /** Total estimated time in minutes */
+            totalItemCount = requestData.category_json != undefined && requestData.category_json != "" ? JSON.parse(requestData.category_json).length : 0; /** Total count of stop  */
 
         //Get price data
         let priceData = await this.fetchObjWithSelectedFields({ 'vehicle_type_id': vehicle_type_id, 'driver_id': id }, ["price_value", "price_type", "driver_id"], tableConstants.C2C_DRIVER_PRICE_SETTING);
@@ -346,7 +348,7 @@ class jobApiModel extends BaseModel {
             });
 
             /** Out of hours charge 07:00 AM to after 19:00 PM */
-            if (req.query.availability_time > '19:00:00' && hasMatchingSlot) {
+            if (requestData.availability_time > '19:00:00' && hasMatchingSlot) {
 
                 totalOutOfHoursAmount = out_of_hours_charge.toFixed(2);
             }
@@ -382,7 +384,7 @@ class jobApiModel extends BaseModel {
             getDriverHelpAmount = perHourAmount.toFixed(2);
 
             /** Get stair amount */
-            if (!req.query.is_source_lift) {
+            if (!requestData.is_source_lift) {
 
                 /** Check source floor id exists or not  */
                 var getSourceFloorData = await this.fetchFirstObj({ 'id': source_floor_id, 'is_active': this.commonConstants.STATUS.YES, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.FLOORS }, tableConstants.C2C_MASTER_DATA);
@@ -394,7 +396,7 @@ class jobApiModel extends BaseModel {
             }
 
             /** If lift is not available */
-            if (!req.query.is_destination_lift) {
+            if (!requestData.is_destination_lift) {
 
                 /** Get destination floors id  */
                 var getDestinationFloorData = await this.fetchFirstObj({ 'id': destination_floor_id, 'is_active': this.commonConstants.STATUS.YES, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.FLOORS }, tableConstants.C2C_MASTER_DATA);
@@ -414,7 +416,7 @@ class jobApiModel extends BaseModel {
             totalStairsAmount = totalFloorAmount * helperCount
 
             /** Get packing amount  */
-            if (req.query.is_packing) {
+            if (requestData.is_packing) {
                 // packingAmount = totalItemCount * packing_price;
                 packingAmount = packing_price;
             }
