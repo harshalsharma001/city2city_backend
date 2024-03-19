@@ -44,6 +44,12 @@ class jobApiController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    /** payment summary api  */
+    async paymentSummary(req, res, next) {
+        const returnData = await this.jobApiService.paymentSummary(req.query, req.user);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 }
 
 module.exports = jobApiController;

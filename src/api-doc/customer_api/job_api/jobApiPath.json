@@ -275,9 +275,10 @@
 											"code": 200,
 											"data": {
 												"temp_id": "xbojag",
-												"amount": 2,
-												"processing_fee": "0",
-												"total_amount": "2.00"
+												"amount": "2.00",
+												"processing_fee": "0.00",
+												"total_amount": "2.00",
+												"payment_mode": 1
 											}
 										}
 									}
@@ -1006,14 +1007,13 @@
 								"payment_summery": {
 									"type": "object",
 									"description": "Enter valid payment summery JSON object",
-									"example": [
+									"example": 
 										{
 											"amount": "1295",
 											"processing_fee": "74.75",
 											"total_amount": "1369.75",
-											"payment_mode": "stripe"
+											"payment_mode": "1"
 										}
-									]
 								}
 							}
 						}
@@ -1616,6 +1616,145 @@
 											"code": {
 												"type": "integer",
 												"example": 165
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"get-payment-summary": {
+			"summary": "Get payment summary",
+			"description": "Get payment summary according to payment type",
+			"tags": [
+				"Customer- Jobs"
+			],
+			"consumes": [
+				"application/json"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "query",
+					"name": "payment_type",
+					"description": "please select any one type (1,2) (1: stripe, 2:paypal)",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"1",
+							"2"
+						]
+					}
+				}
+			],
+			"responses": {
+				"200": {
+					"description": "When payment summary get successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									},
+									"data": {
+										"type": "object",
+										"example": {
+											"amount": "1245.00",
+											"processing_fee": "144.50",
+											"total_amount": "1389.50",
+											"payment_mode": "1"
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api key is missing.",
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Temp data not found",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 201
 											},
 											"data": {}
 										}

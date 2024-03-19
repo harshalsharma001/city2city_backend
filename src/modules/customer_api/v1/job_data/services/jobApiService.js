@@ -90,10 +90,6 @@ class jobApiService {
 
             }
 
-
-
-
-
             /** Check source floor id */
             const fetchExistingSourceFloorId = await this.baseModel.fetchFirstObj({ "id": source_floor_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.FLOORS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
@@ -138,11 +134,9 @@ class jobApiService {
 
             }
 
-
             /** Check if category json is valid JSON */
             let isJson = await this.commonHelpers.isValidJson(category_json);
             /** Return response if category json is not in valid JSON format */
-
 
             if (!isJson) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CATEGORY_JSON_NOT_VALID')
@@ -150,7 +144,6 @@ class jobApiService {
             }
 
             /** Check category json ids valid or not */
-
             JSON.parse(category_json).map(async element => {
 
                 /** Check units id in database */
@@ -178,7 +171,6 @@ class jobApiService {
                 /** Return response if add stop is not in valid JSON format */
                 if (!isAddStopJson) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'ADD_STOP_JSON_NOT_VALID')
-
                 }
             }
            
@@ -224,14 +216,10 @@ class jobApiService {
 
             };
 
-
-
             /** If category type is home removal then  */
             if (category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL) {
                 insertJobData.source_property_type_id = source_property_type_id,
                     insertJobData.destination_property_type_id = destination_property_type_id
-
-
             }
 
             //Get processing fee 
@@ -254,39 +242,22 @@ class jobApiService {
 
             insertJobData.payment_summary = JSON.stringify(jsonObject)
           
+            //Check any job already exists in db or not
+            const tempData = await this.jobApiModel.fetchObjWithSelectedFields({user_id: userId}, ['id'],  this.tableConstants.C2C_TEMP_JOBS);
+           
+            if( tempData.length > 0 ) {
+                let tempIds = [];
+                tempData.map(element => {
+                    tempIds.push(element.id)
+                });
+               
+                //Delete all existsing entry
+                await this.jobApiModel.deleteData(this.tableConstants.C2C_TEMP_JOBS, tempIds, "id");
+            }
+
             var jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_TEMP_JOBS);
 
             if (jobData) {
-
-
-                /** Get Processing Fee code  */
-
-
-
-                /** JSON.parse(category_json).map(async element => {
- 
-                    Data for insert 
-                     var InsertcategoriesJson = {
-                         'job_id': jobData,
-                         'category_id': await this.commonHelpers.decrypt(element.category_id),
-                         'item_id': await this.commonHelpers.decrypt(element.item_id),
-                         'quantity': element.quantity,
-                         'width': element.width,
-                         'height': element.height,
-                         'depth': element.depth,
-                         'unit': await this.commonHelpers.decrypt(element.unit_id),
-                         'estimated_weight': element.estimated_weight,
-                         'weight_unit': await this.commonHelpers.decrypt(element.estimated_weight_unit_id),
-                         'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
- 
- 
-                     }
-                    
-                     var categoriesJsons = await this.baseModel.createObj(InsertcategoriesJson, this.tableConstants.C2C_JOB_ITEMS);
- 
- 
-                 });
-                 */
 
                 let response = {
                     temp_id: this.commonHelpers.encrypt(jobData[0]),
@@ -296,10 +267,8 @@ class jobApiService {
                     payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE
                 };
 
-
                 /**Sucess response */
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', response)
-
 
             } else {
                 /** Error response */
@@ -926,6 +895,52 @@ class jobApiService {
             })
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /*
+        Function for payment summary
+        @request
+    */
+    async paymentSummary(requestData, userData) {
+
+        try {
+            // const temp_id = this.commonHelpers.decrypt(requestData.temp_id)
+            const payment_type = requestData.payment_type;
+
+            //Fetch job data
+            const jobData = await this.jobApiModel.fetchObjWithSingleRecord({ 'user_id': userData.user_id }, ['amount', 'id'], this.tableConstants.C2C_TEMP_JOBS);
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_TEMP_ID_NOT_FOUND')
+            }
+
+            //Fetch processing fee
+            const processingFee = await this.jobApiModel.fetchObjWithSingleRecord({ 'pay_mode': payment_type, 'is_active': this.commonConstants.STATUS.ACTIVE }, ['flat_value', 'percent_value'], this.tableConstants.C2C_SERVICE_CHARGES);
+
+            const flatValue = Number(processingFee.flat_value),
+                percentValue = Number(processingFee.percent_value),
+                amount = Number(jobData.amount);
+
+            //calculate processing fee
+            const applyProcessingFee = (amount * (percentValue / 100)) + Number(flatValue),
+                total_amount = Number(amount) + Number(applyProcessingFee);
+
+            //Create response
+            const response = {
+                amount: amount.toFixed(2),
+                processing_fee: applyProcessingFee.toFixed(2),
+                total_amount: total_amount.toFixed(2),
+                payment_mode: payment_type
+            };
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', response);
 
         } catch (error) {
             // Log any errors that occur
