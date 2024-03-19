@@ -2,7 +2,7 @@ import BaseModel from '~/models/BaseModel';
 import tableConstants from '~/constants/tableConstants';
 
 class jobModel extends BaseModel {
-    
+
     constructor({ db, logger, commonConstants, DateTimeUtil }) {
         super();
         this.db = db;
@@ -15,7 +15,7 @@ class jobModel extends BaseModel {
       function to fetch job list
       @query  where condition
     */
-      async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search) {
+    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search) {
 
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
@@ -36,7 +36,7 @@ class jobModel extends BaseModel {
             .where(query)
             .orderBy("job.created_at", "DESC")
         // .groupBy("job_item.id");
-       
+
         if (wherein.length > 0) {
             prepareQuery = prepareQuery.whereIn(whereinkey, wherein);
 
@@ -50,24 +50,24 @@ class jobModel extends BaseModel {
             prepareQuery.whereIn('job.category_id', categoryArray);
         }
 
-        if (source_latitude !== undefined && source_latitude !== "" && source_longitude !== undefined && source_longitude !== "" && redius != undefined && redius != "" ) {
+        if (source_latitude !== undefined && source_latitude !== "" && source_longitude !== undefined && source_longitude !== "" && redius != undefined && redius != "") {
             const distanceColumn = `HaversineDistance(job.source_latitude, job.source_latitude, '${source_longitude}', '${source_longitude}') AS distance`;
-            prepareQuery.select( this.db.raw(distanceColumn))
+            prepareQuery.select(this.db.raw(distanceColumn))
             prepareQuery.havingRaw(`distance <= ${redius}`)
         }
-      
+
 
         //If offset not empty
-        if( offset ) {
+        if (offset) {
             let limit = 10
             prepareQuery.offset(offset).limit(limit);
         }
 
         if (search && search != "") {
             prepareQuery.andWhere(this.db.raw(search));
-          }
+        }
 
-        // console.log(prepareQuery.toString());
+        console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
@@ -77,28 +77,28 @@ class jobModel extends BaseModel {
     async getJobItem(whereIn, whereKey) {
 
         try {
-            
+
             // Define the columns to be selected
             const column = ["c1.name as subcategory", "c2.name as inner_sub_category", "job_item.job_id"];
-      
-            const res = this.db(`${tableConstants.C2C_JOB_ITEMS} as job_item`)
-              .select(column)
-           
-            .innerJoin(`${tableConstants.C2C_CATEGORIES} as c1`, function () {
-                this.on("c1.id", "job_item.category_id");
-            })
 
-            .innerJoin(`${tableConstants.C2C_CATEGORIES} as c2`, function () {
-                this.on("c2.id", "job_item.item_id");
-            })
-            .whereIn(whereKey, whereIn)
-      
+            const res = this.db(`${tableConstants.C2C_JOB_ITEMS} as job_item`)
+                .select(column)
+
+                .innerJoin(`${tableConstants.C2C_CATEGORIES} as c1`, function () {
+                    this.on("c1.id", "job_item.category_id");
+                })
+
+                .innerJoin(`${tableConstants.C2C_CATEGORIES} as c2`, function () {
+                    this.on("c2.id", "job_item.item_id");
+                })
+                .whereIn(whereKey, whereIn)
+
             const result = await res;
             return result;
-      
-          } catch (error) {
+
+        } catch (error) {
             return error;
-          }
+        }
     }
 
     //Get job item for job details
@@ -134,7 +134,7 @@ class jobModel extends BaseModel {
       function to fetch cancel job list
       @query  where condition
     */
-    async cancelJobList(query = {}, wherNot = {}, categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search ="", driverId) {
+    async cancelJobList(query = {}, wherNot = {}, categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search = "", driverId) {
 
         const currentDate = new Date(),
             formattedDate = this.DateTimeUtil.changeFormat(currentDate, 'YYYY-MM-DD');
@@ -182,14 +182,14 @@ class jobModel extends BaseModel {
             .whereRaw(`days = DAYNAME(availability_date) AND availability_date >= '${formattedDate}' AND c2.id = job.category_id AND dps.vehicle_type_id = job.vehicle_type_id`)
             .havingRaw(`distance <= u2.radius AND distance <= ${this.commonConstants.DEFAULT_REDIUS}`)
 
-            if (source_latitude !== undefined && source_latitude !== "" && source_longitude !== undefined && source_longitude !== "" && redius != undefined && redius != "") {
-                const distance = source_latitude && source_longitude ?
-               `HaversineDistance(job.source_latitude, job.source_longitude, '${source_latitude}', '${source_longitude}') AS dis` :
-               'NULL AS dis';
-               prepareQuery.select(this.db.raw(distance))
-               prepareQuery.havingRaw(`dis <= ${redius}`)
-           }
-           prepareQuery.havingRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= job.availability_time
+        if (source_latitude !== undefined && source_latitude !== "" && source_longitude !== undefined && source_longitude !== "" && redius != undefined && redius != "") {
+            const distance = source_latitude && source_longitude ?
+                `HaversineDistance(job.source_latitude, job.source_longitude, '${source_latitude}', '${source_longitude}') AS dis` :
+                'NULL AS dis';
+            prepareQuery.select(this.db.raw(distance))
+            prepareQuery.havingRaw(`dis <= ${redius}`)
+        }
+        prepareQuery.havingRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= job.availability_time
                 AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= job.availability_time
             OR (JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= job.availability_time
                 AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= job.availability_time)`)
@@ -215,10 +215,10 @@ class jobModel extends BaseModel {
 
         if (search && search != "") {
 
-                var search_value = search.trim();
-                var search_query = `
+            var search_value = search.trim();
+            var search_query = `
                         (u1.first_name LIKE '%${search_value}%' OR u2.last_name LIKE '%${search_value}%' OR source_location LIKE '%${search_value}%' OR destination_location LIKE '%${search_value}%')`;
-           
+
             prepareQuery.andWhere(this.db.raw(search_query));
         }
 

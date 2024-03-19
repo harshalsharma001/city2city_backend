@@ -1659,7 +1659,7 @@
                   },
                   "is_destination_lift": {
                     "type": "boolean",
-                    "example": "false",
+                    "example": "ture",
                     "errorMessage": {
                       "type": "The destination lift field must be a boolean"
                     }
@@ -3105,6 +3105,358 @@
                         "code": {
                           "type": "integer",
                           "example": 165
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/customer-api/v1/track-job": {
+      "get": {
+        "summary": "Track job list.",
+        "description": "Track job list",
+        "tags": [
+          "Customer- Jobs"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "job_id",
+            "description": "please enter encrypted job id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When job track list displayed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": [
+                            {
+                              "id": "mbk5ez",
+                              "action": "start",
+                              "image": null,
+                              "created_at": "2024-03-18T14:12:04.000Z"
+                            },
+                            {
+                              "id": "nel5aK",
+                              "action": "pickup",
+                              "image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/xu7heNONJ8.webp",
+                              "created_at": "2024-03-18T14:14:30.000Z"
+                            },
+                            {
+                              "id": "zbq2dp",
+                              "action": "on-the-way",
+                              "image": null,
+                              "created_at": "2024-03-18T14:18:17.000Z"
+                            },
+                            {
+                              "id": "YerEdO",
+                              "action": "reached",
+                              "image": null,
+                              "created_at": "2024-03-18T14:18:54.000Z"
+                            },
+                            {
+                              "id": "9avmeG",
+                              "action": "delivered",
+                              "image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/eADrW8lCs4.webp",
+                              "created_at": "2024-03-18T14:18:59.000Z"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": []
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Driver does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 165
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/customer-api/v1/give-review-rating": {
+      "post": {
+        "summary": "Give review rating to driver for job.",
+        "description": "Give review rating to driver for job",
+        "tags": [
+          "Customer- Jobs"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "job_id",
+                  "review",
+                  "rating"
+                ],
+                "properties": {
+                  "job_id": {
+                    "type": "string",
+                    "description": "Enter encrypted job id",
+                    "example": "lejRej"
+                  },
+                  "rating": {
+                    "type": "number",
+                    "description": "Enter rating here (min- 1,max -5)",
+                    "example": "1"
+                  },
+                  "review": {
+                    "type": "string",
+                    "description": "Enter review here (min- 3,max -1000)",
+                    "example": "Good"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When job track list displayed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "integer",
+                        "example": 200
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Driver does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 165
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Rating already given to driver for this job",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 217
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Invalid job id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 187
                         },
                         "data": {}
                       }
@@ -9730,6 +10082,177 @@
           },
           "401": {
             "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/driver-api/v1/track-job-status": {
+      "patch": {
+        "summary": "Track job status",
+        "description": "This API used to Track job status.",
+        "tags": [
+          "Driver- Jobs"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "request_status"
+                ],
+                "properties": {
+                  "job_id": {
+                    "type": "string",
+                    "description": "Enter encrypted job id",
+                    "example": "lejRej"
+                  },
+                  "request_status": {
+                    "type": "string",
+                    "enum": [
+                      "start",
+                      "pickup",
+                      "on-the-way",
+                      "reached",
+                      "delivered"
+                    ],
+                    "description": "Select action for job track"
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)(Required for - pickup & delivered)"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When job track status changed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Customer does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 162
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Invalid job id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 187
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Already exists this status in db",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 188
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key or token",
             "content": {
               "application/json": {
                 "schema": {

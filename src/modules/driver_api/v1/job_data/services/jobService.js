@@ -3,10 +3,11 @@ import { StatusCodes } from "http-status-codes";
 import { response } from "express";
 
 class jobService {
-    constructor({ jobModel, DateTimeUtil, logger, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService }) {
+    constructor({ jobModel, DateTimeUtil, logger, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService }) {
         this.jobModel = jobModel;
         this.DateTimeUtil = DateTimeUtil;
         this.logger = logger;
+        this.FileUpload = FileUpload;
         this.commonHelpers = commonHelpers;
         this.commonConstants = commonConstants;
         this.folderConstants = folderConstants;
@@ -75,7 +76,7 @@ class jobService {
                     const { radius, distance, time_slots, ...rest } = job;
                     return rest;
                 });
-              
+
             } else if (listType == this.commonConstants.JOB_LIST_TYPE.CURRENT) { // For current job list
                 where = {
                     driver_id: userData.user_id,
@@ -113,7 +114,7 @@ class jobService {
             // Fetch job list based on the query conditions
             const list = await this.jobModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query);
             const updatedJobList = list.map(job => ({ ...job, is_direct_job: this.commonConstants.JOB_DIRECT_STATUS.DIRECT }));
-           
+
             let jobList = [...cancelJobList, ...updatedJobList];
 
             let jobListData = [];
@@ -175,7 +176,7 @@ class jobService {
                     return acc;
                 }, []);
             }
-            
+
 
             //For job list manage response
             if (listType == this.commonConstants.JOB_LIST_TYPE.ALL) {
@@ -398,6 +399,69 @@ class jobService {
             // Log any errors that occur
             this.logger.error(error);
             // Return the error object
+            return error;
+        }
+    }
+
+    /**
+     * Function to track job status
+     * @param {*} req 
+     */
+    async trackJobStatus(req) {
+        try {
+
+            let job_id = this.commonHelpers.decrypt(req.body.job_id),
+                userId = req.user.user_id,
+                action = req.body.action;
+
+            // Fetch job driver id from the database
+            const jobDriverId = await this.jobModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id", "driver_id"], this.tableConstants.C2C_JOBS);
+
+            if (!jobDriverId) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            if (jobDriverId.driver_id != userId) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USER_DOES_NOT_PERMISSION')
+            }
+
+            const lastJobTrackStatus = await this.jobModel.fetchLastObj({ 'job_id': job_id }, this.tableConstants.C2C_JOB_TRACKS);
+
+            //Check if already status exits in db then return error
+            if (lastJobTrackStatus && (lastJobTrackStatus.action == action)) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "REQUEST_STATUS_ALREADY_EXISTS")
+            }
+
+            let insertData = { 'job_id': job_id, 'action': action, 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB() }
+
+            if (req.files && req.files.image && (action == this.commonConstants.JOB_TRACK_ACTION.PICKUP || action == this.commonConstants.JOB_TRACK_ACTION.DELIVERED)) {
+                const uploadedImage = await this.FileUpload.uploadToS3(req.files.image, this.commonConstants.JOB_TRACK.FILE_UPLOAD_PATH);
+
+                /** If icon updation failed*/
+                if (uploadedImage == undefined) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
+                }
+                insertData.image = uploadedImage;
+            }
+            else if (!req.files && (action == this.commonConstants.JOB_TRACK_ACTION.PICKUP || action == this.commonConstants.JOB_TRACK_ACTION.DELIVERED)) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "IMAGE_REQUIRED_FOR_ACTION")
+            }
+
+            // Update action 
+            let updateResult = await this.jobModel.createObj(insertData, this.tableConstants.C2C_JOB_TRACKS);
+            if (action == this.commonConstants.JOB_TRACK_ACTION.START) {
+                await this.jobModel.updateObj({ 'job_status': this.commonConstants.JOB.JOB_STATUS.INPROGRESS }, { 'id': job_id }, this.tableConstants.C2C_JOBS);
+            } else if (action == this.commonConstants.JOB_TRACK_ACTION.DELIVERED) {
+                await this.jobModel.updateObj({ 'job_status': this.commonConstants.JOB.JOB_STATUS.COMPLETE }, { 'id': job_id }, this.tableConstants.C2C_JOBS);
+            }
+
+            if (updateResult) {
+                // return login success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            }
+
+        } catch (error) {
+            this.logger.error(error);
             return error;
         }
     }

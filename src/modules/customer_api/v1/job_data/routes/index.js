@@ -4,6 +4,7 @@ import { jobListValidator } from "../validators/jobListValidator";
 import { createdriverListValidator } from "../validators/createdriverListValidator";
 import { saveJobValidation } from "../validators/saveJobValidation";
 import { b2bEnquiryValidator } from "../validators/b2bEnquiryValidator";
+import { giveRatingValidator } from "../validators/giveRatingValidator";
 
 // create object for auth controller routes
 const job = new Router();
@@ -54,6 +55,17 @@ job.get('/job-details/:job_id', checkApiHeaders, jwtVerifyToken, (req, res, next
 
 job.post('/save-b2b-enquiry', checkApiHeaders, b2bEnquiryValidator, (req, res, next) => { jobApiController.saveB2bEnquiry(req, res, next); });
 
+/*
+* Jobs track routes for save b2b enquiry
+*/
+
+job.get('/track-job', checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobApiController.trackJob(req, res, next); });
+
+/*
+* Give review rating routes for save b2b enquiry
+*/
+
+job.post('/give-review-rating', checkApiHeaders, jwtVerifyToken, giveRatingValidator, (req, res, next) => { jobApiController.giveReviewRating(req, res, next); });
 
 
 export { job };

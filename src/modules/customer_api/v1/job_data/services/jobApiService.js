@@ -181,7 +181,7 @@ class jobApiService {
 
                 }
             }
-           
+
             const categoryData = JSON.parse(category_json).map((item) => ({
                 ...item,
                 // Decrypt category id using commonHelpers
@@ -218,7 +218,7 @@ class jobApiService {
                 'is_packing': is_packing,
                 'driver_id': driver_id,
                 'amount': amount,
-                'items_json':  JSON.stringify(categoryData),
+                'items_json': JSON.stringify(categoryData),
                 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
 
 
@@ -235,13 +235,13 @@ class jobApiService {
             }
 
             //Get processing fee 
-            const processingFee = await this.jobApiModel.fetchObjWithSingleRecord({pay_mode: this.commonConstants.PAYMENT_MODE.STRIPE},['flat_value', 'percent_value', 'id'], this.tableConstants.C2C_SERVICE_CHARGES);
-          
+            const processingFee = await this.jobApiModel.fetchObjWithSingleRecord({ pay_mode: this.commonConstants.PAYMENT_MODE.STRIPE }, ['flat_value', 'percent_value', 'id'], this.tableConstants.C2C_SERVICE_CHARGES);
+
             const flatValue = processingFee.flat_value,
-            percentValue = processingFee.percent_value
+                percentValue = processingFee.percent_value
 
             //calculate processing fee
-            const applyProcessingFee = ( amount * (percentValue / 100)) + Number(flatValue);
+            const applyProcessingFee = (amount * (percentValue / 100)) + Number(flatValue);
             let total_amount = Number(amount) + Number(applyProcessingFee);
 
             // Create a JSON object
@@ -253,7 +253,7 @@ class jobApiService {
             }];
 
             insertJobData.payment_summary = JSON.stringify(jsonObject)
-          
+
             var jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_TEMP_JOBS);
 
             if (jobData) {
@@ -469,7 +469,7 @@ class jobApiService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_TEMP_ID_NOT_FOUND')
 
             }
-         
+
             /** Data for insert  **/
             var insertJobData = {
                 'user_id': userId,
@@ -725,13 +725,13 @@ class jobApiService {
 
             // Fetch job details based on the query conditions
             const jobData = await this.jobApiModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);
-            const ratingData = await this.jobApiModel.fetchObjWithSingleRecord({customer_id: userData.user_id, job_id: jobId}, ['review'], this.tableConstants.C2C_REVIEWS_RATINGS);
-           
+            const ratingData = await this.jobApiModel.fetchObjWithSingleRecord({ customer_id: userData.user_id, job_id: jobId }, ['review'], this.tableConstants.C2C_REVIEWS_RATINGS);
+
             let jobDetail = jobData[0]
-         
+
             // Get job item details
             if (jobDetail) {
-               
+
                 // Fetch master data from masterCommanService
                 const metaKeys = {
                     ref_key: `${this.commonConstants.MASTER_DATA_TYPE.HEPLERS},${this.commonConstants.MASTER_DATA_TYPE.FLOORS},${this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES}, ${this.commonConstants.MASTER_DATA_TYPE.DEMENSION_UNIT},${this.commonConstants.MASTER_DATA_TYPE.WEIGHT_UNITS}`
@@ -739,7 +739,7 @@ class jobApiService {
 
                 // Extract response from master table
                 const { response } = await this.masterApiCommonService.masterDataList(metaKeys, "", this.commonConstants.FETCH_TYPE.COUNT);
-           
+
                 //Get helper name
                 jobDetail.helper = response.helpers.find(
                     (helpers) => helpers.id === jobDetail.helper_id
@@ -932,6 +932,74 @@ class jobApiService {
             this.logger.error(error);
             // Return the error object
             return error;
+        }
+    }
+
+    async trackJob(req) {
+        try {
+            let job_id = this.commonHelpers.decrypt(req.query.job_id);
+            const folderPath = this.commonConstants.JOB_TRACK.FILE_UPLOAD_PATH;
+            // Fetch job id from the database
+            const jobDriverId = await this.jobApiModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id"], this.tableConstants.C2C_JOBS);
+
+            if (!jobDriverId) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            var jobTrackList = await this.jobApiModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ["id", "action", "image", "created_at"], this.tableConstants.C2C_JOB_TRACKS);
+
+            jobTrackList.forEach(element => {
+                element.id = this.commonHelpers.encrypt(element.id)
+                element.image = element.image ? `${process.env.S3_BASE_PATH}${folderPath}/${element.image}` : null;
+            });
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobTrackList);
+
+        } catch (error) {
+            this.logger.error(error)
+            return error
+        }
+
+    }
+
+    async giveReviewRating(req) {
+        try {
+
+            let rating = req.body.rating,
+                review = req.body.review,
+                job_id = this.commonHelpers.decrypt(req.body.job_id),
+                user_id = req.user.user_id;
+
+            // Fetch job id from the database
+            const jobDriverId = await this.jobApiModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id", "driver_id"], this.tableConstants.C2C_JOBS);
+
+            if (!jobDriverId) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            const ratingData = await this.jobApiModel.fetchObjWithSingleRecord({
+                'job_id': job_id, 'customer_id': user_id, 'driver_id': jobDriverId.driver_id
+            }, ["id"], this.tableConstants.C2C_REVIEWS_RATINGS);
+
+            if (ratingData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'ALREADY_GIVEN_RATING')
+            }
+
+            let insertData = {
+                "customer_id": user_id,
+                "driver_id": jobDriverId.driver_id,
+                "job_id": job_id,
+                "review": review,
+                "rating": rating,
+                "created_at": this.DateTimeUtil.getCurrentTimeObjForDB()
+            }
+
+            await this.jobApiModel.createObj(insertData, this.tableConstants.C2C_REVIEWS_RATINGS);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
+
+        } catch (error) {
+            this.logger.error(error);
         }
     }
 

@@ -93,6 +93,16 @@
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/get-job-details"
             }
         },
+        "/customer-api/v1/track-job": {
+            "get": {
+                "$ref": "././customer_api/job_api/jobApiPath.json#/components/track-job"
+            }
+        },
+        "/customer-api/v1/give-review-rating": {
+            "post": {
+                "$ref": "././customer_api/job_api/jobApiPath.json#/components/give-review-rating"
+            }
+        },
         "/customer-api/v1/delete-account": {
             "delete": {
                 "$ref": "././customer_api/profile_api/profileApiPath.json#/components/delete-account"
@@ -264,6 +274,11 @@
         "/driver-api/v1/save-b2b-enquiry": {
             "post": {
                 "$ref": "././driver_api/job_api/jobApiPath.json#/components/save-b2b-enquiry"
+            }
+        },
+        "/driver-api/v1/track-job-status": {
+            "patch": {
+                "$ref": "././driver_api/job_api/jobApiPath.json#/components/track-job-status"
             }
         },
         "/admin/login": {
