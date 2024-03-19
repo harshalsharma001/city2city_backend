@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { jobListValidator } from "../validators/jobListValidator";
 import { changeJobReqStatusValidator } from "../validators/changeJobReqStatusValidator";
+import { trackJobValidator } from "../validators/trackJobValidator";
 
 
 // create object for job controller routes
@@ -28,6 +29,11 @@ job.get('/job-details/:job_id', checkApiHeaders, jwtVerifyToken, (req, res, next
 * Create routes for job request status change method in jobController
 */
 job.put("/job-request-status/:job_id", checkApiHeaders, jwtVerifyToken, changeJobReqStatusValidator, (req, res, next) => { jobController.changeRequestStatus(req, res, next); });
+
+/*
+* Create routes for track job status method in jobController
+*/
+job.patch("/track-job-status", checkApiHeaders, jwtVerifyToken, trackJobValidator, (req, res, next) => { jobController.trackJobStatus(req, res, next); });
 
 
 export { job };

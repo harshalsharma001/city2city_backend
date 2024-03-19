@@ -51,6 +51,18 @@ class jobApiController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+      /** Track job api  */
+      async trackJob(req, res, next) {
+        const returnData = await this.jobApiService.trackJob(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    /** Give review rating api  */
+    async giveReviewRating(req, res, next) {
+        const returnData = await this.jobApiService.giveReviewRating(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 }
 
 module.exports = jobApiController;

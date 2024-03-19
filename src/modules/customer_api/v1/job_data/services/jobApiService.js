@@ -42,7 +42,7 @@ class jobApiService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_TEMP_ID_NOT_FOUND')
 
             }
-         
+
             /** Data for insert  **/
             var insertJobData = {
                 'user_id': userId,
@@ -301,13 +301,13 @@ class jobApiService {
 
             // Fetch job details based on the query conditions
             const jobData = await this.jobApiModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);
-            const ratingData = await this.jobApiModel.fetchObjWithSingleRecord({customer_id: userData.user_id, job_id: jobId}, ['review'], this.tableConstants.C2C_REVIEWS_RATINGS);
-           
+            const ratingData = await this.jobApiModel.fetchObjWithSingleRecord({ customer_id: userData.user_id, job_id: jobId }, ['review'], this.tableConstants.C2C_REVIEWS_RATINGS);
+
             let jobDetail = jobData[0]
-         
+
             // Get job item details
             if (jobDetail) {
-               
+
                 // Fetch master data from masterCommanService
                 const metaKeys = {
                     ref_key: `${this.commonConstants.MASTER_DATA_TYPE.HEPLERS},${this.commonConstants.MASTER_DATA_TYPE.FLOORS},${this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES}, ${this.commonConstants.MASTER_DATA_TYPE.DEMENSION_UNIT},${this.commonConstants.MASTER_DATA_TYPE.WEIGHT_UNITS}`
@@ -315,7 +315,7 @@ class jobApiService {
 
                 // Extract response from master table
                 const { response } = await this.masterApiCommonService.masterDataList(metaKeys, "", this.commonConstants.FETCH_TYPE.COUNT);
-           
+
                 //Get helper name
                 jobDetail.helper = response.helpers.find(
                     (helpers) => helpers.id === jobDetail.helper_id
@@ -511,49 +511,117 @@ class jobApiService {
         }
     }
 
-    /*
+     /*
         Function for payment summary
         @request
     */
-    async paymentSummary(requestData, userData) {
+        async paymentSummary(requestData, userData) {
 
+            try {
+                // const temp_id = this.commonHelpers.decrypt(requestData.temp_id)
+                const payment_type = requestData.payment_type;
+    
+                //Fetch job data
+                const jobData = await this.jobApiModel.fetchObjWithSingleRecord({ 'user_id': userData.user_id }, ['amount', 'id'], this.tableConstants.C2C_TEMP_JOBS);
+    
+                if (!jobData) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_TEMP_ID_NOT_FOUND')
+                }
+    
+                //Fetch processing fee
+                const processingFee = await this.jobApiModel.fetchObjWithSingleRecord({ 'pay_mode': payment_type, 'is_active': this.commonConstants.STATUS.ACTIVE }, ['flat_value', 'percent_value'], this.tableConstants.C2C_SERVICE_CHARGES);
+    
+                const flatValue = Number(processingFee.flat_value),
+                    percentValue = Number(processingFee.percent_value),
+                    amount = Number(jobData.amount);
+    
+                //calculate processing fee
+                const applyProcessingFee = (amount * (percentValue / 100)) + Number(flatValue),
+                    total_amount = Number(amount) + Number(applyProcessingFee);
+    
+                //Create response
+                const response = {
+                    amount: amount.toFixed(2),
+                    processing_fee: applyProcessingFee.toFixed(2),
+                    total_amount: total_amount.toFixed(2),
+                    payment_mode: payment_type
+                };
+    
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', response);
+    
+            } catch (error) {
+                // Log any errors that occur
+                this.logger.error(error);
+                // Return the error object
+                return error;
+            }
+        }
+
+    async trackJob(req) {
         try {
-            // const temp_id = this.commonHelpers.decrypt(requestData.temp_id)
-            const payment_type = requestData.payment_type;
+            let job_id = this.commonHelpers.decrypt(req.query.job_id);
+            const folderPath = this.commonConstants.JOB_TRACK.FILE_UPLOAD_PATH;
+            // Fetch job id from the database
+            const jobDriverId = await this.jobApiModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id"], this.tableConstants.C2C_JOBS);
 
-            //Fetch job data
-            const jobData = await this.jobApiModel.fetchObjWithSingleRecord({ 'user_id': userData.user_id }, ['amount', 'id'], this.tableConstants.C2C_TEMP_JOBS);
-
-            if (!jobData) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_TEMP_ID_NOT_FOUND')
+            if (!jobDriverId) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
 
-            //Fetch processing fee
-            const processingFee = await this.jobApiModel.fetchObjWithSingleRecord({ 'pay_mode': payment_type, 'is_active': this.commonConstants.STATUS.ACTIVE }, ['flat_value', 'percent_value'], this.tableConstants.C2C_SERVICE_CHARGES);
+            var jobTrackList = await this.jobApiModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ["id", "action", "image", "created_at"], this.tableConstants.C2C_JOB_TRACKS);
 
-            const flatValue = Number(processingFee.flat_value),
-                percentValue = Number(processingFee.percent_value),
-                amount = Number(jobData.amount);
+            jobTrackList.forEach(element => {
+                element.id = this.commonHelpers.encrypt(element.id)
+                element.image = element.image ? `${process.env.S3_BASE_PATH}${folderPath}/${element.image}` : null;
+            });
 
-            //calculate processing fee
-            const applyProcessingFee = (amount * (percentValue / 100)) + Number(flatValue),
-                total_amount = Number(amount) + Number(applyProcessingFee);
-
-            //Create response
-            const response = {
-                amount: amount.toFixed(2),
-                processing_fee: applyProcessingFee.toFixed(2),
-                total_amount: total_amount.toFixed(2),
-                payment_mode: payment_type
-            };
-
-            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', response);
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobTrackList);
 
         } catch (error) {
-            // Log any errors that occur
+            this.logger.error(error)
+            return error
+        }
+
+    }
+
+    async giveReviewRating(req) {
+        try {
+
+            let rating = req.body.rating,
+                review = req.body.review,
+                job_id = this.commonHelpers.decrypt(req.body.job_id),
+                user_id = req.user.user_id;
+
+            // Fetch job id from the database
+            const jobDriverId = await this.jobApiModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id", "driver_id"], this.tableConstants.C2C_JOBS);
+
+            if (!jobDriverId) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            const ratingData = await this.jobApiModel.fetchObjWithSingleRecord({
+                'job_id': job_id, 'customer_id': user_id, 'driver_id': jobDriverId.driver_id
+            }, ["id"], this.tableConstants.C2C_REVIEWS_RATINGS);
+
+            if (ratingData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'ALREADY_GIVEN_RATING')
+            }
+
+            let insertData = {
+                "customer_id": user_id,
+                "driver_id": jobDriverId.driver_id,
+                "job_id": job_id,
+                "review": review,
+                "rating": rating,
+                "created_at": this.DateTimeUtil.getCurrentTimeObjForDB()
+            }
+
+            await this.jobApiModel.createObj(insertData, this.tableConstants.C2C_REVIEWS_RATINGS);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
+
+        } catch (error) {
             this.logger.error(error);
-            // Return the error object
-            return error;
         }
     }
 

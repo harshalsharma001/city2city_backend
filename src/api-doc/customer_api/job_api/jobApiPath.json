@@ -717,60 +717,59 @@
 					"content": {
 						"application/json": {
 							"schema": {
-                                "oneOf": [
-                                    {
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 200
-                                            },
+								"oneOf": [
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
 											"data": {
 												"type": "object",
-												"example": 
-													[
-														{
-															"id": "lejRej",
-															"first_name": "Back",
-															"last_name": "Camera",
-															"email": "xxx@mailinator.com",
-															"dial_code": "+91",
-															"phone_number": "xxxxxx8745",
-															"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
-															"amount": 209,
-															"rating": {
-																"average_rating": "4.7",
-																"rating_count": "1"
-															}
-														},
-														{
-															"id": "lejRej",
-															"first_name": "jake",
-															"last_name": "Camera",
-															"email": "xxx@gmail.com",
-															"dial_code": "+91",
-															"phone_number": "xxxxxx9655",
-															"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
-															"amount": 1035.22,
-															"rating": {
-																"average_rating": "3.3",
-																"rating_count": "3"
-															}
+												"example": [
+													{
+														"id": "lejRej",
+														"first_name": "Back",
+														"last_name": "Camera",
+														"email": "xxx@mailinator.com",
+														"dial_code": "+91",
+														"phone_number": "xxxxxx8745",
+														"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
+														"amount": 209,
+														"rating": {
+															"average_rating": "4.7",
+															"rating_count": "1"
 														}
-													]
+													},
+													{
+														"id": "lejRej",
+														"first_name": "jake",
+														"last_name": "Camera",
+														"email": "xxx@gmail.com",
+														"dial_code": "+91",
+														"phone_number": "xxxxxx9655",
+														"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
+														"amount": 1035.22,
+														"rating": {
+															"average_rating": "3.3",
+															"rating_count": "3"
+														}
+													}
+												]
 											}
-                                        }
-                                    },
-                                    {
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 200
-                                            },
-                                            "data": {
-                                                "type": "object",
-                                                "example": {
+										}
+									},
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
+											"data": {
+												"type": "object",
+												"example": {
 													"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
 													"email": "xxx@mailinator.com",
 													"first_name": "Joyy.....",
@@ -794,27 +793,25 @@
 														}
 													],
 													"loadMore": true
-                                                    
-                                                }
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 200
-                                            },
-                                            "data": {
-                                                "type": "object",
-                                                "example": {
-                                                }
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
+												}
+											}
+										}
+									},
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
+											"data": {
+												"type": "object",
+												"example": {}
+											}
+										}
+									}
+								]
+							}
 						}
 					}
 				},
@@ -1400,6 +1397,145 @@
 				}
 			}
 		},
+		"get-payment-summary": {
+			"summary": "Get payment summary",
+			"description": "Get payment summary according to payment type",
+			"tags": [
+				"Customer- Jobs"
+			],
+			"consumes": [
+				"application/json"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "query",
+					"name": "payment_type",
+					"description": "please select any one type (1,2) (1: stripe, 2:paypal)",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"1",
+							"2"
+						]
+					}
+				}
+			],
+			"responses": {
+				"200": {
+					"description": "When payment summary get successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									},
+									"data": {
+										"type": "object",
+										"example": {
+											"amount": "1245.00",
+											"processing_fee": "144.50",
+											"total_amount": "1389.50",
+											"payment_mode": "1"
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api key is missing.",
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Temp data not found",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 201
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
 		"get-job-details": {
 			"summary": "Get job details.",
 			"description": "Get job details",
@@ -1627,9 +1763,9 @@
 				}
 			}
 		},
-		"get-payment-summary": {
-			"summary": "Get payment summary",
-			"description": "Get payment summary according to payment type",
+		"track-job": {
+			"summary": "Track job list.",
+			"description": "Track job list",
 			"tags": [
 				"Customer- Jobs"
 			],
@@ -1642,21 +1778,115 @@
 			"parameters": [
 				{
 					"in": "query",
-					"name": "payment_type",
-					"description": "please select any one type (1,2) (1: stripe, 2:paypal)",
-					"required": true,
+					"name": "job_id",
+					"description": "please enter encrypted job id",
 					"schema": {
-						"type": "string",
-						"enum": [
-							"1",
-							"2"
-						]
+						"type": "string"
 					}
 				}
 			],
 			"responses": {
 				"200": {
-					"description": "When payment summary get successfully",
+					"description": "When job track list displayed successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
+											"data": {
+												"type": "object",
+												"example": [
+													{
+														"id": "mbk5ez",
+														"action": "start",
+														"image": null,
+														"created_at": "2024-03-18T14:12:04.000Z"
+													},
+													{
+														"id": "nel5aK",
+														"action": "pickup",
+														"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/xu7heNONJ8.webp",
+														"created_at": "2024-03-18T14:14:30.000Z"
+													},
+													{
+														"id": "zbq2dp",
+														"action": "on-the-way",
+														"image": null,
+														"created_at": "2024-03-18T14:18:17.000Z"
+													},
+													{
+														"id": "YerEdO",
+														"action": "reached",
+														"image": null,
+														"created_at": "2024-03-18T14:18:54.000Z"
+													},
+													{
+														"id": "9avmeG",
+														"action": "delivered",
+														"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/eADrW8lCs4.webp",
+														"created_at": "2024-03-18T14:18:59.000Z"
+													}
+												]
+											}
+										}
+									},
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
+											"data": {
+												"type": "object",
+												"example": []
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
 					"content": {
 						"application/json": {
 							"schema": {
@@ -1664,15 +1894,108 @@
 								"properties": {
 									"code": {
 										"type": "integer",
-										"example": 200
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api key is missing.",
+													"api access key is missing."
+												]
+											}
+										}
 									},
-									"data": {
+									{
+										"description": "Driver does not have permission",
 										"type": "object",
-										"example": {
-											"amount": "1245.00",
-											"processing_fee": "144.50",
-											"total_amount": "1389.50",
-											"payment_mode": "1"
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 165
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"give-review-rating": {
+			"summary": "Give review rating to driver for job.",
+			"description": "Give review rating to driver for job",
+			"tags": [
+				"Customer- Jobs"
+			],
+			"consumes": [
+				"application/json"
+			],
+			"produces": [
+				"application/json"
+			],
+			"requestBody": {
+				"content": {
+					"multipart/form-data": {
+						"schema": {
+							"type": "object",
+							"required": [
+								"job_id",
+								"review",
+								"rating"
+							],
+							"properties": {
+								"job_id": {
+									"type": "string",
+									"description": "Enter encrypted job id",
+									"example": "lejRej"
+								},
+								"rating": {
+									"type": "number",
+									"description": "Enter rating here (min- 1,max -5)",
+									"example": "1"
+								},
+								"review": {
+									"type": "string",
+									"description": "Enter review here (min- 3,max -1000)",
+									"example": "Good"
+								}
+							}
+						}
+					}
+				},
+				"required": true
+			},
+			"responses": {
+				"200": {
+					"description": "When job track list displayed successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": {
+									"type": "object",
+									"properties": {
+										"code": {
+											"type": "integer",
+											"example": 200
 										}
 									}
 								}
@@ -1749,12 +2072,34 @@
 										}
 									},
 									{
-										"description": "Temp data not found",
+										"description": "Driver does not have permission",
 										"type": "object",
 										"properties": {
 											"code": {
 												"type": "integer",
-												"example": 201
+												"example": 165
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Rating already given to driver for this job",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 217
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Invalid job id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
 											},
 											"data": {}
 										}

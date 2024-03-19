@@ -210,13 +210,29 @@ const commonConstants = {
         DIRECT: 1,
         INDIRECT: 0
     },
-    
+
     MINUTES: 60,
 
     PAYMENT_MODE: {
         STRIPE: 1,
         PAYPAL: 2
+    },
+
+    JOB_TRACK_ACTION: {
+        START: 'start',
+        PICKUP: 'pickup',
+        ONTHEWAY: 'on-the-way',
+        REACHED: 'reached',
+        DELIVERED: 'delivered'
+    },
+
+    JOB_TRACK: {
+        MAX_ALLOW_SIZE: 10485760, // 10MB
+        ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
+        FILE_UPLOAD_PATH: "job_track"
     }
+
+
 
 
 };
