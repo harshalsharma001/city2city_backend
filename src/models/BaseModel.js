@@ -98,7 +98,21 @@ class BaseModel {
         prepareQuery.where(query)
         prepareQuery.orWhere(orQuery)
         prepareQuery.whereNot(queryNot)
-        prepareQuery .first();
+        prepareQuery.first();
+        // console.log(prepareQuery.toString());
+
+        // prepareQuery.then((res) => {
+        //     return res;
+        // });
+        return prepareQuery;
+    }
+
+    fetchLastObj(query = {}, tableName = this.table) {
+        let prepareQuery = db(tableName)
+        prepareQuery.select()
+        prepareQuery.where(query)
+        prepareQuery.orderBy('id', 'desc')
+        prepareQuery.first();
         // console.log(prepareQuery.toString());
 
         // prepareQuery.then((res) => {
@@ -157,32 +171,32 @@ class BaseModel {
 
 
 
-        /**
-     * Get a collection of models matching a given query.
-     *
-     * @param {Object} query The query to match against.
-     * @param {Object} opts Options.
-     * @param {String} tableName The query to match against.
-     * @param {Object} orderby
-     * @param {Object} order
-     * @returns {Array} An array holding resultant models.
-     */
-        fetchObjWithSelectedFieldsRow(query = {}, opts = {}, tableName = this.table, orderby, order) {
-            let prepareQuery = db(tableName)
-            prepareQuery.select(db.raw(opts))
-            prepareQuery.where(query);
-    
-            if (orderby !== undefined && order !== undefined) {
-                prepareQuery = prepareQuery.orderBy(orderby, order);
-            }
-    
-            // console.log(prepareQuery.toString());
-            prepareQuery = prepareQuery.then((res) => {
-                return res;
-            });
-    
-            return prepareQuery;
+    /**
+ * Get a collection of models matching a given query.
+ *
+ * @param {Object} query The query to match against.
+ * @param {Object} opts Options.
+ * @param {String} tableName The query to match against.
+ * @param {Object} orderby
+ * @param {Object} order
+ * @returns {Array} An array holding resultant models.
+ */
+    fetchObjWithSelectedFieldsRow(query = {}, opts = {}, tableName = this.table, orderby, order) {
+        let prepareQuery = db(tableName)
+        prepareQuery.select(db.raw(opts))
+        prepareQuery.where(query);
+
+        if (orderby !== undefined && order !== undefined) {
+            prepareQuery = prepareQuery.orderBy(orderby, order);
         }
+
+        // console.log(prepareQuery.toString());
+        prepareQuery = prepareQuery.then((res) => {
+            return res;
+        });
+
+        return prepareQuery;
+    }
 
     /**
      * Get a collection of models matching a given query.
@@ -212,14 +226,14 @@ class BaseModel {
      * @param {String} tableName The query to match against.
      * @returns {Array} An array holding resultant models.
      */
-    fetchObjWhereIn(query = {},whereinkey,wherein = [], tableName = this.table) {
+    fetchObjWhereIn(query = {}, whereinkey, wherein = [], tableName = this.table) {
         let prepareQuery = db(tableName)
         prepareQuery.select()
         prepareQuery.where(query);
 
         if (wherein.length > 0) {
-            prepareQuery = prepareQuery.whereIn(whereinkey,wherein);
-            
+            prepareQuery = prepareQuery.whereIn(whereinkey, wherein);
+
         }
         // console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
@@ -367,7 +381,7 @@ class BaseModel {
      * truncate all the tables
      * @returns 
      */
-    async truncateTables(){
+    async truncateTables() {
         const queryResult = await db.raw(`CALL truncate_tables()`);
         return queryResult[0];
     }

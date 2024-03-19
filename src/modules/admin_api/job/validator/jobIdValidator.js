@@ -8,9 +8,8 @@ const schema = {
         job_id: {
             type: "string",
             errorMessage: {
-                type: 'The source floor id field must be a string',
+                type: 'The job id field must be a string',
             },
-
         },
     },
 
