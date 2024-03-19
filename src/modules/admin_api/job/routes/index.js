@@ -1,5 +1,8 @@
 import { Router } from "express";
 import { jobIdValidator } from "../validator/jobIdValidator";
+import { createdriverListValidator } from "~/validators/v1/createdriverListValidator"
+import { createJobValidator } from "~/validators/v1/createJobValidator";
+
 
 // create object for job controller routes
 const job = new Router();
@@ -15,5 +18,11 @@ job.get("/job-list", checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobA
 
 // Create routes for job detail service method in jobAdminController
 job.post("/job-detail", checkApiHeaders, jwtVerifyToken, jobIdValidator, (req, res, next) => { jobAdminController.jobDetail(req, res, next); });
+
+// Create routes for driver quotation list jobAdminController
+job.post("/driver-quotation-list", checkApiHeaders, jwtVerifyToken, createdriverListValidator, (req, res, next) => { jobAdminController.driverList(req, res, next); });
+
+// Create routes for create job jobAdminController
+job.post("/create-job", checkApiHeaders, jwtVerifyToken, createJobValidator, (req, res, next) => { jobAdminController.createJob(req, res, next); });
 
 export { job };

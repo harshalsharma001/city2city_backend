@@ -384,6 +384,16 @@
                 "$ref": "././admin_api/setting/settingPath.json#/components/update-service-charge-data"
             }
         },
+        "/admin/driver-quotation-list": {
+            "post": {
+                "$ref": "././admin_api/job/jobPath.json#/components/driver-list"
+            }
+        },
+        "/admin/create-job": {
+            "post": {
+                "$ref": "././admin_api/job/jobPath.json#/components/create-job"
+            }
+        },
         "/admin/job-list": {
             "get": {
                 "$ref": "././admin_api/job/jobPath.json#/components/job-list"

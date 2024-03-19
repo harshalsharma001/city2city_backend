@@ -1,10 +1,11 @@
 import { Router } from "express";
-import { createJobValidator } from "../validators/createJobValidator";
+import { createJobValidator } from "~/validators/v1/createJobValidator";
 import { jobListValidator } from "../validators/jobListValidator";
-import { createdriverListValidator } from "../validators/createdriverListValidator";
 import { saveJobValidation } from "../validators/saveJobValidation";
 import { b2bEnquiryValidator } from "../validators/b2bEnquiryValidator";
 import { paymentSummaryValidator } from "../validators/paymentSummaryValidator";
+import { createdriverListValidator } from "~/validators/v1/createdriverListValidator"
+
 
 // create object for auth controller routes
 const job = new Router();

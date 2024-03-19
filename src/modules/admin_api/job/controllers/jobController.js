@@ -1,8 +1,9 @@
 class jobController {
 
-    constructor({ jobAdminService, responseHandler }) {
+    constructor({ jobAdminService, responseHandler, jobService }) {
         this.jobAdminService = jobAdminService;
         this.responseHandler = responseHandler;
+        this.jobService = jobService;
     }
 
     //Job list controller
@@ -16,6 +17,19 @@ class jobController {
         const returnData = await this.jobAdminService.jobDetail(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
+
+    //Driver quotation list controller
+    async driverList(req, res, next) {
+        const returnData = await this.jobService.driverList(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+     /** Create job api  */
+     async createJob(req, res, next) {
+        const returnData = await this.jobService.createJob(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 
 }
 
