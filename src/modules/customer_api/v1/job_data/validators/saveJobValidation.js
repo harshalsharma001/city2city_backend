@@ -65,13 +65,14 @@ const schema = {
 
 // Update password field validation 
 export const saveJobValidation = async function (req, res, next) {
-
+    
     /**Check if category json is a valid JSON */
     if (req.body.payment_summery && (await commonHelpers.isValidJson(req.body.payment_summery) != false)) {
         /** Parse the category json data */
         req.body.payment_summery = JSON.parse(req.body.payment_summery)
     }
     const isValid = validateSchema(req, schema);
+   
     /** Check if isvalid status false return validation response */
 
     if (!isValid.status) {

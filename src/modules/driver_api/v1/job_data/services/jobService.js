@@ -117,22 +117,10 @@ class jobService {
 
             let jobList = [...cancelJobList, ...updatedJobList];
 
-            let jobListData = [];
-            if (jobList.length > 0) { // check job list length 
+              // Process job list data
+                const jobListData = await Promise.all(jobList.map(async job => {
+                    const items = await this.jobModel.getItemData([job.id], "job_id");
 
-                const [jobIds] = [[]],
-                    whereKey = "job_id";
-
-                for (const row of jobList) {
-                    // Push other service is's
-                    jobIds.push(row.id);
-                }
-
-                // Fetch job item based on the query conditions
-                const jobItems = await this.jobModel.getJobItem(jobIds, whereKey);
-               
-                jobListData = jobList.reduce((acc, job) => {
-                  
                     if (job.request_status == this.commonConstants.JOB.REQUEST_STATUS.PENDING || job.request_status == this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER) {
                         //Get time diffrence
                         const timeDiffernce = this.DateTimeUtil.getTimeDiffernce(job.availability_time, job.availability_date);
@@ -144,41 +132,19 @@ class jobService {
                     } else {
                         job.time_frame = ""
                     }
-
-                    let subcategory
-                    const jobItem = jobItems && jobItems.filter(item => item.job_id === job.id); // Check if jobItems exists
-                   
-                    const subcategoriesMap = new Map(); // Map subcategory name to innerCategory array
-
-                    if (jobItem) {
-                        for (const item of jobItem) {
-                            subcategory = item.subcategory;
-                          
-                            if (!subcategoriesMap.has(subcategory)) {
-                                subcategoriesMap.set(subcategory, []);
-                            }
-                            subcategoriesMap.get(subcategory).push({ name: item.inner_sub_category }); // Add innerCategory objects
-                        }
-                    }
-    
-                    const category_data = {
-                        subcategory: Array.from(subcategoriesMap.entries()).map(([subcategory, innerCategories]) => ({
-                            name: subcategory, // Use first element's name for subcategory
-                            inner_category: innerCategories, // Include all innerCategory objects
-                        })),
-                    };
-
-                    acc.push({
+                
+                    return {
                         ...job,
-                        // Encrypt id using commonHelpers
+                        amount: job.amount.toFixed(2),
                         id: this.commonHelpers.encrypt(job.id),
                         category_id: this.commonHelpers.encrypt(job.category_id),
-                        category_data
-                    });
-
-                    return acc;
-                }, []);
-            }
+                        items: items.map(item => ({
+                            sub_category: item.subcategory,
+                            item: item.item,
+                            is_custom_item: item.is_custom_item
+                        }))
+                    };
+                }));
 
 
             //For job list manage response
@@ -295,51 +261,51 @@ class jobService {
                     delete jobDetail.vehicle_type_id,
                     delete jobDetail.user_id
 
-                const jobItem = await this.jobModel.getItem({ job_id: jobId });
+                jobDetail.items = await this.jobApiModel.getItemData([jobId], "job_id");
 
                 // Get the category data
-                const categoryData = {
-                    subcategory: jobItem.reduce((acc, item) => {
-                        const existing = acc.find(sub => sub.name === item.subcategory);
-                        if (existing) {
-                            existing.inner_category.push({
-                                quantity: item.quantity,
-                                width: item.width,
-                                height: item.height,
-                                depth: item.depth,
-                                dimension_units: response.dimension_units.find(
-                                    (dimension_units) => dimension_units.id === item.unit
-                                )?.value_name,
-                                estimated_weight: item.estimated_weight,
-                                weight_unit: response.weight_units.find(
-                                    (weight_unit) => weight_unit.id === item.weight_unit
-                                )?.value_name,
-                                name: item.inner_sub_category,
-                            });
-                        } else {
-                            acc.push({
-                                name: item.subcategory,
-                                inner_category: [
-                                    {
-                                        quantity: item.quantity,
-                                        width: item.width,
-                                        height: item.height,
-                                        depth: item.depth,
-                                        dimension_units: response.dimension_units.find(
-                                            (dimension_units) => dimension_units.id === item.unit
-                                        )?.value_name,
-                                        estimated_weight: item.estimated_weight,
-                                        weight_unit: response.weight_units.find(
-                                            (weight_unit) => weight_unit.id === item.weight_unit
-                                        )?.value_name,
-                                        name: item.inner_sub_category,
-                                    },
-                                ],
-                            });
-                        }
-                        return acc;
-                    }, []),
-                };
+                // const categoryData = {
+                //     subcategory: jobItem.reduce((acc, item) => {
+                //         const existing = acc.find(sub => sub.name === item.subcategory);
+                //         if (existing) {
+                //             existing.inner_category.push({
+                //                 quantity: item.quantity,
+                //                 width: item.width,
+                //                 height: item.height,
+                //                 depth: item.depth,
+                //                 dimension_units: response.dimension_units.find(
+                //                     (dimension_units) => dimension_units.id === item.unit
+                //                 )?.value_name,
+                //                 estimated_weight: item.estimated_weight,
+                //                 weight_unit: response.weight_units.find(
+                //                     (weight_unit) => weight_unit.id === item.weight_unit
+                //                 )?.value_name,
+                //                 name: item.inner_sub_category,
+                //             });
+                //         } else {
+                //             acc.push({
+                //                 name: item.subcategory,
+                //                 inner_category: [
+                //                     {
+                //                         quantity: item.quantity,
+                //                         width: item.width,
+                //                         height: item.height,
+                //                         depth: item.depth,
+                //                         dimension_units: response.dimension_units.find(
+                //                             (dimension_units) => dimension_units.id === item.unit
+                //                         )?.value_name,
+                //                         estimated_weight: item.estimated_weight,
+                //                         weight_unit: response.weight_units.find(
+                //                             (weight_unit) => weight_unit.id === item.weight_unit
+                //                         )?.value_name,
+                //                         name: item.inner_sub_category,
+                //                     },
+                //                 ],
+                //             });
+                //         }
+                //         return acc;
+                //     }, []),
+                // };
 
                 jobDetail.category_data = categoryData
 

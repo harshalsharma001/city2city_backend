@@ -156,8 +156,8 @@ container.register({
   profileService: asClass(require('~/services/v1/profileService').default), // profileService
   notificationService: asClass(require('~/services/v1/notificationService').default), // notificationService
   userLocationService: asClass(require('~/services/v1/userLocationService').default), // userLocationService
-  jobService: asClass(require('~/services/v1/jobService').default), // add jobService
-  jobModel: asClass(require('~/models/jobModel').default) // add jobModel
+  commonJobService: asClass(require('~/services/v1/commonJobService').default), // add jobService
+  commonJobModel: asClass(require('~/models/commonJobModel').default) // add jobModel
 
 });
 

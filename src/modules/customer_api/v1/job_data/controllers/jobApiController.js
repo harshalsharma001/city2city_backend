@@ -1,23 +1,23 @@
 class jobApiController {
 
 
-    constructor({ jobApiService, responseHandler, jobService }) {
+    constructor({ jobApiService, responseHandler, commonJobService }) {
 
         this.jobApiService = jobApiService;
         this.responseHandler = responseHandler;
-        this.jobService = jobService;
+        this.commonJobService = commonJobService;
     }
 
 
     /** Create job api  */
     async createJob(req, res, next) {
-        const returnData = await this.jobService.createJob(req);
+        const returnData = await this.commonJobService.createJob(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
     /** Driver List api  */
     async driverList(req, res, next) {
-        const returnData = await this.jobService.driverList(req);
+        const returnData = await this.commonJobService.driverList(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 

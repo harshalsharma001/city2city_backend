@@ -196,69 +196,25 @@ class jobApiService {
                 });
             }
 
-            // Fetch job list based on the query conditions
-            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset);
+        // Fetch job list based on the query conditions
+        const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryIdsArray, requestData.date, offset);
 
-            let jobListData = [];
-            if (jobList.length > 0) { // check category length 
-                const uniqueIds = new Set();
-                // Filter out duplicate objects based on the ID property
-                const uniqueJobList = jobList.filter(job => {
-                    if (uniqueIds.has(job.id)) {
-                        // If the ID is already in the Set, return false to filter out the duplicate
-                        return false;
-                    } else {
-                        // If the ID is not in the Set, add it and return true to keep the object
-                        uniqueIds.add(job.id);
-                        return true;
-                    }
-                });
-
-                const [jobIds] = [[]],
-                    whereKey = "job_id";
-
-                for (const row of uniqueJobList) {
-                    // Push other service is's
-                    jobIds.push(row.id);
-                }
-
-                // Fetch job item based on the query conditions
-                const jobItems = await this.jobApiModel.getItem(jobIds, whereKey);
-                jobListData = uniqueJobList.reduce((acc, job) => {
-                    let subcategory
-                    const jobItem = jobItems && jobItems.filter(item => item.job_id === job.id); // Check if jobItems exists
-
-                    const subcategoriesMap = new Map(); // Map subcategory name to innerCategory array
-
-                    if (jobItem) {
-                        for (const item of jobItem) {
-                            subcategory = item.subcategory;
-                            if (!subcategoriesMap.has(subcategory)) {
-                                subcategoriesMap.set(subcategory, []);
-                            }
-                            subcategoriesMap.get(subcategory).push({ name: item.inner_sub_category }); // Add innerCategory objects
-                        }
-                    }
-
-                    const category_data = {
-                        subcategory: Array.from(subcategoriesMap.entries()).map(([subcategory, innerCategories]) => ({
-                            name: subcategory, // Use first element's name for subcategory
-                            inner_category: innerCategories, // Include all innerCategory objects
-                        })),
-                    };
-
-                    acc.push({
-                        ...job,
-                        // Encrypt id using commonHelpers
-                        id: this.commonHelpers.encrypt(job.id),
-                        category_id: this.commonHelpers.encrypt(job.category_id),
-                        category_data
-                    });
-
-                    return acc;
-                }, []);
-            }
-
+        // Process job list data
+        const jobListData = await Promise.all(jobList.map(async job => {
+            const items = await this.jobApiModel.getItemData([job.id], "job_id");
+          
+            return {
+                ...job,
+                amount: job.amount.toFixed(2),
+                id: this.commonHelpers.encrypt(job.id),
+                category_id: this.commonHelpers.encrypt(job.category_id),
+                items: items.map(item => ({
+                    sub_category: item.subcategory,
+                    item: item.item,
+                    is_custom_item: item.is_custom_item
+                }))
+            };
+        }));
             //For job list manage response
             if (listType == this.commonConstants.JOB_LIST_TYPE.ALL) {
                 return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: jobListData, loadMore: loadMore })
@@ -295,11 +251,21 @@ class jobApiService {
                 'id': jobId
             },
                 selectedColoumm = ["source_location", "source_latitude", "source_longitude", "destination_location", "destination_latitude", "destination_longitude", "availability_date", "availability_time", "source_floor_id", "destination_floor_id",
-                    "job_status", "request_status", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "estimated_time", "add_stop as stops", "driver_id", "payment_summary", "CalculateUserRating(driver_id) AS rating"];
+                    "job_status", "request_status", "ROUND(amount, 2) as amount", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "estimated_time", "add_stop as stops", "driver_id", "payment_summary", "CalculateUserRating(driver_id) AS rating"];
 
             // Fetch job details based on the query conditions
             const jobData = await this.jobApiModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);
             const ratingData = await this.jobApiModel.fetchObjWithSingleRecord({ customer_id: userData.user_id, job_id: jobId }, ['review'], this.tableConstants.C2C_REVIEWS_RATINGS);
+            const Itemimages = await this.jobApiModel.fetchObjWithSelectedFieldsRow({ job_id: jobId }, ["action", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.JOB_TRACK.FILE_UPLOAD_PATH}/', image), image) AS item_image`)], this.tableConstants.C2C_JOB_TRACKS);
+            const filteredImages = Itemimages.reduce((acc, item) => {
+                if (item.action === this.commonConstants.JOB_TRACK_ACTION.PICKUP || item.action === this.commonConstants.JOB_TRACK_ACTION.DELIVERED) {
+                  acc[item.action] = item;
+                }
+                return acc;
+              }, {});
+
+              const pickupImage = filteredImages.pickup.item_image || null;
+              const deliveredImage = filteredImages.delivered.item_image || null;
 
             let jobDetail = jobData[0]
 
@@ -348,10 +314,15 @@ class jobApiService {
                 //Parse the payment data
                 jobDetail.payment_summary = JSON.parse(jobDetail.payment_summary);
 
+                jobDetail.amount = jobDetail.amount.toFixed(2);
+
                 //Parse the rating data
                 jobDetail.rating = JSON.parse(jobDetail.rating);
 
                 jobDetail.rating_review = ratingData != undefined ? ratingData.review : "";
+
+                jobDetail.pickup_image = pickupImage;
+                jobDetail.delivered_image = deliveredImage;
 
                 //Get category_name
                 const categoryName = await this.jobApiModel.fetchObjWithSingleRecord({ id: jobDetail.category_id }, ["name as category_name"], this.tableConstants.C2C_CATEGORIES);
@@ -379,53 +350,8 @@ class jobApiService {
                     delete jobDetail.vehicle_type_id,
                     delete jobDetail.driver_id
 
-                const jobItem = await this.jobApiModel.getJobItem({ job_id: jobId });
+                jobDetail.items = await this.jobApiModel.getItemData([jobId], "job_id");
 
-                // Get the category data
-                const categoryData = {
-                    subcategory: jobItem.reduce((acc, item) => {
-                        const existing = acc.find(sub => sub.name === item.subcategory);
-                        if (existing) {
-                            existing.inner_category.push({
-                                quantity: item.quantity,
-                                width: item.width,
-                                height: item.height,
-                                depth: item.depth,
-                                dimension_units: response.dimension_units.find(
-                                    (dimension_units) => dimension_units.id === item.unit
-                                )?.value_name,
-                                estimated_weight: item.estimated_weight,
-                                weight_unit: response.weight_units.find(
-                                    (weight_unit) => weight_unit.id === item.weight_unit
-                                )?.value_name,
-                                name: item.inner_sub_category,
-                            });
-                        } else {
-                            acc.push({
-                                name: item.subcategory,
-                                inner_category: [
-                                    {
-                                        quantity: item.quantity,
-                                        width: item.width,
-                                        height: item.height,
-                                        depth: item.depth,
-                                        dimension_units: response.dimension_units.find(
-                                            (dimension_units) => dimension_units.id === item.unit
-                                        )?.value_name,
-                                        estimated_weight: item.estimated_weight,
-                                        weight_unit: response.weight_units.find(
-                                            (weight_unit) => weight_unit.id === item.weight_unit
-                                        )?.value_name,
-                                        name: item.inner_sub_category,
-                                    },
-                                ],
-                            });
-                        }
-                        return acc;
-                    }, []),
-                };
-
-                jobDetail.category_data = categoryData
             }
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobDetail)

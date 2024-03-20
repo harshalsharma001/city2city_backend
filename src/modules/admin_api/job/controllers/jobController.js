@@ -1,9 +1,9 @@
 class jobController {
 
-    constructor({ jobAdminService, responseHandler, jobService }) {
+    constructor({ jobAdminService, responseHandler, commonJobService }) {
         this.jobAdminService = jobAdminService;
         this.responseHandler = responseHandler;
-        this.jobService = jobService;
+        this.commonJobService = commonJobService;
     }
 
     //Job list controller
