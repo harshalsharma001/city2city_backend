@@ -345,27 +345,27 @@ class jobService {
                     insertJobData.destination_property_type_id = destination_property_type_id
             }
 
-            //Get processing fee 
-            const processingFee = await this.baseModel.fetchObjWithSingleRecord({ pay_mode: this.commonConstants.PAYMENT_MODE.STRIPE }, ['flat_value', 'percent_value', 'id'], this.tableConstants.C2C_SERVICE_CHARGES);
-
-            const flatValue = processingFee.flat_value,
-                percentValue = processingFee.percent_value
-
-            //calculate processing fee
-            const applyProcessingFee = (amount * (percentValue / 100)) + Number(flatValue);
-            let total_amount = Number(amount) + Number(applyProcessingFee);
-
-            // Create a JSON object
-            const jsonObject = [{
-                amount: amount.toFixed(2),
-                processing_fee: applyProcessingFee.toFixed(2),
-                total_amount: total_amount.toFixed(2),
-                payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE
-            }];
-
-            insertJobData.payment_summary = JSON.stringify(jsonObject)
-
             if (userRole == this.commonConstants.USER_TYPE.CUSTOMER) { // For customer
+
+                 //Get processing fee 
+                const processingFee = await this.baseModel.fetchObjWithSingleRecord({ pay_mode: this.commonConstants.PAYMENT_MODE.STRIPE }, ['flat_value', 'percent_value', 'id'], this.tableConstants.C2C_SERVICE_CHARGES);
+
+                const flatValue = processingFee.flat_value,
+                    percentValue = processingFee.percent_value
+
+                //calculate processing fee
+                const applyProcessingFee = (amount * (percentValue / 100)) + Number(flatValue);
+                let total_amount = Number(amount) + Number(applyProcessingFee);
+
+                // Create a JSON object
+                const jsonObject = [{
+                    amount: amount.toFixed(2),
+                    processing_fee: applyProcessingFee.toFixed(2),
+                    total_amount: total_amount.toFixed(2),
+                    payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE
+                }];
+
+                insertJobData.payment_summary = JSON.stringify(jsonObject)
                 insertJobData.items_json = JSON.stringify(categoryData);
 
                 //Check any job already exists in db or not
@@ -390,7 +390,9 @@ class jobService {
                         amount: amount.toFixed(2),
                         processing_fee: applyProcessingFee.toFixed(2),
                         total_amount: total_amount.toFixed(2),
-                        payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE
+                        payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
+                        currency_code: this.commonConstants.CURRENCY.CODE,
+                        currency_symbol: this.commonConstants.CURRENCY.SYMBOL
                     };
 
                     /**Sucess response */
@@ -402,6 +404,18 @@ class jobService {
                 }
 
             } else { // For admin
+                const applyProcessingFee = 0;
+                let total_amount = Number(amount) + Number(applyProcessingFee);
+
+                // Create a JSON object
+                const jsonObject = [{
+                    amount: amount.toFixed(2),
+                    processing_fee: applyProcessingFee.toFixed(2),
+                    total_amount: total_amount.toFixed(2),
+                    payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE
+                }];
+
+                insertJobData.payment_summary = JSON.stringify(jsonObject)
                 insertJobData.is_admin_created = this.commonConstants.STATUS.YES;
                 const jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_JOBS);
                
@@ -409,14 +423,18 @@ class jobService {
                    
                     categoryData.map(async element => {
 
+                        const subCategories = await this.baseModel.fetchObjWithSingleRecord({ "id": element.category_id }, ["name"], this.tableConstants.C2C_CATEGORIES);
+                    
+                        const subInnerCategories = await this.baseModel.fetchObjWithSingleRecord({ "id": element.item_id }, ["name"], this.tableConstants.C2C_CATEGORIES);
+
                         /**Data for insert */
                         const InsertcategoriesJson = {
                             'job_id': jobData[0],
                             'category_id': element.category_id,
                             'item_id': element.item_id,
                             'is_custom_item': element.is_custom_item,
-                            'category_name': element.category_name,
-                            'item_name': element.item_name,
+                            'category_name': subCategories != undefined ? subCategories.name : null,
+                            'item_name': subInnerCategories != undefined ? subInnerCategories.name : element.item_name,
                             'quantity': element.quantity,
                             'width': element.width,
                             'height': element.height,

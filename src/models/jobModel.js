@@ -121,6 +121,9 @@ class jobModel extends BaseModel {
                             }
 
                             res[index].amount = await this.driverCalculation(res[index], requestData);
+                            res[index].extra_per_hours_price = Number(res[index].amount / requestData.estimated_time).toFixed(2);
+                            res[index].currency_code = this.commonConstants.CURRENCY.CODE;
+                            res[index].currency_symbol = this.commonConstants.CURRENCY.SYMBOL;
                             res[index].rating = JSON.parse(res[index].rating)
                             res[index].id = await this.commonHelpers.encrypt(res[index].id);
                             delete res[index].radius;
@@ -166,6 +169,9 @@ class jobModel extends BaseModel {
                         }
 
                         row.amount = await this.driverCalculation(row, requestData);
+                        row.extra_per_hours_price = Number(row.amount / requestData.estimated_time).toFixed(2);
+                        row.currency_code = this.commonConstants.CURRENCY.CODE;
+                        row.currency_symbol = this.commonConstants.CURRENCY.SYMBOL;
                         row.rating = JSON.parse(row.rating)
 
                         let page_no = requestData.page_no;
@@ -173,7 +179,7 @@ class jobModel extends BaseModel {
                             page_no = 1;
                         }
 
-                        let limit = 1,
+                        let limit = 5,
                             offset = (page_no - 1) * limit;
 
                         let reviewData = await this.driverReviews(row.id, limit, offset);

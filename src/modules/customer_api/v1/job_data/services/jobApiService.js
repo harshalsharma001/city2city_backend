@@ -33,8 +33,7 @@ class jobApiService {
 
         try {
             const temp_id = await this.commonHelpers.decrypt(req.body.temp_id),
-                payment_summary = req.body.payment_summary;
-
+                payment_summary = JSON.parse(req.body.payment_summery)
 
             let fetchExistingTempId = await this.baseModel.fetchFirstObj({ "id": temp_id }, this.tableConstants.C2C_TEMP_JOBS);
 
@@ -79,14 +78,18 @@ class jobApiService {
 
                 JSON.parse(fetchExistingTempId.items_json).map(async element => {
 
+                    const subCategories = await this.jobApiModel.fetchObjWithSingleRecord({ "id": element.category_id }, ["name"], this.tableConstants.C2C_CATEGORIES);
+                    
+                    const subInnerCategories = await this.jobApiModel.fetchObjWithSingleRecord({ "id": element.item_id }, ["name"], this.tableConstants.C2C_CATEGORIES);
+
                     /**Data for insert */
                     var InsertcategoriesJson = {
                         'job_id': jobData,
                         'category_id': element.category_id,
                         'item_id': element.item_id,
                         'is_custom_item': element.is_custom_item,
-                        'category_name': element.category_name,
-                        'item_name': element.item_name,
+                        'category_name': subCategories != undefined ? subCategories.name : null,
+                        'item_name': subInnerCategories != undefined ? subInnerCategories.name : element.item_name,
                         'quantity': element.quantity,
                         'width': element.width,
                         'height': element.height,
@@ -95,7 +98,6 @@ class jobApiService {
                         'estimated_weight': element.estimated_weight,
                         'weight_unit': element.estimated_weight_unit_id,
                         'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
-
                     }
 
                     var categoriesJsons = await this.baseModel.createObj(InsertcategoriesJson, this.tableConstants.C2C_JOB_ITEMS);
@@ -105,13 +107,9 @@ class jobApiService {
                         let fetchExistingTempId = await this.baseModel.deleteObj({ "id": temp_id }, this.tableConstants.C2C_TEMP_JOBS);
                     }
 
-
-
-
                 });
                 /**Sucess response */
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-
 
             } else {
                 /** Error response */
@@ -544,7 +542,9 @@ class jobApiService {
                     amount: amount.toFixed(2),
                     processing_fee: applyProcessingFee.toFixed(2),
                     total_amount: total_amount.toFixed(2),
-                    payment_mode: payment_type
+                    payment_mode: payment_type,
+                    currency_code: this.commonConstants.CURRENCY.CODE,
+                    currency_symbol: this.commonConstants.CURRENCY.SYMBOL
                 };
     
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', response);

@@ -131,12 +131,6 @@ const schema = {
                             type: 'The is_custom_item field must be a string',
                         },
                     },
-                    category_name: {
-                        type: "string",
-                        errorMessage: {
-                            type: 'The item id field must be a string',
-                        },
-                    },
                     item_name: {
                         type: "string",
                         errorMessage: {
@@ -195,7 +189,7 @@ const schema = {
                     properties: { is_custom_item: { const: "1" } }
                 },
                 then: {
-                    required: ["category_name","item_name"]
+                    required: ["item_name"]
                 },
                 else: { 
                     required: ["category_id", "item_id"] 

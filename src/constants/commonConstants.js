@@ -230,6 +230,11 @@ const commonConstants = {
         MAX_ALLOW_SIZE: 10485760, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
         FILE_UPLOAD_PATH: "job_track"
+    },
+
+    CURRENCY:{
+        CODE: "GBP",
+        SYMBOL: "£"
     }
 
 
