@@ -1646,16 +1646,28 @@
 													},
 													"items": [
 														{
-														  "subcategory": "Almirah",
-														  "item": "4X6 (3Door)",
-														  "is_custom_item": 0
+															"subcategory": "Almirah",
+															"item": "4X6 (3Door)",
+															"is_custom_item": 0,
+															"quantity": 1,
+															"width": 10,
+															"height": 20,
+															"depth": 10,
+															"weight_unit": "KG",
+															"dimension_units": "Inch"
 														},
 														{
-														  "subcategory": null,
-														  "item": "lamp",
-														  "is_custom_item": 1
+															"subcategory": null,
+															"item": "lamp",
+															"is_custom_item": 1,
+															"quantity": 1,
+															"width": 10,
+															"height": 20,
+															"depth": 10,
+															"weight_unit": "KG",
+															"dimension_units": "Inch"
 														}
-													  ]
+													]
 												}
 											}
 										}

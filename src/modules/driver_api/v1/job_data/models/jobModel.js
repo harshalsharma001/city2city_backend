@@ -134,7 +134,7 @@ class jobModel extends BaseModel {
         try {
             
             // Define the columns to be selected
-            const column = ["category_name as subcategory", "item_name as item", "is_custom_item"];
+            const column = ["category_name as subcategory", "item_name as item", "is_custom_item", "quantity", "width", "height", "depth", "unit", "estimated_weight", "weight_unit"];
       
             const res = this.db(`${tableConstants.C2C_JOB_ITEMS} as job_item`)
               .select(column)
