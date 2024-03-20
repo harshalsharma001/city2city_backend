@@ -133,21 +133,18 @@
                                                             "payment_release": null,
                                                             "is_direct_job": 1,
                                                             "time_frame": 480,
-                                                            "categoryData": {
-                                                                "subcategory": [
-                                                                    {
-                                                                        "name": "sofa",
-                                                                        "innerCategory": [
-                                                                            {
-                                                                                "name": "two sitter sofa"
-                                                                            },
-                                                                            {
-                                                                                "name": "one sitter sofa"
-                                                                            }
-                                                                        ]
-                                                                    }
-                                                                ]
-                                                            }
+                                                            "items": [
+                                                                {
+                                                                    "sub_category": "",
+                                                                    "item": null,
+                                                                    "is_custom_item": 0
+                                                                },
+                                                                {
+                                                                    "sub_category": "",
+                                                                    "item": "lamp",
+                                                                    "is_custom_item": 1
+                                                                }
+                                                            ]
                                                         }
                                                     ]
                                                 }
@@ -183,21 +180,18 @@
                                                             "stopCount": 2,
                                                             "amount": 50,
                                                             "payment_release": null,
-                                                            "categoryData": {
-                                                                "subcategory": [
-                                                                    {
-                                                                        "name": "sofa",
-                                                                        "innerCategory": [
-                                                                            {
-                                                                                "name": "one sitter sofa"
-                                                                            },
-                                                                            {
-                                                                                "name": "two sitter sofa"
-                                                                            }
-                                                                        ]
-                                                                    }
-                                                                ]
-                                                            }
+                                                            "items": [
+                                                                {
+                                                                    "sub_category": "",
+                                                                    "item": null,
+                                                                    "is_custom_item": 0
+                                                                },
+                                                                {
+                                                                    "sub_category": "",
+                                                                    "item": "lamp",
+                                                                    "is_custom_item": 1
+                                                                }
+                                                            ]
                                                         }
                                                     ],
                                                     "loadMore": false

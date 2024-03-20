@@ -2,8 +2,8 @@ import Path from "path";
 import { StatusCodes } from "http-status-codes";
 import { response } from "express";
 
-class jobService {
-    constructor({ BaseModel, DateTimeUtil, passwordHash, logger, Email, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService, jobModel }) {
+class commonJobService {
+    constructor({ BaseModel, DateTimeUtil, passwordHash, logger, Email, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService, commonJobModel }) {
         this.DateTimeUtil = DateTimeUtil;
         this.passwordHash = passwordHash;
         this.logger = logger;
@@ -15,7 +15,7 @@ class jobService {
         this.tableConstants = tableConstants;
         this.baseModel = BaseModel;
         this.masterApiCommonService = masterApiCommonService;
-        this.jobModel = jobModel;
+        this.commonJobModel = commonJobModel;
     }
 
     /** Driver list */
@@ -144,7 +144,7 @@ class jobService {
                 }
             }
 
-            var jobData = await this.jobModel.getDriverList(requestData, requestData.id);
+            var jobData = await this.commonJobModel.getDriverList(requestData, requestData.id);
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobData)
 
@@ -378,7 +378,7 @@ class jobService {
                     });
 
                     //Delete all existsing entry
-                    await this.jobModel.deleteData(this.tableConstants.C2C_TEMP_JOBS, tempIds, "id");
+                    await this.commonJobModel.deleteData(this.tableConstants.C2C_TEMP_JOBS, tempIds, "id");
                 }
 
                 const jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_TEMP_JOBS);
@@ -459,4 +459,4 @@ class jobService {
 
 }
 
-export default jobService; // export module 
+export default commonJobService; // export module 

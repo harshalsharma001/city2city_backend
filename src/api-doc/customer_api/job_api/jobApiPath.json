@@ -1197,26 +1197,24 @@
 															"request_status": "accept",
 															"vehicle_type_name": "van",
 															"category_id": "lejRej",
+															"amount": "2115.00",
 															"helper": "1 helper",
 															"source_floor_name": "1 floors",
 															"destination_floor_name": "2 floors",
 															"category_name": "furniture and all items",
 															"stopCount": 2,
-															"categoryData": {
-																"subcategory": [
-																	{
-																		"name": "sofa",
-																		"innerCategory": [
-																			{
-																				"name": "two sitter sofa"
-																			},
-																			{
-																				"name": "one sitter sofa"
-																			}
-																		]
-																	}
-																]
-															}
+															"items": [
+																{
+																	"sub_category": null,
+																	"item": "lamp",
+																	"is_custom_item": 1
+																},
+																{
+																	"sub_category": "Almirah",
+																	"item": "4X6 (3Door)",
+																	"is_custom_item": 0
+																}
+															]
 														}
 													]
 												}
@@ -1247,27 +1245,25 @@
 															"job_status": "complete",
 															"request_status": "accept",
 															"vehicle_type_name": "van",
+															"amount": "2115.00",
 															"category_id": "lejRej",
 															"helper": "1 helper",
 															"source_floor_name": "1 floors",
 															"destination_floor_name": "2 floors",
 															"category_name": "furniture and all items",
 															"stopCount": 2,
-															"categoryData": {
-																"subcategory": [
-																	{
-																		"name": "sofa",
-																		"innerCategory": [
-																			{
-																				"name": "two sitter sofa"
-																			},
-																			{
-																				"name": "one sitter sofa"
-																			}
-																		]
-																	}
-																]
-															}
+															"items": [
+																{
+																	"sub_category": null,
+																	"item": "lamp",
+																	"is_custom_item": 1
+																},
+																{
+																	"sub_category": "Almirah",
+																	"item": "4X6 (3Door)",
+																	"is_custom_item": 0
+																}
+															]
 														},
 														{
 															"id": "mbk5ez",
@@ -1282,27 +1278,25 @@
 															"job_status": "inprogress",
 															"request_status": "accept",
 															"vehicle_type_name": "van",
+															"amount": "2115.00",
 															"category_id": "lejRej",
 															"helper": "1 helper",
 															"source_floor_name": "1 floors",
 															"destination_floor_name": "2 floors",
 															"category_name": "furniture and all items",
 															"stopCount": 2,
-															"categoryData": {
-																"subcategory": [
-																	{
-																		"name": "sofa",
-																		"innerCategory": [
-																			{
-																				"name": "two sitter sofa"
-																			},
-																			{
-																				"name": "one sitter sofa"
-																			}
-																		]
-																	}
-																]
-															}
+															"items": [
+																{
+																	"sub_category": null,
+																	"item": "lamp",
+																	"is_custom_item": 1
+																},
+																{
+																	"sub_category": "Almirah",
+																	"item": "4X6 (3Door)",
+																	"is_custom_item": 0
+																}
+															]
 														}
 													],
 													"loadMore": false
@@ -1611,6 +1605,7 @@
 													"is_source_lift": 0,
 													"is_destination_lift": 0,
 													"estimated_time": "2",
+													"amount": "2115.00",
 													"stops": [
 														{
 															"location": "dewas",
@@ -1639,6 +1634,8 @@
 													"source_property_type": "",
 													"destination_property_type": "flat",
 													"category_name": "furniture and all items",
+													"pickup_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/XeSkFIGgY2.webp",
+													"delivered_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/XeSkFIGgY2.webp",
 													"driver_vehicle": {
 														"first_name": "driver",
 														"last_name": "singh",
@@ -1647,35 +1644,18 @@
 														"vehicle_name": "van",
 														"vehicle_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/vehicle/3ll0qzpblrhoggpd.png"
 													},
-													"categoryData": {
-														"subcategory": [
-															{
-																"name": "sofa",
-																"innerCategory": [
-																	{
-																		"quantity": 1,
-																		"width": 1,
-																		"height": 2,
-																		"depth": 1,
-																		"dimension_units": "CM",
-																		"estimated_weight": 4,
-																		"weight_unit": "KG",
-																		"name": "one sitter sofa"
-																	},
-																	{
-																		"quantity": 2,
-																		"width": 1,
-																		"height": 2,
-																		"depth": 1,
-																		"dimension_units": "CM",
-																		"estimated_weight": 4,
-																		"weight_unit": "KG",
-																		"name": "two sitter sofa"
-																	}
-																]
-															}
-														]
-													}
+													"items": [
+														{
+														  "subcategory": "Almirah",
+														  "item": "4X6 (3Door)",
+														  "is_custom_item": 0
+														},
+														{
+														  "subcategory": null,
+														  "item": "lamp",
+														  "is_custom_item": 1
+														}
+													  ]
 												}
 											}
 										}
