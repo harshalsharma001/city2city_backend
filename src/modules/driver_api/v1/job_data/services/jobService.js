@@ -183,10 +183,22 @@ class jobService {
                 'id': jobId
             },
                 selectedColoumm = ["source_location", "source_latitude", "source_longitude", "destination_location", "destination_latitude", "destination_longitude", "availability_date", "availability_time", "source_floor_id", "destination_floor_id",
-                    "job_status", "request_status", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "estimated_time", "add_stop as stops", "user_id", "payment_json as payment_summary"];
+                    "job_status", "request_status", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "estimated_time", "add_stop as stops", "user_id", "payment_summary"];
 
             // Fetch job details based on the query conditions
             const jobData = await this.jobModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);
+            //Get track data
+            const Itemimages = await this.jobModel.fetchObjWithSelectedFieldsRow({ job_id: jobId }, ["action", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.JOB_TRACK.FILE_UPLOAD_PATH}/', image), image) AS item_image`)], this.tableConstants.C2C_JOB_TRACKS);
+           
+            const filteredImages = Itemimages.reduce((acc, item) => {
+                if (item.action === this.commonConstants.JOB_TRACK_ACTION.PICKUP || item.action === this.commonConstants.JOB_TRACK_ACTION.DELIVERED) {
+                    acc[item.action] = item;
+                }
+                return acc;
+            }, {});
+
+            const pickupImage = Itemimages.length > 0 && filteredImages.pickup ? filteredImages.pickup.item_image : null;
+            const deliveredImage = Itemimages.length > 0 && filteredImages.delivered ? filteredImages.delivered.item_image : null;
             let jobDetail = jobData[0]
 
             // Get job item details
@@ -250,6 +262,15 @@ class jobService {
                 jobDetail.category_name = categoryName.category_name
                 jobDetail.customer_vehicle = { ...customer, ...vehicelType }
 
+                //pickup and delivered image
+                jobDetail.pickup_image = pickupImage;
+                jobDetail.delivered_image = deliveredImage;
+
+                //Get current tracking status
+                const trackingData = await this.jobModel.fetchLastObj({ job_id: jobId }, this.tableConstants.C2C_JOB_TRACKS);
+               
+                jobDetail.tracking_status = trackingData != undefined ? trackingData.action: null;
+
                 //Remove unnessary data
 
                 delete jobDetail.source_floor_id,
@@ -261,54 +282,22 @@ class jobService {
                     delete jobDetail.vehicle_type_id,
                     delete jobDetail.user_id
 
-                jobDetail.items = await this.jobApiModel.getItemData([jobId], "job_id");
+                    const itemsData = await this.jobModel.getItemData([jobId], "job_id");
 
-                // Get the category data
-                // const categoryData = {
-                //     subcategory: jobItem.reduce((acc, item) => {
-                //         const existing = acc.find(sub => sub.name === item.subcategory);
-                //         if (existing) {
-                //             existing.inner_category.push({
-                //                 quantity: item.quantity,
-                //                 width: item.width,
-                //                 height: item.height,
-                //                 depth: item.depth,
-                //                 dimension_units: response.dimension_units.find(
-                //                     (dimension_units) => dimension_units.id === item.unit
-                //                 )?.value_name,
-                //                 estimated_weight: item.estimated_weight,
-                //                 weight_unit: response.weight_units.find(
-                //                     (weight_unit) => weight_unit.id === item.weight_unit
-                //                 )?.value_name,
-                //                 name: item.inner_sub_category,
-                //             });
-                //         } else {
-                //             acc.push({
-                //                 name: item.subcategory,
-                //                 inner_category: [
-                //                     {
-                //                         quantity: item.quantity,
-                //                         width: item.width,
-                //                         height: item.height,
-                //                         depth: item.depth,
-                //                         dimension_units: response.dimension_units.find(
-                //                             (dimension_units) => dimension_units.id === item.unit
-                //                         )?.value_name,
-                //                         estimated_weight: item.estimated_weight,
-                //                         weight_unit: response.weight_units.find(
-                //                             (weight_unit) => weight_unit.id === item.weight_unit
-                //                         )?.value_name,
-                //                         name: item.inner_sub_category,
-                //                     },
-                //                 ],
-                //             });
-                //         }
-                //         return acc;
-                //     }, []),
-                // };
-
-                jobDetail.category_data = categoryData
-
+                    const items = itemsData.map((item) => {
+                        const { unit, estimated_weight, ...rest } = item; // Destructure the unit key and spread the rest of the properties into a new object
+                        return {
+                            ...rest,
+                            dimension_units: response.dimension_units.find(
+                                (dimension_units) => dimension_units.id === item.unit
+                            )?.value_name,
+                            weight_unit: response.weight_units.find(
+                                (weight_unit) => weight_unit.id === item.weight_unit
+                            )?.value_name
+                        };
+                    });
+    
+                    jobDetail.items = items;
             }
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobDetail)
