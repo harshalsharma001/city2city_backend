@@ -113,21 +113,30 @@ const schema = {
             items: {
                 type: "object",
                 properties: {
-
                     category_id: {
                         type: "string",
                         errorMessage: {
                             type: 'The category id field must be a string',
                         },
                     },
-
                     item_id: {
                         type: "string",
                         errorMessage: {
                             type: 'The item id field must be a string',
                         },
                     },
-
+                    is_custom_item: {
+                        type: "string",
+                        errorMessage: {
+                            type: 'The is_custom_item field must be a string',
+                        },
+                    },
+                    item_name: {
+                        type: "string",
+                        errorMessage: {
+                            type: 'The item id field must be a string',
+                        },
+                    },
 
                     quantity: {
                         type: "string",
@@ -175,7 +184,16 @@ const schema = {
                     },
                 },
 
-                required: ["category_id","item_id","quantity","width","height","depth","unit_id","estimated_weight", "estimated_weight_unit_id"],
+                required: ["is_custom_item","quantity","width","height","depth","unit_id","estimated_weight", "estimated_weight_unit_id"],
+                if: {
+                    properties: { is_custom_item: { const: "1" } }
+                },
+                then: {
+                    required: ["item_name"]
+                },
+                else: { 
+                    required: ["category_id", "item_id"] 
+                }
                
             },
             errorMessage: {

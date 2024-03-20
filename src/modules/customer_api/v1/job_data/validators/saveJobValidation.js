@@ -16,7 +16,7 @@ const schema = {
         },
 
         payment_summery: {
-            type: "array",
+            type: "object",
             items: {
                 type: "object",
                 properties: {
@@ -65,20 +65,23 @@ const schema = {
 
 // Update password field validation 
 export const saveJobValidation = async function (req, res, next) {
-
+    
     /**Check if category json is a valid JSON */
     if (req.body.payment_summery && (await commonHelpers.isValidJson(req.body.payment_summery) != false)) {
         /** Parse the category json data */
         req.body.payment_summery = JSON.parse(req.body.payment_summery)
     }
     const isValid = validateSchema(req, schema);
+   
     /** Check if isvalid status false return validation response */
 
     if (!isValid.status) {
         /**  Return response */
         return res.status(isValid.status_code).json(isValid.error);
     }
+
     /** Stringify the price setting json data */
     req.body.payment_summery = JSON.stringify(req.body.payment_summery)
+    
     next();
 }

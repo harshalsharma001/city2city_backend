@@ -155,15 +155,27 @@
 									"description": "Enter valid category JSON object (required)",
 									"example": [
 										{
-											"category_id": "7ax9by",
-											"item_id": "9aAOdv",
-											"quantity": "2",
-											"width": "1",
-											"height": "2",
-											"depth": "1",
-											"unit_id": "negZ9d",
-											"estimated_weight": "4",
-											"estimated_weight_unit_id": "mbk8xd"
+											"category_id": "0dN6dL",
+											"item_id": "5eVMdE",
+											"is_custom_item": "0",
+											"quantity": "1",
+											"width": "10",
+											"height": "20",
+											"depth": "10",
+											"unit_id": "nelxle",
+											"estimated_weight": "30",
+											"estimated_weight_unit_id": "negZ9d"
+										},
+										{
+											"is_custom_item": "1",
+											"item_name": "lamp",
+											"quantity": "1",
+											"width": "10",
+											"height": "20",
+											"depth": "10",
+											"unit_id": "nelxle",
+											"estimated_weight": "30",
+											"estimated_weight_unit_id": "negZ9d"
 										}
 									]
 								},
@@ -275,9 +287,12 @@
 											"code": 200,
 											"data": {
 												"temp_id": "xbojag",
-												"amount": 2,
-												"processing_fee": "0",
-												"total_amount": "2.00"
+												"amount": "2.00",
+												"processing_fee": "0.00",
+												"total_amount": "2.00",
+												"payment_mode": 1,
+												"currency_code": "GBP",
+												"currency_symbol": "£"
 											}
 										}
 									}
@@ -736,6 +751,8 @@
 														"phone_number": "xxxxxx8745",
 														"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
 														"amount": 209,
+														"currency_code": "GBP",
+														"currency_symbol": "£",
 														"rating": {
 															"average_rating": "4.7",
 															"rating_count": "1"
@@ -750,6 +767,8 @@
 														"phone_number": "xxxxxx9655",
 														"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
 														"amount": 1035.22,
+														"currency_code": "GBP",
+														"currency_symbol": "£",
 														"rating": {
 															"average_rating": "3.3",
 															"rating_count": "3"
@@ -780,6 +799,8 @@
 														"rating_count": "2"
 													},
 													"amount": "667.50",
+													"currency_code": "GBP",
+													"currency_symbol": "£",
 													"reviews": [
 														{
 															"review": "Lorem Ipsum is simply dummy text of the printing and typesetting industry",
@@ -1003,14 +1024,12 @@
 								"payment_summery": {
 									"type": "object",
 									"description": "Enter valid payment summery JSON object",
-									"example": [
-										{
-											"amount": "1295",
-											"processing_fee": "74.75",
-											"total_amount": "1369.75",
-											"payment_mode": "stripe"
-										}
-									]
+									"example": {
+										"amount": "1295",
+										"processing_fee": "74.75",
+										"total_amount": "1369.75",
+										"payment_mode": "1"
+									}
 								}
 							}
 						}
@@ -1178,26 +1197,24 @@
 															"request_status": "accept",
 															"vehicle_type_name": "van",
 															"category_id": "lejRej",
+															"amount": "2115.00",
 															"helper": "1 helper",
 															"source_floor_name": "1 floors",
 															"destination_floor_name": "2 floors",
 															"category_name": "furniture and all items",
 															"stopCount": 2,
-															"categoryData": {
-																"subcategory": [
-																	{
-																		"name": "sofa",
-																		"innerCategory": [
-																			{
-																				"name": "two sitter sofa"
-																			},
-																			{
-																				"name": "one sitter sofa"
-																			}
-																		]
-																	}
-																]
-															}
+															"items": [
+																{
+																	"sub_category": null,
+																	"item": "lamp",
+																	"is_custom_item": 1
+																},
+																{
+																	"sub_category": "Almirah",
+																	"item": "4X6 (3Door)",
+																	"is_custom_item": 0
+																}
+															]
 														}
 													]
 												}
@@ -1228,27 +1245,25 @@
 															"job_status": "complete",
 															"request_status": "accept",
 															"vehicle_type_name": "van",
+															"amount": "2115.00",
 															"category_id": "lejRej",
 															"helper": "1 helper",
 															"source_floor_name": "1 floors",
 															"destination_floor_name": "2 floors",
 															"category_name": "furniture and all items",
 															"stopCount": 2,
-															"categoryData": {
-																"subcategory": [
-																	{
-																		"name": "sofa",
-																		"innerCategory": [
-																			{
-																				"name": "two sitter sofa"
-																			},
-																			{
-																				"name": "one sitter sofa"
-																			}
-																		]
-																	}
-																]
-															}
+															"items": [
+																{
+																	"sub_category": null,
+																	"item": "lamp",
+																	"is_custom_item": 1
+																},
+																{
+																	"sub_category": "Almirah",
+																	"item": "4X6 (3Door)",
+																	"is_custom_item": 0
+																}
+															]
 														},
 														{
 															"id": "mbk5ez",
@@ -1263,27 +1278,25 @@
 															"job_status": "inprogress",
 															"request_status": "accept",
 															"vehicle_type_name": "van",
+															"amount": "2115.00",
 															"category_id": "lejRej",
 															"helper": "1 helper",
 															"source_floor_name": "1 floors",
 															"destination_floor_name": "2 floors",
 															"category_name": "furniture and all items",
 															"stopCount": 2,
-															"categoryData": {
-																"subcategory": [
-																	{
-																		"name": "sofa",
-																		"innerCategory": [
-																			{
-																				"name": "two sitter sofa"
-																			},
-																			{
-																				"name": "one sitter sofa"
-																			}
-																		]
-																	}
-																]
-															}
+															"items": [
+																{
+																	"sub_category": null,
+																	"item": "lamp",
+																	"is_custom_item": 1
+																},
+																{
+																	"sub_category": "Almirah",
+																	"item": "4X6 (3Door)",
+																	"is_custom_item": 0
+																}
+															]
 														}
 													],
 													"loadMore": false
@@ -1397,6 +1410,147 @@
 				}
 			}
 		},
+		"get-payment-summary": {
+			"summary": "Get payment summary",
+			"description": "Get payment summary according to payment type",
+			"tags": [
+				"Customer- Jobs"
+			],
+			"consumes": [
+				"application/json"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "query",
+					"name": "payment_type",
+					"description": "please select any one type (1,2) (1: stripe, 2:paypal)",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"enum": [
+							"1",
+							"2"
+						]
+					}
+				}
+			],
+			"responses": {
+				"200": {
+					"description": "When payment summary get successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									},
+									"data": {
+										"type": "object",
+										"example": {
+											"amount": "1245.00",
+											"processing_fee": "144.50",
+											"total_amount": "1389.50",
+											"payment_mode": "1",
+											"currency_code": "GBP",
+											"currency_symbol": "£"
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api key is missing.",
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Temp data not found",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 201
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
 		"get-job-details": {
 			"summary": "Get job details.",
 			"description": "Get job details",
@@ -1451,6 +1605,7 @@
 													"is_source_lift": 0,
 													"is_destination_lift": 0,
 													"estimated_time": "2",
+													"amount": "2115.00",
 													"stops": [
 														{
 															"location": "dewas",
@@ -1479,6 +1634,8 @@
 													"source_property_type": "",
 													"destination_property_type": "flat",
 													"category_name": "furniture and all items",
+													"pickup_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/XeSkFIGgY2.webp",
+													"delivered_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/XeSkFIGgY2.webp",
 													"driver_vehicle": {
 														"first_name": "driver",
 														"last_name": "singh",
@@ -1487,35 +1644,18 @@
 														"vehicle_name": "van",
 														"vehicle_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/vehicle/3ll0qzpblrhoggpd.png"
 													},
-													"categoryData": {
-														"subcategory": [
-															{
-																"name": "sofa",
-																"innerCategory": [
-																	{
-																		"quantity": 1,
-																		"width": 1,
-																		"height": 2,
-																		"depth": 1,
-																		"dimension_units": "CM",
-																		"estimated_weight": 4,
-																		"weight_unit": "KG",
-																		"name": "one sitter sofa"
-																	},
-																	{
-																		"quantity": 2,
-																		"width": 1,
-																		"height": 2,
-																		"depth": 1,
-																		"dimension_units": "CM",
-																		"estimated_weight": 4,
-																		"weight_unit": "KG",
-																		"name": "two sitter sofa"
-																	}
-																]
-															}
-														]
-													}
+													"items": [
+														{
+														  "subcategory": "Almirah",
+														  "item": "4X6 (3Door)",
+														  "is_custom_item": 0
+														},
+														{
+														  "subcategory": null,
+														  "item": "lamp",
+														  "is_custom_item": 1
+														}
+													  ]
 												}
 											}
 										}

@@ -67,7 +67,7 @@ class jobModel extends BaseModel {
             prepareQuery.andWhere(this.db.raw(search));
         }
 
-        console.log(prepareQuery.toString());
+        // console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
@@ -127,6 +127,25 @@ class jobModel extends BaseModel {
         } catch (error) {
             return error;
         }
+    }
+
+    async getItemData(whereIn, whereKey) {
+
+        try {
+            
+            // Define the columns to be selected
+            const column = ["category_name as subcategory", "item_name as item", "is_custom_item"];
+      
+            const res = this.db(`${tableConstants.C2C_JOB_ITEMS} as job_item`)
+              .select(column)
+              .whereIn(whereKey, whereIn)
+      
+            const result = await res;
+            return result;
+      
+          } catch (error) {
+            return error;
+          }
     }
 
 

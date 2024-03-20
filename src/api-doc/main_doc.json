@@ -78,6 +78,11 @@
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/create-job"
             }
         },
+        "/customer-api/v1/payment-summary": {
+            "get": {
+                "$ref": "././customer_api/job_api/jobApiPath.json#/components/get-payment-summary"
+            }
+        },
         "/customer-api/v1/save-job": {
             "post": {
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/save-job"
@@ -397,6 +402,16 @@
         "/admin/update-service-charge-data": {
             "patch": {
                 "$ref": "././admin_api/setting/settingPath.json#/components/update-service-charge-data"
+            }
+        },
+        "/admin/driver-quotation-list": {
+            "post": {
+                "$ref": "././admin_api/job/jobPath.json#/components/driver-list"
+            }
+        },
+        "/admin/create-job": {
+            "post": {
+                "$ref": "././admin_api/job/jobPath.json#/components/create-job"
             }
         },
         "/admin/job-list": {
