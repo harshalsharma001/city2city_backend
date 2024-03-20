@@ -160,8 +160,9 @@ class jobModel extends BaseModel {
 
     fetchJobItems(job_id, tableName = this.table) {
         var result = this.db(tableName)
-            .select(`ct1.name as sub_category`,
-                `ct2.name as item`,
+            .select(`category_name`,
+                `item_name as item`,
+                `is_custom_item`,
                 `quantity`,
                 `width`,
                 `height`,
@@ -172,8 +173,6 @@ class jobModel extends BaseModel {
             .where(`${tableName}.job_id`, job_id)
             .leftJoin(`${this.tableConstants.C2C_MASTER_DATA} as md1`, `md1.id`, `${tableName}.unit`)
             .leftJoin(`${this.tableConstants.C2C_MASTER_DATA} as md2`, `md2.id`, `${tableName}.weight_unit`)
-            .leftJoin(`${this.tableConstants.C2C_CATEGORIES} as ct1`, `ct1.id`, `${tableName}.category_id`)
-            .leftJoin(`${this.tableConstants.C2C_CATEGORIES} as ct2`, `ct2.id`, `${tableName}.item_id`);
 
         return result.then((res) => {
             return res
