@@ -1824,6 +1824,8 @@
                               "phone_number": "xxxxxx8745",
                               "image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
                               "amount": 209,
+                              "currency_code": "GBP",
+                              "currency_symbol": "£",
                               "rating": {
                                 "average_rating": "4.7",
                                 "rating_count": "1"
@@ -1838,6 +1840,8 @@
                               "phone_number": "xxxxxx9655",
                               "image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
                               "amount": 1035.22,
+                              "currency_code": "GBP",
+                              "currency_symbol": "£",
                               "rating": {
                                 "average_rating": "3.3",
                                 "rating_count": "3"
@@ -1868,6 +1872,8 @@
                               "rating_count": "2"
                             },
                             "amount": "667.50",
+                            "currency_code": "GBP",
+                            "currency_symbol": "£",
                             "reviews": [
                               {
                                 "review": "Lorem Ipsum is simply dummy text of the printing and typesetting industry",
@@ -2351,7 +2357,9 @@
                           "amount": "2.00",
                           "processing_fee": "0.00",
                           "total_amount": "2.00",
-                          "payment_mode": 1
+                          "payment_mode": 1,
+                          "currency_code": "GBP",
+                          "currency_symbol": "£"
                         }
                       }
                     }
@@ -2564,7 +2572,9 @@
                         "amount": "1245.00",
                         "processing_fee": "144.50",
                         "total_amount": "1389.50",
-                        "payment_mode": "1"
+                        "payment_mode": "1",
+                        "currency_code": "GBP",
+                        "currency_symbol": "£"
                       }
                     }
                   }
@@ -14534,6 +14544,8 @@
                               "phone_number": "xxxxxx8745",
                               "image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
                               "amount": 209,
+                              "currency_code": "GBP",
+                              "currency_symbol": "£",
                               "rating": {
                                 "average_rating": "4.7",
                                 "rating_count": "1"
@@ -14548,6 +14560,8 @@
                               "phone_number": "xxxxxx9655",
                               "image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
                               "amount": 1035.22,
+                              "currency_code": "GBP",
+                              "currency_symbol": "£",
                               "rating": {
                                 "average_rating": "3.3",
                                 "rating_count": "3"
