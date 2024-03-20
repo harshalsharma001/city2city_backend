@@ -96,6 +96,22 @@
                             "cancel_customer"
                         ]
                     }
+                },
+                {
+                    "in": "query",
+                    "name": "filter_by_track_job",
+                    "description": "Select track job status (start,pickup,on-the-way,reached,delivered)",
+                    "required": false,
+                    "schema": {
+                        "type": "enum",
+                        "enum": [
+                            "start",
+                            "pickup",
+                            "on-the-way",
+                            "reached",
+                            "delivered"
+                        ]
+                    }
                 }
             ],
             "responses": {
@@ -117,11 +133,27 @@
                                                 "example": {
                                                     "jobList": [
                                                         {
-                                                            "id": "mep2bM",
+                                                            "id": "YerEdO",
                                                             "source_location": "indore",
-                                                            "destination_location": "Bhopal",
-                                                            "date": "2024-03-16",
-                                                            "payment_status": null,
+                                                            "destination_location": "Ujjain",
+                                                            "date": "2024-03-19",
+                                                            "payment_status": "pending",
+                                                            "stops": 2,
+                                                            "job_status": "complete",
+                                                            "name": "Furniture & Other Items",
+                                                            "customer_first_name": "vaishali",
+                                                            "customer_last_name": "rathore",
+                                                            "driver_first_name": "shivi",
+                                                            "driver_last_name": "sharma",
+                                                            "amount": 1042.5,
+                                                            "track_status": "delivered"
+                                                        },
+                                                        {
+                                                            "id": "zbq2dp",
+                                                            "source_location": "indore",
+                                                            "destination_location": "Ujjain",
+                                                            "date": "2024-03-19",
+                                                            "payment_status": "pending",
                                                             "stops": 2,
                                                             "job_status": "pending",
                                                             "name": "Furniture & Other Items",
@@ -129,11 +161,12 @@
                                                             "customer_last_name": "rathore",
                                                             "driver_first_name": "driver user",
                                                             "driver_last_name": "Singha",
-                                                            "amount": 1180
+                                                            "amount": 1035,
+                                                            "track_status": null
                                                         }
                                                     ],
                                                     "loadMore": false,
-                                                    "jobListCount": 1
+                                                    "jobListCount": 2
                                                 }
                                             }
                                         }
@@ -246,71 +279,93 @@
                                     "data": {
                                         "type": "object",
                                         "example": {
-                                            "id": "mep2bM",
+                                            "id": "YerEdO",
                                             "source_location": "indore",
                                             "source_latitude": 22.7196,
                                             "source_longitude": 75.8577,
                                             "source_property": null,
-                                            "source_floor_name": "2nd floor",
-                                            "is_source_lift": 0,
-                                            "destination_location": "Bhopal",
+                                            "source_floor_name": "3rd floor",
+                                            "is_source_lift": 1,
+                                            "destination_location": "Ujjain",
                                             "destination_latitude": 22.7196,
                                             "destination_longitude": 75.8577,
                                             "destination_property": null,
-                                            "destination_floor_name": "Red",
+                                            "destination_floor_name": null,
                                             "is_destination_lift": 0,
-                                            "availability_date": "2024-03-16T00:00:00.000Z",
+                                            "availability_date": "2024-03-19T00:00:00.000Z",
                                             "availability_time": "11:30:00",
-                                            "helper_type": "Driver + 1",
-                                            "payment_status": null,
+                                            "helper_type": "Driver + 2",
+                                            "payment_status": "pending",
                                             "stops": [
                                                 {
                                                     "latitude": "22.7196",
                                                     "location": "vijay nagar indore",
-                                                    "longitide": "52.7196"
+                                                    "longitide": "22.7196"
                                                 },
                                                 {
-                                                    "latitude": "12.7196",
-                                                    "location": "bhoapl bypass",
-                                                    "longitide": "72.7196"
+                                                    "latitude": "22.7196",
+                                                    "location": "ujjain bypass",
+                                                    "longitide": "22.7196"
                                                 }
                                             ],
-                                            "job_status": "pending",
-                                            "vehicle_name": "Van",
+                                            "job_status": "complete",
+                                            "vehicle_name": "Large Van",
                                             "vehicle_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/vehicle_type/3eWFFjPsK1.webp",
                                             "name": "Furniture & Other Items",
                                             "customer_first_name": "vaishali",
                                             "customer_last_name": "rathore",
                                             "customer_profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
-                                            "driver_first_name": "driver user",
-                                            "driver_last_name": "Singha",
+                                            "driver_first_name": "shivi",
+                                            "driver_last_name": "sharma",
                                             "driver_profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
-                                            "amount": 1180,
+                                            "amount": 1042.5,
                                             "payment_release": null,
                                             "items": [
                                                 {
-                                                    "sub_category": "Bed",
-                                                    "item": "Bed 6X6",
-                                                    "quantity": 2,
-                                                    "width": 1,
-                                                    "height": 2,
-                                                    "depth": 1,
+                                                    "sub_category": "Dinning Table",
+                                                    "item": "4 seater dinning table",
+                                                    "quantity": 1,
+                                                    "width": 10,
+                                                    "height": 30,
+                                                    "depth": 20,
                                                     "unit": "CM",
-                                                    "estimated_weight": 40,
-                                                    "weight_unit": "KG"
-                                                },
-                                                {
-                                                    "sub_category": "Bed",
-                                                    "item": "Bed 8X8",
-                                                    "quantity": 2,
-                                                    "width": 1,
-                                                    "height": 2,
-                                                    "depth": 1,
-                                                    "unit": "CM",
-                                                    "estimated_weight": 40,
+                                                    "estimated_weight": 50,
                                                     "weight_unit": "KG"
                                                 }
-                                            ]
+                                            ],
+                                            "jobTrackList": [
+                                                {
+                                                    "id": "mbk5ez",
+                                                    "action": "start",
+                                                    "image": null,
+                                                    "created_at": "2024-03-18T14:12:04.000Z"
+                                                },
+                                                {
+                                                    "id": "nel5aK",
+                                                    "action": "pickup",
+                                                    "image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/xu7heNONJ8.webp",
+                                                    "created_at": "2024-03-18T14:14:30.000Z"
+                                                },
+                                                {
+                                                    "id": "zbq2dp",
+                                                    "action": "on-the-way",
+                                                    "image": null,
+                                                    "created_at": "2024-03-18T14:18:17.000Z"
+                                                },
+                                                {
+                                                    "id": "YerEdO",
+                                                    "action": "reached",
+                                                    "image": null,
+                                                    "created_at": "2024-03-18T14:18:54.000Z"
+                                                },
+                                                {
+                                                    "id": "9avmeG",
+                                                    "action": "delivered",
+                                                    "image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/eADrW8lCs4.webp",
+                                                    "created_at": "2024-03-18T14:18:59.000Z"
+                                                }
+                                            ],
+                                            "track_job": "delivered"
                                         }
                                     }
                                 }

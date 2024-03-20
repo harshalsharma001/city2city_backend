@@ -30,14 +30,15 @@ class jobService {
                 customer_id = req.query.customer_id != undefined ? this.commonHelpers.decrypt(req.query.customer_id) : '0',
                 filter_by_date = req.query.filter_by_date,
                 filter_by_job_status = req.query.filter_by_job_status,
+                filter_by_track_job = req.query.filter_by_track_job,
                 filter_by_category = req.query.filter_by_category != undefined ? this.commonHelpers.decrypt(req.query.filter_by_category) : null
 
             let totalData = offset + limit,
                 loadMore = false;
 
             let [jobList, jobListCount] = await Promise.all([
-                this.jobAdminModel.fetchJobList(driver_id, customer_id, list_for, filter_by_date, filter_by_job_status, filter_by_category, search, limit, offset, this.tableConstants.C2C_JOBS),
-                this.jobAdminModel.fetchJobList(driver_id, customer_id, list_for, filter_by_date, filter_by_job_status, filter_by_category, search, limit, offset, this.tableConstants.C2C_JOBS, 1)
+                this.jobAdminModel.fetchJobList(driver_id, customer_id, list_for, filter_by_date, filter_by_job_status, filter_by_category, filter_by_track_job, search, limit, offset, this.tableConstants.C2C_JOBS),
+                this.jobAdminModel.fetchJobList(driver_id, customer_id, list_for, filter_by_date, filter_by_job_status, filter_by_category, filter_by_track_job, search, limit, offset, this.tableConstants.C2C_JOBS, 1)
             ]);
 
             jobList.forEach(async element => {
@@ -71,12 +72,21 @@ class jobService {
         try {
             let job_id = this.commonHelpers.decrypt(req.body.job_id),
                 jobDetail = await this.jobAdminModel.fetchJobDetail(job_id, this.tableConstants.C2C_JOBS);
+            const folderPath = this.commonConstants.JOB_TRACK.FILE_UPLOAD_PATH;
 
             if (!jobDetail) {
                 return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
 
             jobDetail.items = await this.jobAdminModel.fetchJobItems(job_id, this.tableConstants.C2C_JOB_ITEMS);
+
+            jobDetail.jobTrackList = await this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ["id", "action", "image", "created_at"], this.tableConstants.C2C_JOB_TRACKS);
+
+            jobDetail.jobTrackList.forEach(element => {
+                element.id = this.commonHelpers.encrypt(element.id)
+                element.image = element.image ? `${process.env.S3_BASE_PATH}${folderPath}/${element.image}` : null;
+                jobDetail.track_job = element.action;
+            });
 
             jobDetail.stops = JSON.parse(jobDetail.stops)
             jobDetail.id = this.commonHelpers.encrypt(jobDetail.id)

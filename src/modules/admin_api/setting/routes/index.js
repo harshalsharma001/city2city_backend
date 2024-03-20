@@ -16,4 +16,7 @@ setting.get("/service-charge-data", checkApiHeaders, jwtVerifyToken, (req, res, 
 // Create routes for update service charge data service method in settingController
 setting.patch("/update-service-charge-data", checkApiHeaders, jwtVerifyToken, updateServiceChargeValidator, (req, res, next) => { settingController.updateServiceChargeData(req, res, next); });
 
+// Create routes for service dashboard data service method in settingController
+setting.get("/dashboard-data", checkApiHeaders, jwtVerifyToken, (req, res, next) => { settingController.dashboardData(req, res, next); });
+
 export { setting };

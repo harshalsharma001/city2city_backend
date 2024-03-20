@@ -17,6 +17,12 @@ class settingController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    //Get dashboard data controller
+    async dashboardData(req, res, next) {
+        const returnData = await this.settingService.dashboardData(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 }
 
 module.exports = settingController;

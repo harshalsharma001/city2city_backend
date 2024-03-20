@@ -384,6 +384,11 @@
                 "$ref": "././admin_api/customer/customerPath.json#/components/b2bEnquiry-list"
             }
         },
+        "/admin/dashboard-data": {
+            "get": {
+                "$ref": "././admin_api/setting/settingPath.json#/components/dashboard-data"
+            }
+        },
         "/admin/service-charge-data": {
             "get": {
                 "$ref": "././admin_api/setting/settingPath.json#/components/service-charge-data"
