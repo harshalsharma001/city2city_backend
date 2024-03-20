@@ -150,13 +150,14 @@ container.register({
   folderConstants: asValue(require('./constants/folderConstants').default),
   tableConstants: asValue(require('./constants/tableConstants').default),
   BaseModel: asClass(require('~/models/BaseModel').default), // add base model 
-  masterApiCommonService: asClass(require('~/services/v1/masterApiService').default), // add base model 
-  deleteUserService: asClass(require('~/services/v1/deleteUserService').default), // add base model 
-  logoutUserService: asClass(require('~/services/v1/logoutUserService').default), // add base model 
-  profileService: asClass(require('~/services/v1/profileService').default), // add base model 
-  notificationService: asClass(require('~/services/v1/notificationService').default), // add base model 
-  userLocationService: asClass(require('~/services/v1/userLocationService').default) // add base model 
-
+  masterApiCommonService: asClass(require('~/services/v1/masterApiService').default), // add masterApiCommonService
+  deleteUserService: asClass(require('~/services/v1/deleteUserService').default), // deleteUserService 
+  logoutUserService: asClass(require('~/services/v1/logoutUserService').default), // logoutUserService 
+  profileService: asClass(require('~/services/v1/profileService').default), // profileService
+  notificationService: asClass(require('~/services/v1/notificationService').default), // notificationService
+  userLocationService: asClass(require('~/services/v1/userLocationService').default), // userLocationService
+  jobService: asClass(require('~/services/v1/jobService').default), // add jobService
+  jobModel: asClass(require('~/models/jobModel').default) // add jobModel
 
 });
 

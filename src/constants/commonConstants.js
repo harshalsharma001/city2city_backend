@@ -30,11 +30,13 @@ const commonConstants = {
         FURNITUREOTHER: 1,
         HOME_REMOVAL: 2,
         B2B: 3,
-
     },
 
-
-
+    CATEGORY_TYPE: {
+        FURNITUREANDOTHER: 'Furniture & Other Items',
+        HOME_REMOVAL: 'Home Removal',
+        B2B:"Business to Business"
+    },
 
     PARENTID: 0,
 
@@ -228,6 +230,11 @@ const commonConstants = {
         MAX_ALLOW_SIZE: 10485760, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
         FILE_UPLOAD_PATH: "job_track"
+    },
+
+    CURRENCY:{
+        CODE: "GBP",
+        SYMBOL: "£"
     }
 
 

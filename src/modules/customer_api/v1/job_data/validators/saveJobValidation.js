@@ -16,7 +16,7 @@ const schema = {
         },
 
         payment_summery: {
-            type: "array",
+            type: "object",
             items: {
                 type: "object",
                 properties: {
@@ -78,7 +78,9 @@ export const saveJobValidation = async function (req, res, next) {
         /**  Return response */
         return res.status(isValid.status_code).json(isValid.error);
     }
+
     /** Stringify the price setting json data */
     req.body.payment_summery = JSON.stringify(req.body.payment_summery)
+    
     next();
 }

@@ -10,7 +10,7 @@ const cronServiceObj = new cronService(),
 
 
 function cronRun() {
-    // At every minutes.
+    // At every 5 minutes.
     cron.schedule('*/5 * * * *', async function () {
 
         const currentTime = DateTimeUtilObj.getCurrentTimeObjForDB();
