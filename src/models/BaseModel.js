@@ -57,7 +57,23 @@ class BaseModel {
 
     }
 
+    /**
+         * Get a collection of models matching a given query.
+         *
+         * @param {Object} query The query to match against.
+         * @param {String} tableName The query to match against.
+         * @returns {Array} An array holding resultant models.
+         */
+    fetchJoinObjWithSelectedFields(query = {}, opts = {}, joinKey, joinTable, tableKey, tableName = this.table) {
+        return db(tableName)
+            .select(db.raw(opts))
+            .join(joinTable, `${tableName}.${tableKey}`, `${joinTable}.${joinKey}`)
+            .where(query)
+            .then((res) => {
+                return res;
+            });
 
+    }
 
     /**
      * Get a collection of models matching a given query.
