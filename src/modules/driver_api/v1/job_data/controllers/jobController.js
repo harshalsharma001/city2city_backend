@@ -30,6 +30,12 @@ class jobController {
         const returnData = await this.jobService.trackJobStatus(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
+
+    // Request for payout controller
+    async requestForPayout(req, res, next) {
+        const returnData = await this.jobService.requestForPayout(req.params, req.user, req.body);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 }
 
 module.exports = jobController; // export module 

@@ -57,6 +57,27 @@ class settingService {
         }
     }
 
+    async dashboardData(req) {
+        try {
+
+            const [totalUsersCount, totalDriversCount, totalJobsCount] = await Promise.all([
+
+                this.settingModel.getCount(this.tableConstants.C2C_USERS, { 'user_role': this.commonConstants.USER_TYPE.CUSTOMER }),
+
+                this.settingModel.getCount(this.tableConstants.C2C_USERS, { 'user_role': this.commonConstants.USER_TYPE.DRIVER }),
+
+                this.settingModel.getCount(this.tableConstants.C2C_JOBS)
+
+            ]);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { totalUsersCount, totalDriversCount, totalJobsCount })
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+    }
+
 }
 
 module.exports = settingService;

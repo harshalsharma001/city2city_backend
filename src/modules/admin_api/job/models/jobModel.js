@@ -9,12 +9,18 @@ class jobModel extends BaseModel {
         this.tableConstants = tableConstants;
     }
 
-    fetchJobList(driver_id, customer_id, list_for, filter_by_date, filter_by_job_status, filter_by_category, search, limit, offset, tableName = this.table, count) {
+    fetchJobList(driver_id, customer_id, list_for, filter_by_date, filter_by_job_status, filter_by_category, filter_by_track_job, search, limit, offset, tableName = this.table, count) {
 
         var result = this.db(tableName)
-
+        var self = this;
         if (count === 1) {
             result.count(`${tableName}.id as job_count`)
+                .select(`job_track.action as track_status`)
+                .leftJoin(`${this.tableConstants.C2C_JOB_TRACKS} as job_track`, function (q) {
+                    q.on(`job_track.job_id`, '=', `${tableName}.id`);
+                    // Subquery to get the last entry for each job
+                    q.on(`job_track.id`, '=', self.db.raw(`(SELECT MAX(id) FROM ${self.tableConstants.C2C_JOB_TRACKS} WHERE job_id = ${tableName}.id)`));
+                })
         } else {
             result.select(
                 `${tableName}.id`,
@@ -29,12 +35,19 @@ class jobModel extends BaseModel {
                 `customer.last_name as customer_last_name`,
                 `driver.first_name as driver_first_name`,
                 `driver.last_name as driver_last_name`,
-                `${tableName}.amount`
+                `${tableName}.amount`,
+                `job_track.action as track_status`
             )
                 .leftJoin(`${this.tableConstants.C2C_CATEGORIES} as ct`, `ct.id`, `${tableName}.category_id`)
                 .leftJoin(`${this.tableConstants.C2C_USERS} as driver`, `driver.id`, `${tableName}.driver_id`)
                 .leftJoin(`${this.tableConstants.C2C_USERS} as customer`, `customer.id`, `${tableName}.user_id`)
+                .leftJoin(`${this.tableConstants.C2C_JOB_TRACKS} as job_track`, function (q) {
+                    q.on(`job_track.job_id`, '=', `${tableName}.id`);
+                    // Subquery to get the last entry for each job
+                    q.on(`job_track.id`, '=', self.db.raw(`(SELECT MAX(id) FROM ${self.tableConstants.C2C_JOB_TRACKS} WHERE job_id = ${tableName}.id)`));
+                })
                 .orderBy(`${tableName}.id`, 'desc')
+                .groupBy(`${tableName}.id`)
                 .limit(limit)
                 .offset(offset)
 
@@ -69,6 +82,10 @@ class jobModel extends BaseModel {
                     .orHaving(`driver_first_name`, 'like', `%${search}%`)
                     .orHaving(`driver_last_name`, 'like', `%${search}%`)
             })
+        }
+
+        if (filter_by_track_job) {
+            result.havingRaw(`track_status = ?`, filter_by_track_job);
         }
 
         return result.then((res) => {
@@ -143,8 +160,9 @@ class jobModel extends BaseModel {
 
     fetchJobItems(job_id, tableName = this.table) {
         var result = this.db(tableName)
-            .select(`ct1.name as sub_category`,
-                `ct2.name as item`,
+            .select(`category_name`,
+                `item_name as item`,
+                `is_custom_item`,
                 `quantity`,
                 `width`,
                 `height`,
@@ -155,8 +173,6 @@ class jobModel extends BaseModel {
             .where(`${tableName}.job_id`, job_id)
             .leftJoin(`${this.tableConstants.C2C_MASTER_DATA} as md1`, `md1.id`, `${tableName}.unit`)
             .leftJoin(`${this.tableConstants.C2C_MASTER_DATA} as md2`, `md2.id`, `${tableName}.weight_unit`)
-            .leftJoin(`${this.tableConstants.C2C_CATEGORIES} as ct1`, `ct1.id`, `${tableName}.category_id`)
-            .leftJoin(`${this.tableConstants.C2C_CATEGORIES} as ct2`, `ct2.id`, `${tableName}.item_id`);
 
         return result.then((res) => {
             return res

@@ -117,34 +117,34 @@ class jobService {
 
             let jobList = [...cancelJobList, ...updatedJobList];
 
-              // Process job list data
-                const jobListData = await Promise.all(jobList.map(async job => {
-                    const items = await this.jobModel.getItemData([job.id], "job_id");
+            // Process job list data
+            const jobListData = await Promise.all(jobList.map(async job => {
+                const items = await this.jobModel.getItemData([job.id], "job_id");
 
-                    if (job.request_status == this.commonConstants.JOB.REQUEST_STATUS.PENDING || job.request_status == this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER) {
-                        //Get time diffrence
-                        const timeDiffernce = this.DateTimeUtil.getTimeDiffernce(job.availability_time, job.availability_date);
-                        if ((timeDiffernce - this.commonConstants.MINUTES) > this.commonConstants.TIME_FRAME) {
-                            job.time_frame = this.commonConstants.TIME_FRAME
-                        } else {
-                            job.time_frame = timeDiffernce
-                        }
+                if (job.request_status == this.commonConstants.JOB.REQUEST_STATUS.PENDING || job.request_status == this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER) {
+                    //Get time diffrence
+                    const timeDiffernce = this.DateTimeUtil.getTimeDiffernce(job.availability_time, job.availability_date);
+                    if ((timeDiffernce - this.commonConstants.MINUTES) > this.commonConstants.TIME_FRAME) {
+                        job.time_frame = this.commonConstants.TIME_FRAME
                     } else {
-                        job.time_frame = ""
+                        job.time_frame = timeDiffernce
                     }
-                
-                    return {
-                        ...job,
-                        amount: job.amount.toFixed(2),
-                        id: this.commonHelpers.encrypt(job.id),
-                        category_id: this.commonHelpers.encrypt(job.category_id),
-                        items: items.map(item => ({
-                            sub_category: item.subcategory,
-                            item: item.item,
-                            is_custom_item: item.is_custom_item
-                        }))
-                    };
-                }));
+                } else {
+                    job.time_frame = ""
+                }
+
+                return {
+                    ...job,
+                    amount: job.amount.toFixed(2),
+                    id: this.commonHelpers.encrypt(job.id),
+                    category_id: this.commonHelpers.encrypt(job.category_id),
+                    items: items.map(item => ({
+                        sub_category: item.subcategory,
+                        item: item.item,
+                        is_custom_item: item.is_custom_item
+                    }))
+                };
+            }));
 
 
             //For job list manage response
@@ -429,6 +429,52 @@ class jobService {
 
         } catch (error) {
             this.logger.error(error);
+            return error;
+        }
+    }
+
+    /*
+    Function to Request for payout
+    @requestData request req body
+   */
+    async requestForPayout(reqParam, userData, requestData) {
+        try {
+
+            // Decrypt the job_id from the request parameters
+            const jobId = this.commonHelpers.decrypt(reqParam.job_id);
+
+            // Check user type
+            if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
+            }
+
+            // Define conditions for fetching job data details
+            const where = { id: jobId };
+
+            // Fetch job details from the database
+            const jobData = await this.jobModel.fetchObjWithSingleRecord(where, ["payment_release"], this.tableConstants.C2C_JOBS);
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            //Check if already status exits in db then return error
+            if (jobData.payment_release == requestData.payment_release) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "REQUEST_STATUS_ALREADY_EXISTS")
+            }
+
+            // Update request status 
+            let updateResult = await this.jobModel.updateObj({ 'payment_release': requestData.payment_release, "updated_at": this.DateTimeUtil.getCurrentTimeObjForDB() }, where, this.tableConstants.C2C_JOBS);
+
+            if (updateResult) {
+                // return login success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
             return error;
         }
     }
