@@ -20,13 +20,19 @@ class jobController {
 
     //Driver quotation list controller
     async driverList(req, res, next) {
-        const returnData = await this.jobService.driverList(req);
+        const returnData = await this.commonJobService.driverList(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
      /** Create job api  */
      async createJob(req, res, next) {
-        const returnData = await this.jobService.createJob(req);
+        const returnData = await this.commonJobService.createJob(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    /** Create assign job api  */
+    async assignJob(req, res, next) {
+        const returnData = await this.jobAdminService.assignJob(req.params, req.body);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 

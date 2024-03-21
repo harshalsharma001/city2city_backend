@@ -428,6 +428,11 @@
             "post": {
                 "$ref": "././admin_api/job/jobPath.json#/components/job-detail"
             }
+        },
+        "/assign-job/{job_id}": {
+            "put": {
+                "$ref": "././admin_api/job/jobPath.json#/components/assign-job"
+            }
         }
     },
     "tags": {

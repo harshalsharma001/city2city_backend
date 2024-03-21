@@ -77,7 +77,7 @@ class jobApiService {
             if (jobData) {
 
                 JSON.parse(fetchExistingTempId.items_json).map(async element => {
-
+                  
                     const subCategories = await this.jobApiModel.fetchObjWithSingleRecord({ "id": element.category_id }, ["name"], this.tableConstants.C2C_CATEGORIES);
 
                     const subInnerCategories = await this.jobApiModel.fetchObjWithSingleRecord({ "id": element.item_id }, ["name"], this.tableConstants.C2C_CATEGORIES);
@@ -85,21 +85,21 @@ class jobApiService {
                     /**Data for insert */
                     var InsertcategoriesJson = {
                         'job_id': jobData,
-                        'category_id': element.category_id,
-                        'item_id': element.item_id,
+                        'category_id': element.category_id != "" & element.category_id != 0 ? element.category_id : null,
+                        'item_id': element.item_id != "" & element.item_id != 0 ? element.category_id : null,
                         'is_custom_item': element.is_custom_item,
                         'category_name': subCategories != undefined ? subCategories.name : null,
                         'item_name': subInnerCategories != undefined ? subInnerCategories.name : element.item_name,
                         'quantity': element.quantity,
-                        'width': element.width,
-                        'height': element.height,
-                        'depth': element.depth,
-                        'unit': element.unit_id,
-                        'estimated_weight': element.estimated_weight,
-                        'weight_unit': element.estimated_weight_unit_id,
+                        'width': element.width != "" & element.width != undefined ? element.width : null,
+                        'height':  element.height != "" & element.height != undefined ? element.height : null,
+                        'depth': element.depth != "" & element.depth != undefined ? element.depth : null,
+                        'unit': element.unit_id != "" & element.unit_id != 0 ? element.unit_id : null,
+                        'estimated_weight': element.estimated_weight != "" & element.estimated_weight != undefined ? element.estimated_weight : null,
+                        'weight_unit': element.estimated_weight_unit_id != "" & element.estimated_weight_unit_id != 0 ? element.estimated_weight_unit_id : null,
                         'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
                     }
-
+                   
                     var categoriesJsons = await this.baseModel.createObj(InsertcategoriesJson, this.tableConstants.C2C_JOB_ITEMS);
 
                     if (categoriesJsons) {

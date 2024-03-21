@@ -20,7 +20,7 @@ class jobModel extends BaseModel {
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
             "job.job_status", "job.request_status", "job.category_id", "md.value_name as helper", "c.name as category_name",
-            this.db.raw(`JSON_LENGTH(add_stop) as stopCount`), "amount", "payment_release", "u.first_name as customer_first_name", "u.last_name as customer_last_name"];
+            this.db.raw(`JSON_LENGTH(add_stop) as stopCount`), "amount", "payment_release", "u.first_name as customer_first_name", "u.last_name as customer_last_name", "job.is_admin_assign"];
 
         let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
             .select(column)
@@ -208,13 +208,30 @@ class jobModel extends BaseModel {
             prepareQuery.select(this.db.raw(distance))
             prepareQuery.havingRaw(`dis <= ${redius}`)
         }
-        prepareQuery.havingRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= job.availability_time
-                AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= job.availability_time
-            OR (JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= job.availability_time
-                AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= job.availability_time)`)
+        // prepareQuery.havingRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= job.availability_time
+        //         AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= job.availability_time
+        //     OR (JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= job.availability_time
+        //         AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= job.availability_time)`)
+
+
+        prepareQuery.andWhere(function() {
+            this.where(function() {
+                this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= job.availability_time`)
+                .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= job.availability_time`);
+            }).orWhere(function() {
+                this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= job.availability_time`)
+                .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= job.availability_time`);
+            });
+        })
+        prepareQuery.whereNotExists(function() {
+            this.select(1)
+              .from(`${tableConstants.C2C_JOB_CANCELLATIONS} as jc`)
+              .whereRaw('jc.job_id = job.id')
+              .andWhere('jc.driver_id', driverId);
+        })
             .orderBy("job.created_at", "DESC")
             .groupBy('job.id', 'u2.id')
-        //     prepareQuery.groupBy('users.id')
+
         // console.log("query", prepareQuery.toString())
 
         //For date filter
