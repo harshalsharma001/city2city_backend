@@ -3,12 +3,13 @@ import { StatusCodes } from "http-status-codes";
 
 //masterData service
 class authApiService {
-    constructor({ BaseModel, authApiModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants }) {
+    constructor({ BaseModel, authApiModel, DateTimeUtil, passwordHash, logger, Email, StripeLib, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants }) {
         this.authApiModel = authApiModel;
         this.DateTimeUtil = DateTimeUtil;
         this.passwordHash = passwordHash;
         this.logger = logger;
         this.Email = Email;
+        this.StripeLib = StripeLib;
         this.JwtAuthSecurity = JwtAuthSecurity;
         this.FileUpload = FileUpload;
         this.commonHelpers = commonHelpers;
@@ -24,7 +25,7 @@ class authApiService {
     @req request 
    */
     async signup(req) {
-        
+
         var fetchExistingUser = ""
         // get data from request body
         var first_name = req.body.first_name,
@@ -59,18 +60,18 @@ class authApiService {
         }
 
         // // if email not empty then check email 
-       
+
         if (email) {
 
             var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.C2C_USERS);
 
 
             if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == signup_type && fetchExistingUserByEmail.user_role == this.commonConstants.USER_TYPE.DRIVER) {
-               
+
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USERS_ALREADY_ASSOSIATED_WITH_DRIVER')
 
             }
-          
+
 
             else if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == signup_type && fetchExistingUserByEmail.user_role == this.commonConstants.USER_TYPE.CUSTOMER) {
 
@@ -162,6 +163,17 @@ class authApiService {
 
         }
 
+        // create stripe customer id start
+        await this.StripeLib.createCustomer(email).then(
+            async (customer) => {
+                if (customer.id) {
+                    const updateData = {
+                        stripe_customer_id: customer.id,
+                    };
+                    await this.authApiModel.updateObj(updateData, { 'id': userID[0] }, this.tableConstants.C2C_USERS);
+                }
+            }
+        );
 
         var userData = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userId[0] }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
         var response = await this.commonHelpers.getLoginResponse(userData);
@@ -220,9 +232,9 @@ class authApiService {
                         code: await this.commonHelpers.getResponseCode('USER_NOT_FOUND')
                     };
 
-                }else {
+                } else {
 
-                  
+
 
                     if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL && req.body.email == userData.email) {
                         return {
@@ -243,11 +255,11 @@ class authApiService {
                     };
                 }
             }
-            
+
             /** Check user type   */
 
             if (userData.user_role != this.commonConstants.USER_TYPE.CUSTOMER) {
-               
+
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USERS_ALREADY_ASSOSIATED_WITH_DRIVER')
 
             }
@@ -281,10 +293,10 @@ class authApiService {
 
             let saveUserData = {
                 'last_login': this.DateTimeUtil.getCurrentTimeObjForDB()
-                
-                
+
+
             }
-            
+
             let userQuery = {
                 'id': userData.id
             };
@@ -293,7 +305,7 @@ class authApiService {
             await this.baseModel.updateObj(saveUserData, userQuery, this.tableConstants.C2C_USERS);
 
 
-           
+
 
             let updateHeaderData = {
                 'device_token': '',
@@ -331,7 +343,7 @@ class authApiService {
             const responseData = await this.commonHelpers.getLoginResponse(userDetails);
 
             // return login success response
-            return await this.commonHelpers.prepareResponse(StatusCodes.OK,'SUCCESS',responseData)
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', responseData)
 
 
         } catch (error) {
@@ -357,15 +369,15 @@ class authApiService {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('USER_NOT_FOUND')
                 };
-            }else{
-                if(checkEmail && checkEmail.signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
+            } else {
+                if (checkEmail && checkEmail.signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
                     return {
                         status_code: StatusCodes.BAD_REQUEST,
                         code: await this.commonHelpers.getResponseCode('EMAIL_LINKED_WITH_SOCIAL')
                     };
 
                 }
-                    
+
             }
 
             const mailOptions = {
@@ -435,7 +447,7 @@ class authApiService {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('CODE_DOESNT_MATCHED')
                 };
-                
+
             }
 
             // encrypt password
@@ -451,7 +463,7 @@ class authApiService {
             // update new password
             await this.baseModel.updateObj(updateData, { "email": email }, this.tableConstants.C2C_USERS);
 
-             return await this.commonHelpers.prepareResponse(StatusCodes.OK,'SUCCESS')
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 
             // return {
             //     status_code: StatusCodes.OK,

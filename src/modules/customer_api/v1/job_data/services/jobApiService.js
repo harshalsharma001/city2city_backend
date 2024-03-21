@@ -422,8 +422,7 @@ class jobApiService {
                 adminEmailArr.push(element.email)
             });
 
-            console.log(adminEmailArr);
-            /** Code for email  */
+            /** Code for email to admin's */
             const mailOptions = {
                 from: process.env.SMTP_FROM_MAIL, // Sender address 
                 to: adminEmailArr, // Receiver email
@@ -436,15 +435,43 @@ class jobApiService {
                     logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
                     email: req.body.email,
                     description: req.body.description,
+                    category: checkCatData.value_name,
+                    dial_code: req.body.dial_code,
+                    phone_number: req.body.phone_number,
                     currentYear: currentYear,
                     nextYear: nextYear
                 }
             };
-            console.log(mailOptions);
 
             /** Send email code  */
             await this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-                console.log(emailReturn);
+                if (!emailReturn.status) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+                }
+            })
+
+            /** Code for email to user */
+            const mailOptionsTouser = {
+                from: process.env.SMTP_FROM_MAIL, // Sender address 
+                to: req.body.email, // Receiver email
+                subject: 'B2B Enquiry ' + process.env.APP_NAME,
+                template: 'b2bEnquiry', // The name of the template file i.e support.handlebars
+                context: {
+                    full_name: req.body.full_name,
+                    appName: process.env.APP_NAME,
+                    logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                    email: req.body.email,
+                    description: req.body.description,
+                    category: checkCatData.value_name,
+                    dial_code: req.body.dial_code,
+                    phone_number: req.body.phone_number,
+                    currentYear: currentYear,
+                    nextYear: nextYear
+                }
+            };
+
+            /** Send email code  */
+            await this.Email.sendEmail(mailOptionsTouser).then(async (emailReturn) => {
                 if (!emailReturn.status) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
                 }

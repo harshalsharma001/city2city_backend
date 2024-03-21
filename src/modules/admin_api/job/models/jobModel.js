@@ -36,7 +36,9 @@ class jobModel extends BaseModel {
                 `driver.first_name as driver_first_name`,
                 `driver.last_name as driver_last_name`,
                 `${tableName}.amount`,
-                `job_track.action as track_status`
+                `job_track.action as track_status`,
+                `is_admin_created`,
+                `is_admin_assign`,
             )
                 .leftJoin(`${this.tableConstants.C2C_CATEGORIES} as ct`, `ct.id`, `${tableName}.category_id`)
                 .leftJoin(`${this.tableConstants.C2C_USERS} as driver`, `driver.id`, `${tableName}.driver_id`)
@@ -134,7 +136,9 @@ class jobModel extends BaseModel {
                 `driver.last_name as driver_last_name`,
                 this.db.raw(`CASE WHEN driver.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', driver.image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS driver_profile_image`),
                 `${tableName}.amount`,
-                `payment_release`
+                `payment_release`,
+                `is_admin_created`,
+                `is_admin_assign`,
             )
                 .where(`${tableName}.id`, job_id)
                 .leftJoin(`${this.tableConstants.C2C_MASTER_DATA} as md1`, `md1.id`, `${tableName}.source_property_type_id`)
