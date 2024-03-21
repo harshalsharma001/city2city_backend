@@ -33,13 +33,21 @@ class jobApiService {
 
         try {
             const temp_id = await this.commonHelpers.decrypt(req.body.temp_id),
-                payment_summary = JSON.parse(req.body.payment_summery)
+                payment_summary = JSON.parse(req.body.payment_summery),
+                intent_id = req.body.payment_intent_id
 
             let fetchExistingTempId = await this.baseModel.fetchFirstObj({ "id": temp_id }, this.tableConstants.C2C_TEMP_JOBS);
 
             if (fetchExistingTempId == undefined) { /** If temp id not found then return error */
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_TEMP_ID_NOT_FOUND')
 
+            }
+
+            //Check payment intent already exists in db or not
+            let fetchData = await this.baseModel.fetchFirstObj({ "payment_intent": intent_id }, this.tableConstants.C2C_JOBS);
+           
+            if (fetchData) { /** If temp id not found then return error */
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_INTENT_ID_ALREADY')
             }
 
             /** Data for insert  **/
@@ -68,6 +76,7 @@ class jobApiService {
                 'driver_id': fetchExistingTempId.driver_id,
                 'amount': fetchExistingTempId.amount,
                 'payment_summary': fetchExistingTempId.payment_summary,
+                'payment_intent': intent_id,
                 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
 
 

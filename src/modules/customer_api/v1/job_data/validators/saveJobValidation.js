@@ -55,10 +55,20 @@ const schema = {
             errorMessage: {
                 type: "Payment summery has invalid json format"
             }
+        },
+        payment_intent_id: {
+            type: "string",
+            minLength: 1,
+            maxLength: 100,
+            errorMessage: {
+                type: 'The payment intent id field must be a string',
+                minLength: "payment intent id should have minimum 1 characters.",
+                maxLength: "payment intent id may have maximum 100 characters."
+            },
         }
     },
 
-    required: ["temp_id"], /** Set required paramenter */
+    required: ["temp_id", "payment_intent_id"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true */
 }
 
