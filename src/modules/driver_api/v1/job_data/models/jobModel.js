@@ -196,8 +196,6 @@ class jobModel extends BaseModel {
 
             .innerJoin(`${tableConstants.C2C_USER_VEHICLES} as uv`, "uv.user_id", "u2.id")
 
-            .leftJoin(`${tableConstants.C2C_JOB_CANCELLATIONS} as jc`, "jc.job_id", "job.id")
-
             .where(query)
             .whereNot(wherNot)
             .whereRaw(`days = DAYNAME(availability_date) AND availability_date >= '${formattedDate}' AND c2.id = job.category_id AND dps.vehicle_type_id = job.vehicle_type_id`)
