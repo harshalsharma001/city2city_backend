@@ -63,7 +63,8 @@ class jobService {
 
                 const whereCancel = {
                     job_status: this.commonConstants.JOB.JOB_STATUS.PENDING,
-                    request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER
+                    request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER,
+                    is_admin_assign: this.commonConstants.STATUS.NO
                 },
                     whereNot = {
                         'job.driver_id': userData.user_id
@@ -113,8 +114,8 @@ class jobService {
 
             // Fetch job list based on the query conditions
             const list = await this.jobModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query);
-            const updatedJobList = list.map(job => ({ ...job, is_direct_job: this.commonConstants.JOB_DIRECT_STATUS.DIRECT }));
-
+            const updatedJobList = list.map(job => ({ ...job, is_direct_job: job.is_admin_assign == this.commonConstants.STATUS.YES ? this.commonConstants.JOB_DIRECT_STATUS.INDIRECT : this.commonConstants.JOB_DIRECT_STATUS.DIRECT }));
+           
             let jobList = [...cancelJobList, ...updatedJobList];
 
             // Process job list data
@@ -183,7 +184,7 @@ class jobService {
                 'id': jobId
             },
                 selectedColoumm = ["source_location", "source_latitude", "source_longitude", "destination_location", "destination_latitude", "destination_longitude", "availability_date", "availability_time", "source_floor_id", "destination_floor_id",
-                    "job_status", "request_status", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "estimated_time", "add_stop as stops", "user_id", "payment_summary"];
+                    "job_status", "request_status", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "estimated_time", "add_stop as stops", "user_id", "payment_summary", "is_admin_assign"];
 
             // Fetch job details based on the query conditions
             const jobData = await this.jobModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);

@@ -99,6 +99,45 @@ class jobService {
         }
     }
 
+    /*
+    Function to assign job to driver
+    @requestData request req body
+   */
+    async assignJob(reqParam, requestData) {
+        try {
+
+            // Decrypt the job_id from the request parameters
+            const jobId = this.commonHelpers.decrypt(reqParam.job_id),
+             driverId = this.commonHelpers.decrypt(requestData.driver_id);
+
+            // Define conditions for fetching job data details
+            const where = { id: jobId, request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER };
+
+            // Fetch job details from the database
+            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["request_status"], this.tableConstants.C2C_JOBS);
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            const updateCondition = {request_status: this.commonConstants.JOB.REQUEST_STATUS.PENDING, driver_id: driverId, is_admin_assign: this.commonConstants.STATUS.YES}
+
+            // Update request status , driver id and assing by status
+            let updateResult = await this.jobAdminModel.updateObj( updateCondition, {id: jobId}, this.tableConstants.C2C_JOBS);
+
+            if (updateResult) {
+                // return login success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
 }
 
 module.exports = jobService;

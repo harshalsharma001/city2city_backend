@@ -30,6 +30,12 @@ class jobController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    /** Create assign job api  */
+    async assignJob(req, res, next) {
+        const returnData = await this.jobAdminService.assignJob(req.params, req.body);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 
 }
 
