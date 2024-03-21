@@ -2688,7 +2688,8 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "temp_id"
+                  "temp_id",
+                  "payment_intent_id"
                 ],
                 "properties": {
                   "temp_id": {
@@ -2707,6 +2708,14 @@
                       "processing_fee": "74.75",
                       "total_amount": "1369.75",
                       "payment_mode": "1"
+                    }
+                  },
+                  "payment_intent_id": {
+                    "type": "string",
+                    "description": "Please enter payment intent id",
+                    "example": "pi_3MtwBwLkdIwHu7ix28a3tqPa",
+                    "errorMessage": {
+                      "type": "The intent id field must be a string"
                     }
                   }
                 }
