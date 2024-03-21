@@ -334,19 +334,28 @@ class jobService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
 
-            //Check if already status exits in db then return error
-            if (jobData.request_status == requestData.request_status) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "REQUEST_STATUS_ALREADY_EXISTS")
-            }
+            // //Check if already status exits in db then return error
+            // if (jobData.request_status == requestData.request_status) {
+            //     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "REQUEST_STATUS_ALREADY_EXISTS")
+            // }
 
             //Check if already status exits in db then return error
             if (jobData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CAN_NOT_CHANGE_REQUEST_STATUS")
             }
 
+            let updateCondition;
+            if( requestData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT ) {
+                updateCondition = {request_status: requestData.request_status, driver_id: userData.user_id}
+            }else{
+                updateCondition = {request_status: requestData.request_status}
+                // add data into cancellation table 
+                let insertData = { 'job_id': jobId, driver_id: userData.user_id, 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB() }
+                await this.jobModel.createObj(insertData, this.tableConstants.C2C_JOB_CANCELLATIONS);
+            }
 
             // Update request status 
-            let updateResult = await this.jobModel.updateObj({ request_status: requestData.request_status, driver_id: userData.user_id }, where, this.tableConstants.C2C_JOBS);
+            let updateResult = await this.jobModel.updateObj( updateCondition, where, this.tableConstants.C2C_JOBS);
 
             if (updateResult) {
                 // return login success response

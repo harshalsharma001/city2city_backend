@@ -196,6 +196,8 @@ class jobModel extends BaseModel {
 
             .innerJoin(`${tableConstants.C2C_USER_VEHICLES} as uv`, "uv.user_id", "u2.id")
 
+            .leftJoin(`${tableConstants.C2C_JOB_CANCELLATIONS} as jc`, "jc.job_id", "job.id")
+
             .where(query)
             .whereNot(wherNot)
             .whereRaw(`days = DAYNAME(availability_date) AND availability_date >= '${formattedDate}' AND c2.id = job.category_id AND dps.vehicle_type_id = job.vehicle_type_id`)
@@ -208,13 +210,30 @@ class jobModel extends BaseModel {
             prepareQuery.select(this.db.raw(distance))
             prepareQuery.havingRaw(`dis <= ${redius}`)
         }
-        prepareQuery.havingRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= job.availability_time
-                AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= job.availability_time
-            OR (JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= job.availability_time
-                AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= job.availability_time)`)
+        // prepareQuery.havingRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= job.availability_time
+        //         AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= job.availability_time
+        //     OR (JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= job.availability_time
+        //         AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= job.availability_time)`)
+
+
+        prepareQuery.andWhere(function() {
+            this.where(function() {
+                this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= job.availability_time`)
+                .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= job.availability_time`);
+            }).orWhere(function() {
+                this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= job.availability_time`)
+                .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= job.availability_time`);
+            });
+        })
+        prepareQuery.whereNotExists(function() {
+            this.select(1)
+              .from(`${tableConstants.C2C_JOB_CANCELLATIONS} as jc`)
+              .whereRaw('jc.job_id = job.id')
+              .andWhere('jc.driver_id', driverId);
+        })
             .orderBy("job.created_at", "DESC")
             .groupBy('job.id', 'u2.id')
-        //     prepareQuery.groupBy('users.id')
+
         // console.log("query", prepareQuery.toString())
 
         //For date filter
