@@ -123,12 +123,26 @@ const schema = {
                             type: 'The item id field must be a string',
                         },
                     },
+                    is_custom_item: {
+                        type: "string",
+                        errorMessage: {
+                            type: 'The is_custom_item field must be a string',
+                        },
+                    },
+                    item_name: {
+                        type: "string",
+                        errorMessage: {
+                            type: 'The item id field must be a string',
+                        },
+                    },
+
                     quantity: {
                         type: "string",
                         errorMessage: {
                             type: "The quantity field must be a integer"
                         }
                     },
+
                     width: {
                         type: "string",
                         errorMessage: {
@@ -167,20 +181,18 @@ const schema = {
                         },
                     },
                 },
-                required: ["category_id", "item_id", "quantity", "width", "height", "depth", "unit_id", "estimated_weight", "estimated_weight_unit_id"],
-                errorMessage: {
-                    required: {
-                        category_id: "category id is required",
-                        item_id: "Item id is required",
-                        quantity: "Qunatity is required",
-                        width: "Width is required",
-                        height: "Height is required",
-                        depth: "Depth is required",
-                        unit_id: "Unit id id is required",
-                        estimated_weight: "Estimated weight is required",
-                        estimated_weight_unit_id: "Estimated weight unit id is required"
-                    }
+
+                required: ["is_custom_item","quantity","width","height","depth","unit_id","estimated_weight", "estimated_weight_unit_id"],
+                if: {
+                    properties: { is_custom_item: { const: "1" } }
+                },
+                then: {
+                    required: ["item_name"]
+                },
+                else: { 
+                    required: ["category_id", "item_id"] 
                 }
+               
             },
             errorMessage: {
                 type: "Category has invalid json format"
