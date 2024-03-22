@@ -1,7 +1,5 @@
 import BaseModel from '~/models/BaseModel';
 import tableConstants from '~/constants/tableConstants';
-import { CostExplorer } from 'aws-sdk';
-
 
 class jobApiModel extends BaseModel {
 
@@ -21,7 +19,7 @@ class jobApiModel extends BaseModel {
 
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
-            "job.job_status", "job.request_status", "job.amount",  "v.vehicle_name as vehicle_type_name", "job.category_id", "md1.value_name as helper", "md2.value_name as source_floor_name", "md3.value_name as destination_floor_name", "c.name as category_name",
+            "job.job_status", "job.request_status", "job.amount", "v.vehicle_name as vehicle_type_name", "job.category_id", "md1.value_name as helper", "md2.value_name as source_floor_name", "md3.value_name as destination_floor_name", "c.name as category_name",
             this.db.raw(`JSON_LENGTH(add_stop) as stopCount`)];
 
         let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
@@ -74,20 +72,20 @@ class jobApiModel extends BaseModel {
     async getItemData(whereIn, whereKey) {
 
         try {
-            
+
             // Define the columns to be selected
             const column = ["category_name as subcategory", "item_name as item", "is_custom_item", "quantity", "width", "height", "depth", "unit", "estimated_weight", "weight_unit"];
-      
+
             const res = this.db(`${tableConstants.C2C_JOB_ITEMS} as job_item`)
-              .select(column)
-              .whereIn(whereKey, whereIn)
-      
+                .select(column)
+                .whereIn(whereKey, whereIn)
+
             const result = await res;
             return result;
-      
-          } catch (error) {
+
+        } catch (error) {
             return error;
-          }
+        }
     }
 
 

@@ -3,7 +3,7 @@ import { StatusCodes } from "http-status-codes";
 import { response } from "express";
 
 class jobApiService {
-    constructor({ BaseModel, jobApiModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService }) {
+    constructor({ BaseModel, jobApiModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService, StripeLib }) {
         this.jobApiModel = jobApiModel;
         this.DateTimeUtil = DateTimeUtil;
         this.passwordHash = passwordHash;
@@ -17,7 +17,7 @@ class jobApiService {
         this.tableConstants = tableConstants;
         this.baseModel = BaseModel;
         this.masterApiCommonService = masterApiCommonService;
-
+        this.StripeLib = StripeLib;
     }
 
     /**
@@ -34,7 +34,8 @@ class jobApiService {
         try {
             const temp_id = await this.commonHelpers.decrypt(req.body.temp_id),
                 payment_summary = JSON.parse(req.body.payment_summery),
-                intent_id = req.body.payment_intent_id
+                intent_id = req.body.payment_intent_id,
+                paymentResult = await this.StripeLib.retrivePaymentIntents(intent_id);
 
             let fetchExistingTempId = await this.baseModel.fetchFirstObj({ "id": temp_id }, this.tableConstants.C2C_TEMP_JOBS);
 
@@ -45,9 +46,13 @@ class jobApiService {
 
             //Check payment intent already exists in db or not
             let fetchData = await this.baseModel.fetchFirstObj({ "payment_intent": intent_id }, this.tableConstants.C2C_JOBS);
-           
+
             if (fetchData) { /** If temp id not found then return error */
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_INTENT_ID_ALREADY')
+            }
+
+            if (paymentResult.status == false) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_IS_INCOMPLETE')
             }
 
             /** Data for insert  **/
@@ -77,8 +82,9 @@ class jobApiService {
                 'amount': fetchExistingTempId.amount,
                 'payment_summary': fetchExistingTempId.payment_summary,
                 'payment_intent': intent_id,
+                'payment_json': paymentResult,
+                'payment_status': this.commonConstants.JOB.PAYMENT_STATUS.COMPLETE,
                 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
-
 
             };
             var jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_JOBS);
@@ -86,7 +92,7 @@ class jobApiService {
             if (jobData) {
 
                 JSON.parse(fetchExistingTempId.items_json).map(async element => {
-                  
+
                     const subCategories = await this.jobApiModel.fetchObjWithSingleRecord({ "id": element.category_id }, ["name"], this.tableConstants.C2C_CATEGORIES);
 
                     const subInnerCategories = await this.jobApiModel.fetchObjWithSingleRecord({ "id": element.item_id }, ["name"], this.tableConstants.C2C_CATEGORIES);
@@ -101,14 +107,14 @@ class jobApiService {
                         'item_name': subInnerCategories != undefined ? subInnerCategories.name : element.item_name,
                         'quantity': element.quantity,
                         'width': element.width != "" & element.width != undefined ? element.width : null,
-                        'height':  element.height != "" & element.height != undefined ? element.height : null,
+                        'height': element.height != "" & element.height != undefined ? element.height : null,
                         'depth': element.depth != "" & element.depth != undefined ? element.depth : null,
                         'unit': element.unit_id != "" & element.unit_id != 0 ? element.unit_id : null,
                         'estimated_weight': element.estimated_weight != "" & element.estimated_weight != undefined ? element.estimated_weight : null,
                         'weight_unit': element.estimated_weight_unit_id != "" & element.estimated_weight_unit_id != 0 ? element.estimated_weight_unit_id : null,
                         'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
                     }
-                   
+
                     var categoriesJsons = await this.baseModel.createObj(InsertcategoriesJson, this.tableConstants.C2C_JOB_ITEMS);
 
                     if (categoriesJsons) {
