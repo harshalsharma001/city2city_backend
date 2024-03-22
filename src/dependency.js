@@ -144,6 +144,7 @@ container.register({
   JwtAuthSecurity: asClass(require('~/libraries/JwtAuthSecurity')).singleton(),
   Email: asClass(require('~/libraries/Email')).singleton(),
   FileUpload: asClass(require('~/libraries/FileUpload')).singleton(),
+  StripeLib: asClass(require('~/libraries/StripeLib')).singleton(),
   commonHelpers: asValue(require("~/helpers/commonHelpers").default),
   verifyAccess: asValue(require("~/middlewares/verifyAccess")),
   commonConstants: asValue(require('./constants/commonConstants').default),
