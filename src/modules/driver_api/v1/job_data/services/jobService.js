@@ -180,7 +180,7 @@ class jobService {
             }
 
             const where = {
-                'driver_id': userData.user_id,
+                // 'driver_id': userData.user_id,
                 'id': jobId
             },
                 selectedColoumm = ["source_location", "source_latitude", "source_longitude", "destination_location", "destination_latitude", "destination_longitude", "availability_date", "availability_time", "source_floor_id", "destination_floor_id",

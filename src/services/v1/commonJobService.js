@@ -273,19 +273,24 @@ class commonJobService {
             const categoryArray = JSON.parse(category_json); // Parsing the category_json
 
             for (const element of categoryArray) {
-                /** Check units id in database */
-                const fetchExistingUnitrId = await this.baseModel.fetchFirstObj({ "id": await this.commonHelpers.decrypt(element.unit_id), "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.DEMENSION_UNIT, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+                if( element.unit_id != "" && element.unit_id != undefined && element.unit_id != null ) {
+                     /** Check units id in database */
+                    const fetchExistingUnitrId = await this.baseModel.fetchFirstObj({ "id": await this.commonHelpers.decrypt(element.unit_id), "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.DEMENSION_UNIT, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
-                if (fetchExistingUnitrId == undefined) {
-                    /** If unit id  id not found then return error */
-                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'UNIT_ID_NOT_FOUND');
+                    if (fetchExistingUnitrId == undefined) {
+                        /** If unit id  id not found then return error */
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'UNIT_ID_NOT_FOUND');
+                    }
                 }
-                /** Check estimated unit id  */
-                const fetchExistingWeightUnitrId = await this.baseModel.fetchFirstObj({ "id": await this.commonHelpers.decrypt(element.estimated_weight_unit_id), "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.WEIGHT_UNITS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+               
+                if( element.estimated_weight_unit_id != "" && element.estimated_weight_unit_id != undefined && element.estimated_weight_unit_id != null ) {
+                    /** Check estimated unit id  */
+                    const fetchExistingWeightUnitrId = await this.baseModel.fetchFirstObj({ "id": await this.commonHelpers.decrypt(element.estimated_weight_unit_id), "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.WEIGHT_UNITS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
-                if (fetchExistingWeightUnitrId == undefined) {
-                    /** If  estimated unit id not found then return error */
-                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'ESTIMATED_WEIGHT_ID_NOT_FOUND');
+                    if (fetchExistingWeightUnitrId == undefined) {
+                        /** If  estimated unit id not found then return error */
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'ESTIMATED_WEIGHT_ID_NOT_FOUND');
+                    }
                 }
             }
 
@@ -363,7 +368,9 @@ class commonJobService {
                     amount: amount.toFixed(2),
                     processing_fee: applyProcessingFee.toFixed(2),
                     total_amount: total_amount.toFixed(2),
-                    payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE
+                    payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
+                    currency_code: this.commonConstants.CURRENCY.CODE,
+                    currency_symbol: this.commonConstants.CURRENCY.SYMBOL
                 }];
 
                 insertJobData.payment_summary = JSON.stringify(jsonObject)
@@ -413,7 +420,9 @@ class commonJobService {
                     amount: amount.toFixed(2),
                     processing_fee: applyProcessingFee.toFixed(2),
                     total_amount: total_amount.toFixed(2),
-                    payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE
+                    payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
+                    currency_code: this.commonConstants.CURRENCY.CODE,
+                    currency_symbol: this.commonConstants.CURRENCY.SYMBOL
                 }];
 
                 insertJobData.payment_summary = JSON.stringify(jsonObject)
