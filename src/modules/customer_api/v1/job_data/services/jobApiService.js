@@ -33,8 +33,8 @@ class jobApiService {
 
         try {
             const temp_id = await this.commonHelpers.decrypt(req.body.temp_id),
-                payment_summary = JSON.parse(req.body.payment_summery),
                 intent_id = req.body.payment_intent_id,
+                payment_summary = JSON.parse(req.body.payment_summery),
                 paymentResult = await this.StripeLib.retrivePaymentIntents(intent_id);
 
             let fetchExistingTempId = await this.baseModel.fetchFirstObj({ "id": temp_id }, this.tableConstants.C2C_TEMP_JOBS);
@@ -54,6 +54,8 @@ class jobApiService {
             if (paymentResult.status == false) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_IS_INCOMPLETE')
             }
+
+            const payment_json = JSON.parse(fetchExistingTempId.payment_summary)
 
             /** Data for insert  **/
             var insertJobData = {
@@ -79,7 +81,7 @@ class jobApiService {
                 'estimated_time': fetchExistingTempId.estimated_time,
                 'is_packing': fetchExistingTempId.is_packing,
                 'driver_id': fetchExistingTempId.driver_id,
-                'amount': fetchExistingTempId.amount,
+                'amount': payment_json[0].total_amount,
                 'payment_summary': fetchExistingTempId.payment_summary,
                 'payment_intent': intent_id,
                 'payment_json': paymentResult,
@@ -212,7 +214,7 @@ class jobApiService {
             }
 
             // Fetch job list based on the query conditions
-            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryIdsArray, requestData.date, offset);
+            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset);
 
             // Process job list data
             const jobListData = await Promise.all(jobList.map(async job => {
@@ -520,6 +522,20 @@ class jobApiService {
             //calculate processing fee
             const applyProcessingFee = (amount * (percentValue / 100)) + Number(flatValue),
                 total_amount = Number(amount) + Number(applyProcessingFee);
+
+            // Create a JSON object
+            const jsonObject = [{
+                amount: amount.toFixed(2),
+                processing_fee: applyProcessingFee.toFixed(2),
+                total_amount: total_amount.toFixed(2),
+                payment_mode: payment_type,
+                currency_code: this.commonConstants.CURRENCY.CODE,
+                currency_symbol: this.commonConstants.CURRENCY.SYMBOL
+            }];
+
+            const updateData = { "payment_summary": JSON.stringify(jsonObject) }
+
+            await this.jobApiModel.updateObj(updateData, { 'id': jobData.id }, this.tableConstants.C2C_TEMP_JOBS);
 
             //Create response
             const response = {

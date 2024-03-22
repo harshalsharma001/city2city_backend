@@ -602,17 +602,32 @@
 									"description": "Enter valid category JSON object (required)",
 									"example": [
 										{
-											"category_id": "vbmOeY",
-											"item_id": "penRe7",
-											"quantity": "2",
-											"width": "1",
-											"height": "2",
-											"depth": "1",
-											"unit_id": "lejRej",
-											"estimated_weight": "4",
-											"estimated_weight_unit_id": "mbk5ez"
+										  "is_custom_item": "0",
+										  "category_id": "oeEPKd",
+										  "item_id": "rb29Pa",
+										  "item_name": "sofa",
+										  "quantity": "1",
+										  "width": null,
+										  "height": null,
+										  "depth": null,
+										  "unit_id": null,
+										  "estimated_weight": null,
+										  "estimated_weight_unit_id": null
+										},
+										{
+										  "is_custom_item": "1",
+										  "category_id": null,
+										  "item_id": null,
+										  "item_name": "lamp",
+										  "quantity": "3",
+										  "width": "10",
+										  "height": "20",
+										  "depth": "10",
+										  "unit_id": "PdRqbG",
+										  "estimated_weight": "30",
+										  "estimated_weight_unit_id": "ZdPwbK"
 										}
-									]
+									  ]
 								},
 								"vehicle_type_id": {
 									"example": "lejRej",
@@ -1135,29 +1150,32 @@
 									"description": "Enter valid category JSON object (required)",
 									"example": [
 										{
-											"category_id": "0dN6dL",
-											"item_id": "5eVMdE",
-											"is_custom_item": "0",
-											"quantity": "1",
-											"width": "10",
-											"height": "20",
-											"depth": "10",
-											"unit_id": "nelxle",
-											"estimated_weight": "30",
-											"estimated_weight_unit_id": "negZ9d"
+										  "is_custom_item": "0",
+										  "category_id": "oeEPKd",
+										  "item_id": "rb29Pa",
+										  "item_name": "sofa",
+										  "quantity": "1",
+										  "width": null,
+										  "height": null,
+										  "depth": null,
+										  "unit_id": null,
+										  "estimated_weight": null,
+										  "estimated_weight_unit_id": null
 										},
 										{
-											"is_custom_item": "1",
-											"item_name": "lamp",
-											"quantity": "1",
-											"width": "10",
-											"height": "20",
-											"depth": "10",
-											"unit_id": "nelxle",
-											"estimated_weight": "30",
-											"estimated_weight_unit_id": "negZ9d"
+										  "is_custom_item": "1",
+										  "category_id": null,
+										  "item_id": null,
+										  "item_name": "lamp",
+										  "quantity": "3",
+										  "width": "10",
+										  "height": "20",
+										  "depth": "10",
+										  "unit_id": "PdRqbG",
+										  "estimated_weight": "30",
+										  "estimated_weight_unit_id": "ZdPwbK"
 										}
-									]
+									  ]
 								},
 								"vehicle_type_id": {
 									"example": "lejRej",

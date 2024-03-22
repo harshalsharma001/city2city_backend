@@ -51,7 +51,14 @@ class jobModel extends BaseModel {
             const rating = `CalculateUserRating(ds.driver_id) AS rating`
 
             const column = `(CASE WHEN(image != "" ) THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg'
-                END ) AS image,driver_avail.time_slots,users.email,users.id,users.first_name,users.last_name,users.radius,users.dial_code,users.phone_number,${distanceColumn}, ${rating}`;
+                END ) AS image,driver_avail.time_slots,users.email,users.id,users.first_name,users.last_name,users.radius,users.dial_code,users.phone_number,${distanceColumn}, ${rating}, 
+                (
+                    CASE
+                        WHEN COUNT(DISTINCT user_doc.status) = 1 AND MAX(user_doc.status) = 'approved' THEN 'approved'
+                        WHEN 'rejected' IN (SELECT DISTINCT status FROM ${tableConstants.C2C_USER_DOCUMENTS} WHERE user_id = users.id) THEN 'rejected'
+                        ELSE 'pending' 
+                    END
+                ) AS user_doc_status`;
 
             const prepareQuery = this.db(`${tableConstants.C2C_DRIVER_SERVICES} as ds`)
 
@@ -68,6 +75,8 @@ class jobModel extends BaseModel {
             prepareQuery.innerJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "users.id");
 
             prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_AVAILABILITY} as driver_avail`, "driver_avail.driver_id", "users.id");
+
+            prepareQuery.innerJoin(`${tableConstants.C2C_USER_DOCUMENTS} as user_doc`, `user_doc.user_id`, `users.id`)
             prepareQuery.where(query)
             prepareQuery.andWhere({ "days": currentDayName })
             // prepareQuery.andWhere('start_time', '<', req.query.availability_time);
@@ -90,6 +99,8 @@ class jobModel extends BaseModel {
 
             prepareQuery.groupBy('users.id')
             prepareQuery.havingRaw('distance <= radius');
+            prepareQuery.havingRaw(`user_doc_status = '${this.commonConstants.DOCUMENTS.STATUS.APPROVED}'`);
+          
 
             // console.log("query.................", prepareQuery.toString())
 
@@ -120,8 +131,11 @@ class jobModel extends BaseModel {
                                 res[index].phone_number = obfuscatedPart + lastFourDigits;
                             }
 
+                            //Calculate extra hour price
+                            const hour = Number(requestData.estimated_time) / Number(this.commonConstants.PER_HOUR_VALUE)
+
                             res[index].amount = await this.driverCalculation(res[index], requestData);
-                            res[index].extra_per_hours_price = Number(res[index].amount / requestData.estimated_time).toFixed(2);
+                            res[index].extra_per_hours_price = Number(res[index].amount / hour).toFixed(2);
                             res[index].currency_code = this.commonConstants.CURRENCY.CODE;
                             res[index].currency_symbol = this.commonConstants.CURRENCY.SYMBOL;
                             res[index].rating = JSON.parse(res[index].rating)
@@ -168,8 +182,11 @@ class jobModel extends BaseModel {
                             row.phone_number = obfuscatedPart + lastFourDigits;
                         }
 
+                        //Calculate extra hour price
+                        const hour = Number(requestData.estimated_time) / Number(this.commonConstants.PER_HOUR_VALUE)
+
                         row.amount = await this.driverCalculation(row, requestData);
-                        row.extra_per_hours_price = Number(row.amount / requestData.estimated_time).toFixed(2);
+                        row.extra_per_hours_price = Number(row.amount / hour).toFixed(2);
                         row.currency_code = this.commonConstants.CURRENCY.CODE;
                         row.currency_symbol = this.commonConstants.CURRENCY.SYMBOL;
                         row.rating = JSON.parse(row.rating)

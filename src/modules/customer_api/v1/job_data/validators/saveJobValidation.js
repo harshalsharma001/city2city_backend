@@ -46,10 +46,22 @@ const schema = {
                         errorMessage: {
                             type: "The payment mode field must be a string"
                         }
+                    },
+                    currency_code:{
+                        type: "string",
+                        errorMessage: {
+                            type: "The currency code field must be a string"
+                        }
+                    },
+                    currency_symbol:{
+                        type: "string",
+                        errorMessage: {
+                            type: "The currency symbol field must be a string"
+                        }
                     }
                 },
 
-                required: ["amount","processing_fee","total_amount","payment_mode"],
+                required: ["amount","processing_fee","total_amount","payment_mode", "currency_code", "currency_symbol"],
                
             },
             errorMessage: {
