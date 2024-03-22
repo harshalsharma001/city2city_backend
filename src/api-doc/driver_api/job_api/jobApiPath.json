@@ -708,7 +708,7 @@
                         "schema": {
                             "type": "object",
                             "required": [
-                                "request_status"
+                                "action"
                             ],
                             "properties": {
                                 "job_id": {
@@ -716,7 +716,7 @@
                                     "description": "Enter encrypted job id",
                                     "example": "lejRej"
                                 },
-                                "request_status": {
+                                "action": {
                                     "type": "string",
                                     "enum": [
                                         "start",

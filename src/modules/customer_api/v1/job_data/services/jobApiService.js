@@ -3,7 +3,7 @@ import { StatusCodes } from "http-status-codes";
 import { response } from "express";
 
 class jobApiService {
-    constructor({ BaseModel, jobApiModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService }) {
+    constructor({ BaseModel, jobApiModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService, StripeLib }) {
         this.jobApiModel = jobApiModel;
         this.DateTimeUtil = DateTimeUtil;
         this.passwordHash = passwordHash;
@@ -17,7 +17,7 @@ class jobApiService {
         this.tableConstants = tableConstants;
         this.baseModel = BaseModel;
         this.masterApiCommonService = masterApiCommonService;
-
+        this.StripeLib = StripeLib;
     }
 
     /**
@@ -33,8 +33,9 @@ class jobApiService {
 
         try {
             const temp_id = await this.commonHelpers.decrypt(req.body.temp_id),
-            payment_summary = JSON.parse(req.body.payment_summery),
-                intent_id = req.body.payment_intent_id
+                intent_id = req.body.payment_intent_id,
+                payment_summary = JSON.parse(req.body.payment_summery),
+                paymentResult = await this.StripeLib.retrivePaymentIntents(intent_id);
 
             let fetchExistingTempId = await this.baseModel.fetchFirstObj({ "id": temp_id }, this.tableConstants.C2C_TEMP_JOBS);
 
@@ -46,8 +47,12 @@ class jobApiService {
             //Check payment intent already exists in db or not
             let fetchData = await this.baseModel.fetchFirstObj({ "payment_intent": intent_id }, this.tableConstants.C2C_JOBS);
 
-            if (fetchData) {
+            if (fetchData) { /** If temp id not found then return error */
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_INTENT_ID_ALREADY')
+            }
+
+            if (paymentResult.status == false) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_IS_INCOMPLETE')
             }
 
             const payment_json = JSON.parse(fetchExistingTempId.payment_summary)
@@ -79,8 +84,9 @@ class jobApiService {
                 'amount': payment_json[0].total_amount,
                 'payment_summary': fetchExistingTempId.payment_summary,
                 'payment_intent': intent_id,
+                'payment_json': paymentResult,
+                'payment_status': this.commonConstants.JOB.PAYMENT_STATUS.COMPLETE,
                 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
-
 
             };
             var jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_JOBS);

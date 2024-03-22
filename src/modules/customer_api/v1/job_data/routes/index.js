@@ -6,6 +6,7 @@ import { b2bEnquiryValidator } from "../validators/b2bEnquiryValidator";
 import { paymentSummaryValidator } from "../validators/paymentSummaryValidator";
 import { createdriverListValidator } from "~/validators/v1/createdriverListValidator"
 import { giveRatingValidator } from "../validators/giveRatingValidator";
+import { jobIdValidator } from "../validators/jobIdValidator";
 
 // create object for auth controller routes
 const job = new Router();
@@ -13,6 +14,7 @@ const job = new Router();
 // Import the container
 const container = require('~/dependency'),
     jobApiController = container.resolve("jobApiController"),
+    paymentApiController = container.resolve("paymentApiController"),
     checkApiHeaders = container.resolve("checkApiHeaders"),
     jwtVerifyToken = container.resolve("jwtVerifyToken");
 
@@ -74,5 +76,9 @@ job.get('/track-job', checkApiHeaders, jwtVerifyToken, (req, res, next) => { job
 
 job.post('/give-review-rating', checkApiHeaders, jwtVerifyToken, giveRatingValidator, (req, res, next) => { jobApiController.giveReviewRating(req, res, next); });
 
+/**
+ *  Create payment intent route
+ */
+job.post('/create-payment-intent', checkApiHeaders, jwtVerifyToken, jobIdValidator, (req, res, next) => { paymentApiController.createPaymentIntent(req, res, next); });
 
 export { job };

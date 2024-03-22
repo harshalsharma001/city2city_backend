@@ -83,6 +83,11 @@
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/get-payment-summary"
             }
         },
+        "/customer-api/v1/create-payment-intent": {
+            "post": {
+                "$ref": "././customer_api/job_api/jobApiPath.json#/components/create-payment-intent"
+            }
+        },
         "/customer-api/v1/save-job": {
             "post": {
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/save-job"

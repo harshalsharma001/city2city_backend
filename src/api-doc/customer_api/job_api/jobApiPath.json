@@ -1008,6 +1008,121 @@
 				}
 			}
 		},
+		"create-payment-intent": {
+			"summary": "Create payment intent API.",
+			"description": "Create payment intent",
+			"tags": [
+				"Customer- Jobs"
+			],
+			"consumes": [
+				"application/json"
+			],
+			"produces": [
+				"application/json"
+			],
+			"requestBody": {
+				"content": {
+					"multipart/form-data": {
+						"schema": {
+							"type": "object",
+							"required": [
+								"job_id"
+							],
+							"properties": {
+								"job_id": {
+									"type": "string",
+									"description": "Enter job id (get from accept job list api)",
+									"example": "lejRej",
+									"errorMessage": {
+										"type": "The job id field must be a string"
+									}
+								}
+							}
+						}
+					}
+				},
+				"required": true
+			},
+			"responses": {
+				"200": {
+					"description": "When payment intent created successfully.",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									},
+									"data": {
+										"type": "object",
+										"example": {
+											"code": 218,
+											"data": {
+												"type": "object",
+												"example": {
+													"intent_id": "pi_3Ox7wHBPUK3SSOQF20KQ0GfM",
+													"client_secret": "pi_3Ox7wHBPUK3SSOQF20KQ0GfM_secret_zP5r65CJJXGq0W60ayXnVZVDD",
+													"status": "requires_payment_method"
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 102
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors.",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 105
+											},
+											"message": {
+												"type": "string",
+												"example": "must have required property 'job_id"
+											},
+											"data": {
+												"fields": {
+													"": [
+														"Must have required property 'job_id'"
+													]
+												}
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
 		"save-job": {
 			"summary": "Save job API.",
 			"description": "Save job",
