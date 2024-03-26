@@ -247,7 +247,7 @@ class StripeLib {
 
   //create payment intent
   async createIntent(amount, currency, PaymentMethod, customer_id) {
-    if (PaymentMethod == commonConstants.PAYMENT_METHOD_STRIPE) {
+    if (PaymentMethod == commonConstants.PAYMENT_MODE.STRIPE) {
       // if payment method card
       return this.stripe.paymentIntents
         .create({
