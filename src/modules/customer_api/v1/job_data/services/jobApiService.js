@@ -505,11 +505,11 @@ class jobApiService {
     async paymentSummary(requestData, userData) {
 
         try {
-            // const temp_id = this.commonHelpers.decrypt(requestData.temp_id)
-            const payment_type = requestData.payment_type;
+            const temp_id = this.commonHelpers.decrypt(requestData.temp_id),
+                 payment_type = requestData.payment_type;
 
             //Fetch job data
-            const jobData = await this.jobApiModel.fetchObjWithSingleRecord({ 'user_id': userData.user_id }, ['amount', 'id'], this.tableConstants.C2C_TEMP_JOBS);
+            const jobData = await this.jobApiModel.fetchObjWithSingleRecord({ 'user_id': userData.user_id, 'id': temp_id }, ['amount', 'id'], this.tableConstants.C2C_TEMP_JOBS);
 
             if (!jobData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_TEMP_ID_NOT_FOUND')
