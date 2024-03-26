@@ -78,9 +78,13 @@ class jobService {
                 return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
 
-            jobDetail.items = await this.jobAdminModel.fetchJobItems(job_id, this.tableConstants.C2C_JOB_ITEMS);
+            [jobDetail.items, jobDetail.rating, jobDetail.jobTrackList] = await Promise.all([
+                this.jobAdminModel.fetchJobItems(job_id, this.tableConstants.C2C_JOB_ITEMS),
 
-            jobDetail.jobTrackList = await this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ["id", "action", "image", "created_at"], this.tableConstants.C2C_JOB_TRACKS);
+                this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ['review', 'rating'], this.tableConstants.C2C_REVIEWS_RATINGS),
+
+                this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ["id", "action", "image", "created_at"], this.tableConstants.C2C_JOB_TRACKS)
+            ]);
 
             jobDetail.jobTrackList.forEach(element => {
                 element.id = this.commonHelpers.encrypt(element.id)
@@ -108,7 +112,7 @@ class jobService {
 
             // Decrypt the job_id from the request parameters
             const jobId = this.commonHelpers.decrypt(reqParam.job_id),
-             driverId = this.commonHelpers.decrypt(requestData.driver_id);
+                driverId = this.commonHelpers.decrypt(requestData.driver_id);
 
             // Define conditions for fetching job data details
             const where = { id: jobId, request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER };
@@ -120,10 +124,10 @@ class jobService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
 
-            const updateCondition = {request_status: this.commonConstants.JOB.REQUEST_STATUS.PENDING, driver_id: driverId, is_admin_assign: this.commonConstants.STATUS.YES}
+            const updateCondition = { request_status: this.commonConstants.JOB.REQUEST_STATUS.PENDING, driver_id: driverId, is_admin_assign: this.commonConstants.STATUS.YES }
 
             // Update request status , driver id and assing by status
-            let updateResult = await this.jobAdminModel.updateObj( updateCondition, {id: jobId}, this.tableConstants.C2C_JOBS);
+            let updateResult = await this.jobAdminModel.updateObj(updateCondition, { id: jobId }, this.tableConstants.C2C_JOBS);
 
             if (updateResult) {
                 // return login success response

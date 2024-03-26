@@ -10451,29 +10451,6 @@
             }
           }
         ],
-        "requestBody": {
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "payment_release"
-                ],
-                "properties": {
-                  "payment_release": {
-                    "type": "string",
-                    "enum": [
-                      "request_payment",
-                      "release_payment"
-                    ],
-                    "description": "Select request_payment,release_payment status"
-                  }
-                }
-              }
-            }
-          },
-          "required": true
-        },
         "responses": {
           "200": {
             "description": "When payment request sent successfully",
@@ -13247,15 +13224,6 @@
             "name": "rating_from",
             "required": false,
             "description": "Minimum rating value",
-            "schema": {
-              "type": "integer"
-            }
-          },
-          {
-            "in": "query",
-            "name": "rating_to",
-            "required": false,
-            "description": "Maximum rating value",
             "schema": {
               "type": "integer"
             }

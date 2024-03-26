@@ -115,7 +115,7 @@ class jobService {
             // Fetch job list based on the query conditions
             const list = await this.jobModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query);
             const updatedJobList = list.map(job => ({ ...job, is_direct_job: job.is_admin_assign == this.commonConstants.STATUS.YES ? this.commonConstants.JOB_DIRECT_STATUS.INDIRECT : this.commonConstants.JOB_DIRECT_STATUS.DIRECT }));
-           
+
             let jobList = [...cancelJobList, ...updatedJobList];
 
             // Process job list data
@@ -190,7 +190,7 @@ class jobService {
             const jobData = await this.jobModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);
             //Get track data
             const Itemimages = await this.jobModel.fetchObjWithSelectedFieldsRow({ job_id: jobId }, ["action", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.JOB_TRACK.FILE_UPLOAD_PATH}/', image), image) AS item_image`)], this.tableConstants.C2C_JOB_TRACKS);
-           
+
             const filteredImages = Itemimages.reduce((acc, item) => {
                 if (item.action === this.commonConstants.JOB_TRACK_ACTION.PICKUP || item.action === this.commonConstants.JOB_TRACK_ACTION.DELIVERED) {
                     acc[item.action] = item;
@@ -269,8 +269,8 @@ class jobService {
 
                 //Get current tracking status
                 const trackingData = await this.jobModel.fetchLastObj({ job_id: jobId }, this.tableConstants.C2C_JOB_TRACKS);
-               
-                jobDetail.tracking_status = trackingData != undefined ? trackingData.action: null;
+
+                jobDetail.tracking_status = trackingData != undefined ? trackingData.action : null;
 
                 //Remove unnessary data
 
@@ -283,22 +283,22 @@ class jobService {
                     delete jobDetail.vehicle_type_id,
                     delete jobDetail.user_id
 
-                    const itemsData = await this.jobModel.getItemData([jobId], "job_id");
+                const itemsData = await this.jobModel.getItemData([jobId], "job_id");
 
-                    const items = itemsData.map((item) => {
-                        const { unit, estimated_weight, ...rest } = item; // Destructure the unit key and spread the rest of the properties into a new object
-                        return {
-                            ...rest,
-                            dimension_units: response.dimension_units.find(
-                                (dimension_units) => dimension_units.id === item.unit
-                            )?.value_name,
-                            weight_unit: response.weight_units.find(
-                                (weight_unit) => weight_unit.id === item.weight_unit
-                            )?.value_name
-                        };
-                    });
-    
-                    jobDetail.items = items;
+                const items = itemsData.map((item) => {
+                    const { unit, estimated_weight, ...rest } = item; // Destructure the unit key and spread the rest of the properties into a new object
+                    return {
+                        ...rest,
+                        dimension_units: response.dimension_units.find(
+                            (dimension_units) => dimension_units.id === item.unit
+                        )?.value_name,
+                        weight_unit: response.weight_units.find(
+                            (weight_unit) => weight_unit.id === item.weight_unit
+                        )?.value_name
+                    };
+                });
+
+                jobDetail.items = items;
             }
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobDetail)
@@ -346,17 +346,17 @@ class jobService {
             }
 
             let updateCondition;
-            if( requestData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT ) {
-                updateCondition = {request_status: requestData.request_status, driver_id: userData.user_id}
-            }else{
-                updateCondition = {request_status: requestData.request_status}
+            if (requestData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT) {
+                updateCondition = { request_status: requestData.request_status, driver_id: userData.user_id }
+            } else {
+                updateCondition = { request_status: requestData.request_status }
                 // add data into cancellation table 
                 let insertData = { 'job_id': jobId, driver_id: userData.user_id, 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB() }
                 await this.jobModel.createObj(insertData, this.tableConstants.C2C_JOB_CANCELLATIONS);
             }
 
             // Update request status 
-            let updateResult = await this.jobModel.updateObj( updateCondition, where, this.tableConstants.C2C_JOBS);
+            let updateResult = await this.jobModel.updateObj(updateCondition, where, this.tableConstants.C2C_JOBS);
 
             if (updateResult) {
                 // return login success response
@@ -459,13 +459,17 @@ class jobService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
 
+            if (jobData.job_status != this.commonConstants.JOB.JOB_STATUS.COMPLETE) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_IS_INCOMPLETE')
+            }
+
             //Check if already status exits in db then return error
-            if (jobData.payment_release == requestData.payment_release) {
+            if (jobData.payment_release == this.commonConstants.JOB.PAYMENT_STATUS.REQUEST_PAYMENT) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "REQUEST_STATUS_ALREADY_EXISTS")
             }
 
             // Update request status 
-            let updateResult = await this.jobModel.updateObj({ 'payment_release': requestData.payment_release, "updated_at": this.DateTimeUtil.getCurrentTimeObjForDB() }, where, this.tableConstants.C2C_JOBS);
+            let updateResult = await this.jobModel.updateObj({ 'payment_release': this.commonConstants.JOB.PAYMENT_STATUS.REQUEST_PAYMENT, "updated_at": this.DateTimeUtil.getCurrentTimeObjForDB() }, where, this.tableConstants.C2C_JOBS);
 
             if (updateResult) {
                 // return login success response

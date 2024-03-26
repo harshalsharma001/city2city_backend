@@ -2,8 +2,6 @@ import { Router } from "express";
 import { jobListValidator } from "../validators/jobListValidator";
 import { changeJobReqStatusValidator } from "../validators/changeJobReqStatusValidator";
 import { trackJobValidator } from "../validators/trackJobValidator";
-import { reqForPayoutValidator } from "../validators/reqForPayoutValidator";
-
 
 // create object for job controller routes
 const job = new Router();
@@ -39,7 +37,7 @@ job.patch("/track-job-status", checkApiHeaders, jwtVerifyToken, trackJobValidato
 /*
 * Create routes for request for payout method in jobController
 */
-job.patch("/request-for-payout/:job_id", checkApiHeaders, jwtVerifyToken, reqForPayoutValidator, (req, res, next) => { jobController.requestForPayout(req, res, next); });
+job.patch("/request-for-payout/:job_id", checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobController.requestForPayout(req, res, next); });
 
 
 export { job };
