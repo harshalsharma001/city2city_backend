@@ -87,8 +87,11 @@ class jobApiService {
                 'payment_json': paymentResult,
                 'payment_status': this.commonConstants.JOB.PAYMENT_STATUS.COMPLETE,
                 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
+                'total_distance': fetchExistingTempId.total_distance,
+                'arrival_distance': fetchExistingTempId.arrival_distance
 
             };
+           
             var jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_JOBS);
 
             if (jobData) {
