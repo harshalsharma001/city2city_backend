@@ -15856,7 +15856,8 @@
                 "inprogress",
                 "complete",
                 "cancel_driver",
-                "cancel_customer"
+                "cancel_customer",
+                "cancel_by_admin"
               ]
             }
           },
