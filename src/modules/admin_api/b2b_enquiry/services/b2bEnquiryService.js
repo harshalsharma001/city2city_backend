@@ -54,6 +54,31 @@ class b2bEnquiryService {
         }
     }
 
+    async deleteB2bEnquiry(req) {
+        try {
+            // Decrypt the id from the request parameters
+            const id = this.commonHelpers.decrypt(req.params.id);
+
+            // Define conditions for fetching B2bEnquiry data details
+            const where = { id: id };
+
+            // Fetch B2bEnquiry details from the database
+            const b2bEnquiryData = await this.b2bEnquiryModel.fetchObjWithSingleRecord(where, ["id"], this.tableConstants.C2C_B2B_ENQUIRES);
+
+            if (!b2bEnquiryData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_B2BENQUIRY_ID')
+            }
+
+            await this.b2bEnquiryModel.deleteObj(where, this.tableConstants.C2C_B2B_ENQUIRES);
+
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+        } catch (error) {
+            this.logger.error(error); // error case 
+            return error;
+        }
+    }
+
 }
 
 module.exports = b2bEnquiryService;

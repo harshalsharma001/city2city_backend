@@ -12,4 +12,7 @@ const container = require('~/dependency'),
 // Create routes for b2bEnquiry list service method in b2bEnquiryController
 b2bEnquiry.get("/b2bEnquiry-list", checkApiHeaders, jwtVerifyToken, (req, res, next) => { b2bEnquiryController.b2bEnquiryList(req, res, next); });
 
+// Create routes for delete b2bEnquiry service method in b2bEnquiryController
+b2bEnquiry.delete("/delete-b2bEnquiry/:id", checkApiHeaders, jwtVerifyToken, (req, res, next) => { b2bEnquiryController.deleteB2bEnquiry(req, res, next); });
+
 export { b2bEnquiry };
