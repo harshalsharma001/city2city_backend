@@ -37,6 +37,7 @@ class jobModel extends BaseModel {
                 `driver.last_name as driver_last_name`,
                 `${tableName}.amount`,
                 `job_track.action as track_status`,
+                `payment_release`,
                 `is_admin_created`,
                 `is_admin_assign`,
             )

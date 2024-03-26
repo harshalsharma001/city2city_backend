@@ -32,7 +32,7 @@ class driverService {
                 search = req.query.search,
                 filter_by_doc = req.query.filter_by_doc,
                 rating_from = req.query.rating_from,
-                rating_to = req.query.rating_to;
+                rating_to = '5';
 
             let totalData = offset + limit,
                 loadMore = false;

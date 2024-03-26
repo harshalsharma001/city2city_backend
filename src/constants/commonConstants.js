@@ -187,7 +187,9 @@ const commonConstants = {
         },
         PAYMENT_STATUS: {
             PENDING: "pending",
-            COMPLETE: "complete"
+            COMPLETE: "complete",
+            REQUEST_PAYMENT: "request_payment",
+            RELEASE_PAYMENT: "release_payment"
         }
     },
     USER_PROFILE: {
