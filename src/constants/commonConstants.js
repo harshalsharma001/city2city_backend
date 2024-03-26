@@ -183,11 +183,13 @@ const commonConstants = {
             INPROGRESS: "inprogress",
             COMPLETE: "complete",
             CANCEL_DRIVER: "cancel_driver",
-            CANCLE_CUSTOMER: "cancel_customer"
+            CANCLE_CUSTOMER: "cancel_customer",
+            CANCLE_BY_ADMIN: "cancel_by_admin"
         },
         PAYMENT_STATUS: {
             PENDING: "pending",
             COMPLETE: "complete",
+            REFUNDED: "refunded",
             REQUEST_PAYMENT: "request_payment",
             RELEASE_PAYMENT: "release_payment"
         }

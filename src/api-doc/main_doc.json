@@ -443,6 +443,11 @@
             "put": {
                 "$ref": "././admin_api/job/jobPath.json#/components/assign-job"
             }
+        },
+        "/cancel-job/{job_id}": {
+            "patch": {
+                "$ref": "././admin_api/job/jobPath.json#/components/cancel-job"
+            }
         }
     },
     "tags": {
