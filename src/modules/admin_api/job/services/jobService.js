@@ -3,7 +3,7 @@ import { StatusCodes } from "http-status-codes";
 //Job service
 class jobService {
 
-    constructor({ jobAdminModel, DateTimeUtil, logger, commonHelpers, commonConstants, folderConstants, tableConstants }) {
+    constructor({ jobAdminModel, DateTimeUtil, logger, commonHelpers, commonConstants, folderConstants, tableConstants, StripeLib }) {
         this.jobAdminModel = jobAdminModel;
         this.DateTimeUtil = DateTimeUtil;
         this.logger = logger;
@@ -11,6 +11,7 @@ class jobService {
         this.commonConstants = commonConstants;
         this.folderConstants = folderConstants;
         this.tableConstants = tableConstants;
+        this.StripeLib = StripeLib;
 
     }
 
@@ -127,6 +128,56 @@ class jobService {
             const updateCondition = { request_status: this.commonConstants.JOB.REQUEST_STATUS.PENDING, driver_id: driverId, is_admin_assign: this.commonConstants.STATUS.YES }
 
             // Update request status , driver id and assing by status
+            let updateResult = await this.jobAdminModel.updateObj(updateCondition, { id: jobId }, this.tableConstants.C2C_JOBS);
+
+            if (updateResult) {
+                // return login success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /*
+    Function to cancel job
+    @requestData request req body
+   */
+    async cancelJob(reqParam, requestData) {
+        try {
+
+            // Decrypt the job_id from the request parameters
+            const jobId = this.commonHelpers.decrypt(reqParam.job_id);
+
+            // Define conditions for fetching job data details
+            const where = { 'id': jobId };
+
+            // Fetch job details from the database
+            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["job_status", "amount", "payment_intent"], this.tableConstants.C2C_JOBS);
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            if (jobData.job_status != this.commonConstants.JOB.JOB_STATUS.PENDING && jobData.job_status != this.commonConstants.JOB.JOB_STATUS.INPROGRESS) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CANT_CANCEL_THIS_JOB')
+            }
+
+            if (jobData.is_admin_created = this.commonConstants.STATUS.YES) {
+
+                const refund = await this.StripeLib.refundAmount(jobData.payment_intent, jobData.amount);
+
+                if (refund.status == false) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'REFUND_PAYMENT_IS_INCOMPLETE')
+                }
+            }
+
+            const updateCondition = { "job_status": this.commonConstants.JOB.JOB_STATUS.CANCLE_BY_ADMIN, "payment_status": this.commonConstants.JOB.PAYMENT_STATUS.REFUNDED }
+
             let updateResult = await this.jobAdminModel.updateObj(updateCondition, { id: jobId }, this.tableConstants.C2C_JOBS);
 
             if (updateResult) {

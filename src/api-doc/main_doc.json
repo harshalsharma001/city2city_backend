@@ -399,6 +399,11 @@
                 "$ref": "././admin_api/customer/customerPath.json#/components/b2bEnquiry-list"
             }
         },
+        "/admin/delete-b2bEnquiry/{id}": {
+            "delete": {
+                "$ref": "././admin_api/customer/customerPath.json#/components/delete-b2bEnquiry"
+            }
+        },
         "/admin/dashboard-data": {
             "get": {
                 "$ref": "././admin_api/setting/settingPath.json#/components/dashboard-data"
@@ -437,6 +442,11 @@
         "/assign-job/{job_id}": {
             "put": {
                 "$ref": "././admin_api/job/jobPath.json#/components/assign-job"
+            }
+        },
+        "/cancel-job/{job_id}": {
+            "patch": {
+                "$ref": "././admin_api/job/jobPath.json#/components/cancel-job"
             }
         }
     },

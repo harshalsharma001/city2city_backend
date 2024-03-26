@@ -24,8 +24,8 @@ class jobController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
-     /** Create job api  */
-     async createJob(req, res, next) {
+    /** Create job api  */
+    async createJob(req, res, next) {
         const returnData = await this.commonJobService.createJob(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
@@ -33,6 +33,12 @@ class jobController {
     /** Create assign job api  */
     async assignJob(req, res, next) {
         const returnData = await this.jobAdminService.assignJob(req.params, req.body);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    /** Create cancel job api  */
+    async cancelJob(req, res, next) {
+        const returnData = await this.jobAdminService.cancelJob(req.params, req.body);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 

@@ -35,20 +35,6 @@ class paymentApiService {
 
             const userDetails = await this.paymentApiModel.fetchFirstObj({ 'id': userId }, this.tableConstants.C2C_USERS);
 
-            if (!userDetails.stripe_customer_id) {
-                // create stripe customer id start
-                await this.StripeLib.createCustomer(userDetails.email).then(
-                    async (customer) => {
-                        if (customer.id) {
-                            const updateData = {
-                                stripe_customer_id: customer.id,
-                            };
-                            await this.authApiModel.updateObj(updateData, { 'id': userId }, this.tableConstants.C2C_USERS);
-                        }
-                    }
-                );
-            }
-
             const currency = payment_summary[0].currency == undefined ? this.commonConstants.CURRENCY.CODE : payment_summary[0].currency,
                 stripe_customer_id = userDetails.stripe_customer_id,
                 payment_mode = payment_summary[0].payment_mode,

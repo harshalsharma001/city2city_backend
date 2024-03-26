@@ -11,6 +11,12 @@ class b2bEnquiryController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    // Delete B2bEnquiry controller
+    async deleteB2bEnquiry(req, res, next) {
+        const returnData = await this.b2bEnquiryService.deleteB2bEnquiry(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 }
 
 module.exports = b2bEnquiryController;

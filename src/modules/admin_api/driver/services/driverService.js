@@ -67,11 +67,16 @@ class driverService {
             let driverData = await this.driverModel.fetchDriverDetails(driver_id, this.tableConstants.C2C_USERS);
             driverData.rating = JSON.parse(driverData.rating);
 
-            [driverData.user_doc, driverData.user_vehicle, driverData.user_review_list] = await Promise.all([
+            [driverData.user_doc, driverData.user_vehicle, driverData.priceSettingList, driverData.scheduleList, driverData.user_review_list] = await Promise.all([
 
                 this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['id', 'document_type', `IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathDoc}/', ducument), ducument) AS document_image`, 'status'], this.tableConstants.C2C_USER_DOCUMENTS),
 
                 this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['id', 'licence_plate_number', 'vehicle_description', `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathVeh}/', vehicle_image), vehicle_image) AS vehicle_image`, 'is_active', 'is_deleted'], this.tableConstants.C2C_USER_VEHICLES, 'id', 'desc'),
+
+                // Fetch price setting list based on the query conditions
+                this.driverModel.fetchJoinObjWithSelectedFields({ 'driver_id': driver_id }, ['vehicle_type_id', 'vehicle_name', 'price_type', 'price_value'], 'id', this.tableConstants.C2C_VEHICLE_INFOS, 'vehicle_type_id', this.tableConstants.C2C_DRIVER_PRICE_SETTING),
+
+                this.driverModel.fetchObjWithSelectedFields({ 'driver_id': driver_id }, ["days", "time_slots", "is_available"], this.tableConstants.C2C_DRIVER_AVAILABILITY),
 
                 this.driverModel.fetchJoinObjWithSelectedFields({ 'driver_id': driver_id }, [`${this.tableConstants.C2C_REVIEWS_RATINGS}.id`, 'review', 'rating', `${this.tableConstants.C2C_REVIEWS_RATINGS}.created_at`, 'customer_id', 'first_name', 'last_name', 'email'], 'id', this.tableConstants.C2C_USERS, 'customer_id', this.tableConstants.C2C_REVIEWS_RATINGS)
 
@@ -86,6 +91,9 @@ class driverService {
             driverData.user_review_list.forEach(element => {
                 element.id = this.commonHelpers.encrypt(element.id)
                 element.customer_id = this.commonHelpers.encrypt(element.customer_id)
+            });
+            driverData.priceSettingList.forEach(element => {
+                element.vehicle_type_id = this.commonHelpers.encrypt(element.vehicle_type_id)
             });
 
             return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { driverData })
