@@ -274,8 +274,8 @@ class commonJobService {
             const categoryArray = JSON.parse(category_json); // Parsing the category_json
 
             for (const element of categoryArray) {
-                if( element.unit_id != "" && element.unit_id != undefined && element.unit_id != null ) {
-                     /** Check units id in database */
+                if (element.unit_id != "" && element.unit_id != undefined && element.unit_id != null) {
+                    /** Check units id in database */
                     const fetchExistingUnitrId = await this.baseModel.fetchFirstObj({ "id": await this.commonHelpers.decrypt(element.unit_id), "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.DEMENSION_UNIT, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
                     if (fetchExistingUnitrId == undefined) {
@@ -283,8 +283,8 @@ class commonJobService {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'UNIT_ID_NOT_FOUND');
                     }
                 }
-               
-                if( element.estimated_weight_unit_id != "" && element.estimated_weight_unit_id != undefined && element.estimated_weight_unit_id != null ) {
+
+                if (element.estimated_weight_unit_id != "" && element.estimated_weight_unit_id != undefined && element.estimated_weight_unit_id != null) {
                     /** Check estimated unit id  */
                     const fetchExistingWeightUnitrId = await this.baseModel.fetchFirstObj({ "id": await this.commonHelpers.decrypt(element.estimated_weight_unit_id), "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.WEIGHT_UNITS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
@@ -322,7 +322,7 @@ class commonJobService {
 
             //Fetch arrival distance
             const arrivalDistance = await this.commonJobModel.getDistance(source_latitude, source_longitude, driver_id);
-           
+
             /** Data for insert  **/
             var insertJobData = {
                 'user_id': userId,
@@ -350,7 +350,7 @@ class commonJobService {
                 'total_distance': total_distance,
                 'arrival_distance': arrivalDistance[0].distance
             };
-          
+
             /** If category type is home removal then  */
             if (fetchExistingCategoryId.name == this.commonConstants.CATEGORY_TYPE.HOME_REMOVAL) {
                 insertJobData.source_property_type_id = source_property_type_id,
@@ -359,7 +359,7 @@ class commonJobService {
 
             if (userRole == this.commonConstants.USER_TYPE.CUSTOMER) { // For customer
 
-                 //Get processing fee 
+                //Get processing fee 
                 const processingFee = await this.baseModel.fetchObjWithSingleRecord({ pay_mode: this.commonConstants.PAYMENT_MODE.STRIPE }, ['flat_value', 'percent_value', 'id'], this.tableConstants.C2C_SERVICE_CHARGES);
 
                 const flatValue = processingFee.flat_value,
@@ -399,6 +399,22 @@ class commonJobService {
 
                 if (jobData) {
 
+                    const userDetails = await this.baseModel.fetchFirstObj({ 'id': userId }, this.tableConstants.C2C_USERS);
+
+                    if (!userDetails.stripe_customer_id) {
+                        // create stripe customer id start
+                        await this.StripeLib.createCustomer(userDetails.email).then(
+                            async (customer) => {
+                                if (customer.id) {
+                                    const updateData = {
+                                        stripe_customer_id: customer.id,
+                                    };
+                                    await this.baseModel.updateObj(updateData, { 'id': userId }, this.tableConstants.C2C_USERS);
+                                }
+                            }
+                        );
+                    }
+
                     let response = {
                         temp_id: this.commonHelpers.encrypt(jobData[0]),
                         amount: amount.toFixed(2),
@@ -434,13 +450,13 @@ class commonJobService {
                 insertJobData.payment_summary = JSON.stringify(jsonObject)
                 insertJobData.is_admin_created = this.commonConstants.STATUS.YES;
                 const jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_JOBS);
-               
+
                 if (jobData) {
-                   
+
                     categoryData.map(async element => {
 
                         const subCategories = await this.baseModel.fetchObjWithSingleRecord({ "id": element.category_id }, ["name"], this.tableConstants.C2C_CATEGORIES);
-                    
+
                         const subInnerCategories = await this.baseModel.fetchObjWithSingleRecord({ "id": element.item_id }, ["name"], this.tableConstants.C2C_CATEGORIES);
 
                         /**Data for insert */
@@ -453,7 +469,7 @@ class commonJobService {
                             'item_name': subInnerCategories != undefined ? subInnerCategories.name : element.item_name,
                             'quantity': element.quantity,
                             'width': element.width != "" & element.width != undefined ? element.width : null,
-                            'height':  element.height != "" & element.height != undefined ? element.height : null,
+                            'height': element.height != "" & element.height != undefined ? element.height : null,
                             'depth': element.depth != "" & element.depth != undefined ? element.depth : null,
                             'unit': element.unit_id != "" & element.unit_id != 0 ? element.unit_id : null,
                             'estimated_weight': element.estimated_weight != "" & element.estimated_weight != undefined ? element.estimated_weight : null,
@@ -462,7 +478,7 @@ class commonJobService {
                         }
 
                         await this.baseModel.createObj(InsertcategoriesJson, this.tableConstants.C2C_JOB_ITEMS);
-    
+
                     });
                     return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
                 }

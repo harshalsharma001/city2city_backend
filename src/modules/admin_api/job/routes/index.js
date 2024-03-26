@@ -29,4 +29,7 @@ job.post("/create-job", checkApiHeaders, jwtVerifyToken, createJobValidator, (re
 // Create routes for assign job jobAdminController
 job.put("/assign-job/:job_id", checkApiHeaders, jwtVerifyToken, assignJobValidator, (req, res, next) => { jobAdminController.assignJob(req, res, next); });
 
+// Create routes for cancel job jobAdminController
+job.patch("/cancel-job/:job_id", checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobAdminController.cancelJob(req, res, next); });
+
 export { job };

@@ -602,32 +602,32 @@
 									"description": "Enter valid category JSON object (required)",
 									"example": [
 										{
-										  "is_custom_item": "0",
-										  "category_id": "oeEPKd",
-										  "item_id": "rb29Pa",
-										  "item_name": "sofa",
-										  "quantity": "1",
-										  "width": null,
-										  "height": null,
-										  "depth": null,
-										  "unit_id": null,
-										  "estimated_weight": null,
-										  "estimated_weight_unit_id": null
+											"is_custom_item": "0",
+											"category_id": "oeEPKd",
+											"item_id": "rb29Pa",
+											"item_name": "sofa",
+											"quantity": "1",
+											"width": null,
+											"height": null,
+											"depth": null,
+											"unit_id": null,
+											"estimated_weight": null,
+											"estimated_weight_unit_id": null
 										},
 										{
-										  "is_custom_item": "1",
-										  "category_id": null,
-										  "item_id": null,
-										  "item_name": "lamp",
-										  "quantity": "3",
-										  "width": "10",
-										  "height": "20",
-										  "depth": "10",
-										  "unit_id": "PdRqbG",
-										  "estimated_weight": "30",
-										  "estimated_weight_unit_id": "ZdPwbK"
+											"is_custom_item": "1",
+											"category_id": null,
+											"item_id": null,
+											"item_name": "lamp",
+											"quantity": "3",
+											"width": "10",
+											"height": "20",
+											"depth": "10",
+											"unit_id": "PdRqbG",
+											"estimated_weight": "30",
+											"estimated_weight_unit_id": "ZdPwbK"
 										}
-									  ]
+									]
 								},
 								"vehicle_type_id": {
 									"example": "lejRej",
@@ -1151,32 +1151,32 @@
 									"description": "Enter valid category JSON object (required)",
 									"example": [
 										{
-										  "is_custom_item": "0",
-										  "category_id": "oeEPKd",
-										  "item_id": "rb29Pa",
-										  "item_name": "sofa",
-										  "quantity": "1",
-										  "width": null,
-										  "height": null,
-										  "depth": null,
-										  "unit_id": null,
-										  "estimated_weight": null,
-										  "estimated_weight_unit_id": null
+											"is_custom_item": "0",
+											"category_id": "oeEPKd",
+											"item_id": "rb29Pa",
+											"item_name": "sofa",
+											"quantity": "1",
+											"width": null,
+											"height": null,
+											"depth": null,
+											"unit_id": null,
+											"estimated_weight": null,
+											"estimated_weight_unit_id": null
 										},
 										{
-										  "is_custom_item": "1",
-										  "category_id": null,
-										  "item_id": null,
-										  "item_name": "lamp",
-										  "quantity": "3",
-										  "width": "10",
-										  "height": "20",
-										  "depth": "10",
-										  "unit_id": "PdRqbG",
-										  "estimated_weight": "30",
-										  "estimated_weight_unit_id": "ZdPwbK"
+											"is_custom_item": "1",
+											"category_id": null,
+											"item_id": null,
+											"item_name": "lamp",
+											"quantity": "3",
+											"width": "10",
+											"height": "20",
+											"depth": "10",
+											"unit_id": "PdRqbG",
+											"estimated_weight": "30",
+											"estimated_weight_unit_id": "ZdPwbK"
 										}
-									  ]
+									]
 								},
 								"vehicle_type_id": {
 									"example": "lejRej",
@@ -1589,6 +1589,151 @@
 											"code": {
 												"type": "integer",
 												"example": 187
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"cancel-job": {
+			"summary": "Cancel job",
+			"description": "This API used to cancel job.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "path",
+					"name": "job_id",
+					"required": true,
+					"description": "job_id (encrypted)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					}
+				}
+			],
+			"responses": {
+				"200": {
+					"description": "When job cancelled successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid job id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Cant cancel this job",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 223
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Refund payment is incomplete",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 224
 											},
 											"data": {}
 										}
