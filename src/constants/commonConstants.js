@@ -35,7 +35,7 @@ const commonConstants = {
     CATEGORY_TYPE: {
         FURNITUREANDOTHER: 'Furniture & Other Items',
         HOME_REMOVAL: 'Home Removal',
-        B2B:"Business to Business"
+        B2B: "Business to Business"
     },
 
     PARENTID: 0,
@@ -184,6 +184,10 @@ const commonConstants = {
             COMPLETE: "complete",
             CANCEL_DRIVER: "cancel_driver",
             CANCLE_CUSTOMER: "cancel_customer"
+        },
+        PAYMENT_STATUS: {
+            PENDING: "pending",
+            COMPLETE: "complete"
         }
     },
     USER_PROFILE: {
@@ -232,7 +236,7 @@ const commonConstants = {
         FILE_UPLOAD_PATH: "job_track"
     },
 
-    CURRENCY:{
+    CURRENCY: {
         CODE: "GBP",
         SYMBOL: "£"
     }
