@@ -2118,7 +2118,8 @@
                   "is_packing",
                   "driver_id",
                   "helper_id",
-                  "amount"
+                  "amount",
+                  "total_distance"
                 ],
                 "properties": {
                   "category_type_id": {
@@ -2344,6 +2345,14 @@
                     "description": "Required for Home removal (get from master data list api)",
                     "errorMessage": {
                       "type": "The destination property type id field must be a string"
+                    }
+                  },
+                  "total_distance": {
+                    "type": "number",
+                    "example": "60",
+                    "description": "Enter totalmilleage (get from google place api)",
+                    "errorMessage": {
+                      "type": "The totalmilleage field must be a number"
                     }
                   }
                 }
@@ -15327,7 +15336,8 @@
                   "is_packing",
                   "driver_id",
                   "helper_id",
-                  "amount"
+                  "amount",
+                  "total_distance"
                 ],
                 "properties": {
                   "category_type_id": {
@@ -15554,6 +15564,14 @@
                     "description": "Required for Home removal (get from master data list api)",
                     "errorMessage": {
                       "type": "The destination property type id field must be a string"
+                    }
+                  },
+                  "total_distance": {
+                    "type": "number",
+                    "example": "60",
+                    "description": "Enter totalmilleage (get from google place api)",
+                    "errorMessage": {
+                      "type": "The totalmilleage field must be a number"
                     }
                   }
                 }

@@ -273,10 +273,14 @@ const schema = {
             errorMessage: {
                 type: 'The amount field must be a number',
             },
+        },
+        total_distance: {
+            type: "number",
+            errorMessage: {
+                type: 'The total distance field must be a required',
+
+            }
         }
-
-      
-
     },
 
     if: {

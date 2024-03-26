@@ -47,7 +47,7 @@ class jobModel extends BaseModel {
             const distanceColumn = source_latitude && source_longitude ?
                 `HaversineDistance('${source_latitude}', '${source_longitude}', latitude, longitude) AS distance` :
                 'NULL AS distance';
-
+                
             const rating = `CalculateUserRating(ds.driver_id) AS rating`
 
             const column = `(CASE WHEN(image != "" ) THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg'
@@ -457,6 +457,29 @@ class jobModel extends BaseModel {
         }
 
         return totalAmount.toFixed(2);
+
+    }
+
+    //Get distance
+    async getDistance(source_latitude, source_longitude, driver_id) {
+
+        try {
+            // Define the columns to be selected
+            const column = [
+                "latitude",
+                "longitude",
+                this.db.raw(`HaversineDistance('${source_latitude}', '${source_longitude}', location.latitude, location.longitude) AS distance`)
+            ];
+
+            const res = this.db(`${tableConstants.C2C_USER_LOCATION} as location`)
+                .select(column)
+                .where({ "user_id": driver_id })
+
+            return res;
+
+        } catch (error) {
+            return error;
+        }
 
     }
 
