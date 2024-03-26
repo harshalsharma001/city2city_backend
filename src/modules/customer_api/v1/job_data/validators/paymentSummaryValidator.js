@@ -9,10 +9,17 @@ const schema = {
             errorMessage: {
                 enum: "Payment type must be equal to one of the allowed values (1, 2)."
             }
+        },
+        temp_id: {
+            type: "string",
+            errorMessage: {
+                type: 'The source floor id field must be a string',
+            },
+           
         }
     },
 
-    required: ["payment_type"], //set required paramenter
+    required: ["payment_type", "temp_id"], //set required paramenter
     additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
 }
 

@@ -1586,6 +1586,17 @@
 							"2"
 						]
 					}
+				},
+				{
+					"in": "query",
+					"name": "temp_id",
+					"description": "Enter temp id (get from accept job list api)",
+					"required": true,
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+						
+					}
 				}
 			],
 			"responses": {

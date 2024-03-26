@@ -243,7 +243,9 @@ const commonConstants = {
     CURRENCY: {
         CODE: "GBP",
         SYMBOL: "£"
-    }
+    },
+
+    PAYMENT_INTENT_STATUS: "succeeded"
 
 
 

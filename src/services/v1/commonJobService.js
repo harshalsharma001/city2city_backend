@@ -3,7 +3,7 @@ import { StatusCodes } from "http-status-codes";
 import { response } from "express";
 
 class commonJobService {
-    constructor({ BaseModel, DateTimeUtil, passwordHash, logger, Email, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService, commonJobModel }) {
+    constructor({ BaseModel, DateTimeUtil, passwordHash, logger, Email, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService, commonJobModel, StripeLib }) {
         this.DateTimeUtil = DateTimeUtil;
         this.passwordHash = passwordHash;
         this.logger = logger;
@@ -16,6 +16,7 @@ class commonJobService {
         this.baseModel = BaseModel;
         this.masterApiCommonService = masterApiCommonService;
         this.commonJobModel = commonJobModel;
+        this.StripeLib = StripeLib;
     }
 
     /** Driver list */

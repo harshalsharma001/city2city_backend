@@ -36,7 +36,7 @@ class jobApiService {
                 intent_id = req.body.payment_intent_id,
                 payment_summary = JSON.parse(req.body.payment_summery),
                 paymentResult = await this.StripeLib.retrivePaymentIntents(intent_id);
-
+                
             let fetchExistingTempId = await this.baseModel.fetchFirstObj({ "id": temp_id }, this.tableConstants.C2C_TEMP_JOBS);
 
             if (fetchExistingTempId == undefined) { /** If temp id not found then return error */
@@ -51,7 +51,7 @@ class jobApiService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_INTENT_ID_ALREADY')
             }
 
-            if (paymentResult.status == false) {
+            if (paymentResult.data.status != this.commonConstants.PAYMENT_INTENT_STATUS) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_IS_INCOMPLETE')
             }
 
@@ -505,11 +505,11 @@ class jobApiService {
     async paymentSummary(requestData, userData) {
 
         try {
-            // const temp_id = this.commonHelpers.decrypt(requestData.temp_id)
-            const payment_type = requestData.payment_type;
+            const temp_id = this.commonHelpers.decrypt(requestData.temp_id),
+                 payment_type = requestData.payment_type;
 
             //Fetch job data
-            const jobData = await this.jobApiModel.fetchObjWithSingleRecord({ 'user_id': userData.user_id }, ['amount', 'id'], this.tableConstants.C2C_TEMP_JOBS);
+            const jobData = await this.jobApiModel.fetchObjWithSingleRecord({ 'user_id': userData.user_id, 'id': temp_id }, ['amount', 'id'], this.tableConstants.C2C_TEMP_JOBS);
 
             if (!jobData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_TEMP_ID_NOT_FOUND')
