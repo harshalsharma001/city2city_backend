@@ -54,15 +54,6 @@
                     "schema": {
                         "type": "integer"
                     }
-                },
-                {
-                    "in": "query",
-                    "name": "rating_to",
-                    "required": false,
-                    "description": "Maximum rating value",
-                    "schema": {
-                        "type": "integer"
-                    }
                 }
             ],
             "responses": {
