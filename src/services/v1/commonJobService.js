@@ -191,7 +191,8 @@ class commonJobService {
                 add_stop = req.body.add_stop,
                 amount = req.body.amount,
                 source_property_type_id = this.commonHelpers.decrypt(req.body.source_property_type_id),
-                destination_property_type_id = this.commonHelpers.decrypt(req.body.destination_property_type_id)
+                destination_property_type_id = this.commonHelpers.decrypt(req.body.destination_property_type_id),
+                total_distance = req.body.total_distance
 
 
 
@@ -319,6 +320,9 @@ class commonJobService {
 
             }));
 
+            //Fetch arrival distance
+            const arrivalDistance = await this.commonJobModel.getDistance(source_latitude, source_longitude, driver_id);
+           
             /** Data for insert  **/
             var insertJobData = {
                 'user_id': userId,
@@ -343,8 +347,10 @@ class commonJobService {
                 'driver_id': driver_id,
                 'amount': amount,
                 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
+                'total_distance': total_distance,
+                'arrival_distance': arrivalDistance[0].distance
             };
-
+          
             /** If category type is home removal then  */
             if (fetchExistingCategoryId.name == this.commonConstants.CATEGORY_TYPE.HOME_REMOVAL) {
                 insertJobData.source_property_type_id = source_property_type_id,
