@@ -38,6 +38,7 @@ class jobModel extends BaseModel {
                 `${tableName}.amount`,
                 `job_track.action as track_status`,
                 `payment_release`,
+                `request_status`,
                 `is_admin_created`,
                 `is_admin_assign`,
             )
@@ -138,6 +139,7 @@ class jobModel extends BaseModel {
                 this.db.raw(`CASE WHEN driver.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', driver.image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS driver_profile_image`),
                 `${tableName}.amount`,
                 `payment_release`,
+                `request_status`,
                 `is_admin_created`,
                 `is_admin_assign`,
             )

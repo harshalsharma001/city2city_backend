@@ -109,7 +109,8 @@ const responseCodeConstant = {
 	"PAYMENT_INTENT_GENERATED": 218,
 	"INTENT_CANT_BE_CREATED": 219,
 	"PAYMENT_IS_INCOMPLETE": 220,
-	"JOB_IS_INCOMPLETE": 221
+	"JOB_IS_INCOMPLETE": 221,
+	"INVALID_B2BENQUIRY_ID": 222
 }
 
 export default responseCodeConstant;
