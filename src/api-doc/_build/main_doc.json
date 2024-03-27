@@ -2723,15 +2723,24 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "job_id"
+                  "job_id",
+                  "payment_card_id"
                 ],
                 "properties": {
                   "job_id": {
                     "type": "string",
-                    "description": "Enter job id (get from accept job list api)",
+                    "description": "Enter temp job id",
                     "example": "lejRej",
                     "errorMessage": {
                       "type": "The job id field must be a string"
+                    }
+                  },
+                  "payment_card_id": {
+                    "type": "string",
+                    "description": "Enter card id",
+                    "example": "card_dsfsdfwrwr",
+                    "errorMessage": {
+                      "type": "The card id field must be a string"
                     }
                   }
                 }

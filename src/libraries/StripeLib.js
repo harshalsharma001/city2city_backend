@@ -246,16 +246,21 @@ class StripeLib {
   }
 
   //create payment intent
-  async createIntent(amount, currency, PaymentMethod, customer_id) {
+  async createIntent(amount, currency, PaymentMethod, customer_id, source) {
     if (PaymentMethod == commonConstants.PAYMENT_MODE.STRIPE) {
       // if payment method card
+      console.log(amount);
+      console.log(currency);
+      console.log(PaymentMethod);
+      console.log(customer_id);
       return this.stripe.paymentIntents
         .create({
           payment_method_types: ["card"],
-          amount: (Number(amount) * 100).toFixed(2),
+          // amount: (Number(amount) * 100).toFixed(2),
           amount: Math.round(amount * 100), //convert to cents
           currency: currency,
-          customer: customer_id
+          customer: customer_id,
+          payment_method: source,
           // automatic_payment_methods: { enabled: true, }
         })
         .then((confirmation) => {

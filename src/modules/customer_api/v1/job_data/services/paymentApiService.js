@@ -38,10 +38,11 @@ class paymentApiService {
             const currency = payment_summary[0].currency == undefined ? this.commonConstants.CURRENCY.CODE : payment_summary[0].currency,
                 stripe_customer_id = userDetails.stripe_customer_id,
                 payment_mode = payment_summary[0].payment_mode,
-                totalAmount = (parseInt(payment_summary[0].total_amount)).toFixed(2);
+                totalAmount = (parseInt(payment_summary[0].total_amount)).toFixed(2),
+                payment_card_id = req.body.payment_card_id;
 
             /** Preparing data for payment intent end*/
-            let paymentResponse = await this.StripeLib.createIntent(totalAmount, currency, payment_mode, stripe_customer_id);
+            let paymentResponse = await this.StripeLib.createIntent(totalAmount, currency, payment_mode, stripe_customer_id, payment_card_id);
 
             if (paymentResponse.status == true) {
                 // Set successfull response
