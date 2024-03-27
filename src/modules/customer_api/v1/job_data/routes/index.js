@@ -7,6 +7,7 @@ import { paymentSummaryValidator } from "../validators/paymentSummaryValidator";
 import { createdriverListValidator } from "~/validators/v1/createdriverListValidator"
 import { giveRatingValidator } from "../validators/giveRatingValidator";
 import { jobIdValidator } from "../validators/jobIdValidator";
+import { paymentIntentValidator } from "../validators/paymentIntentValidator";
 
 // create object for auth controller routes
 const job = new Router();
@@ -79,6 +80,6 @@ job.post('/give-review-rating', checkApiHeaders, jwtVerifyToken, giveRatingValid
 /**
  *  Create payment intent route
  */
-job.post('/create-payment-intent', checkApiHeaders, jwtVerifyToken, jobIdValidator, (req, res, next) => { paymentApiController.createPaymentIntent(req, res, next); });
+job.post('/create-payment-intent', checkApiHeaders, jwtVerifyToken, paymentIntentValidator, (req, res, next) => { paymentApiController.createPaymentIntent(req, res, next); });
 
 export { job };
