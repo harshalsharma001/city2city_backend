@@ -44,7 +44,7 @@ class jobService {
 
             jobList.forEach(async element => {
                 element.id = this.commonHelpers.encrypt(element.id)
-                element.stops = (JSON.parse(element.stops)).length
+                element.stops = element.stops != null && element.stops != "" ? (JSON.parse(element.stops)).length : 0
                 element.date = await this.DateTimeUtil.changeFormat(element.date, "YYYY-MM-DD")
                 //For driver job list
                 if (list_for == 1) {

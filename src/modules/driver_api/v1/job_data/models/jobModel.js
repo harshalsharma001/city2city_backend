@@ -20,7 +20,7 @@ class jobModel extends BaseModel {
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
             "job.job_status", "job.request_status", "job.category_id", "md.value_name as helper", "c.name as category_name",
-            this.db.raw(`JSON_LENGTH(add_stop) as stopCount`), "amount", "payment_release", "u.first_name as customer_first_name", "u.last_name as customer_last_name", "job.is_admin_assign"];
+            this.db.raw(`JSON_LENGTH(add_stop) as stopCount`), "amount", "payment_release", "u.first_name as customer_first_name", "u.last_name as customer_last_name", "job.is_admin_assign", "job.is_admin_created"];
 
         let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
             .select(column)
@@ -29,7 +29,8 @@ class jobModel extends BaseModel {
 
             .innerJoin(`${tableConstants.C2C_CATEGORIES} as c`, "c.id", "job.category_id")
 
-            .innerJoin(`${tableConstants.C2C_USERS} as u`, "u.id", "job.user_id")
+            // .innerJoin(`${tableConstants.C2C_USERS} as u`, "u.id", "job.user_id")
+            .leftJoin(`${tableConstants.C2C_USERS} as u`, "u.id", "job.user_id")
 
             .innerJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "job.driver_id")
 
@@ -163,7 +164,7 @@ class jobModel extends BaseModel {
         // Define the columns to be selected
         const column = `job.id, job.source_location, job.source_latitude, job.source_longitude, job.destination_location, job.destination_latitude, job.destination_longitude, job.availability_date, job.availability_time,
             job.job_status, job.request_status, job.category_id, job.is_admin_assign, md.value_name as helper, c1.name as category_name,
-            JSON_LENGTH(add_stop) as stopCount, amount, payment_release, u1.first_name as customer_first_name, u1.last_name as customer_last_name, u2.radius, ${distanceColumn}, driver_avail.time_slots`;
+            JSON_LENGTH(add_stop) as stopCount, amount, payment_release, u1.first_name as customer_first_name, u1.last_name as customer_last_name, u2.radius, ${distanceColumn}, driver_avail.time_slots, job.is_admin_assign, job.is_admin_created`;
 
         let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
             .select(this.db.raw(column))
@@ -174,7 +175,7 @@ class jobModel extends BaseModel {
                 this.on("c1.id", "job.category_id");
             })
 
-            .innerJoin(`${tableConstants.C2C_USERS} as u1`, function () {
+            .leftJoin(`${tableConstants.C2C_USERS} as u1`, function () {
                 this.on("u1.id", "job.user_id");
             })
 

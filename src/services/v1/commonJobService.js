@@ -295,10 +295,16 @@ class commonJobService {
                     }
                 }
             }
-
+            // Get the current date
+            const currentDate = new Date(),
+               checkVaibilityDate = new Date(availability_date);;
+           
+            if( checkVaibilityDate < currentDate) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "AVAIBILITY_DATE_CAN_NOT_LESS_THAN");
+            }
+           
             /**If add stop not empty then check it's  formate valid or not */
             if (req.body.add_stop != undefined && req.body.add_stop != "") {
-
                 /** Check if add stop json is valid JSON */
                 let isAddStopJson = await this.commonHelpers.isValidJson(add_stop);
 
@@ -338,7 +344,7 @@ class commonJobService {
                 'destination_longitude': destination_longitude,
                 'destination_floor_id': destination_floor_id,
                 'is_destination_lift': is_destination_lift,
-                'add_stop': add_stop,
+                'add_stop': req.body.add_stop != undefined && req.body.add_stop != "" && JSON.parse(req.body.add_stop).length > 0 ? add_stop : null,
                 'vehicle_type_id': vehicle_type_id,
                 'helper_id': helper_id,
                 'availability_date': availability_date,
@@ -351,7 +357,7 @@ class commonJobService {
                 'total_distance': total_distance,
                 'arrival_distance': arrivalDistance[0].distance
             };
-
+           
             /** If category type is home removal then  */
             if (fetchExistingCategoryId.name == this.commonConstants.CATEGORY_TYPE.HOME_REMOVAL) {
                 insertJobData.source_property_type_id = source_property_type_id,
@@ -450,6 +456,7 @@ class commonJobService {
 
                 insertJobData.payment_summary = JSON.stringify(jsonObject)
                 insertJobData.is_admin_created = this.commonConstants.STATUS.YES;
+                insertJobData.user_id = null;
                 const jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_JOBS);
 
                 if (jobData) {
