@@ -383,12 +383,14 @@
                                                     "destination_property_type": "flat",
                                                     "category_name": "furniture and all items",
                                                     "customer_vehicle": {
-                                                        "first_name": "shivi",
-                                                        "last_name": "sinha",
-                                                        "email": "customer@mailinator.com",
-                                                        "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/jhrOgcwDyd.webp",
-                                                        "vehicle_name": "van",
-                                                        "vehicle_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/vehicle/3ll0qzpblrhoggpd.png"
+                                                        "vehicle_name": "Van",
+                                                        "vehicle_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/vehicle/3eWFFjPsK1.webp"
+                                                    },
+                                                    "customer_info": {
+                                                    "first_name": "vaishali",
+                                                    "last_name": "rathore",
+                                                    "email": "vaishali@mailinator.com",
+                                                    "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/qjlTwtejYZ.webp"
                                                     },
                                                     "pickup_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/XeSkFIGgY2.webp",
                                                     "delivered_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/JQSj8FSMGC.webp",

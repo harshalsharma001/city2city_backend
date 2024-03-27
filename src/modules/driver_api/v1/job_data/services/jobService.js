@@ -77,7 +77,7 @@ class jobService {
                     const { radius, distance, time_slots, ...rest } = job;
                     return rest;
                 });
-
+            
             } else if (listType == this.commonConstants.JOB_LIST_TYPE.CURRENT) { // For current job list
                 where = {
                     driver_id: userData.user_id,
@@ -184,7 +184,7 @@ class jobService {
                 'id': jobId
             },
                 selectedColoumm = ["source_location", "source_latitude", "source_longitude", "destination_location", "destination_latitude", "destination_longitude", "availability_date", "availability_time", "source_floor_id", "destination_floor_id",
-                    "job_status", "request_status", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "estimated_time", "add_stop as stops", "user_id", "payment_summary", "is_admin_assign"];
+                    "job_status", "request_status", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "estimated_time", "add_stop as stops", "user_id", "payment_summary", "is_admin_assign", "is_admin_created"];
 
             // Fetch job details based on the query conditions
             const jobData = await this.jobModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);
@@ -251,18 +251,19 @@ class jobService {
 
                 //Get customer info
                 const customer = await this.jobModel.fetchObjWithSingleRecord({ id: jobDetail.user_id }, ["first_name", "last_name", "email", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/', image), image) AS profile_image`)], this.tableConstants.C2C_USERS);
-
-                //Get vehicel Type info
-                const selectedColoumm = [
-                    "vehicle_name",
-                    `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.VEHICLE.FILE_UPLOAD_PATH}/', vehicle_image), vehicle_image) AS vehicle_image`
-                ]
-                const vehicelType = await this.jobModel.fetchObjWithSingleRecord({ id: jobDetail.vehicle_type_id }, selectedColoumm, this.tableConstants.C2C_VEHICLE_INFOS);
-
+                  
+                      //Get vehicel Type info
+                    const selectedColoumm = [
+                        "vehicle_name",
+                        `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.VEHICLE.FILE_UPLOAD_PATH}/', vehicle_image), vehicle_image) AS vehicle_image`
+                    ]
+                    const vehicelType = await this.jobModel.fetchObjWithSingleRecord({ id: jobDetail.vehicle_type_id }, selectedColoumm, this.tableConstants.C2C_VEHICLE_INFOS);
+              
                 //Add category name, driver and vehicle info in job Details obj
                 jobDetail.category_name = categoryName.category_name
-                jobDetail.customer_vehicle = { ...customer, ...vehicelType }
-
+                jobDetail.customer_vehicle = vehicelType
+                jobDetail.customer_info = {...customer}
+              
                 //pickup and delivered image
                 jobDetail.pickup_image = pickupImage;
                 jobDetail.delivered_image = deliveredImage;
