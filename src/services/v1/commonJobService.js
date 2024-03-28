@@ -33,7 +33,8 @@ class commonJobService {
                 helper_id = this.commonHelpers.decrypt(requestData.helper_id),
                 add_stop = requestData.add_stop,
                 source_property_type_id = this.commonHelpers.decrypt(requestData.source_property_type_id),
-                destination_property_type_id = this.commonHelpers.decrypt(requestData.destination_property_type_id)
+                destination_property_type_id = this.commonHelpers.decrypt(requestData.destination_property_type_id),
+                availability_date = req.body.availability_date
 
 
             /** Check category id */
@@ -43,8 +44,8 @@ class commonJobService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CATEGORY_ID_NOT_FOUND')
 
             }
-
-            if (category_type_id == this.commonConstants.CATEGORY_TYPES_ID.HOME_REMOVAL) {
+           
+            if (fetchExistingCategoryId.name == this.commonConstants.CATEGORY_TYPE.HOME_REMOVAL) {
 
 
                 /** Check source property type id */
@@ -143,6 +144,15 @@ class commonJobService {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'ADD_STOP_JSON_NOT_VALID')
 
                 }
+            }
+
+            // Get the current date
+            const date = new Date(),
+               checkVaibilityDate = availability_date,
+               currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD")
+
+            if( checkVaibilityDate < currentDate) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "AVAIBILITY_DATE_CAN_NOT_LESS_THAN");
             }
 
             var jobData = await this.commonJobModel.getDriverList(requestData, requestData.id);
@@ -296,13 +306,14 @@ class commonJobService {
                 }
             }
             // Get the current date
-            const currentDate = new Date(),
-               checkVaibilityDate = new Date(availability_date);;
-           
+            const date = new Date(),
+               checkVaibilityDate = availability_date,
+               currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD")
+
             if( checkVaibilityDate < currentDate) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "AVAIBILITY_DATE_CAN_NOT_LESS_THAN");
             }
-           
+
             /**If add stop not empty then check it's  formate valid or not */
             if (req.body.add_stop != undefined && req.body.add_stop != "") {
                 /** Check if add stop json is valid JSON */

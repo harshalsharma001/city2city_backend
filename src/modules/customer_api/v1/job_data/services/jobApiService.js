@@ -161,7 +161,7 @@ class jobApiService {
             }
 
             // Define query conditions when list type is pending 
-            let where, whereInKey, whereInReq, offset, loadMore;
+            let where, whereInKey, whereInReq, offset, loadMore, orWhere;
             if (listType == this.commonConstants.JOB_LIST_TYPE.PENDING) { // For pending job list
                 where = {
                     user_id: userData.user_id,
@@ -179,6 +179,9 @@ class jobApiService {
                 where = {
                     user_id: userData.user_id,
                     request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_CUSTOMER
+                },
+                orWhere = {
+                    request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT
                 }
                 whereInKey = "job_status"
                 whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER]
@@ -217,7 +220,7 @@ class jobApiService {
             }
 
             // Fetch job list based on the query conditions
-            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset);
+            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, orWhere);
 
             // Process job list data
             const jobListData = await Promise.all(jobList.map(async job => {
@@ -379,10 +382,10 @@ class jobApiService {
                         ...rest,
                         dimension_units: response.dimension_units.find(
                             (dimension_units) => dimension_units.id === item.unit
-                        )?.value_name,
+                        )?.value_name || null,
                         weight_unit: response.weight_units.find(
                             (weight_unit) => weight_unit.id === item.weight_unit
-                        )?.value_name
+                        )?.value_name || null
                     };
                 });
 

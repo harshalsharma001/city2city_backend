@@ -439,12 +439,12 @@
                 "$ref": "././admin_api/job/jobPath.json#/components/job-detail"
             }
         },
-        "/assign-job/{job_id}": {
+        "/admin/assign-job/{job_id}": {
             "put": {
                 "$ref": "././admin_api/job/jobPath.json#/components/assign-job"
             }
         },
-        "/cancel-job/{job_id}": {
+        "/admin/cancel-job/{job_id}": {
             "patch": {
                 "$ref": "././admin_api/job/jobPath.json#/components/cancel-job"
             }

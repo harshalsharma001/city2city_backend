@@ -292,10 +292,10 @@ class jobService {
                         ...rest,
                         dimension_units: response.dimension_units.find(
                             (dimension_units) => dimension_units.id === item.unit
-                        )?.value_name,
+                        )?.value_name || null,
                         weight_unit: response.weight_units.find(
                             (weight_unit) => weight_unit.id === item.weight_unit
-                        )?.value_name
+                        )?.value_name || null
                     };
                 });
 
