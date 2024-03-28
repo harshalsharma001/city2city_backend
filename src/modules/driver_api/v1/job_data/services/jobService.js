@@ -77,7 +77,7 @@ class jobService {
                     const { radius, distance, time_slots, ...rest } = job;
                     return rest;
                 });
-            
+
             } else if (listType == this.commonConstants.JOB_LIST_TYPE.CURRENT) { // For current job list
                 where = {
                     driver_id: userData.user_id,
@@ -251,19 +251,19 @@ class jobService {
 
                 //Get customer info
                 const customer = await this.jobModel.fetchObjWithSingleRecord({ id: jobDetail.user_id }, ["first_name", "last_name", "email", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/', image), image) AS profile_image`)], this.tableConstants.C2C_USERS);
-                  
-                      //Get vehicel Type info
-                    const selectedColoumm = [
-                        "vehicle_name",
-                        `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.VEHICLE.FILE_UPLOAD_PATH}/', vehicle_image), vehicle_image) AS vehicle_image`
-                    ]
-                    const vehicelType = await this.jobModel.fetchObjWithSingleRecord({ id: jobDetail.vehicle_type_id }, selectedColoumm, this.tableConstants.C2C_VEHICLE_INFOS);
-              
+
+                //Get vehicel Type info
+                const selectedColoumm = [
+                    "vehicle_name",
+                    `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.VEHICLE.FILE_UPLOAD_PATH}/', vehicle_image), vehicle_image) AS vehicle_image`
+                ]
+                const vehicelType = await this.jobModel.fetchObjWithSingleRecord({ id: jobDetail.vehicle_type_id }, selectedColoumm, this.tableConstants.C2C_VEHICLE_INFOS);
+
                 //Add category name, driver and vehicle info in job Details obj
                 jobDetail.category_name = categoryName.category_name
                 jobDetail.customer_vehicle = vehicelType
-                jobDetail.customer_info = {...customer}
-              
+                jobDetail.customer_info = { ...customer }
+
                 //pickup and delivered image
                 jobDetail.pickup_image = pickupImage;
                 jobDetail.delivered_image = deliveredImage;
@@ -451,10 +451,10 @@ class jobService {
             }
 
             // Define conditions for fetching job data details
-            const where = { id: jobId };
+            const where = { id: jobId, driver_id: userData.user_id };
 
             // Fetch job details from the database
-            const jobData = await this.jobModel.fetchObjWithSingleRecord(where, ["payment_release"], this.tableConstants.C2C_JOBS);
+            const jobData = await this.jobModel.fetchObjWithSingleRecord(where, ["payment_release", "job_status"], this.tableConstants.C2C_JOBS);
 
             if (!jobData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
