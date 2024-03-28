@@ -1686,28 +1686,29 @@
                     "example": [
                       {
                         "is_custom_item": "0",
-                        "category_id": "0dN6dL",
-                        "item_id": "5eVMdE",
+                        "category_id": "oeEPKd",
+                        "item_id": "rb29Pa",
+                        "item_name": "sofa",
                         "quantity": "1",
-                        "width": "10",
-                        "height": "20",
-                        "depth": "10",
-                        "unit_id": "nelxle",
-                        "estimated_weight": "30",
-                        "estimated_weight_unit_id": "negZ9d"
+                        "width": null,
+                        "height": null,
+                        "depth": null,
+                        "unit_id": null,
+                        "estimated_weight": null,
+                        "estimated_weight_unit_id": null
                       },
                       {
                         "is_custom_item": "1",
                         "category_id": null,
                         "item_id": null,
                         "item_name": "lamp",
-                        "quantity": "1",
+                        "quantity": "3",
                         "width": "10",
                         "height": "20",
                         "depth": "10",
-                        "unit_id": "nelxle",
+                        "unit_id": "PdRqbG",
                         "estimated_weight": "30",
-                        "estimated_weight_unit_id": "negZ9d"
+                        "estimated_weight_unit_id": "ZdPwbK"
                       }
                     ]
                   },
@@ -2238,28 +2239,29 @@
                     "example": [
                       {
                         "is_custom_item": "0",
-                        "category_id": "0dN6dL",
-                        "item_id": "5eVMdE",
+                        "category_id": "oeEPKd",
+                        "item_id": "rb29Pa",
+                        "item_name": "sofa",
                         "quantity": "1",
-                        "width": "10",
-                        "height": "20",
-                        "depth": "10",
-                        "unit_id": "nelxle",
-                        "estimated_weight": "30",
-                        "estimated_weight_unit_id": "negZ9d"
+                        "width": null,
+                        "height": null,
+                        "depth": null,
+                        "unit_id": null,
+                        "estimated_weight": null,
+                        "estimated_weight_unit_id": null
                       },
                       {
                         "is_custom_item": "1",
                         "category_id": null,
                         "item_id": null,
                         "item_name": "lamp",
-                        "quantity": "1",
+                        "quantity": "3",
                         "width": "10",
                         "height": "20",
                         "depth": "10",
-                        "unit_id": "nelxle",
+                        "unit_id": "PdRqbG",
                         "estimated_weight": "30",
-                        "estimated_weight_unit_id": "negZ9d"
+                        "estimated_weight_unit_id": "ZdPwbK"
                       }
                     ]
                   },
@@ -2978,7 +2980,7 @@
           {
             "in": "query",
             "name": "type",
-            "description": "please select any one type (pending, current, all)",
+            "description": "please select any one type (pending, current, all/history)",
             "required": true,
             "schema": {
               "type": "string",
@@ -16236,7 +16238,7 @@
         }
       }
     },
-    "/assign-job/{job_id}": {
+    "/admin/assign-job/{job_id}": {
       "put": {
         "summary": "Assign job to driver",
         "description": "This API used to assign job to driver.",
@@ -16381,7 +16383,7 @@
         }
       }
     },
-    "/cancel-job/{job_id}": {
+    "/admin/cancel-job/{job_id}": {
       "patch": {
         "summary": "Cancel job",
         "description": "This API used to cancel job.",
