@@ -43,7 +43,7 @@ class paymentApiService {
 
             /** Preparing data for payment intent end*/
             let paymentResponse = await this.StripeLib.createIntent(totalAmount, currency, payment_mode, stripe_customer_id, payment_card_id);
-
+        
             if (paymentResponse.status == true) {
                 // Set successfull response
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'PAYMENT_INTENT_GENERATED',
