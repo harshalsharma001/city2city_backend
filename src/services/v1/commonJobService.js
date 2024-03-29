@@ -200,12 +200,10 @@ class commonJobService {
                 category_json = req.body.category_json,
                 helper_id = this.commonHelpers.decrypt(req.body.helper_id),
                 add_stop = req.body.add_stop,
-                amount = req.body.amount,
+                // amount = req.body.amount,
                 source_property_type_id = this.commonHelpers.decrypt(req.body.source_property_type_id),
                 destination_property_type_id = this.commonHelpers.decrypt(req.body.destination_property_type_id),
                 total_distance = req.body.total_distance
-
-
 
             /** Check category id */
             const fetchExistingCategoryId = await this.baseModel.fetchFirstObj({ "id": category_type_id, "parent_id": this.commonConstants.PARENTID, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_CATEGORIES);
@@ -341,6 +339,28 @@ class commonJobService {
             //Fetch arrival distance
             const arrivalDistance = await this.commonJobModel.getDistance(source_latitude, source_longitude, driver_id);
 
+            // Create a Date object
+            const arrDate = new Date(availability_date);
+           
+            // Get the day name
+            const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const dayName = dayNames[arrDate.getDay()];
+            console.log("dayName", dayName)
+          
+            //Fetch avaibilty data of driver
+            const avaibiltyData = await this.commonJobModel.fetchObjWithSingleRecord({driver_id: driver_id, days: dayName},["time_slots"], this.tableConstants.C2C_DRIVER_AVAILABILITY );
+           
+            //Create obj
+            const resObj = {
+                id: driver_id,
+                distance: arrivalDistance[0].distance,
+                time_slots: avaibiltyData.time_slots
+            }
+
+            const calAmount = await this.commonJobModel.driverCalculation(resObj, req.body);
+            const amount = Number(calAmount);
+            console.log("amount", amount)
+          
             /** Data for insert  **/
             var insertJobData = {
                 'user_id': userId,
