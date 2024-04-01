@@ -97,13 +97,6 @@ class authApiService {
             }
         }
 
-
-
-
-
-
-
-
         // if phone _number not empty then check phone number 
         if (phone_num && dial_code) {
             var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_num }, this.tableConstants.C2C_USERS);
@@ -121,8 +114,6 @@ class authApiService {
 
 
         // data for insert  
-
-
         var insertData = {
             'first_name': first_name,
             'last_name': last_name,
@@ -178,7 +169,24 @@ class authApiService {
         var userData = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userId[0] }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
         var response = await this.commonHelpers.getLoginResponse(userData);
 
+        const mailOptions = {
+            from: process.env.SMTP_FROM_MAIL, // sender address 
+            to: userData.email, // receiver email
+            subject: `Welcome to ${process.env.APP_NAME}`,
+            template: 'welcomeEmail', // the name of the template file i.e welcomeEmail.handlebars
+            context: {
+                fullname: `${userData.first_name} ${userData.last_name}`,
+                admin_base_url: process.env.ASSETS_URL_BASE,
+                app_name: process.env.APP_NAME
+            }
+        };
 
+        this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+            if (emailReturn.emailReturn == true) {
+                console.log('welcome mail sent', emailReturn);
+            }
+
+        })
 
         return {
             status_code: StatusCodes.OK,

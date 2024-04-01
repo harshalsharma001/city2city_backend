@@ -60,9 +60,36 @@ class jobModel extends BaseModel {
         //For driver job list
         if (list_for == 1) {
             result.where('driver_id', driver_id);
+            if (search) {
+                result.where(builder => {
+                    builder.where(`${tableName}.source_location`, 'like', `%${search}%`)
+                        .orWhere(`${tableName}.destination_location`, 'like', `%${search}%`)
+                        .orHaving(`customer_first_name`, 'like', `%${search}%`)
+                        .orHaving(`customer_last_name`, 'like', `%${search}%`)
+                })
+            }
         } //For customer job list
         else if (list_for == 2) {
             result.where('user_id', customer_id);
+            if (search) {
+                result.where(builder => {
+                    builder.where(`${tableName}.source_location`, 'like', `%${search}%`)
+                        .orWhere(`${tableName}.destination_location`, 'like', `%${search}%`)
+                        .orHaving(`driver_first_name`, 'like', `%${search}%`)
+                        .orHaving(`driver_last_name`, 'like', `%${search}%`)
+                })
+            }
+        } else {
+            if (search) {
+                result.where(builder => {
+                    builder.where(`${tableName}.source_location`, 'like', `%${search}%`)
+                        .orWhere(`${tableName}.destination_location`, 'like', `%${search}%`)
+                        .orHaving(`customer_first_name`, 'like', `%${search}%`)
+                        .orHaving(`customer_last_name`, 'like', `%${search}%`)
+                        .orHaving(`driver_first_name`, 'like', `%${search}%`)
+                        .orHaving(`driver_last_name`, 'like', `%${search}%`)
+                })
+            }
         }
 
         if (filter_by_date) {
@@ -77,21 +104,10 @@ class jobModel extends BaseModel {
             result.where(`${tableName}.job_status`, filter_by_job_status);
         }
 
-        if (search) {
-            result.where(builder => {
-                builder.where(`${tableName}.source_location`, 'like', `%${search}%`)
-                    .orWhere(`${tableName}.destination_location`, 'like', `%${search}%`)
-                    .orHaving(`customer_first_name`, 'like', `%${search}%`)
-                    .orHaving(`customer_last_name`, 'like', `%${search}%`)
-                    .orHaving(`driver_first_name`, 'like', `%${search}%`)
-                    .orHaving(`driver_last_name`, 'like', `%${search}%`)
-            })
-        }
-
         if (filter_by_track_job) {
             result.havingRaw(`track_status = ?`, filter_by_track_job);
         }
-
+        console.log(result.toString());
         return result.then((res) => {
             if (count === 1) {
                 return res.length == 0 ? 0 : res[0].job_count
@@ -133,11 +149,11 @@ class jobModel extends BaseModel {
                 `ct.name`,
                 `customer.first_name as customer_first_name`,
                 `customer.last_name as customer_last_name`,
-                `customer.email`,
+                `customer.email as customer_email`,
                 this.db.raw(`CASE WHEN customer.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', customer.image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS customer_profile_image`),
                 `driver.first_name as driver_first_name`,
                 `driver.last_name as driver_last_name`,
-                `driver.email`,
+                `driver.email as driver_email`,
                 this.db.raw(`CASE WHEN driver.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', driver.image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS driver_profile_image`),
                 `${tableName}.amount`,
                 `payment_release`,
