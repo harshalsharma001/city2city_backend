@@ -40,7 +40,7 @@ class driverModel extends BaseModel {
                     }
 
                     if (rating_from !== undefined && rating_to !== undefined && rating_from !== '' && rating_to !== '') {
-                        sel.andWhereBetween(self.db.raw(`CAST(JSON_UNQUOTE(JSON_EXTRACT(CalculateUserRating(${tableName}.id), "$.average_rating")) AS DECIMAL)`), [rating_from, rating_to]);
+                        sel.andWhereBetween(self.db.raw(`CAST(JSON_UNQUOTE(JSON_EXTRACT(CalculateUserRating(${tableName}.id), "$.average_rating")) AS DECIMAL(3,1))`), [rating_from, rating_to]);
                     }
 
                     sel.groupBy(`${tableName}.id`)
@@ -93,14 +93,17 @@ class driverModel extends BaseModel {
             }
 
             if (rating_from !== undefined && rating_to !== undefined && rating_from !== '' && rating_to !== '') {
-                result.whereBetween(this.db.raw(`CAST(JSON_UNQUOTE(JSON_EXTRACT(CalculateUserRating(${tableName}.id), "$.average_rating")) AS DECIMAL)`), [rating_from, rating_to]);
+
+                console.log(rating_from);
+                console.log(rating_to);
+                result.whereBetween(this.db.raw(`CAST(JSON_UNQUOTE(JSON_EXTRACT(CalculateUserRating(${tableName}.id), "$.average_rating")) AS DECIMAL(3,1))`), [rating_from, rating_to]);
             }
 
         }
 
+        console.log(result.toString());
         if (count === 1) {
             const res = await result;
-            console.log(result.toString());
             return res.length == 0 ? 0 : res[0].driver_count;
         } else {
             return await result;
