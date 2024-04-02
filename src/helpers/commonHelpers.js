@@ -7,7 +7,9 @@ import commonConstants from '~/constants/commonConstants';
 import DateTimeUtil from "../utils/DateTimeUtil";
 import BaseModel from "../models/BaseModel";
 import tableConstants from "../constants/tableConstants";
+import FirebaseLib from "~/libraries/FirebaseLib";
 
+const FirebaseLibObj = new FirebaseLib()
 const JwtAuthSecurityObj = new JwtAuthSecurity()
 const DateTimeUtilObj = new DateTimeUtil()
 const baseModelObj = new BaseModel()
