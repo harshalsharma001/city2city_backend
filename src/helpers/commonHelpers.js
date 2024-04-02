@@ -4,9 +4,13 @@ import Hashids from "hashids";
 import responseCodeConstant from "~/constants/responseCodeConstant";
 import JwtAuthSecurity from "~/libraries/JwtAuthSecurity";
 import commonConstants from '~/constants/commonConstants';
-
+import DateTimeUtil from "../utils/DateTimeUtil";
+import BaseModel from "../models/BaseModel";
+import tableConstants from "../constants/tableConstants";
 
 const JwtAuthSecurityObj = new JwtAuthSecurity()
+const DateTimeUtilObj = new DateTimeUtil()
+const baseModelObj = new BaseModel()
 
 // Creating hashids object with hash length of 6
 const hashidObj = new Hashids("", 6),
@@ -44,15 +48,15 @@ async function getLoginResponse(userData, userType = "") {
 
     let tokenData, encryptUserId, user_role;
 
-     // encrypt the user id
-    if( userType == commonConstants.USER_TYPE.ADMIN) {
-         encryptUserId = encrypt(userData.id);
-         user_role = userType;
-    }else{
-         encryptUserId = encrypt(userData.user_id);
-         user_role = userData.user_role
+    // encrypt the user id
+    if (userType == commonConstants.USER_TYPE.ADMIN) {
+        encryptUserId = encrypt(userData.id);
+        user_role = userType;
+    } else {
+        encryptUserId = encrypt(userData.user_id);
+        user_role = userData.user_role
     }
-   
+
     tokenData = {
         "user_id": encryptUserId,
         "device_id": userData.device_id,
@@ -95,7 +99,7 @@ async function prepareResponse(statusCode, messageCode, response) {
 }
 
 // get random string according to requird length
-const getRandomString = function(strLength, charSet) {
+const getRandomString = function (strLength, charSet) {
     var result = [];
 
     strLength = strLength || 5;
@@ -131,6 +135,74 @@ async function isValidJson(jsonData) {
     }
 }
 
+/**
+ * Create function for set notification.
+  @param {} notificationData 
+  @param {} sendPushNotification 
+ */
+const setNotification = async (notificationData, sendPushNotification = true) => {
+
+    try {
+        const currentTime = await DateTimeUtilObj.getCurrentTimeObjForDB(),
+            whereUserId = {
+                "id": notificationData.sender_id
+            };
+
+        // insert into users_notification insertData
+        const insertData = {
+            "sender_id": notificationData.sender_id,
+            "receiver_id": notificationData.receiver_id,
+            "sender_type": notificationData.sender_type,
+            "receiver_type": notificationData.receiver_type,
+            "type": notificationData.type,
+            "type_id": notificationData.type_id,
+            "title": notificationData.title,
+            "action": notificationData.action,
+            "description": notificationData.description,
+            "created_at": currentTime
+        };
+        const insertNotification = await baseModelObj.createObj(insertData, tableConstants.C2C_NOTIFICATIONS);
+        const notificationId = insertNotification[0];
+
+        //To send notification
+        if (sendPushNotification) {
+
+            let type_id_encrypted = (notificationData.type_id) ? commonHelpers.encrypt(notificationData.type_id) : null;
+            notificationData.description = notificationData.description.replace(/<\/?[^>]+(>|$)/g, "").replace(/"/g, "")
+            const notificationPayload = {
+                "title": notificationData.title,
+                "description": notificationData.description,
+                "body": notificationData.description,
+                "action": notificationData.action,
+                "type_id": type_id_encrypted,
+                "type": notificationData.type,
+                "notification_id": commonHelpers.encrypt(notificationId)
+            },
+                whereUserId = {
+                    "id": notificationData.receiver_id
+                };
+
+            // fetch receiver detail receiver_info device_token, notification_enabled
+            const receiver_info = await baseModelObj.fetchObj(whereUserId, tableConstants.C2C_USERS);
+            const receiver_device_info = await baseModelObj.fetchObj({ 'user_id': notificationData.receiver_id }, tableConstants.C2C_USER_DEVICES);
+            const device_token = receiver_device_info[0].device_token,
+                notification_enabled = receiver_info[0].notification_enable;
+
+            if (notification_enabled == commonConstants.NOTIFICATION_ENABLED && device_token != null && device_token != "" && notificationData.receiver_type != commonConstants.NOTIFICATION_USER_TYPE_ADMIN) {
+                let responseData = await FirebaseLibObj.sendNotification(device_token, notificationPayload);
+            } else {
+                return notificationId;
+            }
+
+        } else {
+            return notificationId;
+        }
+    } catch (error) {
+        console.log(error);
+        return error;
+    }
+}
+
 const commonHelpers = {
     getOtp,
     encrypt,
@@ -141,7 +213,8 @@ const commonHelpers = {
     getRandomPassword,
     prepareResponse,
     isValidJson,
-    getRandomString
+    getRandomString,
+    setNotification
 }
 
 export default commonHelpers

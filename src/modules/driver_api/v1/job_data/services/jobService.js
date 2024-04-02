@@ -1,6 +1,12 @@
 import Path from "path";
 import { StatusCodes } from "http-status-codes";
 import { response } from "express";
+import i18n from "~/config/i18n.config";
+import {
+    LocaleService
+} from "~/utils/localeService";
+
+var localeService = new LocaleService(i18n);
 
 class jobService {
     constructor({ jobModel, DateTimeUtil, logger, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService }) {
@@ -320,7 +326,7 @@ class jobService {
 
             // Decrypt the job_id from the request parameters
             const jobId = this.commonHelpers.decrypt(reqParam.job_id);
-
+            console.log(userData);
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
@@ -330,7 +336,7 @@ class jobService {
             const where = { id: jobId };
 
             // Fetch job details from the database
-            const jobData = await this.jobModel.fetchObjWithSingleRecord(where, ["request_status"], this.tableConstants.C2C_JOBS);
+            const jobData = await this.jobModel.fetchObjWithSingleRecord(where, ["id", "request_status", "user_id", "driver_id"], this.tableConstants.C2C_JOBS);
 
             if (!jobData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
@@ -347,14 +353,36 @@ class jobService {
             }
 
             let updateCondition;
+            var notificationData = {
+                "sender_id": jobData.driver_id,
+                "receiver_id": jobData.user_id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                "type_id": jobData.id,
+                "title": "Job offer",
+                "action": "job_offer",
+                "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
+            }
+            let userDetail = await this.jobModel.fetchFirstObj({ id: jobData.driver_id }, this.tableConstants.C2C_USERS);
+
             if (requestData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT) {
                 updateCondition = { request_status: requestData.request_status, driver_id: userData.user_id }
+                notificationData.title = "Job accepted"
+                notificationData.action = "job_accepted"
+                notificationData.description = `<strong>${userDetail.first_name} ${userDetail.last_name}</strong> ${localeService.translate("NOTIFY_JOB_ACCEPTED")}`
+
             } else {
                 updateCondition = { request_status: requestData.request_status }
                 // add data into cancellation table 
                 let insertData = { 'job_id': jobId, driver_id: userData.user_id, 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB() }
                 await this.jobModel.createObj(insertData, this.tableConstants.C2C_JOB_CANCELLATIONS);
+                notificationData.title = "Job declined"
+                notificationData.action = "job_declined"
+                notificationData.description = `<strong>${userDetail.first_name} ${userDetail.last_name}</strong> ${localeService.translate("NOTIFY_JOB_DECLINED")}`
             }
+
+            await this.commonHelpers.setNotification(notificationData);
 
             // Update request status 
             let updateResult = await this.jobModel.updateObj(updateCondition, where, this.tableConstants.C2C_JOBS);

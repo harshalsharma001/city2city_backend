@@ -245,10 +245,21 @@ const commonConstants = {
         SYMBOL: "£"
     },
 
-    PAYMENT_INTENT_STATUS: "succeeded"
+    PAYMENT_INTENT_STATUS: "succeeded",
 
+    NOTIFICATION_ENABLED: 1,
+    NOTIFICATION_DISABLE: 0,
 
-
+    NOTIFICATION_USER_TYPE: {
+        ADMIN: 0,
+        DRIVER: 1,
+        CUSTOMER: 2
+    },
+    NOTIFICATION_TYPE: {
+        JOB: 1,
+        PAYMENT: 2,
+        BROADCAST: 3,
+    }
 
 };
 

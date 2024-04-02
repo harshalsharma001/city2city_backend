@@ -1,6 +1,12 @@
 import Path from "path";
 import { StatusCodes } from "http-status-codes";
 import { response } from "express";
+import i18n from "~/config/i18n.config";
+import {
+    LocaleService
+} from "~/utils/localeService";
+
+var localeService = new LocaleService(i18n);
 
 class jobApiService {
     constructor({ BaseModel, jobApiModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService, StripeLib }) {
@@ -128,6 +134,22 @@ class jobApiService {
                     }
 
                 });
+
+                let userData = await this.baseModel.fetchFirstObj({ id: userId }, this.tableConstants.C2C_USERS);
+
+                var notificationData = {
+                    "sender_id": userId,
+                    "receiver_id": fetchExistingTempId.driver_id,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                    "type_id": jobData,
+                    "title": "Job offer",
+                    "action": "job_offer",
+                    "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
+                }
+                await this.commonHelpers.setNotification(notificationData);
+
                 /**Sucess response */
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 
@@ -180,9 +202,9 @@ class jobApiService {
                     user_id: userData.user_id,
                     request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_CUSTOMER
                 },
-                orWhere = {
-                    request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT
-                }
+                    orWhere = {
+                        request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT
+                    }
                 whereInKey = "job_status"
                 whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER]
 
