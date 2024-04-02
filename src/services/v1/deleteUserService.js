@@ -45,11 +45,11 @@ class deleteUserService {
                 whereRequest = { 'user_id': userData.user_id,'request_status': this.commonConstants.JOB.REQUEST_STATUS.ACCEPT }
             } else {
                 whereUserId = { 'driver_id': userData.user_id }
-                whereUserId = { 'driver_id': userData.user_id, 'request_status': this.commonConstants.JOB.REQUEST_STATUS.ACCEPT }
+                whereRequest = { 'driver_id': userData.user_id, 'request_status': this.commonConstants.JOB.REQUEST_STATUS.ACCEPT }
             }
 
             const checkJobs = await this.baseModel.fetchObjWhereIn(whereRequest, whereInKey, whereInReq, this.tableConstants.C2C_JOBS);
-             
+        
             //Check user can delete account or not
             if (checkJobs.length > 0) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_NOT_DELETED_ACCOUNT")
