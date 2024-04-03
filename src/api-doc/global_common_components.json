@@ -47,6 +47,14 @@
     {
       "name": "Admin- Job",
       "description": "This is job admin module."
+    },
+    {
+      "name": "Admin- Category",
+      "description": "This is category admin module."
+    },
+    {
+      "name": "Admin- Coupon",
+      "description": "This is coupon admin module."
     }
   ]
 }
