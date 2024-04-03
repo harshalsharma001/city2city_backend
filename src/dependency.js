@@ -23,6 +23,13 @@ container.register({
   categoryModel: asClass(require('./modules/admin_api/category/models/categoryModel')).singleton()
 });
 
+// Admin category api related classes 
+container.register({
+  couponController: asClass(require('./modules/admin_api/coupon/controllers/couponController')).singleton(),
+  couponService: asClass(require('./modules/admin_api/coupon/services/couponService')).singleton(),
+  couponModel: asClass(require('./modules/admin_api/coupon/models/couponModel')).singleton()
+});
+
 // Admin customer api related classes 
 container.register({
   customerController: asClass(require('./modules/admin_api/customer/controllers/customerController')).singleton(),
