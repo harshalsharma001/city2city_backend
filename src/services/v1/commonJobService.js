@@ -341,6 +341,21 @@ class commonJobService {
                 }
             }
 
+            for (let index = 0; index < JSON.parse(category_json).length; index++) {
+                const element = JSON.parse(category_json)[index];
+                console.log(element);
+                if (element.is_custom_item == this.commonConstants.STATUS.YES) {
+
+                    let checkCustomItem = await this.baseModel.fetchFirstObj({ 'item_name': element.item_name, 'is_custom_item': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_JOB_ITEMS);
+                    let checkJobItem = await this.baseModel.fetchFirstObj({ 'name': element.item_name, 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_CATEGORIES);
+
+                    if (checkCustomItem || checkJobItem) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CUSTOM__ITEM_NAME_ALREADY_EXIST')
+                    }
+                }
+
+            }
+
             const categoryData = JSON.parse(category_json).map((item) => ({
                 ...item,
                 // Decrypt category id using commonHelpers
@@ -351,6 +366,7 @@ class commonJobService {
                 unit_id: this.commonHelpers.decrypt(item.unit_id),
                 // Decrypt estimated weight unit id using commonHelpers
                 estimated_weight_unit_id: this.commonHelpers.decrypt(item.estimated_weight_unit_id)
+
 
             }));
 

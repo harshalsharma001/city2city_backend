@@ -20,7 +20,8 @@ class jobApiModel extends BaseModel {
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
             "job.job_status", "job.request_status", "job.amount", "v.vehicle_name as vehicle_type_name", "job.category_id", "md1.value_name as helper", "md2.value_name as source_floor_name", "md3.value_name as destination_floor_name", "c.name as category_name",
-            this.db.raw(`JSON_LENGTH(add_stop) as stopCount`)];
+            this.db.raw(`JSON_LENGTH(add_stop) as stopCount`),
+            this.db.raw(`COALESCE(md2.value_code, 0) + COALESCE(md3.value_code, 0) AS floors`)];
 
         let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
             .select(column)
@@ -66,7 +67,7 @@ class jobApiModel extends BaseModel {
             prepareQuery.offset(offset).limit(limit);
         }
 
-        // console.log(prepareQuery.toString());
+        console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
