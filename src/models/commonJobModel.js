@@ -3,12 +3,13 @@ import tableConstants from '~/constants/tableConstants';
 
 class jobModel extends BaseModel {
 
-    constructor({ db, logger, commonConstants, commonHelpers }) {
+    constructor({ db, logger, commonConstants, commonHelpers, DateTimeUtil }) {
         super();
         this.db = db;
         this.logger = logger;
         this.commonConstants = commonConstants;
-        this.commonHelpers = commonHelpers
+        this.commonHelpers = commonHelpers;
+        this.DateTimeUtil = DateTimeUtil
     }
 
     /** 
@@ -17,9 +18,9 @@ class jobModel extends BaseModel {
     */
 
     async getDriverList(requestData, id) {
-       
+
         var currentDate = new Date(requestData.availability_date);
-        
+        const date = new Date()
         /** Create an array to store the names of the days */
         var daysOfWeek = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 
@@ -47,7 +48,7 @@ class jobModel extends BaseModel {
             const distanceColumn = source_latitude && source_longitude ?
                 `HaversineDistance('${source_latitude}', '${source_longitude}', latitude, longitude) AS distance` :
                 'NULL AS distance';
-                
+
             const rating = `CalculateUserRating(ds.driver_id) AS rating`
 
             const column = `(CASE WHEN(image != "" ) THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg'
@@ -86,28 +87,28 @@ class jobModel extends BaseModel {
             // prepareQuery.whereRaw(`JSON_EXTRACT(driver_avail.time_slots, '$[*].end_time') >= ?`, [req.query.availability_time])
 
 
-            prepareQuery.andWhere(function() {
-                this.where(function() {
-                  this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= '${requestData.availability_time}'`)
-                    .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= '${requestData.availability_time}'`);
-                }).orWhere(function() {
-                  this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= '${requestData.availability_time}'`)
-                    .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= '${requestData.availability_time}'`);
+            prepareQuery.andWhere(function () {
+                this.where(function () {
+                    this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= '${requestData.availability_time}'`)
+                        .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= '${requestData.availability_time}'`);
+                }).orWhere(function () {
+                    this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= '${requestData.availability_time}'`)
+                        .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= '${requestData.availability_time}'`);
                 });
-              })
+            })
 
 
             prepareQuery.groupBy('users.id')
             prepareQuery.havingRaw('distance <= radius');
             prepareQuery.havingRaw(`user_doc_status = '${this.commonConstants.DOCUMENTS.STATUS.APPROVED}'`);
-          
+
 
             // console.log("query.................", prepareQuery.toString())
 
             if (id == undefined || id == "") {
                 let resultData = prepareQuery.then(async (res) => {
 
-                    if (resultData != undefined) {
+                    if (res != undefined) {
                         for (let index = 0; index < res.length; index++) {
 
                             //Manage email visible like that xxx@mailinator.com
@@ -135,10 +136,32 @@ class jobModel extends BaseModel {
                             const hour = Number(requestData.estimated_time) / Number(this.commonConstants.PER_HOUR_VALUE)
 
                             res[index].amount = await this.driverCalculation(res[index], requestData);
+                            res[index].discount = 0.0;
+                            res[index].coupon_code = "";
+                            res[index].coupon_code_value = "";
+
+                            if (requestData.coupon_code) {
+                                const checkCouponCode = await this.fetchFirstObj({ "coupon_code": requestData.coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, tableConstants.C2C_COUPONS),
+                                    currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
+                                if (checkCouponCode && (currentDate < await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
+                                    if (checkCouponCode.type == this.commonConstants.COUPON_TYPE_FLAT) {
+                                        res[index].discount = parseFloat(checkCouponCode.value)
+                                        res[index].coupon_code = checkCouponCode.coupon_code
+                                        res[index].coupon_code_value = checkCouponCode.value
+                                    } else {
+                                        res[index].discount = parseFloat((res[index].amount * checkCouponCode.value) / 100)
+                                        res[index].coupon_code = checkCouponCode.coupon_code
+                                        res[index].coupon_code_value = checkCouponCode.value
+                                    }
+                                }
+                            }
+                            res[index].total_amount = parseFloat(res[index].amount - res[index].discount);
                             res[index].extra_per_hours_price = Number(res[index].amount / hour).toFixed(2);
                             res[index].currency_code = this.commonConstants.CURRENCY.CODE;
                             res[index].currency_symbol = this.commonConstants.CURRENCY.SYMBOL;
                             res[index].rating = JSON.parse(res[index].rating)
+                            let jobs_booked = await this.getCount(tableConstants.C2C_JOBS, { 'driver_id': res[index].id, 'job_status': this.commonConstants.JOB.JOB_STATUS.COMPLETE })
+                            res[index].jobs_booked = jobs_booked;
                             res[index].id = await this.commonHelpers.encrypt(res[index].id);
                             delete res[index].radius;
                             delete res[index].distance;
@@ -158,8 +181,8 @@ class jobModel extends BaseModel {
                 prepareQuery.andWhere({ "users.id": await this.commonHelpers.decrypt(id) })
                 prepareQuery.first()
                 let resultData = prepareQuery.then(async (row) => {
-        
-                    if (resultData != undefined) {
+
+                    if (row != undefined) {
 
                         //Manage email visible like that xxx@mailinator.com
                         if (row.email != undefined && row.email != "") {
@@ -186,6 +209,26 @@ class jobModel extends BaseModel {
                         const hour = Number(requestData.estimated_time) / Number(this.commonConstants.PER_HOUR_VALUE)
 
                         row.amount = await this.driverCalculation(row, requestData);
+                        row.discount = 0.0;
+                        row.coupon_code = "";
+                        row.coupon_code_value = "";
+                        if (requestData.coupon_code) {
+                            const checkCouponCode = await this.fetchFirstObj({ "coupon_code": requestData.coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, tableConstants.C2C_COUPONS),
+                                currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
+                            if (checkCouponCode && (currentDate < await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
+                                if (checkCouponCode.type == this.commonConstants.COUPON_TYPE_FLAT) {
+                                    row.discount = parseFloat(checkCouponCode.value)
+                                    row.coupon_code = checkCouponCode.coupon_code
+                                    row.coupon_code_value = checkCouponCode.value
+                                } else {
+                                    row.discount = parseFloat((row.amount * checkCouponCode.value) / 100);
+                                    row.coupon_code = checkCouponCode.coupon_code
+                                    row.coupon_code_value = checkCouponCode.value
+                                }
+                            }
+                        }
+
+                        row.total_amount = parseFloat(row.amount - row.discount);
                         row.extra_per_hours_price = Number(row.amount / hour).toFixed(2);
                         row.currency_code = this.commonConstants.CURRENCY.CODE;
                         row.currency_symbol = this.commonConstants.CURRENCY.SYMBOL;
@@ -201,7 +244,8 @@ class jobModel extends BaseModel {
 
                         let reviewData = await this.driverReviews(row.id, limit, offset);
                         row.reviews = reviewData.reviews
-
+                        let jobs_booked = await this.getCount(tableConstants.C2C_JOBS, { 'driver_id': await this.commonHelpers.decrypt(id), 'job_status': this.commonConstants.JOB.JOB_STATUS.COMPLETE })
+                        row.jobs_booked = jobs_booked;
                         const totalData = offset + limit;
 
                         let loadMore = false;
@@ -415,13 +459,13 @@ class jobModel extends BaseModel {
                 }
                 sourceFloorValue = Number(getSourceFloorData.value_code);
             }
-         
+
             /** If lift is not available */
             if (!JSON.parse(requestData.is_destination_lift)) {
-              
+
                 /** Get destination floors id  */
                 var getDestinationFloorData = await this.fetchFirstObj({ 'id': destination_floor_id, 'is_active': this.commonConstants.STATUS.YES, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.FLOORS }, tableConstants.C2C_MASTER_DATA);
-               
+
                 if (!getDestinationFloorData) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DESTINATION_FLOOR_ID_NOT_FOUND')
                 }
@@ -433,10 +477,10 @@ class jobModel extends BaseModel {
 
             /** Get total floors amount*/
             const totalFloorAmount = totalFloor * stair_charge;
-            
+
             /** Get total floors amount according to per pserson*/
             totalStairsAmount = totalFloorAmount * helperCount
-           
+
             /** Get packing amount  */
             if (JSON.parse(requestData.is_packing)) {
                 // packingAmount = totalItemCount * packing_price;
@@ -455,7 +499,7 @@ class jobModel extends BaseModel {
             totalAmount = Number(arrivalMilesAmount) + Number(totalmilleageAmount) + Number(totalOutOfHoursAmount) + Number(totalStoppageAmount) + Number(getDriverHelpAmount) + Number(totalStairsAmount) + Number(packingAmount);
 
         }
-
+        console.log('totalAmount', totalAmount);
         return totalAmount.toFixed(2);
 
     }

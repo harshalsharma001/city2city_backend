@@ -1799,6 +1799,14 @@
                       "type": "The driver id field must be a string"
                     }
                   },
+                  "coupon_code": {
+                    "type": "string",
+                    "example": "",
+                    "description": "Enter coupon code(Get from coupon list)",
+                    "errorMessage": {
+                      "type": "The coupon_code field must be a string"
+                    }
+                  },
                   "page_no": {
                     "name": "page_no",
                     "example": "",
@@ -2355,6 +2363,14 @@
                     "description": "Enter totalmilleage (get from google place api)",
                     "errorMessage": {
                       "type": "The totalmilleage field must be a number"
+                    }
+                  },
+                  "coupon_code": {
+                    "type": "string",
+                    "example": "",
+                    "description": "Enter coupon code(Get from coupon list)",
+                    "errorMessage": {
+                      "type": "The coupon_code field must be a string"
                     }
                   }
                 }
@@ -8694,8 +8710,7 @@
                   "vehicle_type_id",
                   "vehicle_colour_id",
                   "vehicle_year",
-                  "vehicle_description",
-                  "vehicle_image"
+                  "vehicle_description"
                 ],
                 "properties": {
                   "driver_vehicle_id": {
@@ -16219,6 +16234,14 @@
                     "schema": {
                       "type": "integer"
                     }
+                  },
+                  "coupon_code": {
+                    "type": "string",
+                    "example": "",
+                    "description": "Enter coupon code(Get from coupon list)",
+                    "errorMessage": {
+                      "type": "The coupon_code field must be a string"
+                    }
                   }
                 }
               }
@@ -16766,6 +16789,14 @@
                     "description": "Enter totalmilleage (get from google place api)",
                     "errorMessage": {
                       "type": "The totalmilleage field must be a number"
+                    }
+                  },
+                  "coupon_code": {
+                    "type": "string",
+                    "example": "",
+                    "description": "Enter coupon code(Get from coupon list)",
+                    "errorMessage": {
+                      "type": "The coupon_code field must be a string"
                     }
                   }
                 }

@@ -8,7 +8,7 @@ export default class FirebaseLib {
      * @param  {string} deviceToken
      * @param  {string} notificationPayload
      * @returns {Object}
-     */
+    */
     sendNotification(deviceToken, notificationPayload, redirectUrl = '') {
 
         return new Promise((resolve, reject) => {

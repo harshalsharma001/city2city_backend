@@ -629,7 +629,6 @@
 											"estimated_weight_unit_id": "ZdPwbK"
 										}
 									]
-									
 								},
 								"vehicle_type_id": {
 									"example": "lejRej",
@@ -724,6 +723,14 @@
 									"description": "page no (only need to detail)",
 									"schema": {
 										"type": "integer"
+									}
+								},
+								"coupon_code": {
+									"type": "string",
+									"example": "",
+									"description": "Enter coupon code(Get from coupon list)",
+									"errorMessage": {
+										"type": "The coupon_code field must be a string"
 									}
 								}
 							}
@@ -1270,6 +1277,14 @@
 									"description": "Enter totalmilleage (get from google place api)",
 									"errorMessage": {
 										"type": "The totalmilleage field must be a number"
+									}
+								},
+								"coupon_code": {
+									"type": "string",
+									"example": "",
+									"description": "Enter coupon code(Get from coupon list)",
+									"errorMessage": {
+										"type": "The coupon_code field must be a string"
 									}
 								}
 							}

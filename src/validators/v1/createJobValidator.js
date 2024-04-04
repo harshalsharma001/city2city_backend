@@ -19,9 +19,9 @@ const schema = {
                 type: 'The source location field must be a string',
                 minLength: 'Source location should have minimum 2 characters',
             },
-           
+
         },
-        
+
         source_latitude: {
             type: "string",
             pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
@@ -30,7 +30,7 @@ const schema = {
                 pattern: 'Source latitude not valid '
 
             },
-           
+
         },
 
         source_longitude: {
@@ -41,21 +41,21 @@ const schema = {
                 pattern: 'Source longitude not valid '
 
             },
-           
+
         },
         source_floor_id: {
             type: "string",
             errorMessage: {
                 type: 'The source floor id field must be a string',
             },
-           
+
         },
         is_source_lift: {
             type: "boolean",
             errorMessage: {
                 type: 'The source lift field must be a boolean',
             },
-           
+
         },
 
         destination_location: {
@@ -65,7 +65,7 @@ const schema = {
                 type: 'The  destination location field must be a string',
                 minLength: 'Destination location should have minimum 2 characters',
             },
-           
+
         },
 
         destination_latitude: {
@@ -76,7 +76,7 @@ const schema = {
                 pattern: 'Destination latitude not valid '
 
             },
-           
+
         },
 
         destination_longitude: {
@@ -87,7 +87,7 @@ const schema = {
                 pattern: 'Destination longitude not valid '
 
             },
-           
+
         },
 
         destination_floor_id: {
@@ -95,15 +95,15 @@ const schema = {
             errorMessage: {
                 type: 'The destination floor id field must be a string',
             },
-           
+
         },
-        
+
         is_destination_lift: {
             type: "boolean",
             errorMessage: {
                 type: 'The destination lift field must be a boolean',
             },
-           
+
         },
 
 
@@ -184,17 +184,17 @@ const schema = {
                     },
                 },
 
-                required: ["is_custom_item","quantity","width","height","depth","unit_id","estimated_weight", "estimated_weight_unit_id"],
+                required: ["is_custom_item", "quantity", "width", "height", "depth", "unit_id", "estimated_weight", "estimated_weight_unit_id"],
                 if: {
                     properties: { is_custom_item: { const: "1" } }
                 },
                 then: {
                     required: ["item_name"]
                 },
-                else: { 
-                    required: ["category_id", "item_id"] 
+                else: {
+                    required: ["category_id", "item_id"]
                 }
-               
+
             },
             errorMessage: {
                 type: "Category has invalid json format"
@@ -207,7 +207,7 @@ const schema = {
             errorMessage: {
                 type: 'The vehicle type id field must be a string',
             },
-           
+
         },
 
 
@@ -216,7 +216,7 @@ const schema = {
             errorMessage: {
                 type: 'The helper id field must be a string',
             },
-           
+
         },
 
         availability_date: {
@@ -226,12 +226,12 @@ const schema = {
                 type: 'The availability date field must be a string',
                 format: 'The availability date field must match format YYYY-MM-DD'
             },
-           
+
         },
 
         availability_time: {
             type: "string",
-            format :"time",
+            format: "time",
             errorMessage: {
                 type: 'The availability time field must be a string',
                 format: 'The availability time field must match format HH:mm:ss'
@@ -241,13 +241,13 @@ const schema = {
 
         estimated_time: {
             type: "string",
-            minLength : 1,
-            maxLength : 20,
+            minLength: 1,
+            maxLength: 20,
             errorMessage: {
                 type: 'The estimated time field must be a string',
                 minLength: 'Estimated time should have minimum 1 characters.',
                 maxLength: 'Estimated time may have maximum 20 characters.'
-            
+
             },
         },
 
@@ -256,7 +256,7 @@ const schema = {
             errorMessage: {
                 type: 'The packing field must be a boolean',
             },
-           
+
         },
 
         driver_id: {
@@ -264,10 +264,10 @@ const schema = {
             errorMessage: {
                 type: 'The driver id field must be a string',
             },
-           
+
         },
 
-        amount :  {
+        amount: {
             type: "number",
             // maximum: 1000000, // Maximum value allowed for the amount (adjust as needed)
             errorMessage: {
@@ -288,12 +288,12 @@ const schema = {
             category_type_id: { "const": 'mbk5ez' }
         },
     },
-    then: { 
-        required: ["source_property_type_id","destination_property_type_id"] 
+    then: {
+        required: ["source_property_type_id", "destination_property_type_id"]
     },
 
 
-    required: ["category_type_id", "source_location", "source_latitude","source_longitude", "source_floor_id", "is_source_lift","destination_location", "destination_latitude","destination_longitude", "destination_floor_id","is_destination_lift", "category_json","vehicle_type_id","helper_id","availability_date","availability_time","estimated_time","is_packing","driver_id", "amount"], /** Set required paramenter */
+    required: ["category_type_id", "source_location", "source_latitude", "source_longitude", "source_floor_id", "is_source_lift", "destination_location", "destination_latitude", "destination_longitude", "destination_floor_id", "is_destination_lift", "category_json", "vehicle_type_id", "helper_id", "availability_date", "availability_time", "estimated_time", "is_packing", "driver_id", "amount", "total_distance"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true  */
 }
 
@@ -314,34 +314,34 @@ const addStopSchema = {
                             type: 'The location field must be a string',
                             minLength: 'Location should have minimum 2 characters',
                         },
-                       
+
                     },
-            
+
                     latitude: {
                         type: "string",
                         pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
                         errorMessage: {
                             type: 'The latitude field must be a string',
                             pattern: 'Latitude not valid '
-            
+
                         },
-                       
+
                     },
-            
+
                     longitude: {
                         type: "string",
                         pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
                         errorMessage: {
                             type: 'The longitude field must be a string',
                             pattern: 'Longitude not valid '
-            
+
                         },
-                       
+
                     },
-                   
+
                 },
                 required: ["location", "latitude", "longitude"],
-               
+
 
                 errorMessage: {
                     required: {
@@ -350,7 +350,7 @@ const addStopSchema = {
                     }
                 }
             },
-          
+
             errorMessage: {
                 type: "Add stop has invalid json format"
             }
@@ -387,7 +387,7 @@ export const createJobValidator = async function (req, res, next) {
     //     }
 
     // }
-   
+
     /** Stringify the price setting json data */
     req.body.category_json = JSON.stringify(req.body.category_json)
 

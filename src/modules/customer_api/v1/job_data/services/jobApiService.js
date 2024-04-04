@@ -240,7 +240,7 @@ class jobApiService {
                     categoryArray.push(element);
                 });
             }
-
+            console.log('where', where);
             // Fetch job list based on the query conditions
             const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, orWhere);
 
@@ -313,7 +313,6 @@ class jobApiService {
             const deliveredImage = Itemimages.length > 0 && filteredImages.delivered ? filteredImages.delivered.item_image : null;
 
             let jobDetail = jobData[0]
-
             // Get job item details
             if (jobDetail) {
 
@@ -534,7 +533,7 @@ class jobApiService {
                 payment_type = requestData.payment_type;
 
             //Fetch job data
-            const jobData = await this.jobApiModel.fetchObjWithSingleRecord({ 'user_id': userData.user_id, 'id': temp_id }, ['amount', 'id'], this.tableConstants.C2C_TEMP_JOBS);
+            const jobData = await this.jobApiModel.fetchObjWithSingleRecord({ 'user_id': userData.user_id, 'id': temp_id }, ['amount', 'id', 'payment_summary'], this.tableConstants.C2C_TEMP_JOBS);
 
             if (!jobData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_TEMP_ID_NOT_FOUND')
@@ -545,16 +544,20 @@ class jobApiService {
 
             const flatValue = Number(processingFee.flat_value),
                 percentValue = Number(processingFee.percent_value),
-                amount = Number(jobData.amount);
+                amount = Number(jobData.amount),
+                discount = Number(jobData.payment_summary[0].discount),
+                coupon_value = Number(jobData.payment_summary[0].value),
+                coupon_code = Number(jobData.payment_summary[0].coupon_code);
 
             //calculate processing fee
             const applyProcessingFee = (amount * (percentValue / 100)) + Number(flatValue),
-                total_amount = Number(amount) + Number(applyProcessingFee);
+                total_amount = Number(amount) + Number(applyProcessingFee) - Number(discount);
 
             // Create a JSON object
             const jsonObject = [{
                 amount: amount.toFixed(2),
                 processing_fee: applyProcessingFee.toFixed(2),
+                discount: Number(jobData.payment_summary[0].discount),
                 total_amount: total_amount.toFixed(2),
                 payment_mode: payment_type,
                 currency_code: this.commonConstants.CURRENCY.CODE,
@@ -569,7 +572,10 @@ class jobApiService {
             const response = {
                 amount: amount.toFixed(2),
                 processing_fee: applyProcessingFee.toFixed(2),
+                discount: Number(jobData.payment_summary[0].discount),
                 total_amount: total_amount.toFixed(2),
+                coupon_value: coupon_value,
+                coupon_code: coupon_code,
                 payment_mode: payment_type,
                 currency_code: this.commonConstants.CURRENCY.CODE,
                 currency_symbol: this.commonConstants.CURRENCY.SYMBOL
