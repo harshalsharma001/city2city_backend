@@ -8190,8 +8190,7 @@
                   "vehicle_type_id",
                   "vehicle_colour_id",
                   "vehicle_year",
-                  "vehicle_description",
-                  "vehicle_image"
+                  "vehicle_description"
                 ],
                 "properties": {
                   "driver_vehicle_id": {
