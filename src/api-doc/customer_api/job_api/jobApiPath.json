@@ -624,32 +624,32 @@
 									"description": "Enter valid category JSON object (required)",
 									"example": [
 										{
-										  "is_custom_item": "0",
-										  "category_id": "oeEPKd",
-										  "item_id": "rb29Pa",
-										  "item_name": "sofa",
-										  "quantity": "1",
-										  "width": null,
-										  "height": null,
-										  "depth": null,
-										  "unit_id": null,
-										  "estimated_weight": null,
-										  "estimated_weight_unit_id": null
+											"is_custom_item": "0",
+											"category_id": "oeEPKd",
+											"item_id": "rb29Pa",
+											"item_name": "sofa",
+											"quantity": "1",
+											"width": null,
+											"height": null,
+											"depth": null,
+											"unit_id": null,
+											"estimated_weight": null,
+											"estimated_weight_unit_id": null
 										},
 										{
-										  "is_custom_item": "1",
-										  "category_id": null,
-										  "item_id": null,
-										  "item_name": "lamp",
-										  "quantity": "3",
-										  "width": "10",
-										  "height": "20",
-										  "depth": "10",
-										  "unit_id": "PdRqbG",
-										  "estimated_weight": "30",
-										  "estimated_weight_unit_id": "ZdPwbK"
+											"is_custom_item": "1",
+											"category_id": null,
+											"item_id": null,
+											"item_name": "lamp",
+											"quantity": "3",
+											"width": "10",
+											"height": "20",
+											"depth": "10",
+											"unit_id": "PdRqbG",
+											"estimated_weight": "30",
+											"estimated_weight_unit_id": "ZdPwbK"
 										}
-									  ]
+									]
 								},
 								"vehicle_type_id": {
 									"example": "lejRej",
@@ -1477,6 +1477,150 @@
 												"type": "object",
 												"example": {
 													"jobList": []
+												}
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api key is missing.",
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Driver does not have permission",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 165
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"coupon-list": {
+			"summary": "Get coupon list.",
+			"description": "Get coupon list",
+			"tags": [
+				"Customer- Jobs"
+			],
+			"consumes": [
+				"application/json"
+			],
+			"produces": [
+				"application/json"
+			],
+			"responses": {
+				"200": {
+					"description": "When coupon list fetched successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
+											"data": {
+												"type": "object",
+												"example": {
+													"couponList": [
+														{
+															"id": "vbmOeY",
+															"coupon_code": "FLAT15001",
+															"coupon_desc": "new coupon",
+															"is_active": 1,
+															"expire_date": "2024-04-06T00:00:00.000Z",
+															"created_at": "2024-04-03T12:37:35.000Z",
+															"updated_at": "2024-04-03T07:13:40.000Z"
+														},
+														{
+															"id": "xbojag",
+															"coupon_code": "FLAT1500",
+															"coupon_desc": "new coupon",
+															"is_active": 1,
+															"expire_date": "2024-04-04T00:00:00.000Z",
+															"created_at": "2024-04-04T11:44:50.000Z",
+															"updated_at": null
+														}
+													]
 												}
 											}
 										}

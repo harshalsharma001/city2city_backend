@@ -117,6 +117,10 @@
             "post": {
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/give-review-rating"
             }
+        },"/customer-api/v1/coupon-list": {
+            "get": {
+                "$ref": "././customer_api/job_api/jobApiPath.json#/components/coupon-list"
+            }
         },
         "/customer-api/v1/delete-account": {
             "delete": {
@@ -126,6 +130,11 @@
         "/customer-api/v1/logout-account": {
             "put": {
                 "$ref": "././customer_api/profile_api/profileApiPath.json#/components/logout-account"
+            }
+        },
+        "/customer-api/v1/change-password": {
+            "put": {
+                "$ref": "././customer_api/profile_api/profileApiPath.json#/components/change-password"
             }
         },
         "/customer-api/v1/profile": {
@@ -194,6 +203,11 @@
         "/driver-api/v1/logout-account": {
             "put": {
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/logout-account"
+            }
+        },
+        "/driver-api/v1/change-password": {
+            "put": {
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/change-password"
             }
         },
         "/driver-api/v1/save-schedule": {
