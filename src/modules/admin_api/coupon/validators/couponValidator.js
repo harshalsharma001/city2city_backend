@@ -7,10 +7,12 @@ const schema = {
     properties: {
         value: {
             type: "number",
-            maximum: 10000,
+            minimum: 1,
+            maximum: 99,
             errorMessage: {
-                type: "Budget price should be a decimal",
-                maximum: "Budget price can have maximum 6 digits",
+                type: "Value should be a number",
+                minimum: "Value should be at least 1",
+                maximum: "Value should be at most 99",
             }
         },
         title: {
@@ -24,11 +26,14 @@ const schema = {
             }
         },
         valid_date: {
-            "type": "string",
-            "format": "date-time",
+            type: "string",
+            format: "date",
+            pattern: "^\\d{4}-\\d{2}-\\d{2}$",
+            formatMinimum: new Date().toISOString().split('T')[0],
             errorMessage: {
                 type: 'Valid date field must be string',
-                format: 'Valid date field must match format'
+                format: 'Valid date field must match format',
+                formatMinimum: 'Valid date should not be less than current day'
             }
         },
         coupon_code: {
@@ -52,10 +57,12 @@ const editSchema = {
     properties: {
         value: {
             type: "number",
-            maximum: 10000,
+            minimum: 1,
+            maximum: 99,
             errorMessage: {
-                type: "Budget price should be a decimal",
-                maximum: "Budget price can have maximum 6 digits",
+                type: "Value should be a number",
+                minimum: "Value should be at least 1",
+                maximum: "Value should be at most 99",
             }
         },
         title: {
@@ -69,11 +76,14 @@ const editSchema = {
             }
         },
         valid_date: {
-            "type": "string",
-            "format": "date-time",
+            type: "string",
+            format: "date",
+            pattern: "^\\d{4}-\\d{2}-\\d{2}$",
+            formatMinimum: new Date().toISOString().split('T')[0],
             errorMessage: {
                 type: 'Valid date field must be string',
-                format: 'Valid date field must match format'
+                format: 'Valid date field must match format',
+                formatMinimum: 'Valid date should not be less than current day'
             }
         },
         coupon_code: {
