@@ -75,7 +75,12 @@ container.register({
   masterApiModel: asClass(require('./modules/customer_api/v1/master_data/models/masterApiModel')).singleton()
 });
 
-
+// home data module related classes
+container.register({
+  homeApiController: asClass(require('./modules/customer_api/v1/home/controllers/homeApiController')).singleton(),
+  homeApiService: asClass(require('./modules/customer_api/v1/home/services/homeApiService')).singleton(),
+  homeApiModel: asClass(require('./modules/customer_api/v1/home/models/homeApiModel')).singleton()
+});
 
 // auth data module related classes
 container.register({
