@@ -240,7 +240,7 @@ class jobApiService {
                     categoryArray.push(element);
                 });
             }
-
+            console.log('where', where);
             // Fetch job list based on the query conditions
             const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, orWhere);
 
@@ -313,7 +313,6 @@ class jobApiService {
             const deliveredImage = Itemimages.length > 0 && filteredImages.delivered ? filteredImages.delivered.item_image : null;
 
             let jobDetail = jobData[0]
-
             // Get job item details
             if (jobDetail) {
 

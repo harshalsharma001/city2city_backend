@@ -108,7 +108,7 @@ class jobModel extends BaseModel {
             if (id == undefined || id == "") {
                 let resultData = prepareQuery.then(async (res) => {
 
-                    if (resultData != undefined) {
+                    if (res != undefined) {
                         for (let index = 0; index < res.length; index++) {
 
                             //Manage email visible like that xxx@mailinator.com
@@ -160,6 +160,8 @@ class jobModel extends BaseModel {
                             res[index].currency_code = this.commonConstants.CURRENCY.CODE;
                             res[index].currency_symbol = this.commonConstants.CURRENCY.SYMBOL;
                             res[index].rating = JSON.parse(res[index].rating)
+                            let jobs_booked = await this.getCount(tableConstants.C2C_JOBS, { 'driver_id': res[index].id, 'job_status': this.commonConstants.JOB.JOB_STATUS.COMPLETE })
+                            res[index].jobs_booked = jobs_booked;
                             res[index].id = await this.commonHelpers.encrypt(res[index].id);
                             delete res[index].radius;
                             delete res[index].distance;
@@ -180,7 +182,7 @@ class jobModel extends BaseModel {
                 prepareQuery.first()
                 let resultData = prepareQuery.then(async (row) => {
 
-                    if (resultData != undefined) {
+                    if (row != undefined) {
 
                         //Manage email visible like that xxx@mailinator.com
                         if (row.email != undefined && row.email != "") {
@@ -242,7 +244,8 @@ class jobModel extends BaseModel {
 
                         let reviewData = await this.driverReviews(row.id, limit, offset);
                         row.reviews = reviewData.reviews
-
+                        let jobs_booked = await this.getCount(tableConstants.C2C_JOBS, { 'driver_id': await this.commonHelpers.decrypt(id), 'job_status': this.commonConstants.JOB.JOB_STATUS.COMPLETE })
+                        row.jobs_booked = jobs_booked;
                         const totalData = offset + limit;
 
                         let loadMore = false;
