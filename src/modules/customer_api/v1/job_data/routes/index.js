@@ -82,4 +82,9 @@ job.post('/give-review-rating', checkApiHeaders, jwtVerifyToken, giveRatingValid
  */
 job.post('/create-payment-intent', checkApiHeaders, jwtVerifyToken, paymentIntentValidator, (req, res, next) => { paymentApiController.createPaymentIntent(req, res, next); });
 
+/**
+ *  Coupon list
+ */
+job.get('/coupon-list', checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobApiController.couponList(req, res, next); });
+
 export { job };

@@ -122,12 +122,21 @@ class couponService {
      */
     async couponList(req) {
         try {
+            let page_no = req.query.page_no;
+            if (page_no <= 0 || page_no == undefined) {
+                page_no = 1;
+            }
+
+            let limit = this.commonConstants.COUPON.COUPON_DATA_LIMIT,
+                offset = (page_no - 1) * limit;
+
+
             const coupon_id = await this.commonHelpers.decrypt(req.query.coupon_id);
-            
+
             if (coupon_id && coupon_id != undefined && coupon_id != '') {
-                
-                const fetchCoupon = await this.couponModel.fetchFirstObj({'id':coupon_id}, this.tableConstants.C2C_COUPONS);
-                
+
+                const fetchCoupon = await this.couponModel.fetchFirstObj({ 'id': coupon_id }, this.tableConstants.C2C_COUPONS);
+
                 if (coupon_id && fetchCoupon == undefined) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "COUPON_ID_NOT_FOUND");
                 };
@@ -142,18 +151,28 @@ class couponService {
                     response: fetchCoupon
                 };
             } else {
-                const fetchCouponList = await this.couponModel.fetchAll(this.tableConstants.C2C_COUPONS);
+                const [fetchCouponList, getCouponCount] = await Promise.all([
+                    this.couponModel.fetchCouponList(this.tableConstants.C2C_COUPONS, limit, offset),
+                    this.couponModel.getCouponCount(this.tableConstants.C2C_COUPONS)
+                ]);
+
                 for (let index = 0; index < fetchCouponList.length; index++) {
                     const element = fetchCouponList[index];
                     element.id = await this.commonHelpers.encrypt(element.id);
                     element.expire_date = this.DateTimeUtil.changeFormat(element.expire_date, "DD-MM-YYYY");
+                    delete element.type;
                 }
+
+                const totalData = offset + limit;
+                let loadMore = false;
+
+                if (totalData < getCouponCount) {
+                    loadMore = true;
+                }
+
                 // retrun response 
-                return {
-                    status_code: StatusCodes.OK,
-                    code: this.commonHelpers.getResponseCode('SUCCESS'),
-                    response: fetchCouponList
-                };
+                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { fetchCouponList, loadMore, getCouponCount })
+
             }
 
         } catch (error) {
@@ -169,30 +188,30 @@ class couponService {
      * @param {function to change coupon status} req 
      * @returns 
      */
-    async changeCouponStatus(req){
+    async changeCouponStatus(req) {
         try {
             const coupon_id = await this.commonHelpers.decrypt(req.body.coupon_id);
-            const fetchCoupon = await this.couponModel.fetchFirstObj({'id':coupon_id}, this.tableConstants.C2C_COUPONS),
-            currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
-                
-                if (fetchCoupon == undefined) {
-                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "COUPON_ID_NOT_FOUND");
-                }else{
-                    var couponStatus = fetchCoupon.is_active == this.commonConstants.COUPON.STATUS.ACTIVE ? this.commonConstants.COUPON.STATUS.INACTIVE : this.commonConstants.COUPON.STATUS.ACTIVE,
-                    statusUpdate = await this.couponModel.updateObj({'is_active':couponStatus, 'updated_at':currentTime},{'id':coupon_id},this.tableConstants.C2C_COUPONS);
-                    
-                    if (statusUpdate) {
-                        // retrun response 
-                        return await this.commonHelpers.prepareResponse(StatusCodes.OK, "COUPON_STATUS_CHANGED");
-                    }
+            const fetchCoupon = await this.couponModel.fetchFirstObj({ 'id': coupon_id }, this.tableConstants.C2C_COUPONS),
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
+
+            if (fetchCoupon == undefined) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "COUPON_ID_NOT_FOUND");
+            } else {
+                var couponStatus = fetchCoupon.is_active == this.commonConstants.COUPON.STATUS.ACTIVE ? this.commonConstants.COUPON.STATUS.INACTIVE : this.commonConstants.COUPON.STATUS.ACTIVE,
+                    statusUpdate = await this.couponModel.updateObj({ 'is_active': couponStatus, 'updated_at': currentTime }, { 'id': coupon_id }, this.tableConstants.C2C_COUPONS);
+
+                if (statusUpdate) {
+                    // retrun response 
+                    return await this.commonHelpers.prepareResponse(StatusCodes.OK, "COUPON_STATUS_CHANGED");
                 }
+            }
 
 
         } catch (error) {
-             // Log any errors that occur
-             this.logger.error(error);
-             // Return the error object
-             return error;
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
         }
     }
 }

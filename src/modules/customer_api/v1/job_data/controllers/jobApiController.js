@@ -63,6 +63,11 @@ class jobApiController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    /** coupon list api  */
+    async couponList(req, res, next) {
+        const returnData = await this.jobApiService.couponList(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 }
 
 module.exports = jobApiController;
