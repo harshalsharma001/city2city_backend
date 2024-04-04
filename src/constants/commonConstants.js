@@ -170,6 +170,15 @@ const commonConstants = {
             INACTIVE: 0
         }
     },
+    COUPON:{
+        DISCOUNT_TYPE_PERCENT: 2,
+        EDIT_COUPON:2,
+        ADD_COUPON:1,
+        STATUS: {
+            ACTIVE: 1,
+            INACTIVE: 0
+        }
+    },
     JOB: {
         REQUEST_STATUS: {
             PENDING: "pending",

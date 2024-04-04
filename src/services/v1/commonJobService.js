@@ -47,7 +47,7 @@ class commonJobService {
 
             if (coupon_code) {
                 /** Check coupon code */
-                const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_DISCOUNT_COUPONS),
+                const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_COUPONS),
                     currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
                 if (!checkCouponCode || (currentDate > await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COUPON');
@@ -223,7 +223,7 @@ class commonJobService {
 
             if (coupon_code) {
                 /** Check coupon code */
-                const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_DISCOUNT_COUPONS),
+                const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_COUPONS),
                     currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
                 if (!checkCouponCode || (currentDate > await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COUPON');
@@ -437,7 +437,7 @@ class commonJobService {
                 jsonObject[0].coupon_code = ""
                 jsonObject[0].coupon_code_value = ""
                 if (coupon_code) {
-                    const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_DISCOUNT_COUPONS),
+                    const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_COUPONS),
                         currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
                     if (checkCouponCode && (currentDate < await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
                         if (checkCouponCode.type == this.commonConstants.COUPON_TYPE_FLAT) {
@@ -528,7 +528,7 @@ class commonJobService {
                 jsonObjectForAdmin[0].coupon_code = ""
                 jsonObjectForAdmin[0].coupon_code_value = ""
                 if (coupon_code) {
-                    const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_DISCOUNT_COUPONS),
+                    const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_COUPONS),
                         currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
                     if (checkCouponCode && (currentDate < await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
                         if (checkCouponCode.type == this.commonConstants.COUPON_TYPE_FLAT) {
