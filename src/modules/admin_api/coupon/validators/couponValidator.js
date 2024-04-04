@@ -39,11 +39,11 @@ const schema = {
         coupon_code: {
             type: "string",
             minLength: 3,
-            maxLength: 200,
+            maxLength: 100,
             errorMessage: {
                 type: 'The coupon code field must be a string',
                 minLength: "Coupon code should have minimum 3 characters.",
-                maxLength: "Coupon code may have maximum 200 characters."
+                maxLength: "Coupon code may have maximum 100 characters."
             },
         }
     },
@@ -89,11 +89,11 @@ const editSchema = {
         coupon_code: {
             type: "string",
             minLength: 3,
-            maxLength: 200,
+            maxLength: 100,
             errorMessage: {
                 type: 'The coupon code field must be a string',
                 minLength: "Coupon code should have minimum 3 characters.",
-                maxLength: "Coupon code may have maximum 200 characters."
+                maxLength: "Coupon code may have maximum 100 characters."
             },
         },
         coupon_id: {

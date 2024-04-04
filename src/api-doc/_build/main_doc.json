@@ -13777,13 +13777,13 @@
                   "coupon_code": {
                     "type": "string",
                     "minLength": 3,
-                    "maxLength": 200,
+                    "maxLength": 100,
                     "errorMessage": {
                       "type": "The coupon code field must be a string",
                       "minLength": "Coupon code should have minimum 3 characters.",
                       "maxLength": "Coupon code may have maximum 200 characters."
                     },
-                    "description": "Minimun:3, maximum: 200"
+                    "description": "Minimun:3, maximum: 100"
                   },
                   "coupon_id": {
                     "type": "string",
