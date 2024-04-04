@@ -95,13 +95,13 @@ class profileService {
 
                     //Update driver document data
                     let updateResult = await this.profileModel.updateObj(documentDataObj, where, this.tableConstants.C2C_USER_DOCUMENTS);
-                  
+
                     //Fetch document image
-                    const document = await this.profileModel.fetchObjWithSelectedFieldsRow( where, [`IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', ducument), ducument) AS document_image`], this.tableConstants.C2C_USER_DOCUMENTS);
+                    const document = await this.profileModel.fetchObjWithSelectedFieldsRow(where, [`IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', ducument), ducument) AS document_image`], this.tableConstants.C2C_USER_DOCUMENTS);
 
                     if (updateResult) {
                         // return success response
-                        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', {document_image: document[0].document_image})
+                        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { document_image: document[0].document_image })
                     }
                 } catch (error) {
                     // Log any errors that occur
@@ -118,13 +118,13 @@ class profileService {
 
                 // Insert documeny data
                 const documentData = await this.profileModel.createObj(documentDataObj, this.tableConstants.C2C_USER_DOCUMENTS);
-               
+
                 //Fetch document image
-                const document = await this.profileModel.fetchObjWithSelectedFieldsRow({id: documentData[0]}, [`IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', ducument), ducument) AS document_image`], this.tableConstants.C2C_USER_DOCUMENTS);
+                const document = await this.profileModel.fetchObjWithSelectedFieldsRow({ id: documentData[0] }, [`IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', ducument), ducument) AS document_image`], this.tableConstants.C2C_USER_DOCUMENTS);
 
                 if (documentData) {
                     // return success response
-                    return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS',  {document_image: document[0].document_image})
+                    return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { document_image: document[0].document_image })
                 }
             } catch (error) {
                 // Log any errors that occur
@@ -253,7 +253,7 @@ class profileService {
                 category_ids = requestData.category_ids;
 
             //Convert id's into array
-            const str = category_ids != undefined && category_ids != "" ? category_ids.replace(", ",","): "";
+            const str = category_ids != undefined && category_ids != "" ? category_ids.replace(", ", ",") : "";
             const categoryIdsArray = str.split(",");
 
             // Check user type
@@ -268,7 +268,7 @@ class profileService {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CATEGORY_ID_NOT_FOUND")
                 }
             }
-           
+
             // Prepare query
             const where = { driver_id: userId };
 
@@ -382,26 +382,11 @@ class profileService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
             }
 
-            // Check file is empty or not 
-            if (!requestFiles) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_IMAGE_REQUIRED')
-            }
-
-            // Handle file uploading
-            const vehicle_image = requestFiles?.vehicle_image;
-
-            //Checking image size 
-            if (Math.round(vehicle_image.size) >= this.commonConstants.VEHICLE.MAX_ALLOW_SIZE) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_PICTURE_SIZE_LIMIT')
-            }
-
-            /** Checking extension for vehicle image */
-
-            const extensionName = Path.extname(vehicle_image.name).toLowerCase(),
-                allowedExtention = this.commonConstants.VEHICLE.ALLOW_EXTENSIONS;
-
-            if (!allowedExtention.includes(extensionName)) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_INVALID_EXTENTION')
+            if (!requestData.driver_vehicle_id) {
+                // Check file is empty or not 
+                if (!requestFiles) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_IMAGE_REQUIRED')
+                }
             }
 
             /** Vehicle check id */
@@ -420,24 +405,41 @@ class profileService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COLOUR_ID')
             }
 
-            /** Upload vehicle image **/
-            const uploadVehicleImage = await this.FileUpload.uploadToS3(vehicle_image, this.commonConstants.VEHICLE.FILE_UPLOAD_PATH);
-
-            /** If vehicle image not uploded then return error **/
-            if (!uploadVehicleImage) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
-            }
-
             /** Data for insert  **/
-            const vehicleDataObj = {
+            var vehicleDataObj = {
                 'user_id': userId,
                 'licence_plate_number': licence_plate_number,
                 'vehicle_type_id': vehicle_type_id,
                 'colour_id': vehicle_colour_id,
                 'year': vehicle_year,
-                'vehicle_image': uploadVehicleImage,
                 'vehicle_description': vehicle_description
             };
+            if (requestFiles) {
+                // Handle file uploading
+                const vehicle_image = requestFiles?.vehicle_image;
+
+                //Checking image size 
+                if (Math.round(vehicle_image.size) >= this.commonConstants.VEHICLE.MAX_ALLOW_SIZE) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_PICTURE_SIZE_LIMIT')
+                }
+
+                /** Checking extension for vehicle image */
+                const extensionName = Path.extname(vehicle_image.name).toLowerCase(),
+                    allowedExtention = this.commonConstants.VEHICLE.ALLOW_EXTENSIONS;
+
+                if (!allowedExtention.includes(extensionName)) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_INVALID_EXTENTION')
+                }
+
+                /** Upload vehicle image **/
+                const uploadVehicleImage = await this.FileUpload.uploadToS3(vehicle_image, this.commonConstants.VEHICLE.FILE_UPLOAD_PATH);
+
+                /** If vehicle image not uploded then return error **/
+                if (!uploadVehicleImage) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
+                }
+                vehicleDataObj.vehicle_image = uploadVehicleImage
+            }
 
             //Update vehicle data
             if (requestData.driver_vehicle_id) {
@@ -781,13 +783,13 @@ class profileService {
                     return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "SAME_DAY_TWO_ENTRY_AVAILABLE");
                 }
 
-                 // Check start time and end time valid or not
-                 if (day.time_slots.length > 0) {
-                     for (const time of day.time_slots) {
-                         if (time.start_time > time.end_time) {
-                             return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "START_TIME_NOT_GREATER_THAN_END_TIME");
-                         }
-                     }
+                // Check start time and end time valid or not
+                if (day.time_slots.length > 0) {
+                    for (const time of day.time_slots) {
+                        if (time.start_time > time.end_time) {
+                            return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "START_TIME_NOT_GREATER_THAN_END_TIME");
+                        }
+                    }
                 }
             }
 
@@ -799,24 +801,24 @@ class profileService {
 
             //Update schedule data
             if (checkExistingSchedule.length > 0) {
-              
+
                 for (const dayObject of jsonData) {
                     const timeSlots = dayObject.time_slots;
-    
+
                     for (let i = 0; i < timeSlots.length - 1; i++) {
                         const currentSlot = timeSlots[i];
                         const nextSlot = timeSlots[i + 1];
-    
+
                         // Check if next slot's start time is greater than current slot's end time (for same day)
                         if (nextSlot.start_time < currentSlot.end_time) {
                             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USE_ANOTHER_START_TIME_FOR_SAME_DAYE");
                         }
-    
+
                         // Check if next slot's start time is greater than current slot's end time (for same day)
                         if (currentSlot.start_time > currentSlot.end_time) {
                             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USE_ANOTHER_START_TIME_FOR_SAME_DAYE");
                         }
-    
+
                         if (nextSlot.start_time > nextSlot.end_time) {
                             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USE_ANOTHER_START_TIME_FOR_SAME_DAYE");
                         }
@@ -827,7 +829,7 @@ class profileService {
                 await this.profileModel.deleteObj(where, this.tableConstants.C2C_DRIVER_AVAILABILITY);
 
             }
-           
+
             const scheduleData = jsonData.map((item) => ({
                 ...item,
                 //add driver_id, created_at keys in driver availability object
@@ -855,11 +857,11 @@ class profileService {
         }
     }
 
-  /*
-    Function to fetch order
-    @requestData request company id
-    @reqQuery request page_no
-  */
+    /*
+      Function to fetch order
+      @requestData request company id
+      @reqQuery request page_no
+    */
     async getScheduleList(userData) {
         try {
             const driverId = userData.user_id;
@@ -887,7 +889,7 @@ class profileService {
             }));
 
             // return success response
-            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', {scheduleList:scheduleDataList})
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { scheduleList: scheduleDataList })
 
         } catch (error) {
             // Log any errors that occur

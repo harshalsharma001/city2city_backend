@@ -259,7 +259,9 @@ const commonConstants = {
         JOB: 1,
         PAYMENT: 2,
         BROADCAST: 3,
-    }
+    },
+    COUPON_TYPE_FLAT: 1,
+    COUPON_TYPE_PERCENT: 2
 
 };
 

@@ -34,8 +34,8 @@ class commonJobService {
                 add_stop = requestData.add_stop,
                 source_property_type_id = this.commonHelpers.decrypt(requestData.source_property_type_id),
                 destination_property_type_id = this.commonHelpers.decrypt(requestData.destination_property_type_id),
-                availability_date = req.body.availability_date
-
+                availability_date = req.body.availability_date,
+                coupon_code = req.body.coupon_code;
 
             /** Check category id */
             const fetchExistingCategoryId = await this.baseModel.fetchFirstObj({ "id": category_type_id, "parent_id": this.commonConstants.PARENTID, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_CATEGORIES);
@@ -44,9 +44,17 @@ class commonJobService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CATEGORY_ID_NOT_FOUND')
 
             }
-           
-            if (fetchExistingCategoryId.name == this.commonConstants.CATEGORY_TYPE.HOME_REMOVAL) {
 
+            if (coupon_code) {
+                /** Check coupon code */
+                const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_DISCOUNT_COUPONS),
+                    currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
+                if (!checkCouponCode || (currentDate > await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COUPON');
+                }
+            }
+
+            if (fetchExistingCategoryId.name == this.commonConstants.CATEGORY_TYPE.HOME_REMOVAL) {
 
                 /** Check source property type id */
                 const fetchExistingSourcePropertyId = await this.baseModel.fetchFirstObj({ "id": source_property_type_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.PROPERTY_TYPES, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
@@ -148,10 +156,10 @@ class commonJobService {
 
             // Get the current date
             const date = new Date(),
-               checkVaibilityDate = availability_date,
-               currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD")
+                checkVaibilityDate = availability_date,
+                currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD")
 
-            if( checkVaibilityDate < currentDate) {
+            if (checkVaibilityDate < currentDate) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "AVAIBILITY_DATE_CAN_NOT_LESS_THAN");
             }
 
@@ -203,13 +211,23 @@ class commonJobService {
                 // amount = req.body.amount,
                 source_property_type_id = this.commonHelpers.decrypt(req.body.source_property_type_id),
                 destination_property_type_id = this.commonHelpers.decrypt(req.body.destination_property_type_id),
-                total_distance = req.body.total_distance
+                total_distance = req.body.total_distance,
+                coupon_code = req.body.coupon_code;
 
             /** Check category id */
             const fetchExistingCategoryId = await this.baseModel.fetchFirstObj({ "id": category_type_id, "parent_id": this.commonConstants.PARENTID, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_CATEGORIES);
 
             if (fetchExistingCategoryId == undefined) { /** If category id not found then return error */
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CATEGORY_ID_NOT_FOUND')
+            }
+
+            if (coupon_code) {
+                /** Check coupon code */
+                const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_DISCOUNT_COUPONS),
+                    currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
+                if (!checkCouponCode || (currentDate > await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COUPON');
+                }
             }
 
             if (fetchExistingCategoryId.name == this.commonConstants.CATEGORY_TYPE.HOME_REMOVAL) {
@@ -305,10 +323,10 @@ class commonJobService {
             }
             // Get the current date
             const date = new Date(),
-               checkVaibilityDate = availability_date,
-               currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD")
+                checkVaibilityDate = availability_date,
+                currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD")
 
-            if( checkVaibilityDate < currentDate) {
+            if (checkVaibilityDate < currentDate) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "AVAIBILITY_DATE_CAN_NOT_LESS_THAN");
             }
 
@@ -341,15 +359,15 @@ class commonJobService {
 
             // Create a Date object
             const arrDate = new Date(availability_date);
-           
+
             // Get the day name
             const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
             const dayName = dayNames[arrDate.getDay()];
             console.log("dayName", dayName)
-          
+
             //Fetch avaibilty data of driver
-            const avaibiltyData = await this.commonJobModel.fetchObjWithSingleRecord({driver_id: driver_id, days: dayName},["time_slots"], this.tableConstants.C2C_DRIVER_AVAILABILITY );
-           
+            const avaibiltyData = await this.commonJobModel.fetchObjWithSingleRecord({ driver_id: driver_id, days: dayName }, ["time_slots"], this.tableConstants.C2C_DRIVER_AVAILABILITY);
+
             //Create obj
             const resObj = {
                 id: driver_id,
@@ -359,8 +377,7 @@ class commonJobService {
 
             const calAmount = await this.commonJobModel.driverCalculation(resObj, req.body);
             const amount = Number(calAmount);
-            console.log("amount", amount)
-          
+
             /** Data for insert  **/
             var insertJobData = {
                 'user_id': userId,
@@ -388,7 +405,7 @@ class commonJobService {
                 'total_distance': total_distance,
                 'arrival_distance': arrivalDistance[0].distance
             };
-           
+
             /** If category type is home removal then  */
             if (fetchExistingCategoryId.name == this.commonConstants.CATEGORY_TYPE.HOME_REMOVAL) {
                 insertJobData.source_property_type_id = source_property_type_id,
@@ -408,15 +425,34 @@ class commonJobService {
                 let total_amount = Number(amount) + Number(applyProcessingFee);
 
                 // Create a JSON object
-                const jsonObject = [{
+                var jsonObject = [{
                     amount: amount.toFixed(2),
                     processing_fee: applyProcessingFee.toFixed(2),
-                    total_amount: total_amount.toFixed(2),
                     payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
                     currency_code: this.commonConstants.CURRENCY.CODE,
                     currency_symbol: this.commonConstants.CURRENCY.SYMBOL
                 }];
 
+                jsonObject[0].discount = 0.0
+                jsonObject[0].coupon_code = ""
+                jsonObject[0].coupon_code_value = ""
+                if (coupon_code) {
+                    const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_DISCOUNT_COUPONS),
+                        currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
+                    if (checkCouponCode && (currentDate < await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
+                        if (checkCouponCode.type == this.commonConstants.COUPON_TYPE_FLAT) {
+                            jsonObject[0].discount = parseFloat(checkCouponCode.value)
+                            jsonObject[0].coupon_code = checkCouponCode.coupon_code
+                            jsonObject[0].coupon_code_value = checkCouponCode.value
+                        } else {
+                            jsonObject[0].discount = parseFloat((amount * checkCouponCode.value) / 100);
+                            jsonObject[0].coupon_code = checkCouponCode.coupon_code
+                            jsonObject[0].coupon_code_value = checkCouponCode.value
+                        }
+                    }
+                }
+
+                jsonObject[0].total_amount = (parseFloat(total_amount - jsonObject[0].discount)).toFixed(2);
                 insertJobData.payment_summary = JSON.stringify(jsonObject)
                 insertJobData.items_json = JSON.stringify(categoryData);
 
@@ -432,7 +468,7 @@ class commonJobService {
                     //Delete all existsing entry
                     await this.commonJobModel.deleteData(this.tableConstants.C2C_TEMP_JOBS, tempIds, "id");
                 }
-
+                console.log('insertJobData', insertJobData);
                 const jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_TEMP_JOBS);
 
                 if (jobData) {
@@ -457,12 +493,15 @@ class commonJobService {
                         temp_id: this.commonHelpers.encrypt(jobData[0]),
                         amount: amount.toFixed(2),
                         processing_fee: applyProcessingFee.toFixed(2),
-                        total_amount: total_amount.toFixed(2),
+                        discount: jsonObject[0].discount,
+                        total_amount: jsonObject[0].total_amount,
+                        coupon_code: jsonObject[0].coupon_code,
+                        coupon_code_value: jsonObject[0].coupon_code_value,
                         payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
                         currency_code: this.commonConstants.CURRENCY.CODE,
                         currency_symbol: this.commonConstants.CURRENCY.SYMBOL
                     };
-
+                    console.log(response);
                     /**Sucess response */
                     return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', response)
 
@@ -472,20 +511,41 @@ class commonJobService {
                 }
 
             } else { // For admin
+
                 const applyProcessingFee = 0;
                 let total_amount = Number(amount) + Number(applyProcessingFee);
 
                 // Create a JSON object
-                const jsonObject = [{
+                var jsonObjectForAdmin = [{
                     amount: amount.toFixed(2),
                     processing_fee: applyProcessingFee.toFixed(2),
-                    total_amount: total_amount.toFixed(2),
                     payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
                     currency_code: this.commonConstants.CURRENCY.CODE,
                     currency_symbol: this.commonConstants.CURRENCY.SYMBOL
                 }];
 
-                insertJobData.payment_summary = JSON.stringify(jsonObject)
+                jsonObjectForAdmin[0].discount = 0.0
+                jsonObjectForAdmin[0].coupon_code = ""
+                jsonObjectForAdmin[0].coupon_code_value = ""
+                if (coupon_code) {
+                    const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_DISCOUNT_COUPONS),
+                        currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
+                    if (checkCouponCode && (currentDate < await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
+                        if (checkCouponCode.type == this.commonConstants.COUPON_TYPE_FLAT) {
+                            jsonObjectForAdmin[0].discount = parseFloat(checkCouponCode.value)
+                            jsonObjectForAdmin[0].coupon_code = checkCouponCode.coupon_code
+                            jsonObjectForAdmin[0].coupon_code_value = checkCouponCode.value
+                        } else {
+                            jsonObjectForAdmin[0].discount = parseFloat((amount * checkCouponCode.value) / 100)
+                            jsonObjectForAdmin[0].coupon_code = checkCouponCode.coupon_code
+                            jsonObjectForAdmin[0].coupon_code_value = checkCouponCode.value
+                        }
+                    }
+                }
+
+                jsonObjectForAdmin[0].total_amount = (parseFloat(total_amount - jsonObjectForAdmin[0].discount)).toFixed(2);
+
+                insertJobData.payment_summary = JSON.stringify(jsonObjectForAdmin)
                 insertJobData.is_admin_created = this.commonConstants.STATUS.YES;
                 insertJobData.user_id = null;
                 const jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_JOBS);
@@ -524,6 +584,7 @@ class commonJobService {
             }
         } catch (error) {
             this.logger.error(error);
+            console.log(error)
             return error;
         }
     }

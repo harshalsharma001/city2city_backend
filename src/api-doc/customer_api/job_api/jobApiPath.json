@@ -274,6 +274,14 @@
 									"errorMessage": {
 										"type": "The totalmilleage field must be a number"
 									}
+								},
+								"coupon_code": {
+									"type": "string",
+									"example": "",
+									"description": "Enter coupon code(Get from coupon list)",
+									"errorMessage": {
+										"type": "The coupon_code field must be a string"
+									}
 								}
 							}
 						}
@@ -624,32 +632,32 @@
 									"description": "Enter valid category JSON object (required)",
 									"example": [
 										{
-										  "is_custom_item": "0",
-										  "category_id": "oeEPKd",
-										  "item_id": "rb29Pa",
-										  "item_name": "sofa",
-										  "quantity": "1",
-										  "width": null,
-										  "height": null,
-										  "depth": null,
-										  "unit_id": null,
-										  "estimated_weight": null,
-										  "estimated_weight_unit_id": null
+											"is_custom_item": "0",
+											"category_id": "oeEPKd",
+											"item_id": "rb29Pa",
+											"item_name": "sofa",
+											"quantity": "1",
+											"width": null,
+											"height": null,
+											"depth": null,
+											"unit_id": null,
+											"estimated_weight": null,
+											"estimated_weight_unit_id": null
 										},
 										{
-										  "is_custom_item": "1",
-										  "category_id": null,
-										  "item_id": null,
-										  "item_name": "lamp",
-										  "quantity": "3",
-										  "width": "10",
-										  "height": "20",
-										  "depth": "10",
-										  "unit_id": "PdRqbG",
-										  "estimated_weight": "30",
-										  "estimated_weight_unit_id": "ZdPwbK"
+											"is_custom_item": "1",
+											"category_id": null,
+											"item_id": null,
+											"item_name": "lamp",
+											"quantity": "3",
+											"width": "10",
+											"height": "20",
+											"depth": "10",
+											"unit_id": "PdRqbG",
+											"estimated_weight": "30",
+											"estimated_weight_unit_id": "ZdPwbK"
 										}
-									  ]
+									]
 								},
 								"vehicle_type_id": {
 									"example": "lejRej",
@@ -736,6 +744,14 @@
 									"description": "Enter id (for get driver detail)",
 									"errorMessage": {
 										"type": "The driver id field must be a string"
+									}
+								},
+								"coupon_code": {
+									"type": "string",
+									"example": "",
+									"description": "Enter coupon code(Get from coupon list)",
+									"errorMessage": {
+										"type": "The coupon_code field must be a string"
 									}
 								},
 								"page_no": {
