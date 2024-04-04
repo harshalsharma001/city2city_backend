@@ -274,6 +274,14 @@
 									"errorMessage": {
 										"type": "The totalmilleage field must be a number"
 									}
+								},
+								"coupon_code": {
+									"type": "string",
+									"example": "",
+									"description": "Enter coupon code(Get from coupon list)",
+									"errorMessage": {
+										"type": "The coupon_code field must be a string"
+									}
 								}
 							}
 						}
@@ -736,6 +744,14 @@
 									"description": "Enter id (for get driver detail)",
 									"errorMessage": {
 										"type": "The driver id field must be a string"
+									}
+								},
+								"coupon_code": {
+									"type": "string",
+									"example": "",
+									"description": "Enter coupon code(Get from coupon list)",
+									"errorMessage": {
+										"type": "The coupon_code field must be a string"
 									}
 								},
 								"page_no": {
