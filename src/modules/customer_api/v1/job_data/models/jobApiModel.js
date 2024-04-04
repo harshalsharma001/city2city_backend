@@ -93,6 +93,16 @@ class jobApiModel extends BaseModel {
         }
     }
 
+    async fetchCouponList(query = {}, tableName = this.table) {
+        const column = ['id', 'coupon_code', 'coupon_desc', 'is_active', 'expire_date', 'created_at', 'updated_at'];
+        return this.db(tableName)
+            .select(column)
+            .where(query)
+            .andWhere('expire_date', '>=', this.db.raw('CURDATE()'))
+            .then((res) => {
+                return res;
+            });
+    }
 
 }
 module.exports = jobApiModel;

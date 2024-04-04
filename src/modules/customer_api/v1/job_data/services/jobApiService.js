@@ -659,6 +659,35 @@ class jobApiService {
         }
     }
 
+    /*
+        Function to fetch job list 
+        @request
+    */
+
+        async couponList(request) {
+            try {
+                const userData = request.user;
+    
+                // Check user type
+                if (userData.user_role !== this.commonConstants.USER_TYPE.CUSTOMER) {
+                    return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "DRIVER_DOES_NOT_PERMISSION")
+                }
+    
+                const fetchCouponList = await this.jobApiModel.fetchCouponList({'is_active':this.commonConstants.STATUS.ACTIVE}, this.tableConstants.C2C_COUPONS);
+                for (let index = 0; index < fetchCouponList.length; index++) {
+                    const element = fetchCouponList[index];
+                    element.id = await this.commonHelpers.encrypt(element.id)
+                    
+                }
+                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', {couponList:fetchCouponList})
+    
+            } catch (error) {
+                // Log any errors that occur
+                this.logger.error(error);
+                // Return the error object
+                return error;
+            }
+        }
 }
 
 module.exports = jobApiService; // export module 

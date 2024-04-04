@@ -174,6 +174,7 @@ const commonConstants = {
         DISCOUNT_TYPE_PERCENT: 2,
         EDIT_COUPON:2,
         ADD_COUPON:1,
+        COUPON_DATA_LIMIT:10,
         STATUS: {
             ACTIVE: 1,
             INACTIVE: 0
