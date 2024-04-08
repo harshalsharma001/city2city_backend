@@ -453,6 +453,16 @@
                 "$ref": "././admin_api/setting/settingPath.json#/components/update-service-charge-data"
             }
         },
+        "/admin/update-rating": {
+            "post": {
+                "$ref": "././admin_api/setting/settingPath.json#/components/update-rating"
+            }
+        },
+        "/admin/rating-list": {
+            "get": {
+                "$ref": "././admin_api/setting/settingPath.json#/components/rating-list"
+            }
+        },
         "/admin/driver-quotation-list": {
             "post": {
                 "$ref": "././admin_api/job/jobPath.json#/components/driver-list"
