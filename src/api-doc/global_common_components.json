@@ -13,6 +13,10 @@
       "description": "This is Customer job module."
     },
     {
+      "name": "Customer- home",
+      "description": "This is Customer home module."
+    },
+    {
       "name": "Driver- MasterData",
       "description": "This is Driver meta data module."
     },

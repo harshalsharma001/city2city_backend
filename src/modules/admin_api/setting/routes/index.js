@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { updateServiceChargeValidator } from "../validators/updateServiceChargeValidator";
+import { staticRatingValidator } from "../validators/staticRatingValidator";
 
 // create object for setting controller routes
 const setting = new Router();
@@ -18,5 +19,11 @@ setting.patch("/update-service-charge-data", checkApiHeaders, jwtVerifyToken, up
 
 // Create routes for service dashboard data service method in settingController
 setting.get("/dashboard-data", checkApiHeaders, jwtVerifyToken, (req, res, next) => { settingController.dashboardData(req, res, next); });
+
+// Create routes to update rating
+setting.post("/update-rating", checkApiHeaders, jwtVerifyToken, staticRatingValidator, (req, res, next) => { settingController.updateRating(req, res, next); });
+
+// Create routes to fetch ratings
+setting.get("/rating-list", checkApiHeaders, (req, res, next) => { settingController.ratingList(req, res, next); });
 
 export { setting };

@@ -33,6 +33,11 @@
         }
     ],
     "paths": {
+        "/customer-api/v1/rating-list": {
+            "get": {
+                "$ref": "././customer_api/home_api/homeApiPath.json#/components/rating-list"
+            }
+        },
         "/customer-api/v1/vehicle-info-list": {
             "get": {
                 "$ref": "././customer_api/master_api/masterApiPath.json#/components/vehicle-info-list"
@@ -451,6 +456,16 @@
         "/admin/update-service-charge-data": {
             "patch": {
                 "$ref": "././admin_api/setting/settingPath.json#/components/update-service-charge-data"
+            }
+        },
+        "/admin/update-rating": {
+            "post": {
+                "$ref": "././admin_api/setting/settingPath.json#/components/update-rating"
+            }
+        },
+        "/admin/rating-list": {
+            "get": {
+                "$ref": "././admin_api/setting/settingPath.json#/components/rating-list"
             }
         },
         "/admin/driver-quotation-list": {
