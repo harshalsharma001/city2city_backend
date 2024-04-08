@@ -199,6 +199,28 @@ class masterApiService {
             return error;
         }
     }
+
+    async ratingList(requestData) {
+        try {
+            const fetchAllCategory = await this.baseModel.fetchAll(this.tableConstants.C2C_STATIC_RATINGS);
+
+            for (let index = 0; index < fetchAllCategory.length; index++) {
+                const element = fetchAllCategory[index];
+                element.id = this.commonHelpers.encrypt(element.id);
+            }
+            
+            // retrun response 
+            return {
+                status_code: StatusCodes.OK,
+                code: this.commonHelpers.getResponseCode('SUCCESS'),
+                response: fetchAllCategory
+            };
+
+        } catch (error) {
+            this.logger.error(error); // error case 
+            return error;
+        }
+    }
 }
 
 export default masterApiService;

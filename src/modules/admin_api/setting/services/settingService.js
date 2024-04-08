@@ -78,6 +78,33 @@ class settingService {
         }
     }
 
+    async updateRating(req) {
+        try {
+            const rating_id = this.commonHelpers.decrypt(req.body.rating_id),
+            updateData = {
+                'review_title': req.body.review_title,
+                'review_desc': req.body.review_desc,
+                'rating': req.body.rating,
+                'updated_at': this.DateTimeUtil.getCurrentTimeObjForDB()
+            },
+            checkRatingId = await this.settingModel.fetchFirstObj({'id':rating_id}, this.tableConstants.C2C_STATIC_RATINGS);
+
+            if (checkRatingId == undefined) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_RATING_ID');
+            }
+
+            const updateRating = await this.settingModel.updateObj(updateData, {'id':rating_id}, this.tableConstants.C2C_STATIC_RATINGS);
+
+            if (updateRating) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            }
+
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+    }
 }
 
 module.exports = settingService;

@@ -33,6 +33,102 @@
     }
   ],
   "paths": {
+    "/customer-api/v1/rating-list": {
+      "get": {
+        "summary": "Rating list data",
+        "description": "This API is used to display rating list data.",
+        "tags": [
+          "Customer- home"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "When rating list data displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": [
+                            {
+                              "id": "lejRej",
+                              "review_title": "title updated",
+                              "review_desc": "updated",
+                              "rating": 3.4,
+                              "created_at": "2024-04-04T17:48:12.000Z",
+                              "updated_at": "2024-04-04T12:44:39.000Z"
+                            },
+                            {
+                              "id": "mbk5ez",
+                              "review_title": "Test review2",
+                              "review_desc": "Review description2",
+                              "rating": 5,
+                              "created_at": "2024-04-04T17:48:12.000Z",
+                              "updated_at": null
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": []
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/customer-api/v1/vehicle-info-list": {
       "get": {
         "summary": "Vehicle category/type list",
@@ -15958,6 +16054,285 @@
         }
       }
     },
+    "/admin/update-rating": {
+      "post": {
+        "summary": "Update static rating",
+        "description": "Update static rating data by admin",
+        "tags": [
+          "Admin- Setting"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "rating_id",
+                  "rating",
+                  "review_desc",
+                  "review_title"
+                ],
+                "properties": {
+                  "rating_id": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 10,
+                    "errorMessage": {
+                      "type": "The rating id field must be a string",
+                      "minLength": "Rating id should have minimum 5 characters.",
+                      "maxLength": "Rating id may have maximum 10 characters."
+                    },
+                    "description": "Enter encrypted id for updation",
+                    "example": "lejRej"
+                  },
+                  "review_title": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 100,
+                    "errorMessage": {
+                      "type": "The review title field must be a string",
+                      "minLength": "Review title should have minimum 2 characters.",
+                      "maxLength": "Review title may have maximum 100 characters."
+                    },
+                    "description": "Minimum: 2, maximum: 100",
+                    "example": "Dummy title"
+                  },
+                  "review_desc": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 250,
+                    "errorMessage": {
+                      "type": "The review description field must be a string",
+                      "minLength": "Review description should have minimum 3 characters.",
+                      "maxLength": "Review description may have maximum 250 characters."
+                    },
+                    "description": "Minimum: 3, maximum: 250",
+                    "example": "Dummy description"
+                  },
+                  "rating": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 5,
+                    "errorMessage": {
+                      "type": "The rating value field must be an integer",
+                      "minimum": "Rating value should not be less than 1",
+                      "maximum": "Rating value can have at max 5 ratings"
+                    },
+                    "description": "Minimum: 1, maximum: 5",
+                    "example": "Dummy rating"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When static rating updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid rating id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 195
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/rating-list": {
+      "get": {
+        "summary": "Rating list data",
+        "description": "This API is used to display rating list data.",
+        "tags": [
+          "Admin- Setting"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "When rating list data displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": [
+                            {
+                              "id": "lejRej",
+                              "review_title": "title updated",
+                              "review_desc": "updated",
+                              "rating": 3.4,
+                              "created_at": "2024-04-04T17:48:12.000Z",
+                              "updated_at": "2024-04-04T12:44:39.000Z"
+                            },
+                            {
+                              "id": "mbk5ez",
+                              "review_title": "Test review2",
+                              "review_desc": "Review description2",
+                              "rating": 5,
+                              "created_at": "2024-04-04T17:48:12.000Z",
+                              "updated_at": null
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": []
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/admin/driver-quotation-list": {
       "post": {
         "summary": "Driver quotation list.",
@@ -17746,6 +18121,10 @@
       {
         "name": "Customer- Jobs",
         "description": "This is Customer job module."
+      },
+      {
+        "name": "Customer- home",
+        "description": "This is Customer home module."
       },
       {
         "name": "Driver- MasterData",

@@ -180,7 +180,7 @@
                                         "minimum": "Value should be at least 1",
                                         "maximum": "Value should be at most 99"
                                     },
-                                    "description":"Minimum: 1, maximum: 2"
+                                    "description": "Minimum: 1, maximum: 2"
                                 },
                                 "title": {
                                     "type": "string",
@@ -191,7 +191,7 @@
                                         "minLength": "Title should have minimum 2 characters.",
                                         "maxLength": "Title may have maximum 150 characters."
                                     },
-                                    "description":"Minimum: 2, maximum: 150"
+                                    "description": "Minimum: 2, maximum: 150"
                                 },
                                 "valid_date": {
                                     "type": "string",
@@ -203,7 +203,7 @@
                                         "format": "Valid date field must match format",
                                         "formatMinimum": "Valid date should not be less than current day"
                                     },
-                                    "description":"Date format YYYY/MM/DD and should be greater than or equal to current date"
+                                    "description": "Date format YYYY/MM/DD and should be greater than or equal to current date"
                                 },
                                 "coupon_code": {
                                     "type": "string",
@@ -214,7 +214,7 @@
                                         "minLength": "Coupon code should have minimum 3 characters.",
                                         "maxLength": "Coupon code may have maximum 200 characters."
                                     },
-                                    "description":"Minimun:3, maximum: 100"
+                                    "description": "Minimun:3, maximum: 100"
                                 },
                                 "coupon_id": {
                                     "type": "string",
@@ -225,7 +225,7 @@
                                         "minLength": "Coupon id should have minimum 5 characters.",
                                         "maxLength": "Coupon id may have maximum 10 characters."
                                     },
-                                    "description":"Required only if action value is 2 (encrypted id)"
+                                    "description": "Required only if action value is 2 (encrypted id)"
                                 },
                                 "action": {
                                     "type": "number",
