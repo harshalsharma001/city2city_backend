@@ -326,7 +326,7 @@ class jobService {
 
             // Decrypt the job_id from the request parameters
             const jobId = this.commonHelpers.decrypt(reqParam.job_id);
-            console.log(userData);
+
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")

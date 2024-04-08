@@ -3,7 +3,7 @@ import { StatusCodes } from "http-status-codes";
 //Job service
 class jobService {
 
-    constructor({ jobAdminModel, DateTimeUtil, logger, commonHelpers, commonConstants, folderConstants, tableConstants, StripeLib }) {
+    constructor({ jobAdminModel, DateTimeUtil, logger, commonHelpers, commonConstants, folderConstants, tableConstants, StripeLib, db }) {
         this.jobAdminModel = jobAdminModel;
         this.DateTimeUtil = DateTimeUtil;
         this.logger = logger;
@@ -12,7 +12,7 @@ class jobService {
         this.folderConstants = folderConstants;
         this.tableConstants = tableConstants;
         this.StripeLib = StripeLib;
-
+        this.db = db;
     }
 
     async jobList(req) {
@@ -71,6 +71,8 @@ class jobService {
 
     async jobDetail(req) {
         try {
+            const userFolderPath = this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH,
+                folderPathDefault = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
             let job_id = this.commonHelpers.decrypt(req.body.job_id),
                 jobDetail = await this.jobAdminModel.fetchJobDetail(job_id, this.tableConstants.C2C_JOBS);
             const folderPath = this.commonConstants.JOB_TRACK.FILE_UPLOAD_PATH;
@@ -79,7 +81,12 @@ class jobService {
                 return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
 
-            [jobDetail.items, jobDetail.rating, jobDetail.jobTrackList] = await Promise.all([
+            [jobDetail.driverList, jobDetail.items, jobDetail.rating, jobDetail.jobTrackList] = await Promise.all([
+                this.jobAdminModel.fetchJoinObjWithSelectedFields({ 'job_id': job_id }, [`first_name as driver_first_name`,
+                    `last_name as driver_last_name`,
+                    `email as driver_email`,
+                    this.db.raw(`CASE WHEN image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${userFolderPath}/', image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS driver_profile_image`)], 'id', this.tableConstants.C2C_USERS, `driver_id`, this.tableConstants.C2C_JOB_ASSIGNMENTS),
+
                 this.jobAdminModel.fetchJobItems(job_id, this.tableConstants.C2C_JOB_ITEMS),
 
                 this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ['review', 'rating'], this.tableConstants.C2C_REVIEWS_RATINGS),
@@ -125,15 +132,11 @@ class jobService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
 
-            const updateCondition = { request_status: this.commonConstants.JOB.REQUEST_STATUS.PENDING, driver_id: driverId, is_admin_assign: this.commonConstants.STATUS.YES }
+            const insertData = { job_id: jobId, driver_id: driverId, created_at: this.DateTimeUtil.getCurrentTimeObjForDB() }
 
-            // Update request status , driver id and assing by status
-            let updateResult = await this.jobAdminModel.updateObj(updateCondition, { id: jobId }, this.tableConstants.C2C_JOBS);
+            await this.jobAdminModel.createObj(insertData, this.tableConstants.C2C_JOB_ASSIGNMENTS);
 
-            if (updateResult) {
-                // return login success response
-                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-            }
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 
         } catch (error) {
             // Log any errors that occur
