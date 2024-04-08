@@ -33,6 +33,102 @@
     }
   ],
   "paths": {
+    "/customer-api/v1/rating-list": {
+      "get": {
+        "summary": "Rating list data",
+        "description": "This API is used to display rating list data.",
+        "tags": [
+          "Customer- home"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "When rating list data displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": [
+                            {
+                              "id": "lejRej",
+                              "review_title": "title updated",
+                              "review_desc": "updated",
+                              "rating": 3.4,
+                              "created_at": "2024-04-04T17:48:12.000Z",
+                              "updated_at": "2024-04-04T12:44:39.000Z"
+                            },
+                            {
+                              "id": "mbk5ez",
+                              "review_title": "Test review2",
+                              "review_desc": "Review description2",
+                              "rating": 5,
+                              "created_at": "2024-04-04T17:48:12.000Z",
+                              "updated_at": null
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": []
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/customer-api/v1/vehicle-info-list": {
       "get": {
         "summary": "Vehicle category/type list",
@@ -18025,6 +18121,10 @@
       {
         "name": "Customer- Jobs",
         "description": "This is Customer job module."
+      },
+      {
+        "name": "Customer- home",
+        "description": "This is Customer home module."
       },
       {
         "name": "Driver- MasterData",
