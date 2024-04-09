@@ -85,6 +85,6 @@ job.post('/create-payment-intent', checkApiHeaders, jwtVerifyToken, paymentInten
 /**
  *  Coupon list
  */
-job.get('/coupon-list', checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobApiController.couponList(req, res, next); });
+job.get('/coupon-list', checkApiHeaders, (req, res, next) => { jobApiController.couponList(req, res, next); });
 
 export { job };

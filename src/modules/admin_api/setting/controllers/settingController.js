@@ -35,6 +35,18 @@ class settingController {
         const returnData = await this.masterApiCommonService.ratingList(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
+
+    // Fetch commission controller
+    async fetchCommission(req, res, next){
+        const returnData = await this.settingService.fetchCommission(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+    
+    // Fetch commission controller
+    async updateCommission(req, res, next){
+        const returnData = await this.settingService.updateCommission(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 }
 
 module.exports = settingController;

@@ -105,6 +105,41 @@ class settingService {
             return error;
         }
     }
+
+    async fetchCommission(req){
+        try {
+            
+        } catch (error) {
+            this.logger.error(error);
+            return error; 
+        }
+    }
+    
+    async updateCommission(req){
+        try {
+            const commission_id = await this.commonHelpers.decrypt(req.body.commission_id),
+            checkCommissionId = await this.settingModel.fetchFirstObj({'id':commission_id}, this.tableConstants.C2C_OPTIONS);
+
+            if (checkCommissionId == undefined) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COMMISSION_ID')
+            }
+
+            const updateData = {
+                'option_name':req.body.option_name,
+                'option_value':req.body.option_value,
+                'updated_at':this.DateTimeUtil.getCurrentTimeObjForDB()
+        },
+            updateCommission = await this.settingModel.updateObj(updateData, {'id':commission_id}, this.tableConstants.C2C_OPTIONS);
+
+            if (updateCommission) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            }
+
+        } catch (error) {
+            this.logger.error(error);
+            return error; 
+        }
+    }
 }
 
 module.exports = settingService;

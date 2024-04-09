@@ -31,7 +31,8 @@ const tableConstants = {
     C2C_JOB_CANCELLATIONS: "c2c_job_cancellations",
     C2C_NOTIFICATIONS: "c2c_notifications",
     C2C_COUPONS:"c2c_discount_coupons",
-    C2C_STATIC_RATINGS:"c2c_static_ratings"
+    C2C_STATIC_RATINGS:"c2c_static_ratings",
+    C2C_OPTIONS:"c2c_options"
 
 };
 export default tableConstants;
