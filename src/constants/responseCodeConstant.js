@@ -122,8 +122,8 @@ const responseCodeConstant = {
 	"INVALID_RATING_ID": 195,
 	"INVALID_COUPON": 228,
 	"CUSTOM__ITEM_NAME_ALREADY_EXIST": 229,
+	"INVALID_TYPE":196,
 	"INVALID_ID": 197,
-	"INVALID_COMMISSION_ID": 196
 }
 
 export default responseCodeConstant;

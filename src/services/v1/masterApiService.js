@@ -221,6 +221,25 @@ class masterApiService {
             return error;
         }
     }
+
+    async fetchCommission(req) {
+        try {
+            const type = req.query.type == undefined || req.query.type == '' ? this.commonConstants.PAGE : req.query.type,
+            fetchCommission = await this.baseModel.fetchObj({'option_type':type}, this.tableConstants.C2C_OPTIONS);
+
+            for (let index = 0; index < fetchCommission.length; index++) {
+                const element = fetchCommission[index];
+                element.id = await this.commonHelpers.encrypt(element.id)
+
+            }
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', fetchCommission)
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+    }
+
 }
 
 export default masterApiService;

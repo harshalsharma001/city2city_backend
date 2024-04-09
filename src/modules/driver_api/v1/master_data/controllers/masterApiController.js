@@ -27,6 +27,12 @@ class masterApiController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    // page List controller
+    async fetchCommission(req, res, next) {
+        const returnData = await this.masterApiCommonService.fetchCommission(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+    
 }
 
 export default masterApiController;

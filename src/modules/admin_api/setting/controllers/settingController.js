@@ -47,6 +47,12 @@ class settingController {
         const returnData = await this.settingService.updateCommission(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
+
+    // Category List controller
+    async fetchCommission(req, res, next) {
+        const returnData = await this.masterApiCommonService.fetchCommission(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 }
 
 module.exports = settingController;

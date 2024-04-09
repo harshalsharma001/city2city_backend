@@ -271,7 +271,9 @@ const commonConstants = {
         BROADCAST: 3,
     },
     COUPON_TYPE_FLAT: 1,
-    COUPON_TYPE_PERCENT: 2
+    COUPON_TYPE_PERCENT: 2,
+    COMMISSION:"commission",
+    PAGE:"page"
 
 };
 
