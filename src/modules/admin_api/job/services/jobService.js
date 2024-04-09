@@ -82,10 +82,10 @@ class jobService {
             }
 
             [jobDetail.driverList, jobDetail.items, jobDetail.rating, jobDetail.jobTrackList] = await Promise.all([
-                this.jobAdminModel.fetchJoinObjWithSelectedFields({ 'job_id': job_id }, [`first_name as driver_first_name`,
+                this.jobAdminModel.fetchJoinObjWithSelectedFields({ 'job_id': job_id }, [`${this.tableConstants.C2C_JOB_ASSIGNMENTS}.id`, `first_name as driver_first_name`,
                     `last_name as driver_last_name`,
                     `email as driver_email`,
-                    this.db.raw(`CASE WHEN image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${userFolderPath}/', image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS driver_profile_image`)], 'id', this.tableConstants.C2C_USERS, `driver_id`, this.tableConstants.C2C_JOB_ASSIGNMENTS),
+                this.db.raw(`CASE WHEN image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${userFolderPath}/', image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS driver_profile_image`)], 'id', this.tableConstants.C2C_USERS, `driver_id`, this.tableConstants.C2C_JOB_ASSIGNMENTS),
 
                 this.jobAdminModel.fetchJobItems(job_id, this.tableConstants.C2C_JOB_ITEMS),
 
@@ -98,6 +98,10 @@ class jobService {
                 element.id = this.commonHelpers.encrypt(element.id)
                 element.image = element.image ? `${process.env.S3_BASE_PATH}${folderPath}/${element.image}` : null;
                 jobDetail.track_job = element.action;
+            });
+
+            jobDetail.driverList.forEach(element => {
+                element.id = this.commonHelpers.encrypt(element.id);
             });
 
             jobDetail.stops = JSON.parse(jobDetail.stops)
@@ -187,6 +191,74 @@ class jobService {
                 // return login success response
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
             }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /*
+    Function to remove assigned user
+    @requestData request req body
+   */
+    async removeAssignedUser(reqParam, requestData) {
+        try {
+
+            // Decrypt the id from the request parameters
+            const id = this.commonHelpers.decrypt(reqParam.id);
+
+            // Define conditions for fetching details
+            const where = { 'id': id };
+
+            // Fetch details from the database
+            const getData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["id"], this.tableConstants.C2C_JOB_ASSIGNMENTS);
+
+            if (!getData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_ID')
+            }
+
+            await this.jobAdminModel.deleteObj(where, this.tableConstants.C2C_JOB_ASSIGNMENTS);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /*
+   Function to update job amount
+   @requestData request req body
+  */
+    async updateJobAmount(reqParam, requestData) {
+        try {
+
+            // Decrypt the job_id from the request parameters
+            const jobId = this.commonHelpers.decrypt(reqParam.job_id),
+                amount = parseFloat(requestData.amount).toFixed(2);
+
+            // Define conditions for fetching job data details
+            const where = { 'id': jobId };
+
+            // Fetch job details from the database
+            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["id", "payment_summary"], this.tableConstants.C2C_JOBS);
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            var updateData = JSON.parse(jobData.payment_summary);
+            updateData[0].admin_amount = amount;
+
+            await this.jobAdminModel.updateObj({ 'payment_summary': JSON.stringify(updateData) }, where, this.tableConstants.C2C_JOBS);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 
         } catch (error) {
             // Log any errors that occur

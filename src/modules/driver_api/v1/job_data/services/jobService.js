@@ -59,12 +59,15 @@ class jobService {
             }
 
             // Define query conditions when list type is pending 
-            let where, whereInKey, whereInReq, offset, loadMore;
+            let where, whereInKey, whereInReq, orWhere = {}, offset, loadMore;
             if (listType == this.commonConstants.JOB_LIST_TYPE.PENDING) { // For pending job list
                 where = {
-                    driver_id: userData.user_id,
+                    'job.driver_id': userData.user_id,
                     job_status: this.commonConstants.JOB.JOB_STATUS.PENDING,
                     request_status: this.commonConstants.JOB.REQUEST_STATUS.PENDING
+                }
+                orWhere = {
+                    'ja.driver_id': userData.user_id
                 }
 
                 const whereCancel = {
@@ -86,7 +89,7 @@ class jobService {
 
             } else if (listType == this.commonConstants.JOB_LIST_TYPE.CURRENT) { // For current job list
                 where = {
-                    driver_id: userData.user_id,
+                    'job.driver_id': userData.user_id,
                     request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT
                 }
                 whereInKey = "job_status"
@@ -94,7 +97,7 @@ class jobService {
                 var cancelJobList = [];
             } else { // For job history list
                 where = {
-                    driver_id: userData.user_id
+                    'job.driver_id': userData.user_id
                 }
                 whereInKey = "job_status"
                 whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER]
@@ -109,7 +112,7 @@ class jobService {
                 offset = (page_no - 1) * limit;
 
                 // Fetch total count of job 
-                const jobCount = await this.jobModel.getCount(this.tableConstants.C2C_JOBS, where);
+                const jobCount = await this.jobModel.getCount(this.tableConstants.C2C_JOBS, { driver_id: userData.user_id });
 
                 const totalData = offset + limit;
                 loadMore = false;
@@ -119,7 +122,7 @@ class jobService {
             }
 
             // Fetch job list based on the query conditions
-            const list = await this.jobModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query);
+            const list = await this.jobModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query, orWhere);
             const updatedJobList = list.map(job => ({ ...job, is_direct_job: job.is_admin_assign == this.commonConstants.STATUS.YES ? this.commonConstants.JOB_DIRECT_STATUS.INDIRECT : this.commonConstants.JOB_DIRECT_STATUS.DIRECT }));
 
             let jobList = [...cancelJobList, ...updatedJobList];
@@ -367,10 +370,13 @@ class jobService {
             let userDetail = await this.jobModel.fetchFirstObj({ id: jobData.driver_id }, this.tableConstants.C2C_USERS);
 
             if (requestData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT) {
-                updateCondition = { request_status: requestData.request_status, driver_id: userData.user_id }
+                updateCondition = { request_status: requestData.request_status, driver_id: userData.user_id, is_admin_assign: this.commonConstants.STATUS.YES }
+
                 notificationData.title = "Job accepted"
                 notificationData.action = "job_accepted"
                 notificationData.description = `<strong>${userDetail.first_name} ${userDetail.last_name}</strong> ${localeService.translate("NOTIFY_JOB_ACCEPTED")}`
+
+                await this.jobModel.deleteObj({ 'job_id': jobId }, this.tableConstants.C2C_JOB_ASSIGNMENTS);
 
             } else {
                 updateCondition = { request_status: requestData.request_status }
@@ -380,6 +386,8 @@ class jobService {
                 notificationData.title = "Job declined"
                 notificationData.action = "job_declined"
                 notificationData.description = `<strong>${userDetail.first_name} ${userDetail.last_name}</strong> ${localeService.translate("NOTIFY_JOB_DECLINED")}`
+
+                await this.jobModel.deleteObj({ 'job_id': jobId, 'driver_id': userData.user_id }, this.tableConstants.C2C_JOB_ASSIGNMENTS);
             }
 
             await this.commonHelpers.setNotification(notificationData);
