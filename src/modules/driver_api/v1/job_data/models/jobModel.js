@@ -15,7 +15,7 @@ class jobModel extends BaseModel {
       function to fetch job list
       @query  where condition
     */
-    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search) {
+    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere) {
 
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
@@ -31,10 +31,12 @@ class jobModel extends BaseModel {
 
             // .innerJoin(`${tableConstants.C2C_USERS} as u`, "u.id", "job.user_id")
             .leftJoin(`${tableConstants.C2C_USERS} as u`, "u.id", "job.user_id")
+            .leftJoin(`${tableConstants.C2C_JOB_ASSIGNMENTS} as ja`, "ja.job_id", "job.id")
 
-            .innerJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "job.driver_id")
+            .leftJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "job.driver_id")
 
             .where(query)
+            .orWhere(orWhere)
             .orderBy("job.created_at", "DESC")
         // .groupBy("job_item.id");
 
@@ -68,7 +70,7 @@ class jobModel extends BaseModel {
             prepareQuery.andWhere(this.db.raw(search));
         }
 
-        // console.log(prepareQuery.toString());
+        console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
@@ -133,20 +135,20 @@ class jobModel extends BaseModel {
     async getItemData(whereIn, whereKey) {
 
         try {
-            
+
             // Define the columns to be selected
             const column = ["category_name as subcategory", "item_name as item", "is_custom_item", "quantity", "width", "height", "depth", "unit", "estimated_weight", "weight_unit"];
-      
+
             const res = this.db(`${tableConstants.C2C_JOB_ITEMS} as job_item`)
-              .select(column)
-              .whereIn(whereKey, whereIn)
-      
+                .select(column)
+                .whereIn(whereKey, whereIn)
+
             const result = await res;
             return result;
-      
-          } catch (error) {
+
+        } catch (error) {
             return error;
-          }
+        }
     }
 
 
@@ -215,20 +217,20 @@ class jobModel extends BaseModel {
         //         AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= job.availability_time)`)
 
 
-        prepareQuery.andWhere(function() {
-            this.where(function() {
+        prepareQuery.andWhere(function () {
+            this.where(function () {
                 this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= job.availability_time`)
-                .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= job.availability_time`);
-            }).orWhere(function() {
+                    .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= job.availability_time`);
+            }).orWhere(function () {
                 this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= job.availability_time`)
-                .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= job.availability_time`);
+                    .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= job.availability_time`);
             });
         })
-        prepareQuery.whereNotExists(function() {
+        prepareQuery.whereNotExists(function () {
             this.select(1)
-              .from(`${tableConstants.C2C_JOB_CANCELLATIONS} as jc`)
-              .whereRaw('jc.job_id = job.id')
-              .andWhere('jc.driver_id', driverId);
+                .from(`${tableConstants.C2C_JOB_CANCELLATIONS} as jc`)
+                .whereRaw('jc.job_id = job.id')
+                .andWhere('jc.driver_id', driverId);
         })
             .orderBy("job.created_at", "DESC")
             .groupBy('job.id', 'u2.id')

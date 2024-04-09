@@ -127,7 +127,8 @@
             "post": {
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/give-review-rating"
             }
-        },"/customer-api/v1/coupon-list": {
+        },
+        "/customer-api/v1/coupon-list": {
             "get": {
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/coupon-list"
             }
@@ -516,6 +517,16 @@
         "/admin/cancel-job/{job_id}": {
             "patch": {
                 "$ref": "././admin_api/job/jobPath.json#/components/cancel-job"
+            }
+        },
+        "/admin/update-job-amount/{job_id}": {
+            "patch": {
+                "$ref": "././admin_api/job/jobPath.json#/components/update-job-amount"
+            }
+        },
+        "/admin/remove-assigned-user/{id}": {
+            "delete": {
+                "$ref": "././admin_api/job/jobPath.json#/components/remove-assigned-user"
             }
         }
     },
