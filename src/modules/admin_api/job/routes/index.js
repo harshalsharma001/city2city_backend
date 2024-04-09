@@ -3,6 +3,7 @@ import { jobIdValidator } from "../validator/jobIdValidator";
 import { createdriverListValidator } from "~/validators/v1/createdriverListValidator"
 import { createJobValidator } from "~/validators/v1/createJobValidator";
 import { assignJobValidator } from "../validator/assignJobValidator";
+import { updateAmountValidator } from "../validator/updateAmountValidator";
 
 
 // create object for job controller routes
@@ -31,5 +32,11 @@ job.put("/assign-job/:job_id", checkApiHeaders, jwtVerifyToken, assignJobValidat
 
 // Create routes for cancel job jobAdminController
 job.patch("/cancel-job/:job_id", checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobAdminController.cancelJob(req, res, next); });
+
+// Create routes for remove assigned user jobAdminController
+job.delete("/remove-assigned-user/:id", checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobAdminController.removeAssignedUser(req, res, next); });
+
+// Create routes for update job amount jobAdminController
+job.patch("/update-job-amount/:job_id", checkApiHeaders, jwtVerifyToken, updateAmountValidator, (req, res, next) => { jobAdminController.updateJobAmount(req, res, next); });
 
 export { job };
