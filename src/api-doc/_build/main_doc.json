@@ -239,6 +239,166 @@
         }
       }
     },
+    "/customer-api/v1/commission-list": {
+      "get": {
+        "summary": "Commission data",
+        "description": "This API is used to fetch commission & page data.",
+        "tags": [
+          "Customer- MasterData"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "description": "type",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "page",
+                "commission"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When commission list data displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": [
+                            {
+                              "id": "mbk5ez",
+                              "option_name": "page",
+                              "option_value": "lorem",
+                              "option_type": "page",
+                              "created_at": "2024-04-09T16:50:22.000Z",
+                              "updated_at": "2024-04-09T11:21:30.000Z"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": [
+                            {
+                              "id": "lejRej",
+                              "option_name": "commission",
+                              "option_value": "20",
+                              "option_type": "commission",
+                              "created_at": "2024-04-09T16:50:22.000Z",
+                              "updated_at": null
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/customer-api/v1/category-list": {
       "get": {
         "summary": "Category data list",
@@ -5602,6 +5762,166 @@
                     "code": {
                       "type": "integer",
                       "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/driver-api/v1/commission-list": {
+      "get": {
+        "summary": "Commission data",
+        "description": "This API is used to fetch commission & page data.",
+        "tags": [
+          "Driver- MasterData"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "description": "type",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "page",
+                "commission"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When commission list data displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": [
+                            {
+                              "id": "mbk5ez",
+                              "option_name": "page",
+                              "option_value": "lorem",
+                              "option_type": "page",
+                              "created_at": "2024-04-09T16:50:22.000Z",
+                              "updated_at": "2024-04-09T11:21:30.000Z"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": [
+                            {
+                              "id": "lejRej",
+                              "option_name": "commission",
+                              "option_value": "20",
+                              "option_type": "commission",
+                              "created_at": "2024-04-09T16:50:22.000Z",
+                              "updated_at": null
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
                     }
                   }
                 }
@@ -15777,6 +16097,166 @@
         }
       }
     },
+    "/admin/commission-list": {
+      "get": {
+        "summary": "Commission data",
+        "description": "This API is used to fetch commission & page data.",
+        "tags": [
+          "Admin- Setting"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "description": "type",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "page",
+                "commission"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When commission list data displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": [
+                            {
+                              "id": "mbk5ez",
+                              "option_name": "page",
+                              "option_value": "lorem",
+                              "option_type": "page",
+                              "created_at": "2024-04-09T16:50:22.000Z",
+                              "updated_at": "2024-04-09T11:21:30.000Z"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": [
+                            {
+                              "id": "lejRej",
+                              "option_name": "commission",
+                              "option_value": "20",
+                              "option_type": "commission",
+                              "created_at": "2024-04-09T16:50:22.000Z",
+                              "updated_at": null
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/admin/service-charge-data": {
       "get": {
         "summary": "Service charge data",
@@ -15995,6 +16475,171 @@
                         "code": {
                           "type": "integer",
                           "example": 107
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/update-commission": {
+      "patch": {
+        "summary": "Update commission or page",
+        "description": "Update commission or page",
+        "tags": [
+          "Admin- Setting"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "option_name",
+                  "option_value",
+                  "option_type"
+                ],
+                "properties": {
+                  "option_name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 100,
+                    "errorMessage": {
+                      "type": "The option name field must be a string",
+                      "minLength": "Option name should have minimum 2 characters.",
+                      "maxLength": "Option name may have maximum 100 characters."
+                    },
+                    "description": "For commission give 'commission' to update give page name like 'about_us', 'term_and_condition' or 'privacy_policy'"
+                  },
+                  "option_value": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 5000,
+                    "errorMessage": {
+                      "type": "The option value should be a string",
+                      "minLength": "Option value should be at least 3",
+                      "maxLength": "Option value should be at most 5000"
+                    },
+                    "description": "When option_type is commission type then give 1 to 99 else give page content(Min:3, Max:5000) "
+                  },
+                  "option_type": {
+                    "enum": [
+                      "commission",
+                      "page"
+                    ],
+                    "errorMessage": {
+                      "enum": "Option type must be equal to one of the allowed values (commission or page)."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When page or commission updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid rating id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 196
                         },
                         "data": {}
                       }

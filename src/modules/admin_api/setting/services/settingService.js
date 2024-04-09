@@ -81,19 +81,19 @@ class settingService {
     async updateRating(req) {
         try {
             const rating_id = this.commonHelpers.decrypt(req.body.rating_id),
-            updateData = {
-                'review_title': req.body.review_title,
-                'review_desc': req.body.review_desc,
-                'rating': req.body.rating,
-                'updated_at': this.DateTimeUtil.getCurrentTimeObjForDB()
-            },
-            checkRatingId = await this.settingModel.fetchFirstObj({'id':rating_id}, this.tableConstants.C2C_STATIC_RATINGS);
+                updateData = {
+                    'review_title': req.body.review_title,
+                    'review_desc': req.body.review_desc,
+                    'rating': req.body.rating,
+                    'updated_at': this.DateTimeUtil.getCurrentTimeObjForDB()
+                },
+                checkRatingId = await this.settingModel.fetchFirstObj({ 'id': rating_id }, this.tableConstants.C2C_STATIC_RATINGS);
 
             if (checkRatingId == undefined) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_RATING_ID');
             }
 
-            const updateRating = await this.settingModel.updateObj(updateData, {'id':rating_id}, this.tableConstants.C2C_STATIC_RATINGS);
+            const updateRating = await this.settingModel.updateObj(updateData, { 'id': rating_id }, this.tableConstants.C2C_STATIC_RATINGS);
 
             if (updateRating) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
@@ -106,38 +106,34 @@ class settingService {
         }
     }
 
-    async fetchCommission(req){
+    async updateCommission(req) {
         try {
-            const fetchCommission = await this.settingModel.fetchAll(this.tableConstants.C2C_OPTIONS);
+            const option_type = req.body.option_type,
+            option_name = req.body.option_name,
+            option_value = req.body.option_value;
 
-            for (let index = 0; index < fetchCommission.length; index++) {
-                const element = fetchCommission[index];
-                element.id = await this.commonHelpers.encrypt(element.id)
-                
-            }
-            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', fetchCommission)
+            if (option_type == this.commonConstants.COMMISSION) {
 
-        } catch (error) {
-            this.logger.error(error);
-            return error; 
-        }
-    }
-    
-    async updateCommission(req){
-        try {
-            const commission_id = await this.commonHelpers.decrypt(req.body.commission_id),
-            checkCommissionId = await this.settingModel.fetchFirstObj({'id':commission_id}, this.tableConstants.C2C_OPTIONS);
+                const checkCommission = await this.settingModel.fetchFirstObj({ 'option_type': this.commonConstants.COMMISSION, 'option_name':option_name }, this.tableConstants.C2C_OPTIONS);
+                if (checkCommission == undefined) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_TYPE')
+                }
+            } else if (option_type == this.commonConstants.PAGE) {
 
-            if (checkCommissionId == undefined) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COMMISSION_ID')
+                const checkPage = await this.settingModel.fetchFirstObj({ 'option_type': this.commonConstants.PAGE, 'option_name':option_name }, this.tableConstants.C2C_OPTIONS);
+                if (checkPage == undefined) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_TYPE')
+                }
+            } else {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_TYPE')
             }
 
             const updateData = {
-                'option_name':req.body.option_name,
-                'option_value':req.body.option_value,
-                'updated_at':this.DateTimeUtil.getCurrentTimeObjForDB()
-        },
-            updateCommission = await this.settingModel.updateObj(updateData, {'id':commission_id}, this.tableConstants.C2C_OPTIONS);
+                'option_name': option_name,
+                'option_value': option_value,
+                'updated_at': this.DateTimeUtil.getCurrentTimeObjForDB()
+            },
+                updateCommission = await this.settingModel.updateObj(updateData, { 'option_type': option_type, 'option_name':option_name }, this.tableConstants.C2C_OPTIONS);
 
             if (updateCommission) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
@@ -145,7 +141,7 @@ class settingService {
 
         } catch (error) {
             this.logger.error(error);
-            return error; 
+            return error;
         }
     }
 }

@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { updateServiceChargeValidator } from "../validators/updateServiceChargeValidator";
 import { staticRatingValidator } from "../validators/staticRatingValidator";
+import { commissionValidator } from "../validators/commissionValidator";
 
 // create object for setting controller routes
 const setting = new Router();
@@ -30,6 +31,6 @@ setting.get("/rating-list", checkApiHeaders, (req, res, next) => { settingContro
 setting.get("/commission-list", checkApiHeaders, (req, res, next) => { settingController.fetchCommission(req, res, next); });
 
 // Create routes to update commission 
-setting.patch("/update-commission", checkApiHeaders, (req, res, next) => { settingController.updateCommission(req, res, next); });
+setting.patch("/update-commission", checkApiHeaders, jwtVerifyToken, commissionValidator, (req, res, next) => { settingController.updateCommission(req, res, next); });
 
 export { setting };

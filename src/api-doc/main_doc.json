@@ -43,6 +43,11 @@
                 "$ref": "././customer_api/master_api/masterApiPath.json#/components/vehicle-info-list"
             }
         },
+        "/customer-api/v1/commission-list": {
+            "get": {
+                "$ref": "././customer_api/master_api/masterApiPath.json#/components/commission-list"
+            }
+        },
         "/customer-api/v1/category-list": {
             "get": {
                 "$ref": "././customer_api/master_api/masterApiPath.json#/components/category-list"
@@ -168,6 +173,11 @@
         "/driver-api/v1/vehicle-info-list": {
             "get": {
                 "$ref": "././driver_api/master_api/masterApiPath.json#/components/vehicle-info-list"
+            }
+        },
+        "/driver-api/v1/commission-list": {
+            "get": {
+                "$ref": "././driver_api/master_api/masterApiPath.json#/components/commission-list"
             }
         },
         "/driver-api/v1/category-list": {
@@ -448,6 +458,11 @@
                 "$ref": "././admin_api/setting/settingPath.json#/components/dashboard-data"
             }
         },
+        "/admin/commission-list": {
+            "get": {
+                "$ref": "././admin_api/setting/settingPath.json#/components/commission-list"
+            }
+        },
         "/admin/service-charge-data": {
             "get": {
                 "$ref": "././admin_api/setting/settingPath.json#/components/service-charge-data"
@@ -456,6 +471,11 @@
         "/admin/update-service-charge-data": {
             "patch": {
                 "$ref": "././admin_api/setting/settingPath.json#/components/update-service-charge-data"
+            }
+        },
+        "/admin/update-commission": {
+            "patch": {
+                "$ref": "././admin_api/setting/settingPath.json#/components/update-commission"
             }
         },
         "/admin/update-rating": {

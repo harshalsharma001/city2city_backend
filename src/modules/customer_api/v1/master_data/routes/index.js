@@ -20,4 +20,6 @@ master.get('/category-list', checkApiHeaders, (req, res, next) => { masterApiCon
 
 master.get('/master-data-list', checkApiHeaders, masterApiValidator, (req, res, next) => { masterApiController.masterList(req, res, next); });
 
+master.get('/commission-list', checkApiHeaders, (req, res, next) => { masterApiController.fetchCommission(req, res, next); });
+
 export { master };
