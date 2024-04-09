@@ -14069,7 +14069,7 @@
         ],
         "parameters": [
           {
-            "in": "path",
+            "in": "query",
             "name": "coupon_id",
             "required": true,
             "description": "coupon_id (encrypted)",
