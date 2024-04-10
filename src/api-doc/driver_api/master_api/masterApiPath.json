@@ -471,7 +471,7 @@
                 }
             }
         },
-        "commission-list": {
+        "setting-options": {
             "summary": "Commission data",
             "description": "This API is used to fetch commission & page data.",
             "tags": [

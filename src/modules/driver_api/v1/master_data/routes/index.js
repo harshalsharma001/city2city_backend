@@ -18,7 +18,7 @@ const container = require('~/dependency'),
 master.get('/vehicle-info-list', checkApiHeaders, (req, res, next) => { driverMasterApiController.vehicleInfoList(req, res, next); });
 
 
-master.get('/commission-list', checkApiHeaders, (req, res, next) => { driverMasterApiController.fetchCommission(req, res, next); });
+master.get('/setting-options', checkApiHeaders, (req, res, next) => { driverMasterApiController.fetchCommission(req, res, next); });
 
 /*
 * create routes for master data list method in masterApiController
