@@ -39,6 +39,7 @@ class authApiService {
             signup_type = req.body.signup_type,
             social_id = req.body.social_id,
             social_type = req.body.social_type,
+            is_guest_user = req.body.is_guest_user,
             currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
 
 
@@ -109,10 +110,6 @@ class authApiService {
             }
         }
 
-        // password crypt 
-        let cryptPassword = await this.passwordHash.cryptPassword(password)
-
-
         // data for insert  
         var insertData = {
             'first_name': first_name,
@@ -130,9 +127,37 @@ class authApiService {
             insertData.social_id = social_id;
             insertData.social_type = social_type;
 
-
         } else {
-            insertData.password = cryptPassword;
+            if (is_guest_user) {
+                let randomPassword = this.commonHelpers.getRandomPassword(),
+                    cryptRandomPassword = await this.passwordHash.cryptPassword(randomPassword);
+                insertData.password = cryptRandomPassword;
+
+                const mailOptions = {
+                    from: process.env.SMTP_FROM_MAIL, // sender address 
+                    to: email, // receiver email
+                    subject: `Your ${process.env.APP_NAME} login credentials`,
+                    template: 'guestUserEmail', // the name of the template file i.e welcomeEmail.handlebars
+                    context: {
+                        email: email,
+                        password: randomPassword,
+                        admin_base_url: process.env.ASSETS_URL_BASE,
+                        app_name: process.env.APP_NAME
+                    }
+                };
+
+                this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+                    if (emailReturn.emailReturn == true) {
+                        console.log('welcome mail sent', emailReturn);
+                    }
+
+                })
+
+            } else {
+                // password crypt 
+                let cryptPassword = await this.passwordHash.cryptPassword(password)
+                insertData.password = cryptPassword;
+            }
 
         }
         // return false;

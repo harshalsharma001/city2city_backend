@@ -18,9 +18,10 @@ const schema = {
 
 
 // changeStatus field validation
-export const changeNotiStatusValidator = function(req, res, next) {
+export const changeNotiStatusValidator = function (req, res, next) {
 
     const isValid = validateSchema(req, schema);
+
     //check if isvalid status false return validation response
     if (!isValid.status) {
         // return response 
