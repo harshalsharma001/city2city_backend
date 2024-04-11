@@ -21,19 +21,18 @@
                                 "first_name",
                                 "last_name",
                                 "email",
-                                "cnf_password",
-                                "password",
                                 "dial_code",
                                 "phone_country_code",
                                 "phone_num",
                                 "signup_type"
-                                
                             ],
-                            
                             "properties": {
                                 "signup_type": {
                                     "type": "enum",
-                                    "enum": ["normal", "social"],
+                                    "enum": [
+                                        "normal",
+                                        "social"
+                                    ],
                                     "description": "Enter signup type (normal, social)",
                                     "example": "normal",
                                     "minLength": 2,
@@ -44,7 +43,6 @@
                                         "maxLength": "Social type may have maximum 50 characters."
                                     }
                                 },
-
                                 "first_name": {
                                     "type": "string",
                                     "description": "Enter first name (minLength : 2, maxLength : 50 )",
@@ -57,7 +55,6 @@
                                         "maxLength": "Name may have maximum 50 characters."
                                     }
                                 },
-
                                 "last_name": {
                                     "type": "string",
                                     "description": "Enter last name (minLength : 2, maxLength : 50 )",
@@ -86,7 +83,7 @@
                                 },
                                 "password": {
                                     "type": "string",
-                                    "description": "Enter password (minLength : 6, maxLength : 12 )",
+                                    "description": "Enter password (minLength : 6, maxLength : 12 )(Required for normal login)",
                                     "example": "Mindiii@123",
                                     "minLength": 6,
                                     "maxLength": 12,
@@ -103,7 +100,7 @@
                                         "$data": "1/password"
                                     },
                                     "type": "string",
-                                    "description": "Enter confirm password (minLength : 6, maxLength : 12 )",
+                                    "description": "Enter confirm password (minLength : 6, maxLength : 12 )(Required for normal login)",
                                     "example": "Mindiii@123",
                                     "minLength": 6,
                                     "maxLength": 12,
@@ -151,14 +148,13 @@
                                         "minLength": "Phone number should have minimum 5 digits.",
                                         "maxLength": "Phone number may have maximum 15 digits."
                                     }
+                                },
+                                "is_guest_user": {
+                                    "type": "string",
+                                    "description": "Enter 1 if it is a guest user and for normal user let it empty"
                                 }
-                                
-                                
-                              
                             }
                         }
-
-                        
                     },
                     "application/x-www-form-urlencoded": {
                         "schema": {
@@ -169,13 +165,14 @@
                                 "social_id",
                                 "social_type",
                                 "signup_type"
-                                
-                                
                             ],
                             "properties": {
                                 "signup_type": {
                                     "type": "enum",
-                                    "enum": ["social", "normal"],
+                                    "enum": [
+                                        "social",
+                                        "normal"
+                                    ],
                                     "description": "Enter signup type (normal, social)",
                                     "example": "social",
                                     "minLength": 2,
@@ -186,7 +183,6 @@
                                         "maxLength": "Social type may have maximum 50 characters."
                                     }
                                 },
-                                
                                 "first_name": {
                                     "type": "string",
                                     "description": "Enter first name (minLength : 2, maxLength : 50 )",
@@ -199,7 +195,6 @@
                                         "maxLength": "First name may have maximum 50 characters."
                                     }
                                 },
-
                                 "last_name": {
                                     "type": "string",
                                     "description": "Enter last name (minLength : 2, maxLength : 50 )",
@@ -226,8 +221,6 @@
                                         "format": "Invalid email format."
                                     }
                                 },
-                               
-                              
                                 "dial_code": {
                                     "type": "string",
                                     "description": "Enter dial code (minLength : 2, maxLength : 4 )",
@@ -264,9 +257,6 @@
                                         "maxLength": "Phone number may have maximum 15 digits."
                                     }
                                 },
-                                
-                                
-                             
                                 "social_id": {
                                     "type": "string",
                                     "description": "Enter social id (minLength : 5, maxLength : 50 )",
@@ -282,7 +272,11 @@
                                 "social_type": {
                                     "type": "enum",
                                     "description": "Enter social type (google, facebook, apple)",
-                                    "enum" :["google","facebook","apple"],
+                                    "enum": [
+                                        "google",
+                                        "facebook",
+                                        "apple"
+                                    ],
                                     "example": "google",
                                     "minLength": 2,
                                     "maxLength": 50,
@@ -292,9 +286,6 @@
                                         "maxLength": "Social type  may have maximum 50 characters."
                                     }
                                 }
-                                
-
-                               
                             }
                         }
                     }
@@ -346,7 +337,6 @@
                                                 "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiN2F4OWJ5IiwiZGV2aWNlX2lkIjoiREVWSUNFLUlEQ0pMTExMTCIsImlhdCI6MTcwNzIwMjkxNSwiZXhwIjoxODY0OTkwOTE1fQ.J_chbLExwQ2tYQK9TYObAmjYgQBalWDQNKD5wqLmWo8"
                                             }
                                         }
-
                                     }
                                 }
                             }
@@ -416,7 +406,6 @@
                                                         "phn": [
                                                             "undefined"
                                                         ],
-                                                        
                                                         "password": [
                                                             "undefined"
                                                         ],
@@ -446,8 +435,6 @@
                 }
             }
         },
-
-        
         "login": {
             "summary": "Login API.",
             "description": "Authenticates a user and returns an access token",
@@ -472,9 +459,11 @@
                             ],
                             "properties": {
                                 "signup_type": {
-
                                     "type": "enum",
-                                    "enum": ["normal","social"],
+                                    "enum": [
+                                        "normal",
+                                        "social"
+                                    ],
                                     "description": "Enter signup type (normal, social)",
                                     "example": "normal",
                                     "minLength": 2,
@@ -507,9 +496,11 @@
                             ],
                             "properties": {
                                 "signup_type": {
-
                                     "type": "enum",
-                                    "enum": ["social", "normal"],
+                                    "enum": [
+                                        "social",
+                                        "normal"
+                                    ],
                                     "description": "Enter signup type (normal, social)",
                                     "example": "social",
                                     "minLength": 2,
@@ -535,7 +526,6 @@
                             }
                         }
                     }
-
                 },
                 "required": true
             },

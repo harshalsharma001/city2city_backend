@@ -786,8 +786,6 @@
                   "first_name",
                   "last_name",
                   "email",
-                  "cnf_password",
-                  "password",
                   "dial_code",
                   "phone_country_code",
                   "phone_num",
@@ -850,7 +848,7 @@
                   },
                   "password": {
                     "type": "string",
-                    "description": "Enter password (minLength : 6, maxLength : 12 )",
+                    "description": "Enter password (minLength : 6, maxLength : 12 )(Required for normal login)",
                     "example": "Mindiii@123",
                     "minLength": 6,
                     "maxLength": 12,
@@ -867,7 +865,7 @@
                       "$data": "1/password"
                     },
                     "type": "string",
-                    "description": "Enter confirm password (minLength : 6, maxLength : 12 )",
+                    "description": "Enter confirm password (minLength : 6, maxLength : 12 )(Required for normal login)",
                     "example": "Mindiii@123",
                     "minLength": 6,
                     "maxLength": 12,
@@ -915,6 +913,10 @@
                       "minLength": "Phone number should have minimum 5 digits.",
                       "maxLength": "Phone number may have maximum 15 digits."
                     }
+                  },
+                  "is_guest_user": {
+                    "type": "string",
+                    "description": "Enter 1 if it is a guest user and for normal user let it empty"
                   }
                 }
               }
