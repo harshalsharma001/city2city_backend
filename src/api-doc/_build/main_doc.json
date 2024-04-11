@@ -241,8 +241,8 @@
     },
     "/customer-api/v1/setting-options": {
       "get": {
-        "summary": "Commission data",
-        "description": "This API is used to fetch commission & page data.",
+        "summary": "Setting data",
+        "description": "This API is used to fetch lift time & page data.",
         "tags": [
           "Customer- MasterData"
         ],
@@ -262,14 +262,14 @@
               "type": "string",
               "enum": [
                 "page",
-                "commission"
+                "lift_time"
               ]
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "When commission list data displayed successfully.",
+            "description": "When lift_time data displayed successfully.",
             "content": {
               "application/json": {
                 "schema": {
@@ -307,12 +307,12 @@
                           "type": "object",
                           "example": [
                             {
-                              "id": "lejRej",
-                              "option_name": "commission",
-                              "option_value": "20",
-                              "option_type": "commission",
-                              "created_at": "2024-04-09T16:50:22.000Z",
-                              "updated_at": null
+                              "id": "9b6nbE",
+                              "option_name": "lift_time",
+                              "option_value": "788",
+                              "option_type": "lift_time",
+                              "created_at": "2024-04-11T15:55:03.000Z",
+                              "updated_at": "2024-04-11T10:29:10.000Z"
                             }
                           ]
                         }
@@ -5773,8 +5773,8 @@
     },
     "/driver-api/v1/setting-options": {
       "get": {
-        "summary": "Commission data",
-        "description": "This API is used to fetch commission & page data.",
+        "summary": "Setting data",
+        "description": "This API is used to fetch lift time & page data.",
         "tags": [
           "Driver- MasterData"
         ],
@@ -5794,14 +5794,14 @@
               "type": "string",
               "enum": [
                 "page",
-                "commission"
+                "lift_time"
               ]
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "When commission list data displayed successfully.",
+            "description": "When lift_time data displayed successfully.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5839,12 +5839,12 @@
                           "type": "object",
                           "example": [
                             {
-                              "id": "lejRej",
-                              "option_name": "commission",
-                              "option_value": "20",
-                              "option_type": "commission",
-                              "created_at": "2024-04-09T16:50:22.000Z",
-                              "updated_at": null
+                              "id": "9b6nbE",
+                              "option_name": "lift_time",
+                              "option_value": "788",
+                              "option_type": "lift_time",
+                              "created_at": "2024-04-11T15:55:03.000Z",
+                              "updated_at": "2024-04-11T10:29:10.000Z"
                             }
                           ]
                         }
@@ -16099,8 +16099,8 @@
     },
     "/admin/setting-options": {
       "get": {
-        "summary": "Commission data",
-        "description": "This API is used to fetch commission & page data.",
+        "summary": "Setting data",
+        "description": "This API is used to fetch commission ,lift_time or page data.",
         "tags": [
           "Admin- Setting"
         ],
@@ -16120,14 +16120,15 @@
               "type": "string",
               "enum": [
                 "page",
-                "commission"
+                "commission",
+                "lift_time"
               ]
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "When commission list data displayed successfully.",
+            "description": "When setting data displayed successfully.",
             "content": {
               "application/json": {
                 "schema": {
@@ -16170,6 +16171,28 @@
                               "option_value": "20",
                               "option_type": "commission",
                               "created_at": "2024-04-09T16:50:22.000Z",
+                              "updated_at": null
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": [
+                            {
+                              "id": "Qe1RaJ",
+                              "option_name": "lift_time",
+                              "option_value": "40",
+                              "option_type": "lift_time",
+                              "created_at": "2024-04-11T15:40:35.000Z",
                               "updated_at": null
                             }
                           ]
@@ -16536,8 +16559,8 @@
     },
     "/admin/update-setting-option": {
       "patch": {
-        "summary": "Update commission or page",
-        "description": "Update commission or page",
+        "summary": "Update setting",
+        "description": "Update commission ,page or lift time",
         "tags": [
           "Admin- Setting"
         ],
@@ -16578,15 +16601,16 @@
                       "minLength": "Option value should be at least 3",
                       "maxLength": "Option value should be at most 5000"
                     },
-                    "description": "When option_type is commission type then give 1 to 99 else give page content(Min:3, Max:5000) "
+                    "description": "When option_type is 'commission' type then give 1 to 99 or when option_type is 'lift_time' then estimated time (in minutes) else give page content(Min:3, Max:5000) "
                   },
                   "option_type": {
                     "enum": [
                       "commission",
-                      "page"
+                      "page",
+                      "lift_time"
                     ],
                     "errorMessage": {
-                      "enum": "Option type must be equal to one of the allowed values (commission or page)."
+                      "enum": "Option type must be equal to one of the allowed values (commission ,lift_time or page)."
                     }
                   }
                 }
@@ -16597,7 +16621,7 @@
         },
         "responses": {
           "200": {
-            "description": "When page or commission updated successfully",
+            "description": "When page , lift_time or commission updated successfully",
             "content": {
               "application/json": {
                 "schema": {

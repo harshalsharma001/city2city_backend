@@ -273,7 +273,8 @@ const commonConstants = {
     COUPON_TYPE_FLAT: 1,
     COUPON_TYPE_PERCENT: 2,
     COMMISSION:"commission",
-    PAGE:"page"
+    PAGE:"page",
+    LIFT_TIME:"lift_time"
 
 };
 
