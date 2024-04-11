@@ -28,9 +28,9 @@ setting.post("/update-rating", checkApiHeaders, jwtVerifyToken, staticRatingVali
 setting.get("/rating-list", checkApiHeaders, (req, res, next) => { settingController.ratingList(req, res, next); });
 
 // Create routes to fetch commission 
-setting.get("/commission-list", checkApiHeaders, (req, res, next) => { settingController.fetchCommission(req, res, next); });
+setting.get("/setting-options", checkApiHeaders, (req, res, next) => { settingController.fetchCommission(req, res, next); });
 
 // Create routes to update commission 
-setting.patch("/update-commission", checkApiHeaders, jwtVerifyToken, commissionValidator, (req, res, next) => { settingController.updateCommission(req, res, next); });
+setting.patch("/update-setting-option", checkApiHeaders, jwtVerifyToken, commissionValidator, (req, res, next) => { settingController.updateCommission(req, res, next); });
 
 export { setting };

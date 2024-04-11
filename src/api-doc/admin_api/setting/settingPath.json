@@ -645,7 +645,7 @@
                 }
             }
         },
-        "commission-list": {
+        "setting-options": {
             "summary": "Commission data",
             "description": "This API is used to fetch commission & page data.",
             "tags": [
@@ -803,7 +803,7 @@
                 }
             }
         },
-        "update-commission": {
+        "update-setting-option": {
             "summary": "Update commission or page",
             "description": "Update commission or page",
             "tags": [
