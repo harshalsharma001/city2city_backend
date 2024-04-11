@@ -43,9 +43,9 @@
                 "$ref": "././customer_api/master_api/masterApiPath.json#/components/vehicle-info-list"
             }
         },
-        "/customer-api/v1/commission-list": {
+        "/customer-api/v1/setting-options": {
             "get": {
-                "$ref": "././customer_api/master_api/masterApiPath.json#/components/commission-list"
+                "$ref": "././customer_api/master_api/masterApiPath.json#/components/setting-options"
             }
         },
         "/customer-api/v1/category-list": {
@@ -176,9 +176,9 @@
                 "$ref": "././driver_api/master_api/masterApiPath.json#/components/vehicle-info-list"
             }
         },
-        "/driver-api/v1/commission-list": {
+        "/driver-api/v1/setting-options": {
             "get": {
-                "$ref": "././driver_api/master_api/masterApiPath.json#/components/commission-list"
+                "$ref": "././driver_api/master_api/masterApiPath.json#/components/setting-options"
             }
         },
         "/driver-api/v1/category-list": {
@@ -459,9 +459,9 @@
                 "$ref": "././admin_api/setting/settingPath.json#/components/dashboard-data"
             }
         },
-        "/admin/commission-list": {
+        "/admin/setting-options": {
             "get": {
-                "$ref": "././admin_api/setting/settingPath.json#/components/commission-list"
+                "$ref": "././admin_api/setting/settingPath.json#/components/setting-options"
             }
         },
         "/admin/service-charge-data": {
@@ -474,9 +474,9 @@
                 "$ref": "././admin_api/setting/settingPath.json#/components/update-service-charge-data"
             }
         },
-        "/admin/update-commission": {
+        "/admin/update-setting-option": {
             "patch": {
-                "$ref": "././admin_api/setting/settingPath.json#/components/update-commission"
+                "$ref": "././admin_api/setting/settingPath.json#/components/update-setting-option"
             }
         },
         "/admin/update-rating": {
