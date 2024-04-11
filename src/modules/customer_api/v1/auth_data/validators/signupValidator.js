@@ -9,7 +9,7 @@ const signupCommon = {
     properties: {
         signup_type: {
             type: "string",
-            enum:["normal", "social"],
+            enum: ["normal", "social"],
             minLength: 2,
             maxLength: 50,
             errorMessage: {
@@ -41,7 +41,7 @@ const signupCommon = {
         },
     },
 
-    required: ["signup_type","first_name","last_name"], //set required paramenter
+    required: ["signup_type", "first_name", "last_name"], //set required paramenter
     additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
 }
 
@@ -49,7 +49,7 @@ const signupCommon = {
 const noramlSignup = {
     type: 'object',
     properties: {
-        
+
         email: {
             type: "string",
             minLength: 5,
@@ -60,34 +60,6 @@ const noramlSignup = {
                 minLength: 'Email should have minimum 5 characters.',
                 maxLength: 'Email may have maximum 100 characters.',
                 format: 'Invalid email format.'
-            },
-        },
-        password: {
-            type: "string",
-            minLength: 6,
-            maxLength: 12,
-            pattern: "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
-            errorMessage: {
-                type: 'The password field must be a string.',
-                minLength: 'Password should have minimum 6 characters.',
-                maxLength: 'Password should be a maximum of 12 characters.',
-                pattern: 'Password must contain at least one uppercase, lowercase, number, and a special character.'
-            },
-        },
-        cnf_password: {
-            const: {
-                "$data": "1/password"
-            },
-            type: "string",
-            minLength: 6,
-            maxLength: 12,
-            pattern: "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
-            errorMessage: {
-                const: 'The password does not match with the confirmed password.',
-                type: 'The confirm password field must be a string.',
-                minLength: 'Password should have minimum 6 characters.',
-                maxLength: 'Confirm password  should be a maximum of 12 characters.',
-                pattern: 'Password must contain at least one uppercase, lowercase, number, and a special character.'
             },
         },
         dial_code: {
@@ -122,7 +94,46 @@ const noramlSignup = {
         },
     },
 
-    required: ["email", "cnf_password", "password", "dial_code", "phone_country_code", "phone_num"], //set required paramenter
+    required: ["email", "dial_code", "phone_country_code", "phone_num"], //set required paramenter
+    additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
+}
+
+// validation for nonguest normal signup
+const nonGuestSignup = {
+    type: 'object',
+    properties: {
+
+        password: {
+            type: "string",
+            minLength: 6,
+            maxLength: 12,
+            pattern: "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+            errorMessage: {
+                type: 'The password field must be a string.',
+                minLength: 'Password should have minimum 6 characters.',
+                maxLength: 'Password should be a maximum of 12 characters.',
+                pattern: 'Password must contain at least one uppercase, lowercase, number, and a special character.'
+            },
+        },
+        cnf_password: {
+            const: {
+                "$data": "1/password"
+            },
+            type: "string",
+            minLength: 6,
+            maxLength: 12,
+            pattern: "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+            errorMessage: {
+                const: 'The password does not match with the confirmed password.',
+                type: 'The confirm password field must be a string.',
+                minLength: 'Password should have minimum 6 characters.',
+                maxLength: 'Confirm password  should be a maximum of 12 characters.',
+                pattern: 'Password must contain at least one uppercase, lowercase, number, and a special character.'
+            },
+        }
+    },
+
+    required: ["password", "cnf_password"], //set required paramenter
     additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
 }
 
@@ -143,7 +154,7 @@ const socialSignup = {
         social_type: {
             type: "string",
             minLength: 2,
-            enum:["google", "facebook", "apple"],
+            enum: ["google", "facebook", "apple"],
             maxLength: 50,
             errorMessage: {
                 type: 'The social type field must be a string',
@@ -151,10 +162,10 @@ const socialSignup = {
                 maxLength: 'Social type may have maximum 50 characters.'
             },
         },
-         
+
     },
 
-    required: ["social_id","social_type"], //set required paramenter
+    required: ["social_id", "social_type"], //set required paramenter
     additionalProperties: true, //make addition parameter allow in request body by making additionalProperties =true 
 }
 
@@ -163,30 +174,34 @@ const socialSignup = {
 export const signupValidator = function (req, res, next) {
 
     const isValid = validateSchema(req, signupCommon);
-    
+
     //check if isvalid status false return validation response
     if (!isValid.status) {
         // return response 
         return res.status(isValid.status_code).json(isValid.error);
     }
+    if (!req.body.is_guest_user) {
 
-    if(req.body.signup_type === commonConstants.SIGNUP_TYPE.SOCIAL){
-        
+        const isValid = validateSchema(req, nonGuestSignup);
+        if (!isValid.status) {
+            // return response 
+            return res.status(isValid.status_code).json(isValid.error);
+        }
+    }
+
+    if (req.body.signup_type === commonConstants.SIGNUP_TYPE.SOCIAL) {
+
         const isValid = validateSchema(req, socialSignup);
         if (!isValid.status) {
             // return response 
             return res.status(isValid.status_code).json(isValid.error);
         }
-
-
-    }else{
+    } else {
         const isValid = validateSchema(req, noramlSignup);
         if (!isValid.status) {
             // return response 
             return res.status(isValid.status_code).json(isValid.error);
         }
-
-  
     }
     next();
 }
