@@ -470,8 +470,8 @@
             }
         },
         "setting-options": {
-            "summary": "Commission data",
-            "description": "This API is used to fetch commission & page data.",
+            "summary": "Setting data",
+            "description": "This API is used to fetch lift time & page data.",
             "tags": [
                 "Customer- MasterData"
             ],
@@ -482,23 +482,23 @@
                 "application/json"
             ],
             "parameters": [
-				{
-					"in": "query",
-					"name": "type",
-					"required": false,
-					"description": "type",
-					"schema": {
-						"type": "string",
-						"enum": [
+                {
+                    "in": "query",
+                    "name": "type",
+                    "required": false,
+                    "description": "type",
+                    "schema": {
+                        "type": "string",
+                        "enum": [
                             "page",
-                            "commission"
+                            "lift_time"
                         ]
-					}
-				}
+                    }
+                }
             ],
             "responses": {
                 "200": {
-                    "description": "When commission list data displayed successfully.",
+                    "description": "When lift_time data displayed successfully.",
                     "content": {
                         "application/json": {
                             "schema": {
@@ -536,12 +536,12 @@
                                                 "type": "object",
                                                 "example": [
                                                     {
-                                                        "id": "lejRej",
-                                                        "option_name": "commission",
-                                                        "option_value": "20",
-                                                        "option_type": "commission",
-                                                        "created_at": "2024-04-09T16:50:22.000Z",
-                                                        "updated_at": null
+                                                        "id": "9b6nbE",
+                                                        "option_name": "lift_time",
+                                                        "option_value": "788",
+                                                        "option_type": "lift_time",
+                                                        "created_at": "2024-04-11T15:55:03.000Z",
+                                                        "updated_at": "2024-04-11T10:29:10.000Z"
                                                     }
                                                 ]
                                             }

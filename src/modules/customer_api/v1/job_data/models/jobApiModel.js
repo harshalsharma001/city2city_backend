@@ -98,6 +98,7 @@ class jobApiModel extends BaseModel {
         return this.db(tableName)
             .select(column)
             .where(query)
+            .orderBy('id', 'desc')
             .andWhere('expire_date', '>=', this.db.raw('CURDATE()'))
             .then((res) => {
                 return res;

@@ -25,6 +25,7 @@ class couponModel extends BaseModel {
             .select()
             .limit(limit)
             .offset(offset)
+            .orderBy('id','desc')
             .then((res) => {
                 return res;
             });
