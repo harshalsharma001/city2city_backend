@@ -27,7 +27,7 @@ class BaseModel {
      * @param {String} tableName The query to match against.
      * @returns {Array} An array holding resultant models.
      */
-    fetchObj(query = {}, tableName = this.table) {
+    fetchObj(query = {}, tableName = this.table, orderBy = 'asc') {
         return db(tableName)
             .select()
             .where(query)

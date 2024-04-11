@@ -646,8 +646,8 @@
             }
         },
         "setting-options": {
-            "summary": "Commission data",
-            "description": "This API is used to fetch commission & page data.",
+            "summary": "Setting data",
+            "description": "This API is used to fetch commission ,lift_time or page data.",
             "tags": [
                 "Admin- Setting"
             ],
@@ -667,14 +667,15 @@
                         "type": "string",
                         "enum": [
                             "page",
-                            "commission"
+                            "commission",
+                            "lift_time"
                         ]
                     }
                 }
             ],
             "responses": {
                 "200": {
-                    "description": "When commission list data displayed successfully.",
+                    "description": "When setting data displayed successfully.",
                     "content": {
                         "application/json": {
                             "schema": {
@@ -717,6 +718,28 @@
                                                         "option_value": "20",
                                                         "option_type": "commission",
                                                         "created_at": "2024-04-09T16:50:22.000Z",
+                                                        "updated_at": null
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": [
+                                                    {
+                                                        "id": "Qe1RaJ",
+                                                        "option_name": "lift_time",
+                                                        "option_value": "40",
+                                                        "option_type": "lift_time",
+                                                        "created_at": "2024-04-11T15:40:35.000Z",
                                                         "updated_at": null
                                                     }
                                                 ]
@@ -804,8 +827,8 @@
             }
         },
         "update-setting-option": {
-            "summary": "Update commission or page",
-            "description": "Update commission or page",
+            "summary": "Update setting",
+            "description": "Update commission ,page or lift time",
             "tags": [
                 "Admin- Setting"
             ],
@@ -835,7 +858,7 @@
                                         "minLength": "Option name should have minimum 2 characters.",
                                         "maxLength": "Option name may have maximum 100 characters."
                                     },
-                                    "description":"For commission give 'commission' to update give page name like 'about_us', 'term_and_condition' or 'privacy_policy'"
+                                    "description": "For commission give 'commission' to update give page name like 'about_us', 'term_and_condition' or 'privacy_policy'"
                                 },
                                 "option_value": {
                                     "type": "string",
@@ -846,15 +869,16 @@
                                         "minLength": "Option value should be at least 3",
                                         "maxLength": "Option value should be at most 5000"
                                     },
-                                    "description":"When option_type is commission type then give 1 to 99 else give page content(Min:3, Max:5000) "
+                                    "description": "When option_type is 'commission' type then give 1 to 99 or when option_type is 'lift_time' then estimated time (in minutes) else give page content(Min:3, Max:5000) "
                                 },
                                 "option_type": {
                                     "enum": [
                                         "commission",
-                                        "page"
+                                        "page",
+                                        "lift_time"
                                     ],
                                     "errorMessage": {
-                                        "enum": "Option type must be equal to one of the allowed values (commission or page)."
+                                        "enum": "Option type must be equal to one of the allowed values (commission ,lift_time or page)."
                                     }
                                 }
                             }
@@ -865,7 +889,7 @@
             },
             "responses": {
                 "200": {
-                    "description": "When page or commission updated successfully",
+                    "description": "When page , lift_time or commission updated successfully",
                     "content": {
                         "application/json": {
                             "schema": {

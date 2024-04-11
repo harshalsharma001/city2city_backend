@@ -109,19 +109,25 @@ class settingService {
     async updateCommission(req) {
         try {
             const option_type = req.body.option_type,
-            option_name = req.body.option_name,
-            option_value = req.body.option_value;
+                option_name = req.body.option_name,
+                option_value = req.body.option_value;
 
             if (option_type == this.commonConstants.COMMISSION) {
 
-                const checkCommission = await this.settingModel.fetchFirstObj({ 'option_type': this.commonConstants.COMMISSION, 'option_name':option_name }, this.tableConstants.C2C_OPTIONS);
+                const checkCommission = await this.settingModel.fetchFirstObj({ 'option_type': this.commonConstants.COMMISSION, 'option_name': option_name }, this.tableConstants.C2C_OPTIONS);
                 if (checkCommission == undefined) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_TYPE')
                 }
             } else if (option_type == this.commonConstants.PAGE) {
 
-                const checkPage = await this.settingModel.fetchFirstObj({ 'option_type': this.commonConstants.PAGE, 'option_name':option_name }, this.tableConstants.C2C_OPTIONS);
+                const checkPage = await this.settingModel.fetchFirstObj({ 'option_type': this.commonConstants.PAGE, 'option_name': option_name }, this.tableConstants.C2C_OPTIONS);
                 if (checkPage == undefined) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_TYPE')
+                }
+            } else if (option_type == this.commonConstants.LIFT_TIME) {
+
+                const checkLiftTime = await this.settingModel.fetchFirstObj({ 'option_type': this.commonConstants.LIFT_TIME, 'option_name': option_name }, this.tableConstants.C2C_OPTIONS);
+                if (checkLiftTime == undefined) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_TYPE')
                 }
             } else {
@@ -133,9 +139,9 @@ class settingService {
                 'option_value': option_value,
                 'updated_at': this.DateTimeUtil.getCurrentTimeObjForDB()
             },
-                updateCommission = await this.settingModel.updateObj(updateData, { 'option_type': option_type, 'option_name':option_name }, this.tableConstants.C2C_OPTIONS);
+                updateSetting = await this.settingModel.updateObj(updateData, { 'option_type': option_type, 'option_name': option_name }, this.tableConstants.C2C_OPTIONS);
 
-            if (updateCommission) {
+            if (updateSetting) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
             }
 
