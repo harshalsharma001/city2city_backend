@@ -61,7 +61,12 @@ class jobApiService {
             //     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_IS_INCOMPLETE')
             // }
 
-            const payment_json = JSON.parse(fetchExistingTempId.payment_summary)
+            const payment_json = JSON.parse(fetchExistingTempId.payment_summary),
+                admin_commission = await this.jobApiModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
+
+            fetchExistingTempId.payment_summary = JSON.parse(fetchExistingTempId.payment_summary);
+            fetchExistingTempId.payment_summary[0].admin_commission = admin_commission.option_value;
+            fetchExistingTempId.payment_summary = JSON.stringify(fetchExistingTempId.payment_summary)
 
             /** Data for insert  **/
             var insertJobData = {
@@ -542,16 +547,16 @@ class jobApiService {
             //Fetch processing fee
             const processingFee = await this.jobApiModel.fetchObjWithSingleRecord({ 'pay_mode': payment_type, 'is_active': this.commonConstants.STATUS.ACTIVE }, ['flat_value', 'percent_value'], this.tableConstants.C2C_SERVICE_CHARGES);
 
-            const flatValue = Number(processingFee.flat_value),
+            var flatValue = Number(processingFee.flat_value),
                 percentValue = Number(processingFee.percent_value),
                 amount = Number(jobData.amount),
-                discount = Number(jobData.payment_summary[0].discount),
+                discount = !jobData.payment_summary[0].discount ? 0 : Number(jobData.payment_summary[0].discount),
                 coupon_value = Number(jobData.payment_summary[0].value),
                 coupon_code = Number(jobData.payment_summary[0].coupon_code);
 
             //calculate processing fee
             const applyProcessingFee = (amount * (percentValue / 100)) + Number(flatValue),
-                total_amount = Number(amount) + Number(applyProcessingFee) - Number(discount);
+                total_amount = Number(Number(amount) + Number(applyProcessingFee)) - Number(discount);
 
             // Create a JSON object
             const jsonObject = [{
@@ -664,31 +669,31 @@ class jobApiService {
         @request
     */
 
-        async couponList(request) {
-            try {
-                // const userData = request.user;
-    
-                // // Check user type
-                // if (userData.user_role !== this.commonConstants.USER_TYPE.CUSTOMER) {
-                //     return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "DRIVER_DOES_NOT_PERMISSION")
-                // }
-    
-                const fetchCouponList = await this.jobApiModel.fetchCouponList({'is_active':this.commonConstants.STATUS.ACTIVE}, this.tableConstants.C2C_COUPONS);
+    async couponList(request) {
+        try {
+            // const userData = request.user;
 
-                for (let index = 0; index < fetchCouponList.length; index++) {
-                    const element = fetchCouponList[index];
-                    element.id = await this.commonHelpers.encrypt(element.id)
-                    
-                }
-                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', {couponList:fetchCouponList})
-    
-            } catch (error) {
-                // Log any errors that occur
-                this.logger.error(error);
-                // Return the error object
-                return error;
+            // // Check user type
+            // if (userData.user_role !== this.commonConstants.USER_TYPE.CUSTOMER) {
+            //     return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "DRIVER_DOES_NOT_PERMISSION")
+            // }
+
+            const fetchCouponList = await this.jobApiModel.fetchCouponList({ 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_COUPONS);
+
+            for (let index = 0; index < fetchCouponList.length; index++) {
+                const element = fetchCouponList[index];
+                element.id = await this.commonHelpers.encrypt(element.id)
+
             }
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { couponList: fetchCouponList })
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
         }
+    }
 }
 
 module.exports = jobApiService; // export module 

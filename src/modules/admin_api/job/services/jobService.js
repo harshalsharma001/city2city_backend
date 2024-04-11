@@ -46,6 +46,8 @@ class jobService {
                 element.id = this.commonHelpers.encrypt(element.id)
                 element.stops = element.stops != null && element.stops != "" ? (JSON.parse(element.stops)).length : 0
                 element.date = await this.DateTimeUtil.changeFormat(element.date, "YYYY-MM-DD")
+                element.payment_summary = JSON.parse(element.payment_summary)
+
                 //For driver job list
                 if (list_for == 1) {
                     delete element.driver_first_name;
@@ -106,6 +108,7 @@ class jobService {
 
             jobDetail.stops = JSON.parse(jobDetail.stops)
             jobDetail.id = this.commonHelpers.encrypt(jobDetail.id)
+            jobDetail.payment_summary = JSON.parse(jobDetail.payment_summary)
 
             return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobDetail)
 
