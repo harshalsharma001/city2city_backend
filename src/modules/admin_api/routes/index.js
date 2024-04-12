@@ -8,6 +8,7 @@ import { b2bEnquiry } from "../b2b_enquiry/routes";
 import { setting } from "../setting/routes";
 import { job } from "../job/routes";
 import { coupon } from "../coupon/routes";
+import { tutorial } from "../tutorial/routes";
 
 const adminApiRoutes = new Router();
 adminApiRoutes.use("/", master);
@@ -19,5 +20,6 @@ adminApiRoutes.use("/", b2bEnquiry);
 adminApiRoutes.use("/", setting);
 adminApiRoutes.use("/", job);
 adminApiRoutes.use("/", coupon);
+adminApiRoutes.use("/", tutorial);
 
 export { adminApiRoutes };

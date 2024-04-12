@@ -274,7 +274,9 @@ const commonConstants = {
     COUPON_TYPE_PERCENT: 2,
     COMMISSION:"commission",
     PAGE:"page",
-    LIFT_TIME:"lift_time"
+    LIFT_TIME:"lift_time",
+    VIDEO_SIZE:104857600,
+    TUTORIAL_PATH:"tutorial_videos"
 
 };
 
