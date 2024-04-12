@@ -116,7 +116,8 @@ class masterApiService {
     }
 
     // function for get subcategory 
-    async subCatList(id, is_level = 0) {
+    async subCatList(id, is_level) {
+
         const folderPath = this.commonConstants.CATEGORY.ICONS.FILE_UPLOAD_PATH;
 
         try {
@@ -128,8 +129,8 @@ class masterApiService {
 
                     if (is_level == "true") {
 
-                        let subcat = await this.subCatList(objsub.id, is_level = 0);
-                        console.log('subcat', subcat);
+                        let subcat = await this.subCatList(objsub.id, is_level);
+
                         objsub.subcategory = subcat
 
                     }
@@ -208,7 +209,7 @@ class masterApiService {
                 const element = fetchAllCategory[index];
                 element.id = this.commonHelpers.encrypt(element.id);
             }
-            
+
             // retrun response 
             return {
                 status_code: StatusCodes.OK,
@@ -225,7 +226,7 @@ class masterApiService {
     async fetchCommission(req) {
         try {
             const type = req.query.type == undefined || req.query.type == '' ? this.commonConstants.PAGE : req.query.type,
-            fetchCommission = await this.baseModel.fetchObj({'option_type':type}, this.tableConstants.C2C_OPTIONS);
+                fetchCommission = await this.baseModel.fetchObj({ 'option_type': type }, this.tableConstants.C2C_OPTIONS);
 
             for (let index = 0; index < fetchCommission.length; index++) {
                 const element = fetchCommission[index];
