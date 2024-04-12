@@ -528,6 +528,11 @@
             "delete": {
                 "$ref": "././admin_api/job/jobPath.json#/components/remove-assigned-user"
             }
+        },
+        "/admin/payment-release": {
+            "patch": {
+                "$ref": "././admin_api/job/jobPath.json#/components/payment-release"
+            }
         }
     },
     "tags": {

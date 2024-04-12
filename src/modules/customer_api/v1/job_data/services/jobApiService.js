@@ -211,7 +211,7 @@ class jobApiService {
                         request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT
                     }
                 whereInKey = "job_status"
-                whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER]
+                whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER, this.commonConstants.JOB.JOB_STATUS.CANCLE_BY_ADMIN]
 
                 //manage pagination for job history
                 let page_no = requestData.page_no;
@@ -556,7 +556,8 @@ class jobApiService {
 
             //calculate processing fee
             const applyProcessingFee = (amount * (percentValue / 100)) + Number(flatValue),
-                total_amount = Number(Number(amount) + Number(applyProcessingFee)) - Number(discount);
+                total_amount = Number(Number(amount) + Number(applyProcessingFee)) - Number(discount),
+                admin_commission = await this.jobApiModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
 
             // Create a JSON object
             const jsonObject = [{
@@ -566,7 +567,8 @@ class jobApiService {
                 total_amount: total_amount.toFixed(2),
                 payment_mode: payment_type,
                 currency_code: this.commonConstants.CURRENCY.CODE,
-                currency_symbol: this.commonConstants.CURRENCY.SYMBOL
+                currency_symbol: this.commonConstants.CURRENCY.SYMBOL,
+                admin_commission: admin_commission
             }];
 
             const updateData = { "payment_summary": JSON.stringify(jsonObject) }

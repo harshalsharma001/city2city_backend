@@ -271,6 +271,50 @@ class jobService {
         }
     }
 
+    /*
+  Function to release payment
+  @requestData request req body
+ */
+    async paymentRelease(requestData) {
+        try {
+
+            // Decrypt the job_id from the request parameters
+            const jobId = (requestData.job_id).split(',');
+
+            for (let index = 0; index < jobId.length; index++) {
+                const element = this.commonHelpers.decrypt(jobId[index]);
+
+                // Define conditions for fetching job data details
+                const where = { 'id': element };
+
+                // Fetch job details from the database
+                const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["id", "payment_release", "job_status"], this.tableConstants.C2C_JOBS);
+
+                if (!jobData) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+                }
+                console.log(jobData);
+                if (jobData.payment_release == this.commonConstants.JOB.PAYMENT_STATUS.RELEASE_PAYMENT) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_ALREADY_RELEASED')
+                }
+
+                if (jobData.job_status != this.commonConstants.JOB.JOB_STATUS.COMPLETE) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_IS_INCOMPLETE')
+                }
+
+                await this.jobAdminModel.updateObj({ 'payment_release': this.commonConstants.JOB.PAYMENT_STATUS.RELEASE_PAYMENT }, where, this.tableConstants.C2C_JOBS);
+            }
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
 }
 
 module.exports = jobService;

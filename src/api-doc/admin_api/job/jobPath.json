@@ -2029,6 +2029,159 @@
 					}
 				}
 			}
+		},
+		"payment-release": {
+			"summary": "Release payment",
+			"description": "This API used to Release payment.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"requestBody": {
+				"content": {
+					"multipart/form-data": {
+						"schema": {
+							"type": "object",
+							"required": [
+								"job_id"
+							],
+							"properties": {
+								"job_id": {
+									"type": "string",
+									"example": "lejRej,meb1xs",
+									"description": "Please enter job id in comma seprate (encrypted)"
+								}
+							}
+						}
+					}
+				},
+				"required": true
+			},
+			"responses": {
+				"200": {
+					"description": "When payment released successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid idjob id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Job is still incomplete",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 221
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Payment already released",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 230
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 }
