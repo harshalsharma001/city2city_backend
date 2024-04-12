@@ -180,7 +180,7 @@ export const signupValidator = function (req, res, next) {
         // return response 
         return res.status(isValid.status_code).json(isValid.error);
     }
-    if (!req.body.is_guest_user) {
+    if (!req.body.is_guest_user && req.body.signup_type === commonConstants.SIGNUP_TYPE.NORMAL) {
 
         const isValid = validateSchema(req, nonGuestSignup);
         if (!isValid.status) {
