@@ -39,4 +39,7 @@ job.delete("/remove-assigned-user/:id", checkApiHeaders, jwtVerifyToken, (req, r
 // Create routes for update job amount jobAdminController
 job.patch("/update-job-amount/:job_id", checkApiHeaders, jwtVerifyToken, updateAmountValidator, (req, res, next) => { jobAdminController.updateJobAmount(req, res, next); });
 
+// Create routes for payment release jobAdminController
+job.patch("/payment-release", checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobAdminController.paymentRelease(req, res, next); });
+
 export { job };
