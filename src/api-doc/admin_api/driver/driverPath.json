@@ -662,6 +662,342 @@
                     }
                 }
             }
+        },
+        "change-driver-service-status": {
+            "summary": "Change driver service status.",
+            "description": "Change driver service status",
+            "tags": [
+                "Admin- Driver"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "id",
+                                "status"
+                            ],
+                            "properties": {
+                                "id": {
+                                    "type": "string",
+                                    "description": "Enter encrypted id",
+                                    "example": "lejRej"
+                                },
+                                "status": {
+                                    "type": "string",
+                                    "enum": [
+                                        "approved",
+                                        "rejected"
+                                    ],
+                                    "description": "Please select status",
+                                    "example": "approved"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When driver service status updated successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {}
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Driver service already rejected",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 232
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Driver service already approved",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 233
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Driver service id invalid",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 231
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "change-driver-vehicle-status": {
+            "summary": "Change driver vehicle status.",
+            "description": "Change driver vehicle status",
+            "tags": [
+                "Admin- Driver"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "id",
+                                "status"
+                            ],
+                            "properties": {
+                                "id": {
+                                    "type": "string",
+                                    "description": "Enter encrypted id",
+                                    "example": "lejRej"
+                                },
+                                "status": {
+                                    "type": "string",
+                                    "enum": [
+                                        "approved",
+                                        "rejected"
+                                    ],
+                                    "description": "Please select status",
+                                    "example": "approved"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When driver vehicle status updated successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {}
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Driver service already rejected",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 235
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Driver service already approved",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 236
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Driver service id invalid",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 234
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

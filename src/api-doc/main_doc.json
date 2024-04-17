@@ -444,6 +444,16 @@
                 "$ref": "././admin_api/driver/driverPath.json#/components/change-user-status"
             }
         },
+        "/admin/change-driver-service-status": {
+            "patch": {
+                "$ref": "././admin_api/driver/driverPath.json#/components/change-driver-service-status"
+            }
+        },
+        "/admin/change-driver-vehicle-status": {
+            "patch": {
+                "$ref": "././admin_api/driver/driverPath.json#/components/change-driver-vehicle-status"
+            }
+        },
         "/admin/b2bEnquiry-list": {
             "get": {
                 "$ref": "././admin_api/customer/customerPath.json#/components/b2bEnquiry-list"

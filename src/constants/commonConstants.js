@@ -140,7 +140,11 @@ const commonConstants = {
 
 
     },
-
+    DRIVER_SERVICE_STATUS: {
+        PENDING: "pending",
+        APPROVED: "approved",
+        REJECTED: "rejected",
+    },
 
 
     FETCH_TYPE: {
@@ -170,11 +174,11 @@ const commonConstants = {
             INACTIVE: 0
         }
     },
-    COUPON:{
+    COUPON: {
         DISCOUNT_TYPE_PERCENT: 2,
-        EDIT_COUPON:2,
-        ADD_COUPON:1,
-        COUPON_DATA_LIMIT:10,
+        EDIT_COUPON: 2,
+        ADD_COUPON: 1,
+        COUPON_DATA_LIMIT: 10,
         STATUS: {
             ACTIVE: 1,
             INACTIVE: 0
@@ -272,9 +276,9 @@ const commonConstants = {
     },
     COUPON_TYPE_FLAT: 1,
     COUPON_TYPE_PERCENT: 2,
-    COMMISSION:"commission",
-    PAGE:"page",
-    LIFT_TIME:"lift_time"
+    COMMISSION: "commission",
+    PAGE: "page",
+    LIFT_TIME: "lift_time"
 
 };
 

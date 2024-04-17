@@ -29,6 +29,19 @@ class driverController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    //Change driver service status controller
+    async changeDriverServiceStatus(req, res, next) {
+        const returnData = await this.driverService.changeDriverServiceStatus(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    //Change driver vehicle status controller
+    async changeDriverVehicleStatus(req, res, next) {
+        const returnData = await this.driverService.changeDriverVehicleStatus(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+
 }
 
 module.exports = driverController;

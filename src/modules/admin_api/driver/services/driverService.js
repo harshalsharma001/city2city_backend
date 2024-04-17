@@ -67,11 +67,13 @@ class driverService {
             let driverData = await this.driverModel.fetchDriverDetails(driver_id, this.tableConstants.C2C_USERS);
             driverData.rating = JSON.parse(driverData.rating);
 
-            [driverData.user_doc, driverData.user_vehicle, driverData.priceSettingList, driverData.scheduleList, driverData.user_review_list] = await Promise.all([
+            [driverData.user_doc, driverData.user_services, driverData.user_vehicle, driverData.priceSettingList, driverData.scheduleList, driverData.user_review_list] = await Promise.all([
 
                 this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['id', 'document_type', `IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathDoc}/', ducument), ducument) AS document_image`, 'status'], this.tableConstants.C2C_USER_DOCUMENTS),
 
-                this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['id', 'licence_plate_number', 'vehicle_description', `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathVeh}/', vehicle_image), vehicle_image) AS vehicle_image`, 'is_active', 'is_deleted'], this.tableConstants.C2C_USER_VEHICLES, 'id', 'desc'),
+                this.driverModel.fetchJoinObjWithSelectedFields({ 'driver_id': driver_id }, [`${this.tableConstants.C2C_DRIVER_SERVICES}.id`, 'name', 'status'], 'id', this.tableConstants.C2C_CATEGORIES, 'category_id', this.tableConstants.C2C_DRIVER_SERVICES),
+
+                this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['id', 'licence_plate_number', 'vehicle_description', `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathVeh}/', vehicle_image), vehicle_image) AS vehicle_image`, 'status', 'is_active', 'is_deleted'], this.tableConstants.C2C_USER_VEHICLES, 'id', 'desc'),
 
                 // Fetch price setting list based on the query conditions
                 this.driverModel.fetchJoinObjWithSelectedFields({ 'driver_id': driver_id }, ['vehicle_type_id', 'vehicle_name', 'price_type', 'price_value'], 'id', this.tableConstants.C2C_VEHICLE_INFOS, 'vehicle_type_id', this.tableConstants.C2C_DRIVER_PRICE_SETTING),
@@ -94,6 +96,9 @@ class driverService {
             });
             driverData.priceSettingList.forEach(element => {
                 element.vehicle_type_id = this.commonHelpers.encrypt(element.vehicle_type_id)
+            });
+            driverData.user_services.forEach(element => {
+                element.id = this.commonHelpers.encrypt(element.id)
             });
 
             return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { driverData })
@@ -154,6 +159,64 @@ class driverService {
 
             } else {
                 return this.commonHelpers.prepareResponse(StatusCodes.OK, 'USER_NOT_FOUND')
+            }
+
+        } catch (error) {
+            this.logger.error(error); // error case 
+            return error;
+        }
+    }
+
+    async changeDriverServiceStatus(req) {
+        try {
+
+            let id = this.commonHelpers.decrypt(req.body.id),
+                status = req.body.status,
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
+
+            let driverService = await this.driverModel.fetchFirstObj({ 'id': id }, this.tableConstants.C2C_DRIVER_SERVICES);
+
+            if (driverService) {
+
+                if (driverService.status != 'pending') {
+                    return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, driverService.status == 'rejected' ? 'USER_SERVICE_ALREADY_REJECTED' : 'USER_SERVICE_ALREADY_APPROVED')
+                }
+
+                await this.driverModel.updateObj({ 'status': status, 'updated_at': currentTime }, { 'id': id }, this.tableConstants.C2C_DRIVER_SERVICES);
+
+                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+            } else {
+                return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_USER_SERVICE_ID')
+            }
+
+        } catch (error) {
+            this.logger.error(error); // error case 
+            return error;
+        }
+    }
+
+    async changeDriverVehicleStatus(req) {
+        try {
+
+            let id = this.commonHelpers.decrypt(req.body.id),
+                status = req.body.status,
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
+
+            let userVehicle = await this.driverModel.fetchFirstObj({ 'id': id }, this.tableConstants.C2C_USER_VEHICLES);
+
+            if (userVehicle) {
+
+                if (userVehicle.status != 'pending') {
+                    return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, userVehicle.status == 'rejected' ? 'USER_VEHICLE_ALREADY_REJECTED' : 'USER_VEHICLE_ALREADY_APPROVED')
+                }
+
+                await this.driverModel.updateObj({ 'status': status, 'updated_at': currentTime }, { 'id': id }, this.tableConstants.C2C_USER_VEHICLES);
+
+                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+            } else {
+                return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_USER_VEHICLE_ID')
             }
 
         } catch (error) {
