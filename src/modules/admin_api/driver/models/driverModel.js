@@ -139,7 +139,7 @@ class driverModel extends BaseModel {
             .leftJoin(`${this.tableConstants.C2C_USER_DOCUMENTS} as user_doc`, `user_doc.user_id`, `${tableName}.id`)
             // .leftJoin(`${this.tableConstants.C2C_DRIVER_SERVICES} as u_service`, `u_service.driver_id`, `${tableName}.id`)
             // .leftJoin(`${this.tableConstants.C2C_CATEGORIES} as cat`, `cat.id`, `u_service.category_id`)
-            // .where(`${tableName}.id`, driver_id)
+            .where(`${tableName}.id`, driver_id)
             .first()
 
         return result.then((res) => {
