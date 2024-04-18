@@ -565,7 +565,8 @@
                             "type": "object",
                             "required": [
                                 "document_file",
-                                "document_type"
+                                "document_type",
+                                "expiry_date"
                             ],
                             "properties": {
                                 "document_type": {
@@ -577,6 +578,11 @@
                                     "type": "string",
                                     "format": "binary",
                                     "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
+                                },
+                                "expiry_date": {
+                                    "type": "string",
+                                    "description": "Enter expiry date of document",
+                                    "example": "2024-05-06"
                                 }
                             }
                         }

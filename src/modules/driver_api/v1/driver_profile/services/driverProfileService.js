@@ -83,6 +83,7 @@ class profileService {
             let documentDataObj = {
                 'user_id': userId,
                 'ducument': uploadDocumentImage,
+                'expiry_date': requestData.expiry_date,
                 'document_type': requestData.document_type
             };
 

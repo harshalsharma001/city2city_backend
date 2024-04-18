@@ -6331,7 +6331,11 @@
                   "gt_insurance",
                   "hr_insurance",
                   "pl_insurance",
-                  "licence_plate_number"
+                  "licence_plate_number",
+                  "dl_expire_date",
+                  "gt_expire_date",
+                  "hr_expire_date",
+                  "pl_expire_date"
                 ],
                 "properties": {
                   "signup_type": {
@@ -6561,6 +6565,26 @@
                     "type": "string",
                     "format": "binary",
                     "description": "(normal- required, social- required)"
+                  },
+                  "dl_expire_date": {
+                    "type": "string",
+                    "description": "Enter expiry date of document",
+                    "example": "2024-05-06"
+                  },
+                  "gt_expire_date": {
+                    "type": "string",
+                    "description": "Enter expiry date of document",
+                    "example": "2024-05-06"
+                  },
+                  "hr_expire_date": {
+                    "type": "string",
+                    "description": "Enter expiry date of document",
+                    "example": "2024-05-06"
+                  },
+                  "pl_expire_date": {
+                    "type": "string",
+                    "description": "Enter expiry date of document",
+                    "example": "2024-05-06"
                   }
                 }
               }
@@ -10222,7 +10246,8 @@
                 "type": "object",
                 "required": [
                   "document_file",
-                  "document_type"
+                  "document_type",
+                  "expiry_date"
                 ],
                 "properties": {
                   "document_type": {
@@ -10234,6 +10259,11 @@
                     "type": "string",
                     "format": "binary",
                     "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
+                  },
+                  "expiry_date": {
+                    "type": "string",
+                    "description": "Enter expiry date of document",
+                    "example": "2024-05-06"
                   }
                 }
               }
