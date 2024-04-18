@@ -251,6 +251,7 @@ const commonConstants = {
     JOB_TRACK: {
         MAX_ALLOW_SIZE: 10485760, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
+        IMAGE_LIMIT: 5,
         FILE_UPLOAD_PATH: "job_track"
     },
 

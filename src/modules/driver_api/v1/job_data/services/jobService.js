@@ -182,6 +182,7 @@ class jobService {
 
             // Decrypt the job_id from the request parameters
             const jobId = this.commonHelpers.decrypt(reqParam.job_id);
+            const folderPath = this.commonConstants.JOB_TRACK.FILE_UPLOAD_PATH;
 
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
@@ -198,8 +199,18 @@ class jobService {
             // Fetch job details based on the query conditions
             const jobData = await this.jobModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);
             //Get track data
-            const Itemimages = await this.jobModel.fetchObjWithSelectedFieldsRow({ job_id: jobId }, ["action", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.JOB_TRACK.FILE_UPLOAD_PATH}/', image), image) AS item_image`)], this.tableConstants.C2C_JOB_TRACKS);
+            const Itemimages = await this.jobModel.fetchObjWithSelectedFieldsRow({ job_id: jobId }, ["action", "image"], this.tableConstants.C2C_JOB_TRACKS);
 
+            Itemimages.forEach(element => {
+                if (element.image) {
+                    element.image = JSON.parse(element.image);
+                    element.image.forEach((e, i) => {
+                        element.image[i] = element.image[i] ? `${process.env.S3_BASE_PATH}${folderPath}/${element.image[i]}` : null;
+                    });
+                }
+            });
+
+            console.log('Itemimages', Itemimages);
             const filteredImages = Itemimages.reduce((acc, item) => {
                 if (item.action === this.commonConstants.JOB_TRACK_ACTION.PICKUP || item.action === this.commonConstants.JOB_TRACK_ACTION.DELIVERED) {
                     acc[item.action] = item;
@@ -207,8 +218,10 @@ class jobService {
                 return acc;
             }, {});
 
-            const pickupImage = Itemimages.length > 0 && filteredImages.pickup ? filteredImages.pickup.item_image : null;
-            const deliveredImage = Itemimages.length > 0 && filteredImages.delivered ? filteredImages.delivered.item_image : null;
+            console.log('filteredImages', filteredImages);
+            const pickupImage = Itemimages.length > 0 && filteredImages.pickup ? filteredImages.pickup.image : null;
+            const deliveredImage = Itemimages.length > 0 && filteredImages.delivered ? filteredImages.delivered.image : null;
+
             let jobDetail = jobData[0]
 
             // Get job item details
@@ -440,14 +453,47 @@ class jobService {
             let insertData = { 'job_id': job_id, 'action': action, 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB() }
 
             if (req.files && req.files.image && (action == this.commonConstants.JOB_TRACK_ACTION.PICKUP || action == this.commonConstants.JOB_TRACK_ACTION.DELIVERED)) {
-                const uploadedImage = await this.FileUpload.uploadToS3(req.files.image, this.commonConstants.JOB_TRACK.FILE_UPLOAD_PATH);
 
-                /** If icon updation failed*/
-                if (uploadedImage == undefined) {
-                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
+                var images = req.files.image,
+                    uploadImageArr = [];
+                console.log(images);
+                // Check if images is not an array
+                if (!Array.isArray(images)) {
+                    // If it's not an array, convert it into an array
+                    images = [images];
                 }
-                insertData.image = uploadedImage;
+
+                for (let index = 0; index < images.length; index++) {
+                    const element = images[index];
+
+                    /**  Checking image size */
+                    if (Math.round(element.size) >= this.commonConstants.JOB_TRACK.MAX_ALLOW_SIZE) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PICTURE_SIZE_LIMIT')
+                    }
+                    /** Checking extension for image */
+
+                    const extensionName = Path.extname(element.name).toLowerCase(),
+                        allowedExtention = this.commonConstants.JOB_TRACK.ALLOW_EXTENSIONS;
+
+                    if (!allowedExtention.includes(extensionName)) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_EXTENTION')
+                    }
+
+                    if (images.length > this.commonConstants.JOB_TRACK.IMAGE_LIMIT) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'MAX_IMAGE_LIMIT')
+                    }
+
+                    const uploadedImage = await this.FileUpload.uploadToS3(element, this.commonConstants.JOB_TRACK.FILE_UPLOAD_PATH);
+
+                    /** If icon updation failed*/
+                    if (uploadedImage == undefined) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
+                    }
+                    uploadImageArr.push(uploadedImage);
+                }
+                insertData.image = JSON.stringify(uploadImageArr);
             }
+
             else if (!req.files && (action == this.commonConstants.JOB_TRACK_ACTION.PICKUP || action == this.commonConstants.JOB_TRACK_ACTION.DELIVERED)) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "IMAGE_REQUIRED_FOR_ACTION")
             }

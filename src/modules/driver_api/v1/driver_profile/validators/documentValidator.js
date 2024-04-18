@@ -8,9 +8,13 @@ const schema = {
             type: "string",
             minLength: 1,
             errorMessage: {
-              type: "The field is required",
-              minLength: 'Document type name should have minimum 1 characters.'
+                type: "The field is required",
+                minLength: 'Document type name should have minimum 1 characters.'
             },
+        },
+        expiry_date: {
+            type: "string",
+            format: "date"
         }
     },
 

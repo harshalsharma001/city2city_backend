@@ -23,6 +23,7 @@ class profileModel extends BaseModel {
             const column = [
                 "id",
                 "document_type",
+                "expiry_date",
                 "status",
                 this.db.raw(`IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', ducument), ducument) AS document_image`)
             ];

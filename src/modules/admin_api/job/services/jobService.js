@@ -98,7 +98,14 @@ class jobService {
 
             jobDetail.jobTrackList.forEach(element => {
                 element.id = this.commonHelpers.encrypt(element.id)
-                element.image = element.image ? `${process.env.S3_BASE_PATH}${folderPath}/${element.image}` : null;
+                element.image = JSON.parse(element.image);
+
+                if (element.image) {
+                    element.image.forEach((e, i) => {
+                        element.image[i] = element.image[i] ? `${process.env.S3_BASE_PATH}${folderPath}/${element.image[i]}` : null;
+                    });
+                }
+
                 jobDetail.track_job = element.action;
             });
 
