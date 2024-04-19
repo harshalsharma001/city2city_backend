@@ -29,7 +29,8 @@ class jobService {
                 list_for = req.query.list_for,
                 driver_id = req.query.driver_id != undefined ? this.commonHelpers.decrypt(req.query.driver_id) : '0',
                 customer_id = req.query.customer_id != undefined ? this.commonHelpers.decrypt(req.query.customer_id) : '0',
-                filter_by_date = req.query.filter_by_date,
+                filter_by_start_date = req.query.filter_by_start_date,
+                filter_by_end_date = req.query.filter_by_end_date,
                 filter_by_job_status = req.query.filter_by_job_status,
                 filter_by_track_job = req.query.filter_by_track_job,
                 filter_by_category = req.query.filter_by_category != undefined ? this.commonHelpers.decrypt(req.query.filter_by_category) : null
@@ -38,8 +39,8 @@ class jobService {
                 loadMore = false;
 
             let [jobList, jobListCount] = await Promise.all([
-                this.jobAdminModel.fetchJobList(driver_id, customer_id, list_for, filter_by_date, filter_by_job_status, filter_by_category, filter_by_track_job, search, limit, offset, this.tableConstants.C2C_JOBS),
-                this.jobAdminModel.fetchJobList(driver_id, customer_id, list_for, filter_by_date, filter_by_job_status, filter_by_category, filter_by_track_job, search, limit, offset, this.tableConstants.C2C_JOBS, 1)
+                this.jobAdminModel.fetchJobList(driver_id, customer_id, list_for, filter_by_start_date, filter_by_end_date, filter_by_job_status, filter_by_category, filter_by_track_job, search, limit, offset, this.tableConstants.C2C_JOBS),
+                this.jobAdminModel.fetchJobList(driver_id, customer_id, list_for, filter_by_start_date, filter_by_end_date, filter_by_job_status, filter_by_category, filter_by_track_job, search, limit, offset, this.tableConstants.C2C_JOBS, 1)
             ]);
 
             jobList.forEach(async element => {

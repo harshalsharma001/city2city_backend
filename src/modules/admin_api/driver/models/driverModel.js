@@ -147,6 +147,27 @@ class driverModel extends BaseModel {
         })
     }
 
+    fetchReviewList(query = {}, opts = {}, joinKey, joinTable, tableKey, tableName = this.table, limit, offset, count) {
+        var q = this.db(tableName);
+        if (count === 1) {
+            return q.select(this.db.raw('COUNT(*) AS driver_review'))
+                .where(query)
+                .then((res) => {
+                    return res[0].driver_review;
+                });
+        } else {
+            return q.select(this.db.raw(opts))
+                .join(joinTable, `${tableName}.${tableKey}`, `${joinTable}.${joinKey}`)
+                .orderBy(`${tableName}.id`, 'desc')
+                .limit(limit)
+                .offset(offset)
+                .where(query)
+                .then((res) => {
+                    return res;
+                });
+        }
+    }
+
 }
 
 module.exports = driverModel;

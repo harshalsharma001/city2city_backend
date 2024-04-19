@@ -41,6 +41,11 @@ class driverController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    //Driver review list controller
+    async driverReviewList(req, res, next) {
+        const returnData = await this.driverService.driverReviewList(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 
 }
 

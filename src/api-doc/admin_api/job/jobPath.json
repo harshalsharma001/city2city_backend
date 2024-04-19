@@ -65,9 +65,18 @@
 				},
 				{
 					"in": "query",
-					"name": "filter_by_date",
+					"name": "filter_by_start_date",
 					"required": false,
-					"description": "Enter date to get filtered data(yyyy-mm-dd)",
+					"description": "Enter start date to get filtered data(yyyy-mm-dd)",
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "filter_by_end_date",
+					"required": false,
+					"description": "Enter end date to get filtered data(yyyy-mm-dd)",
 					"schema": {
 						"type": "string"
 					}
