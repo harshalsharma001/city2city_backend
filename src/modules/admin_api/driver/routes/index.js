@@ -32,4 +32,7 @@ driver.patch("/change-driver-service-status", checkApiHeaders, jwtVerifyToken, c
 // Create routes for change driver vehicle status service method in driverController
 driver.patch("/change-driver-vehicle-status", checkApiHeaders, jwtVerifyToken, changeDriverVehicleStatusValidator, (req, res, next) => { driverController.changeDriverVehicleStatus(req, res, next); });
 
+// Create routes for driver review list service method in driverController
+driver.get("/driver-review-list", checkApiHeaders, jwtVerifyToken, (req, res, next) => { driverController.driverReviewList(req, res, next); });
+
 export { driver };

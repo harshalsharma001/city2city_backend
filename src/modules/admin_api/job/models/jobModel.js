@@ -9,7 +9,7 @@ class jobModel extends BaseModel {
         this.tableConstants = tableConstants;
     }
 
-    fetchJobList(driver_id, customer_id, list_for, filter_by_date, filter_by_job_status, filter_by_category, filter_by_track_job, search, limit, offset, tableName = this.table, count) {
+    fetchJobList(driver_id, customer_id, list_for, filter_by_start_date, filter_by_end_date, filter_by_job_status, filter_by_category, filter_by_track_job, search, limit, offset, tableName = this.table, count) {
 
         var result = this.db(tableName)
         var self = this;
@@ -93,8 +93,8 @@ class jobModel extends BaseModel {
             }
         }
 
-        if (filter_by_date) {
-            result.where(`${tableName}.availability_date`, filter_by_date);
+        if (filter_by_start_date && filter_by_end_date) {
+            result.whereBetween(`${tableName}.availability_date`, [filter_by_start_date, filter_by_end_date]);
         }
 
         if (filter_by_category) {
