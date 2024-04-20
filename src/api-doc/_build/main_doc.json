@@ -11617,10 +11617,13 @@
                     ],
                     "description": "Select action for job track"
                   },
-                  "image": {
-                    "type": "string",
-                    "format": "binary",
-                    "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)(Required for - pickup & delivered)"
+                  "images": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary",
+                      "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp (MAX-10MB) (Required for - pickup & delivered)"
+                    }
                   }
                 }
               }
