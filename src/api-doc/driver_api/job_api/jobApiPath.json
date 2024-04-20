@@ -387,10 +387,10 @@
                                                         "vehicle_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/vehicle/3eWFFjPsK1.webp"
                                                     },
                                                     "customer_info": {
-                                                    "first_name": "vaishali",
-                                                    "last_name": "rathore",
-                                                    "email": "vaishali@mailinator.com",
-                                                    "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/qjlTwtejYZ.webp"
+                                                        "first_name": "vaishali",
+                                                        "last_name": "rathore",
+                                                        "email": "vaishali@mailinator.com",
+                                                        "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/qjlTwtejYZ.webp"
                                                     },
                                                     "pickup_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/XeSkFIGgY2.webp",
                                                     "delivered_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/JQSj8FSMGC.webp",
@@ -729,10 +729,13 @@
                                     ],
                                     "description": "Select action for job track"
                                 },
-                                "image": {
-                                    "type": "string",
-                                    "format": "binary",
-                                    "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)(Required for - pickup & delivered)"
+                                "images": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string",
+                                        "format": "binary",
+                                        "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp (MAX-10MB) (Required for - pickup & delivered)"
+                                    }
                                 }
                             }
                         }
