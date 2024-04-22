@@ -3,13 +3,13 @@
  * @returns { Promise<void> }
  */
 
-exports.up = function(knex) {
+exports.up = function (knex) {
     return knex.raw(`DROP FUNCTION IF EXISTS HaversineDistance`)
-    .then(() => {
-      return knex.raw(`CREATE DEFINER=root@localhost FUNCTION HaversineDistance(lat1 FLOAT, lon1 FLOAT, lat2 FLOAT, lon2 FLOAT) RETURNS float
+        .then(() => {
+            return knex.raw(`CREATE DEFINER=root@localhost FUNCTION HaversineDistance(lat1 FLOAT, lon1 FLOAT, lat2 FLOAT, lon2 FLOAT) RETURNS float
       NO SQL
          BEGIN
-              DECLARE R FLOAT DEFAULT 6371; 
+              DECLARE R FLOAT DEFAULT 3959; 
               DECLARE dLat FLOAT;
               DECLARE dLon FLOAT;
               DECLARE a FLOAT;
@@ -24,13 +24,13 @@ exports.up = function(knex) {
 
               RETURN R * c;
           END;`)
-    })
+        })
 };
 
 /**
  * @param { import("knex").Knex } knex
  * @returns { Promise<void> }
  */
-exports.down = function(knex) {
+exports.down = function (knex) {
     return knex.raw(`DROP FUNCTION HaversineDistance`)
 };
