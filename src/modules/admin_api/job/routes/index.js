@@ -27,6 +27,9 @@ job.post("/driver-quotation-list", checkApiHeaders, jwtVerifyToken, createdriver
 // Create routes for create job jobAdminController
 job.post("/create-job", checkApiHeaders, jwtVerifyToken, createJobValidator, (req, res, next) => { jobAdminController.createJob(req, res, next); });
 
+// Create routes for assign driver list jobAdminController
+job.post("/assign-driver-list", checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobAdminController.assignDriverList(req, res, next); });
+
 // Create routes for assign job jobAdminController
 job.put("/assign-job/:job_id", checkApiHeaders, jwtVerifyToken, assignJobValidator, (req, res, next) => { jobAdminController.assignJob(req, res, next); });
 

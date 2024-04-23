@@ -7,11 +7,11 @@ const schema = {
         category_name: {
             type: "string",
             minLength: 2,
-            maxLength: 25,
+            maxLength: 50,
             errorMessage: {
                 type: "The category name field must be a string",
                 minLength: "Category name should have minimum 2 characters.",
-                maxLength: "Category name may have maximum 25 characters."
+                maxLength: "Category name may have maximum 50 characters."
             }
         },
         time: {
