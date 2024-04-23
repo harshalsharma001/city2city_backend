@@ -3,7 +3,7 @@ import { StatusCodes } from "http-status-codes";
 //Job service
 class jobService {
 
-    constructor({ jobAdminModel, DateTimeUtil, logger, commonHelpers, commonConstants, folderConstants, tableConstants, StripeLib, db }) {
+    constructor({ jobAdminModel, DateTimeUtil, logger, commonHelpers, commonConstants, folderConstants, tableConstants, StripeLib, db, commonJobModel }) {
         this.jobAdminModel = jobAdminModel;
         this.DateTimeUtil = DateTimeUtil;
         this.logger = logger;
@@ -13,6 +13,7 @@ class jobService {
         this.tableConstants = tableConstants;
         this.StripeLib = StripeLib;
         this.db = db;
+        this.commonJobModel = commonJobModel;
     }
 
     async jobList(req) {
@@ -119,6 +120,42 @@ class jobService {
             jobDetail.payment_summary = JSON.parse(jobDetail.payment_summary)
 
             return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobDetail)
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+    }
+
+    async assignDriverList(req) {
+        try {
+
+            var jobId = this.commonHelpers.decrypt(req.body.job_id),
+                jobData = await this.jobAdminModel.fetchFirstObj({ 'id': jobId }, this.tableConstants.C2C_JOBS);
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            jobData.vehicle_type_id = this.commonHelpers.encrypt(jobData.vehicle_type_id)
+            jobData.category_type_id = this.commonHelpers.encrypt(jobData.category_id)
+
+            var driverList = await this.commonJobModel.getDriverList(jobData, '', 1);
+
+            if (driverList) {
+                for (let index = 0; index < driverList.length; index++) {
+                    const element = driverList[index];
+
+                    delete element.time_slots;
+                    delete element.radius;
+                    delete element.distance;
+                    delete element.user_doc_status;
+                    delete element.rating;
+                    element.id = this.commonHelpers.encrypt(element.id)
+                }
+            }
+
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', driverList);
 
         } catch (error) {
             this.logger.error(error);
