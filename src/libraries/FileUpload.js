@@ -256,7 +256,8 @@ class FileUpload {
 
 	// upload image to s3 bucket
 	uploadToS3(file, directory) {
-		const extension = Path.extname(file.name).toLowerCase();
+		const extension = Path.extname(file.name).toLowerCase(),
+			fileType = file.mimetype.split("/")[0];
 		if (extension == '.pdf') {
 
 			const fileName = `${commonHelpers.getRandomString(10)}.pdf`,
@@ -284,6 +285,29 @@ class FileUpload {
 				});
 			});
 
+		} else if (fileType == "video") {
+			const fileName = `${commonHelpers.getRandomString(10)}.mp4`,
+				fileNameWithPath = `${storageDirectory}/${directory}/${fileName}`;
+			return new Promise((resolve, reject) => {
+
+				const params = {
+					"Bucket": process.env.AWS_S3_BUCKET_NAME, //BUCKET_NAME,
+					"Key": fileNameWithPath,
+					"Body": file.data,
+					"ACL": 'public-read',
+					'ContentDisposition': "inline",
+					// 'ContentType': "video/mp4"
+				};
+
+				s3Obj.putObject(params, (err, data) => {
+					if (err) {
+						console.log("err to upload in s3--", err);
+						reject(err);
+					} else {
+						resolve(fileName);
+					}
+				});
+			});
 		} else {
 			const fileName = `${commonHelpers.getRandomString(10)}.webp`,
 				fileNameWithPath = `${storageDirectory}/${directory}/${fileName}`;
@@ -321,6 +345,31 @@ class FileUpload {
 		}
 	}
 
+	/**
+	 * Delete Object from  s3 .
+	 *
+	 * @param  {Object} file
+						* @returns {Object}
+						*/
+	deleteFile(file) {
+		// console.log("file library", file);
+		return new Promise((resolve, reject) => {
+			const params = {
+				"Bucket": process.env.AWS_S3_BUCKET_NAME,//process.env.BUCKET_NAME,
+				"Key": file
+			};
+			// console.log("params", params);
+			s3Obj.deleteObject(params, (err, data) => {
+
+				if (err) {
+					reject(err);
+					// console.log("err", err);
+				}
+				resolve(data);
+				// console.log("data", data);
+			});
+		});
+	}
 	// async assumeRoleAndAccessS3() {
 
 	//   const sts = new AWS.STS();
