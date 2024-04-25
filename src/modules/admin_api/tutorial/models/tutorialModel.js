@@ -9,23 +9,23 @@ class tutorialModel extends BaseModel {
         this.tableConstants = tableConstants;
     }
 
-    fetchtutorialList(where, tableName = this.table, orderBy = 'desc') {
+    // fetchtutorialList(where, tableName = this.table, orderBy = 'desc') {
 
-        let result = this.db(tableName)
-            .select()
-            .orderBy(`${tableName}.id`, orderBy)
-            .leftJoin(`${this.tableConstants.C2C_CATEGORIES} as category`, `${tableName}.category_id`, `category.id`)
-            .where('is_active', this.commonConstants.STATUS.ACTIVE)
-        if (where && where != '') {
-            result.where('name', where)
-                .first()
-        }
+    //     let result = this.db(tableName)
+    //         .select()
+    //         .orderBy(`${tableName}.id`, orderBy)
+    //         .leftJoin(`${this.tableConstants.C2C_CATEGORIES} as category`, `${tableName}.category_id`, `category.id`)
+    //         .where('is_active', this.commonConstants.STATUS.ACTIVE)
+    //     if (where && where != '') {
+    //         result.where('name', where)
+    //             .first()
+    //     }
 
-        // console.log("result", result.toString());
-        return result.then((res) => {
-            return res;
-        })
-    }
+    //     // console.log("result", result.toString());
+    //     return result.then((res) => {
+    //         return res;
+    //     })
+    // }
 
     fetchVideo(where, jsonSearch, tableName = this.table) {
 

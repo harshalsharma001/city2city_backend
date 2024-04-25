@@ -36,11 +36,11 @@ class settingController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
-    // Fetch commission controller
-    async fetchCommission(req, res, next){
-        const returnData = await this.settingService.fetchCommission(req);
-        await this.responseHandler.handleServiceResponse(req, res, returnData);
-    }
+    // // Fetch commission controller
+    // async fetchCommission(req, res, next){
+    //     const returnData = await this.settingService.fetchCommission(req);
+    //     await this.responseHandler.handleServiceResponse(req, res, returnData);
+    // }
     
     // Fetch commission controller
     async updateCommission(req, res, next){

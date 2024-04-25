@@ -32,4 +32,6 @@ master.get('/master-data-list', checkApiHeaders, masterApiValidator, (req, res, 
 
 master.get('/category-list', checkApiHeaders, (req, res, next) => { driverMasterApiController.categoriesList(req, res, next); });
 
+master.get("/fetch-tutorial", checkApiHeaders, (req, res, next) => { driverMasterApiController.tutorialList(req, res, next); });
+
 export { master };

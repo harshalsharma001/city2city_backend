@@ -35,6 +35,12 @@ class masterApiController {
         const returnData = await this.masterApiCommonService.fetchCommission(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
+
+    // tutorial List controller
+    async tutorialList(req, res, next) {
+        const returnData = await this.masterApiCommonService.tutorialList(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 }
 
 module.exports = masterApiController;

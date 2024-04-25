@@ -131,16 +131,17 @@ const deleteSchema = {
 
 // Update password field validation 
 export const tutorialValidator = function (req, res, next) {
-    if (req.body.type == 1) {
+    // if (req.body.type == 1) {
 
-        const isValid = validateSchema(req, schema);
-        /** Check if isvalid status false return validation response */
+    //     const isValid = validateSchema(req, schema);
+    //     /** Check if isvalid status false return validation response */
 
-        if (!isValid.status) {
-            /**  Return response */
-            return res.status(isValid.status_code).json(isValid.error);
-        }
-    } else if(req.body.type == 2 && (!req.body.vid_id || req.body.vid_id == '')){
+    //     if (!isValid.status) {
+    //         /**  Return response */
+    //         return res.status(isValid.status_code).json(isValid.error);
+    //     }
+    // } else 
+    if (req.body.type == 2 && (!req.body.vid_id || req.body.vid_id == '')) {
         console.log("validator for type 2");
         const isValid = validateSchema(req, updateSchema);
         /** Check if isvalid status false return validation response */
@@ -149,7 +150,7 @@ export const tutorialValidator = function (req, res, next) {
             /**  Return response */
             return res.status(isValid.status_code).json(isValid.error);
         }
-    }else if(req.body.type == 2 ){
+    } else if (req.body.type == 2) {
         updateSchema.properties.vid_id = {
             type: "string",
             minLength: 1,
@@ -168,9 +169,17 @@ export const tutorialValidator = function (req, res, next) {
             /**  Return response */
             return res.status(isValid.status_code).json(isValid.error);
         }
-    }else if (req.body.type == 3) {
-        console.log("validator for type 2");
+    } else if (req.body.type == 3) {
+       
         const isValid = validateSchema(req, deleteSchema);
+        /** Check if isvalid status false return validation response */
+
+        if (!isValid.status) {
+            /**  Return response */
+            return res.status(isValid.status_code).json(isValid.error);
+        }
+    }else{
+        const isValid = validateSchema(req, schema);
         /** Check if isvalid status false return validation response */
 
         if (!isValid.status) {

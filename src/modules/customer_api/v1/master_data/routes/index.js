@@ -22,4 +22,6 @@ master.get('/master-data-list', checkApiHeaders, masterApiValidator, (req, res, 
 
 master.get('/setting-options', checkApiHeaders, (req, res, next) => { masterApiController.fetchCommission(req, res, next); });
 
+master.get("/fetch-tutorial", checkApiHeaders, (req, res, next) => { masterApiController.tutorialList(req, res, next); });
+
 export { master };
