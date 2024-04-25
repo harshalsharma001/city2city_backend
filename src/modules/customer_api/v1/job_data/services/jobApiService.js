@@ -73,14 +73,14 @@ class jobApiService {
                 'user_id': userId,
                 'category_id': fetchExistingTempId.category_id,
                 'source_location': fetchExistingTempId.source_location,
-                'source_latitude': fetchExistingTempId.source_latitude,
-                'source_longitude': fetchExistingTempId.source_longitude,
+                'source_latitude': parseFloat(fetchExistingTempId.source_latitude),
+                'source_longitude': parseFloat(fetchExistingTempId.source_longitude),
                 'source_property_type_id': fetchExistingTempId.source_property_type_id,
                 'source_floor_id': fetchExistingTempId.source_floor_id,
                 'is_source_lift': fetchExistingTempId.is_source_lift,
                 'destination_location': fetchExistingTempId.destination_location,
-                'destination_latitude': fetchExistingTempId.destination_latitude,
-                'destination_longitude': fetchExistingTempId.destination_longitude,
+                'destination_latitude': parseFloat(fetchExistingTempId.destination_latitude),
+                'destination_longitude': parseFloat(fetchExistingTempId.destination_longitude),
                 'destination_property_type_id': fetchExistingTempId.destination_property_type_id,
                 'destination_floor_id': fetchExistingTempId.destination_floor_id,
                 'is_destination_lift': fetchExistingTempId.is_destination_lift,
@@ -211,7 +211,7 @@ class jobApiService {
                         request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT
                     }
                 whereInKey = "job_status"
-                whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER]
+                whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER, this.commonConstants.JOB.JOB_STATUS.CANCLE_BY_ADMIN]
 
                 //manage pagination for job history
                 let page_no = requestData.page_no;
@@ -290,6 +290,7 @@ class jobApiService {
 
             // Decrypt the job_id from the request parameters
             const jobId = this.commonHelpers.decrypt(reqParam.job_id);
+            const folderPath = this.commonConstants.JOB_TRACK.FILE_UPLOAD_PATH;
 
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.CUSTOMER) {
@@ -306,7 +307,17 @@ class jobApiService {
             // Fetch job details based on the query conditions
             const jobData = await this.jobApiModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);
             const ratingData = await this.jobApiModel.fetchObjWithSingleRecord({ customer_id: userData.user_id, job_id: jobId }, ['review'], this.tableConstants.C2C_REVIEWS_RATINGS);
-            const Itemimages = await this.jobApiModel.fetchObjWithSelectedFieldsRow({ job_id: jobId }, ["action", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.JOB_TRACK.FILE_UPLOAD_PATH}/', image), image) AS item_image`)], this.tableConstants.C2C_JOB_TRACKS);
+            const Itemimages = await this.jobApiModel.fetchObjWithSelectedFieldsRow({ job_id: jobId }, ["action", "image"], this.tableConstants.C2C_JOB_TRACKS);
+
+            Itemimages.forEach(element => {
+                if (element.image) {
+                    element.image = JSON.parse(element.image);
+                    element.image.forEach((e, i) => {
+                        element.image[i] = element.image[i] ? `${process.env.S3_BASE_PATH}${folderPath}/${element.image[i]}` : null;
+                    });
+                }
+            });
+
             const filteredImages = Itemimages.reduce((acc, item) => {
                 if (item.action === this.commonConstants.JOB_TRACK_ACTION.PICKUP || item.action === this.commonConstants.JOB_TRACK_ACTION.DELIVERED) {
                     acc[item.action] = item;
@@ -314,8 +325,8 @@ class jobApiService {
                 return acc;
             }, {});
 
-            const pickupImage = Itemimages.length > 0 && filteredImages.pickup ? filteredImages.pickup.item_image : null;
-            const deliveredImage = Itemimages.length > 0 && filteredImages.delivered ? filteredImages.delivered.item_image : null;
+            const pickupImage = Itemimages.length > 0 && filteredImages.pickup ? filteredImages.pickup.image : null;
+            const deliveredImage = Itemimages.length > 0 && filteredImages.delivered ? filteredImages.delivered.image : null;
 
             let jobDetail = jobData[0]
             // Get job item details
@@ -556,7 +567,8 @@ class jobApiService {
 
             //calculate processing fee
             const applyProcessingFee = (amount * (percentValue / 100)) + Number(flatValue),
-                total_amount = Number(Number(amount) + Number(applyProcessingFee)) - Number(discount);
+                total_amount = Number(Number(amount) + Number(applyProcessingFee)) - Number(discount),
+                admin_commission = await this.jobApiModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
 
             // Create a JSON object
             const jsonObject = [{
@@ -566,7 +578,8 @@ class jobApiService {
                 total_amount: total_amount.toFixed(2),
                 payment_mode: payment_type,
                 currency_code: this.commonConstants.CURRENCY.CODE,
-                currency_symbol: this.commonConstants.CURRENCY.SYMBOL
+                currency_symbol: this.commonConstants.CURRENCY.SYMBOL,
+                admin_commission: admin_commission
             }];
 
             const updateData = { "payment_summary": JSON.stringify(jsonObject) }
@@ -611,7 +624,13 @@ class jobApiService {
 
             jobTrackList.forEach(element => {
                 element.id = this.commonHelpers.encrypt(element.id)
-                element.image = element.image ? `${process.env.S3_BASE_PATH}${folderPath}/${element.image}` : null;
+
+                if (element.image) {
+                    element.image.forEach((e, i) => {
+                        element.image[i] = element.image[i] ? `${process.env.S3_BASE_PATH}${folderPath}/${element.image[i]}` : null;
+                    });
+                }
+
             });
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobTrackList);

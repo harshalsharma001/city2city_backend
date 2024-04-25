@@ -2,6 +2,8 @@ import { Router } from "express";
 import { driverIdValidator } from "../validators/driverIdValidator";
 import { changeDriverDocStatusValidator, chnageDriverDocStatusValidator } from "../validators/changeDriverDocStatusValidator";
 import { userIdValidator } from "../validators/userIdValidator";
+import { changeDriverServiceStatusValidator } from "../validators/changeDriverServiceStatusValidator";
+import { changeDriverVehicleStatusValidator } from "../validators/changeDriverVehicleStatusValidator";
 
 // create object for driver controller routes
 const driver = new Router();
@@ -23,5 +25,14 @@ driver.patch("/change-driver-document-status", checkApiHeaders, jwtVerifyToken, 
 
 // Create routes for change user status service method in driverController
 driver.patch("/change-user-status", checkApiHeaders, jwtVerifyToken, userIdValidator, (req, res, next) => { driverController.changeUserStatus(req, res, next); });
+
+// Create routes for change driver service status service method in driverController
+driver.patch("/change-driver-service-status", checkApiHeaders, jwtVerifyToken, changeDriverServiceStatusValidator, (req, res, next) => { driverController.changeDriverServiceStatus(req, res, next); });
+
+// Create routes for change driver vehicle status service method in driverController
+driver.patch("/change-driver-vehicle-status", checkApiHeaders, jwtVerifyToken, changeDriverVehicleStatusValidator, (req, res, next) => { driverController.changeDriverVehicleStatus(req, res, next); });
+
+// Create routes for driver review list service method in driverController
+driver.get("/driver-review-list", checkApiHeaders, jwtVerifyToken, (req, res, next) => { driverController.driverReviewList(req, res, next); });
 
 export { driver };

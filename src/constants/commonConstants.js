@@ -140,7 +140,11 @@ const commonConstants = {
 
 
     },
-
+    DRIVER_SERVICE_STATUS: {
+        PENDING: "pending",
+        APPROVED: "approved",
+        REJECTED: "rejected",
+    },
 
 
     FETCH_TYPE: {
@@ -170,11 +174,11 @@ const commonConstants = {
             INACTIVE: 0
         }
     },
-    COUPON:{
+    COUPON: {
         DISCOUNT_TYPE_PERCENT: 2,
-        EDIT_COUPON:2,
-        ADD_COUPON:1,
-        COUPON_DATA_LIMIT:10,
+        EDIT_COUPON: 2,
+        ADD_COUPON: 1,
+        COUPON_DATA_LIMIT: 10,
         STATUS: {
             ACTIVE: 1,
             INACTIVE: 0
@@ -220,7 +224,7 @@ const commonConstants = {
         CURRENT: "current",
         ALL: "all"
     },
-    DEFAULT_REDIUS: 5,
+    DEFAULT_REDIUS: 300,
 
     TIME_FRAME: 30,
 
@@ -247,6 +251,7 @@ const commonConstants = {
     JOB_TRACK: {
         MAX_ALLOW_SIZE: 10485760, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
+        IMAGE_LIMIT: 5,
         FILE_UPLOAD_PATH: "job_track"
     },
 

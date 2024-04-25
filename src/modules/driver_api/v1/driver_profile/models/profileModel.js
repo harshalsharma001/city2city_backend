@@ -23,6 +23,7 @@ class profileModel extends BaseModel {
             const column = [
                 "id",
                 "document_type",
+                "expiry_date",
                 "status",
                 this.db.raw(`IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', ducument), ducument) AS document_image`)
             ];
@@ -53,6 +54,7 @@ class profileModel extends BaseModel {
                 "ds.id",
                 "c.name",
                 "ds.category_id",
+                "status",
                 this.db.raw(`IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon_image`)
             ];
 
@@ -85,6 +87,7 @@ class profileModel extends BaseModel {
             "uv.vehicle_description",
             "uv.vehicle_type_id",
             "uv.colour_id",
+            "uv.status",
             "md.value_name",
             "v.vehicle_name",
             this.db.raw(`IF(uv.vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', uv.vehicle_image), uv.vehicle_image) AS vehicle_image`)

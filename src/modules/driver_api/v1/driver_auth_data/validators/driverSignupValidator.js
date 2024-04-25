@@ -7,7 +7,7 @@ const signupCommon = {
     properties: {
         signup_type: {
             type: "string",
-            enum:["normal", "social"],
+            enum: ["normal", "social"],
             minLength: 2,
             maxLength: 50,
             errorMessage: {
@@ -17,7 +17,7 @@ const signupCommon = {
             },
         },
 
-       
+
         first_name: {
             type: "string",
             minLength: 2,
@@ -41,7 +41,7 @@ const signupCommon = {
         },
     },
 
-    required: ["signup_type","first_name","last_name"], /** Set required paramenter */
+    required: ["signup_type", "first_name", "last_name"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true  */
 }
 
@@ -49,7 +49,7 @@ const signupCommon = {
 const noramlSignup = {
     type: 'object',
     properties: {
-        
+
         email: {
             type: "string",
             minLength: 5,
@@ -120,9 +120,25 @@ const noramlSignup = {
                 maxLength: 'Phone number may have maximum 15 digits.'
             },
         },
+        dl_expire_date: {
+            type: "string",
+            format: "date"
+        },
+        gt_expire_date: {
+            type: "string",
+            format: "date"
+        },
+        hr_expire_date: {
+            type: "string",
+            format: "date"
+        },
+        pl_expire_date: {
+            type: "string",
+            format: "date"
+        }
     },
 
-    required: ["email", "cnf_password", "password", "dial_code", "phone_country_code", "phone_num"], /** Set required paramenter */
+    required: ["email", "cnf_password", "password", "dial_code", "phone_country_code", "phone_num", "dl_expire_date", "gt_expire_date", "hr_expire_date", "pl_expire_date"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true */
 }
 
@@ -143,7 +159,7 @@ const socialSignup = {
         social_type: {
             type: "string",
             minLength: 2,
-            enum:["google", "facebook", "apple"],
+            enum: ["google", "facebook", "apple"],
             maxLength: 50,
             errorMessage: {
                 type: 'The social type field must be a string',
@@ -151,10 +167,10 @@ const socialSignup = {
                 maxLength: 'Social type may have maximum 50 characters.'
             },
         },
-         
+
     },
 
-    required: ["social_id","social_type"], /** Set required paramenter */
+    required: ["social_id", "social_type"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true */
 }
 
@@ -186,7 +202,7 @@ const signupDriverVehicle = {
             type: "string",
             errorMessage: {
                 type: 'The vehicle colour should be an integer',
-              
+
             },
         },
 
@@ -213,7 +229,7 @@ const signupDriverVehicle = {
         },
     },
 
-    required: ["licence_plate_number","vehicle_type_id","vehicle_colour_id","vehicle_year","vehicle_description"], /** Set required paramenter */
+    required: ["licence_plate_number", "vehicle_type_id", "vehicle_colour_id", "vehicle_year", "vehicle_description"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true **/
 }
 
@@ -223,30 +239,30 @@ export const driverSignupValidator = function (req, res, next) {
 
 
     const isValid = validateSchema(req, signupCommon);
-    
+
     /** Check if isvalid status false return validation response */
     if (!isValid.status) {
         /** Return response */
         return res.status(isValid.status_code).json(isValid.error);
     }
 
-    if(req.body.signup_type === commonConstants.SIGNUP_TYPE.SOCIAL){
-        
+    if (req.body.signup_type === commonConstants.SIGNUP_TYPE.SOCIAL) {
+
         const isValid = validateSchema(req, socialSignup);
         if (!isValid.status) {
-        /** Return response */
-        return res.status(isValid.status_code).json(isValid.error);
+            /** Return response */
+            return res.status(isValid.status_code).json(isValid.error);
         }
 
 
-    }else{
+    } else {
         const isValid = validateSchema(req, noramlSignup);
         if (!isValid.status) {
-        /** Return response */
-        return res.status(isValid.status_code).json(isValid.error);
+            /** Return response */
+            return res.status(isValid.status_code).json(isValid.error);
         }
 
-  
+
     }
 
     const isValidVehicle = validateSchema(req, signupDriverVehicle);

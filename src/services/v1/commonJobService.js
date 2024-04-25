@@ -346,10 +346,9 @@ class commonJobService {
                 console.log(element);
                 if (element.is_custom_item == this.commonConstants.STATUS.YES) {
 
-                    let checkCustomItem = await this.baseModel.fetchFirstObj({ 'item_name': element.item_name, 'is_custom_item': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_JOB_ITEMS);
                     let checkJobItem = await this.baseModel.fetchFirstObj({ 'name': element.item_name, 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_CATEGORIES);
 
-                    if (checkCustomItem || checkJobItem) {
+                    if (checkJobItem) {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CUSTOM__ITEM_NAME_ALREADY_EXIST')
                     }
                 }

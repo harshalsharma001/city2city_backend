@@ -343,6 +343,7 @@ class authApiService {
                     var drivingLincenceDataInsert = {
                         'user_id': userId[0],
                         'ducument': uploadedDlImage,
+                        'expiry_date': req.body.dl_expire_date,
                         'document_type': this.commonConstants.DOCUMENTS_TYPE.DRIVING_LINCENCE,
                         'created_at': currentTime,
 
@@ -366,6 +367,7 @@ class authApiService {
                     var gTLincenceDataInsert = {
                         'user_id': userId[0],
                         'ducument': uploadedGTImage,
+                        'expiry_date': req.body.gt_expire_date,
                         'document_type': this.commonConstants.DOCUMENTS_TYPE.GOODS_IN_TRANSIT_INSURANCE,
                         'created_at': currentTime,
 
@@ -387,6 +389,7 @@ class authApiService {
                     var hRLincenceDataInsert = {
                         'user_id': userId[0],
                         'ducument': uploadedHRImage,
+                        'expiry_date': req.body.hr_expire_date,
                         'document_type': this.commonConstants.DOCUMENTS_TYPE.HIRE_REWARD_INSURANCE,
                         'created_at': currentTime,
 
@@ -409,6 +412,7 @@ class authApiService {
                     var pLLincenceDataInsert = {
                         'user_id': userId[0],
                         'ducument': uploadeddPLImage,
+                        'expiry_date': req.body.pl_expire_date,
                         'document_type': this.commonConstants.DOCUMENTS_TYPE.PUBLIC_LIABILITY_INSURANCE,
                         'created_at': currentTime,
 
@@ -444,6 +448,7 @@ class authApiService {
                 context: {
                     fullname: `${userData.first_name} ${userData.last_name}`,
                     admin_base_url: process.env.ASSETS_URL_BASE,
+                    logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
                     app_name: process.env.APP_NAME
                 }
             };
@@ -662,6 +667,7 @@ class authApiService {
                     code: code,
                     email: email,
                     admin_base_url: process.env.ASSETS_URL_BASE,
+                    logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
                     app_name: process.env.APP_NAME
                 }
             };

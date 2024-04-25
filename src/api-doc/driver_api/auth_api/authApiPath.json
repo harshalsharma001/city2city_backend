@@ -13,9 +13,7 @@
                 "application/json"
             ],
             "requestBody": {
-
                 "content": {
-
                     "multipart/form-data": {
                         "schema": {
                             "type": "object",
@@ -32,16 +30,19 @@
                                 "gt_insurance",
                                 "hr_insurance",
                                 "pl_insurance",
-                                "licence_plate_number"
-                                
-                                
+                                "licence_plate_number",
+                                "dl_expire_date",
+                                "gt_expire_date",
+                                "hr_expire_date",
+                                "pl_expire_date"
                             ],
-                            
                             "properties": {
-
                                 "signup_type": {
                                     "type": "enum",
-                                    "enum": ["normal", "social"],
+                                    "enum": [
+                                        "normal",
+                                        "social"
+                                    ],
                                     "description": "Enter signup type (normal, social)",
                                     "example": "normal",
                                     "minLength": 2,
@@ -52,8 +53,6 @@
                                         "maxLength": "Social type may have maximum 50 characters."
                                     }
                                 },
-
-
                                 "social_id": {
                                     "type": "string",
                                     "description": "Enter social id (Min- 2, Max- 200)(normal- Not required, social- required)",
@@ -79,8 +78,6 @@
                                         "enum": "Social type must be google, facebook or apple"
                                     }
                                 },
-
-
                                 "first_name": {
                                     "type": "string",
                                     "description": "Enter first name (minLength : 2, maxLength : 50 )  (normal- required, social- required)",
@@ -93,7 +90,6 @@
                                         "maxLength": "Name may have maximum 50 characters."
                                     }
                                 },
-
                                 "last_name": {
                                     "type": "string",
                                     "description": "Enter last name (minLength : 2, maxLength : 50 )(normal- required, social- required)",
@@ -188,7 +184,6 @@
                                         "maxLength": "Phone number may have maximum 15 digits."
                                     }
                                 },
-
                                 "licence_plate_number": {
                                     "type": "string",
                                     "description": "Enter license plate number (Min- 2, Max- 50)(normal- required, social- required)",
@@ -201,7 +196,6 @@
                                         "maxLength": "license plate number may have maximum 50 characters."
                                     }
                                 },
-
                                 "vehicle_type_id": {
                                     "type": "string",
                                     "description": "Enter vehicle id (get from vechicle list api)(normal- required, social- required)",
@@ -212,7 +206,6 @@
                                         "minLength": "vehicle id should have minimum 1 digits."
                                     }
                                 },
-
                                 "vehicle_colour_id": {
                                     "type": "string",
                                     "description": "Enter vehicle color id (get from master data list api)(normal- required, social- required)",
@@ -223,9 +216,7 @@
                                         "minLength": "Vehicle color id should have minimum 1 digits."
                                     }
                                 },
-
                                 "vehicle_description": {
-
                                     "type": "string",
                                     "description": "Enter description (minLength :2, maxLength : 300 )(normal- required, social- required)",
                                     "example": "testing data",
@@ -235,10 +226,8 @@
                                         "type": "The description field must be a string",
                                         "minLength": "Description should have minimum 1 characters.",
                                         "maxLength": "Description may have maximum 300 characters. ."
-
                                     }
-                                }, 
-
+                                },
                                 "vehicle_year": {
                                     "type": "integer",
                                     "description": "Enter vehicle year (normal- required, social- required)",
@@ -251,47 +240,54 @@
                                         "maximum": "Vehicle year should be less than or equal to 9999"
                                     }
                                 },
-
-                                
                                 "vehicle_image": {
                                     "type": "string",
                                     "format": "binary",
                                     "description": "(normal- required, social- required)"
                                 },
-
                                 "driving_lincence": {
                                     "type": "string",
                                     "format": "binary",
                                     "description": "(normal- required, social- required)"
                                 },
-
                                 "gt_insurance": {
                                     "type": "string",
                                     "format": "binary",
                                     "description": "(normal- required, social- required)"
                                 },
-
                                 "hr_insurance": {
                                     "type": "string",
                                     "format": "binary",
                                     "description": "(normal- required, social- required)"
                                 },
-
                                 "pl_insurance": {
                                     "type": "string",
                                     "format": "binary",
                                     "description": "(normal- required, social- required)"
+                                },
+                                "dl_expire_date": {
+                                    "type": "string",
+                                    "description": "Enter expiry date of document",
+                                    "example": "2024-05-06"
+                                },
+                                "gt_expire_date": {
+                                    "type": "string",
+                                    "description": "Enter expiry date of document",
+                                    "example": "2024-05-06"
+                                },
+                                "hr_expire_date": {
+                                    "type": "string",
+                                    "description": "Enter expiry date of document",
+                                    "example": "2024-05-06"
+                                },
+                                "pl_expire_date": {
+                                    "type": "string",
+                                    "description": "Enter expiry date of document",
+                                    "example": "2024-05-06"
                                 }
-                                
-                                
-                                
-                              
                             }
                         }
-
-                        
                     }
-                   
                 },
                 "required": true
             },
@@ -340,7 +336,6 @@
                                                 "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiN2F4OWJ5IiwiZGV2aWNlX2lkIjoiREVWSUNFLUlEQ0pMTExMTCIsImlhdCI6MTcwNzIwMjkxNSwiZXhwIjoxODY0OTkwOTE1fQ.J_chbLExwQ2tYQK9TYObAmjYgQBalWDQNKD5wqLmWo8"
                                             }
                                         }
-
                                     }
                                 }
                             }
@@ -410,7 +405,6 @@
                                                         "phn": [
                                                             "undefined"
                                                         ],
-                                                        
                                                         "password": [
                                                             "undefined"
                                                         ],
@@ -440,8 +434,6 @@
                 }
             }
         },
-
-        
         "login": {
             "summary": "Login API.",
             "description": "Authenticates a user and returns an access token",
@@ -466,9 +458,11 @@
                             ],
                             "properties": {
                                 "signup_type": {
-
                                     "type": "enum",
-                                    "enum": ["normal","social"],
+                                    "enum": [
+                                        "normal",
+                                        "social"
+                                    ],
                                     "description": "Enter signup type (normal, social)",
                                     "example": "normal",
                                     "minLength": 2,
@@ -501,9 +495,11 @@
                             ],
                             "properties": {
                                 "signup_type": {
-
                                     "type": "enum",
-                                    "enum": ["social", "normal"],
+                                    "enum": [
+                                        "social",
+                                        "normal"
+                                    ],
                                     "description": "Enter signup type (normal, social)",
                                     "example": "social",
                                     "minLength": 2,
@@ -529,7 +525,6 @@
                             }
                         }
                     }
-
                 },
                 "required": true
             },

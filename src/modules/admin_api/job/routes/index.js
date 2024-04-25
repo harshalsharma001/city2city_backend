@@ -27,6 +27,9 @@ job.post("/driver-quotation-list", checkApiHeaders, jwtVerifyToken, createdriver
 // Create routes for create job jobAdminController
 job.post("/create-job", checkApiHeaders, jwtVerifyToken, createJobValidator, (req, res, next) => { jobAdminController.createJob(req, res, next); });
 
+// Create routes for assign driver list jobAdminController
+job.post("/assign-driver-list", checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobAdminController.assignDriverList(req, res, next); });
+
 // Create routes for assign job jobAdminController
 job.put("/assign-job/:job_id", checkApiHeaders, jwtVerifyToken, assignJobValidator, (req, res, next) => { jobAdminController.assignJob(req, res, next); });
 
@@ -38,5 +41,8 @@ job.delete("/remove-assigned-user/:id", checkApiHeaders, jwtVerifyToken, (req, r
 
 // Create routes for update job amount jobAdminController
 job.patch("/update-job-amount/:job_id", checkApiHeaders, jwtVerifyToken, updateAmountValidator, (req, res, next) => { jobAdminController.updateJobAmount(req, res, next); });
+
+// Create routes for payment release jobAdminController
+job.patch("/payment-release", checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobAdminController.paymentRelease(req, res, next); });
 
 export { job };

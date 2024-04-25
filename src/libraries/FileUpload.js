@@ -324,7 +324,8 @@ class FileUpload {
 							"Bucket": process.env.AWS_S3_BUCKET_NAME, //BUCKET_NAME,
 							"Key": fileNameWithPath,
 							"Body": imgData,
-							"ACL": 'public-read'
+							"ACL": 'public-read',
+							"ContentDisposition": 'inline',
 						};
 
 						s3Obj.putObject(params, (err, data) => {

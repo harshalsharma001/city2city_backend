@@ -134,17 +134,38 @@ class driverModel extends BaseModel {
                 END
             ) AS user_doc_status`),
             this.db.raw(`CalculateUserRating(${driver_id}) as rating`),
-            this.db.raw(`GROUP_CONCAT(cat.name separator ',') as categories`)
+            // this.db.raw(`GROUP_CONCAT(cat.name separator ',') as categories`)
         )
             .leftJoin(`${this.tableConstants.C2C_USER_DOCUMENTS} as user_doc`, `user_doc.user_id`, `${tableName}.id`)
-            .leftJoin(`${this.tableConstants.C2C_DRIVER_SERVICES} as u_service`, `u_service.driver_id`, `${tableName}.id`)
-            .leftJoin(`${this.tableConstants.C2C_CATEGORIES} as cat`, `cat.id`, `u_service.category_id`)
+            // .leftJoin(`${this.tableConstants.C2C_DRIVER_SERVICES} as u_service`, `u_service.driver_id`, `${tableName}.id`)
+            // .leftJoin(`${this.tableConstants.C2C_CATEGORIES} as cat`, `cat.id`, `u_service.category_id`)
             .where(`${tableName}.id`, driver_id)
             .first()
 
         return result.then((res) => {
             return res
         })
+    }
+
+    fetchReviewList(query = {}, opts = {}, joinKey, joinTable, tableKey, tableName = this.table, limit, offset, count) {
+        var q = this.db(tableName);
+        if (count === 1) {
+            return q.select(this.db.raw('COUNT(*) AS driver_review'))
+                .where(query)
+                .then((res) => {
+                    return res[0].driver_review;
+                });
+        } else {
+            return q.select(this.db.raw(opts))
+                .join(joinTable, `${tableName}.${tableKey}`, `${joinTable}.${joinKey}`)
+                .orderBy(`${tableName}.id`, 'desc')
+                .limit(limit)
+                .offset(offset)
+                .where(query)
+                .then((res) => {
+                    return res;
+                });
+        }
     }
 
 }

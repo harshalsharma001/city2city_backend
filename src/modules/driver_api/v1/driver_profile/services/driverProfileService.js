@@ -83,6 +83,7 @@ class profileService {
             let documentDataObj = {
                 'user_id': userId,
                 'ducument': uploadDocumentImage,
+                'expiry_date': requestData.expiry_date,
                 'document_type': requestData.document_type
             };
 
@@ -255,6 +256,7 @@ class profileService {
             //Convert id's into array
             const str = category_ids != undefined && category_ids != "" ? category_ids.replace(", ", ",") : "";
             const categoryIdsArray = str.split(",");
+            var decryptedCategoryIdsArray = [];
 
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
@@ -263,6 +265,7 @@ class profileService {
 
             for (const data of categoryIdsArray) {
                 const categoryId = this.commonHelpers.decrypt(data)
+                decryptedCategoryIdsArray.push(categoryId)
                 const checkCategory = await this.profileModel.fetchObjWithSelectedFields({ id: categoryId }, ['id', 'name'], this.tableConstants.C2C_CATEGORIES);
                 if (checkCategory.length <= 0) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CATEGORY_ID_NOT_FOUND")
@@ -281,9 +284,15 @@ class profileService {
 
                 for (const row of driverServiceData) {
 
-                    // Push other service is's
-                    serviceIds.push(row.id);
+                    if (!decryptedCategoryIdsArray.includes(row.category_id)) {
+                        // Push other service is's
+                        serviceIds.push(row.id);
+                    } else {
+                        const index = decryptedCategoryIdsArray.indexOf(row.category_id);
+                        const x = decryptedCategoryIdsArray.splice(index, 1);
+                    }
                 }
+
                 //Deleted existing record 
                 await this.profileModel.deleteData(this.tableConstants.C2C_DRIVER_SERVICES, serviceIds, "id");
             }
@@ -291,12 +300,12 @@ class profileService {
             //Create array 
             const objectsArray = [];
 
-            categoryIdsArray.map(element => {
+            decryptedCategoryIdsArray.map(element => {
                 //add driver_id, created_at and category_id keys in driver service object
                 const serviceDataObj = {
                     driver_id: userId,
                     created_at: currentTime,
-                    category_id: this.commonHelpers.decrypt(element)
+                    category_id: element
                 }
                 objectsArray.push(serviceDataObj);
             });
