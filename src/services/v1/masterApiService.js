@@ -241,6 +241,45 @@ class masterApiService {
         }
     }
 
+    async tutorialList(req) {
+        try {
+
+            let category_type = req.query.category_type.trim().replace(", ", ",").split(','),
+                tutorialList = [];
+
+            if (category_type && category_type != '') {
+
+                if (category_type.length > 0) {
+                    for (let index = 0; index < category_type.length; index++) {
+                        const element = category_type[index];
+
+                        var tutorial = await this.masterApiModel.fetchtutorialList(element, this.tableConstants.C2C_TUTORIAL);
+                        if (tutorial != null) {
+
+                            tutorialList.push(tutorial)
+                        }
+                    }
+                }
+            } else {
+                tutorialList = await this.masterApiModel.fetchtutorialList('', this.tableConstants.C2C_TUTORIAL);
+            }
+
+
+            tutorialList.forEach(element => {
+                element.id = this.commonHelpers.encrypt(element.id)
+                element.category_id = this.commonHelpers.encrypt(element.category_id)
+                element.videos = JSON.parse(element.videos);
+            });
+
+
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { tutorialList })
+
+        } catch (error) {
+            this.logger.error(error); // error case 
+            return error;
+        }
+    }
+
 }
 
 export default masterApiService;

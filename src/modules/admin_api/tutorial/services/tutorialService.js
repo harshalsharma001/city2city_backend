@@ -35,12 +35,13 @@ class tutorialService {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "MINIMUM_VIDEO_REQUIRED");
                     }
     
-                    const objToUpdate = vidData.find(obj => obj.id == vid_id),
-                        arr = vidData.filter(obj => obj.id == vid_id);
+                    const objToUpdate = vidData.find(obj => obj.id == vid_id);
+                    vidData = vidData.filter(obj => obj.id != vid_id)
+                    //     arr = vidData.filter(obj => obj.id == vid_id);
     
-                    if (arr != -1) {
-                        vidData.splice(arr, 1);
-                    }
+                    // if (arr != -1) {
+                    //     vidData.splice(arr, 1);
+                    // }
     
                     // return false;
                     if (objToUpdate) {
@@ -50,7 +51,7 @@ class tutorialService {
     
                         await this.FileUpload.deleteFile(deleteVideo);
     
-                        await this.tutorialModel.updateObj({ 'videos': JSON.stringify(arr), 'updated_at': this.DateTimeUtil.getCurrentTimeObjForDB() }, { 'id': tutorial_id }, this.tableConstants.C2C_TUTORIAL);
+                        await this.tutorialModel.updateObj({ 'videos': JSON.stringify(vidData), 'updated_at': this.DateTimeUtil.getCurrentTimeObjForDB() }, { 'id': tutorial_id }, this.tableConstants.C2C_TUTORIAL);
     
                         return await this.commonHelpers.prepareResponse(StatusCodes.OK, "SUCCESS");
                     }
@@ -71,6 +72,11 @@ class tutorialService {
             }
 
             if (type == 1) {
+                const isExists = await this.tutorialModel.fetchFirstObj({'category_id':category_id}, this.tableConstants.C2C_TUTORIAL)
+                if (isExists) {
+                    // set response
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CATEGORY_TUTORIAl_EXISTS");
+                }
                 if (!req.files) {
                     // set response
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "MINIMUM_VIDEO_REQUIRED");
@@ -198,11 +204,6 @@ class tutorialService {
                         return await this.commonHelpers.prepareResponse(StatusCodes.OK, "SUCCESS");
                     }
                 }
-                // const createData = await this.tutorialModel.createObj(tutorialData, this.tableConstants.C2C_TUTORIAL);
-                // if (createData) {
-
-                //     return await this.commonHelpers.prepareResponse(StatusCodes.OK, "SUCCESS");
-                // }
             }
 
         } catch (error) {
@@ -211,44 +212,44 @@ class tutorialService {
         }
     }
 
-    async tutorialList(req) {
-        try {
+    // async tutorialList(req) {
+    //     try {
 
-            let category_type = req.query.category_type.trim().replace(", ", ",").split(','),
-                tutorialList = [];
+    //         let category_type = req.query.category_type.trim().replace(", ", ",").split(','),
+    //             tutorialList = [];
 
-            if (category_type && category_type != '') {
+    //         if (category_type && category_type != '') {
 
-                if (category_type.length > 0) {
-                    for (let index = 0; index < category_type.length; index++) {
-                        const element = category_type[index];
+    //             if (category_type.length > 0) {
+    //                 for (let index = 0; index < category_type.length; index++) {
+    //                     const element = category_type[index];
 
-                        var tutorial = await this.tutorialModel.fetchtutorialList(element, this.tableConstants.C2C_TUTORIAL);
-                        if (tutorial != null) {
+    //                     var tutorial = await this.tutorialModel.fetchtutorialList(element, this.tableConstants.C2C_TUTORIAL);
+    //                     if (tutorial != null) {
 
-                            tutorialList.push(tutorial)
-                        }
-                    }
-                }
-            } else {
-                tutorialList = await this.tutorialModel.fetchtutorialList('', this.tableConstants.C2C_TUTORIAL);
-            }
-
-
-            tutorialList.forEach(element => {
-                element.id = this.commonHelpers.encrypt(element.id)
-                element.category_id = this.commonHelpers.encrypt(element.category_id)
-                element.videos = JSON.parse(element.videos);
-            });
+    //                         tutorialList.push(tutorial)
+    //                     }
+    //                 }
+    //             }
+    //         } else {
+    //             tutorialList = await this.tutorialModel.fetchtutorialList('', this.tableConstants.C2C_TUTORIAL);
+    //         }
 
 
-            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { tutorialList })
+    //         tutorialList.forEach(element => {
+    //             element.id = this.commonHelpers.encrypt(element.id)
+    //             element.category_id = this.commonHelpers.encrypt(element.category_id)
+    //             element.videos = JSON.parse(element.videos);
+    //         });
 
-        } catch (error) {
-            this.logger.error(error); // error case 
-            return error;
-        }
-    }
+
+    //         return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { tutorialList })
+
+    //     } catch (error) {
+    //         this.logger.error(error); // error case 
+    //         return error;
+    //     }
+    // }
 
 }
 
