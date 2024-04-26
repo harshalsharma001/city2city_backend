@@ -17155,12 +17155,12 @@
                   },
                   "type": {
                     "enum": [
-                      "1",
-                      "2",
-                      "3"
+                      "add",
+                      "update",
+                      "delete"
                     ],
                     "errorMessage": {
-                      "enum": "Type must be equal to one of the allowed values (1,2,3)"
+                      "enum": "Type must be equal to one of the allowed values (add, update, delete)"
                     }
                   },
                   "tutorial_id": {

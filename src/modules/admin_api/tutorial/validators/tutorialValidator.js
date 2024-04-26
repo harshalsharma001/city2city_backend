@@ -26,11 +26,11 @@ const schema = {
             }
         },
         type: {
-            enum: ["1", "2", "3"], // 1:active , 0:inactive
+            enum: ["add", "update", "delete"],
             errorMessage: {
-                enum: "Type must be equal to one of the allowed values (1,2,3)"
+                enum: "Type must be equal to one of the allowed values ('add', 'update', 'delete')"
             }
-        }
+        },
     },
 
     required: ["category_id", "description", "type"], /** Set required paramenter */
@@ -62,9 +62,9 @@ const updateSchema = {
             }
         },
         type: {
-            enum: ["1", "2", "3"], // 1:active , 0:inactive
+            enum: ["add", "update", "delete"],
             errorMessage: {
-                enum: "Type must be equal to one of the allowed values (1,2,3)"
+                enum: "Type must be equal to one of the allowed values ('add', 'update', 'delete')"
             }
         },
         tutorial_id: {
@@ -98,9 +98,9 @@ const deleteSchema = {
 
     properties: {
         type: {
-            enum: ["1", "2", "3"], // 1:active , 0:inactive
+            enum: ["add", "update", "delete"],
             errorMessage: {
-                enum: "Type must be equal to one of the allowed values (1,2,3)"
+                enum: "Type must be equal to one of the allowed values ('add', 'update', 'delete')"
             }
         },
         tutorial_id: {
@@ -141,8 +141,8 @@ export const tutorialValidator = function (req, res, next) {
     //         return res.status(isValid.status_code).json(isValid.error);
     //     }
     // } else 
-    if (req.body.type == 2 && (!req.body.vid_id || req.body.vid_id == '')) {
-        console.log("validator for type 2");
+    if (req.body.type == "update" && (!req.body.vid_id || req.body.vid_id == '')) {
+       
         const isValid = validateSchema(req, updateSchema);
         /** Check if isvalid status false return validation response */
 
@@ -150,7 +150,7 @@ export const tutorialValidator = function (req, res, next) {
             /**  Return response */
             return res.status(isValid.status_code).json(isValid.error);
         }
-    } else if (req.body.type == 2) {
+    } else if (req.body.type == "update") {
         updateSchema.properties.vid_id = {
             type: "string",
             minLength: 1,
@@ -169,7 +169,7 @@ export const tutorialValidator = function (req, res, next) {
             /**  Return response */
             return res.status(isValid.status_code).json(isValid.error);
         }
-    } else if (req.body.type == 3) {
+    } else if (req.body.type == "delete") {
        
         const isValid = validateSchema(req, deleteSchema);
         /** Check if isvalid status false return validation response */
