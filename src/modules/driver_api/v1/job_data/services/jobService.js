@@ -375,10 +375,7 @@ class jobService {
                 "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
                 "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
                 "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
-                "type_id": jobData.id,
-                "title": "Job offer",
-                "action": "job_offer",
-                "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
+                "type_id": jobData.id
             }
             let userDetail = await this.jobModel.fetchFirstObj({ id: jobData.driver_id }, this.tableConstants.C2C_USERS);
 
@@ -433,7 +430,7 @@ class jobService {
                 action = req.body.action;
 
             // Fetch job driver id from the database
-            const jobDriverId = await this.jobModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id", "driver_id"], this.tableConstants.C2C_JOBS);
+            const jobDriverId = await this.jobModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id", "driver_id", "user_id"], this.tableConstants.C2C_JOBS);
 
             if (!jobDriverId) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
@@ -456,7 +453,7 @@ class jobService {
 
                 var images = req.files.image,
                     uploadImageArr = [];
-                console.log(images);
+
                 // Check if images is not an array
                 if (!Array.isArray(images)) {
                     // If it's not an array, convert it into an array
@@ -498,13 +495,63 @@ class jobService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "IMAGE_REQUIRED_FOR_ACTION")
             }
 
+            let userData = await this.jobModel.fetchFirstObj({ id: userId }, this.tableConstants.C2C_USERS);
+
+            var notificationData = {
+                "sender_id": userId,
+                "receiver_id": jobDriverId.user_id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                "type_id": job_id
+            }
+
             // Update action 
             let updateResult = await this.jobModel.createObj(insertData, this.tableConstants.C2C_JOB_TRACKS);
-            if (action == this.commonConstants.JOB_TRACK_ACTION.START) {
-                await this.jobModel.updateObj({ 'job_status': this.commonConstants.JOB.JOB_STATUS.INPROGRESS }, { 'id': job_id }, this.tableConstants.C2C_JOBS);
-            } else if (action == this.commonConstants.JOB_TRACK_ACTION.DELIVERED) {
-                await this.jobModel.updateObj({ 'job_status': this.commonConstants.JOB.JOB_STATUS.COMPLETE }, { 'id': job_id }, this.tableConstants.C2C_JOBS);
+
+            switch (action) {
+                case this.commonConstants.JOB_TRACK_ACTION.START:
+                    await this.jobModel.updateObj(
+                        { 'job_status': this.commonConstants.JOB.JOB_STATUS.INPROGRESS },
+                        { 'id': job_id },
+                        this.tableConstants.C2C_JOBS
+                    );
+                    notificationData.title = "Job start";
+                    notificationData.action = "job_start";
+                    notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_START")}`;
+                    break;
+
+                case this.commonConstants.JOB_TRACK_ACTION.DELIVERED:
+                    await this.jobModel.updateObj(
+                        { 'job_status': this.commonConstants.JOB.JOB_STATUS.COMPLETE },
+                        { 'id': job_id },
+                        this.tableConstants.C2C_JOBS
+                    );
+                    notificationData.title = "Job delivered";
+                    notificationData.action = "job_delivered";
+                    notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_DELIVERED")}`;
+                    break;
+
+                case this.commonConstants.JOB_TRACK_ACTION.PICKUP:
+                    notificationData.title = "Job pickup";
+                    notificationData.action = "job_pickup";
+                    notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_PICKUP")}`;
+                    break;
+
+                case this.commonConstants.JOB_TRACK_ACTION.ONTHEWAY:
+                    notificationData.title = "Job on the way";
+                    notificationData.action = "job_ontheway";
+                    notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_ONTHEWAY")}`;
+                    break;
+
+                case this.commonConstants.JOB_TRACK_ACTION.REACHED:
+                    notificationData.title = "Job reached";
+                    notificationData.action = "job_reached";
+                    notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_REACHED")}`;
+                    break;
             }
+
+            await this.commonHelpers.setNotification(notificationData);
 
             if (updateResult) {
                 // return login success response
@@ -553,6 +600,22 @@ class jobService {
 
             // Update request status 
             let updateResult = await this.jobModel.updateObj({ 'payment_release': this.commonConstants.JOB.PAYMENT_STATUS.REQUEST_PAYMENT, "updated_at": this.DateTimeUtil.getCurrentTimeObjForDB() }, where, this.tableConstants.C2C_JOBS);
+
+            let userDetail = await this.jobModel.fetchFirstObj({ id: userData.user_id }, this.tableConstants.C2C_USERS);
+            let adminDetail = await this.jobModel.fetchFirstObj({ is_active: this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+            var notificationData = {
+                "sender_id": userData.user_id,
+                "receiver_id": adminDetail.id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                "type_id": jobId,
+                "title": "Request payout",
+                "action": "request_payout",
+                "description": `<strong>${userDetail.first_name} ${userDetail.last_name}</strong> ${localeService.translate("NOTIFY_JOB_REQUEST_PAYOUT")}`,
+            }
+            await this.commonHelpers.setNotification(notificationData);
 
             if (updateResult) {
                 // return login success response

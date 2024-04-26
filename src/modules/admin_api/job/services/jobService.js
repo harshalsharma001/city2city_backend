@@ -188,6 +188,21 @@ class jobService {
 
             await this.jobAdminModel.createObj(insertData, this.tableConstants.C2C_JOB_ASSIGNMENTS);
 
+            let userData = await this.jobAdminModel.fetchFirstObj({ id: req.user.user_id }, this.tableConstants.C2C_ADMIN);
+
+            var notificationData = {
+                "sender_id": userId,
+                "receiver_id": fetchExistingTempId.driver_id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                "type_id": jobData,
+                "title": "Job offer",
+                "action": "job_offer",
+                "description": `<strong>${fullname}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
+            }
+            await this.commonHelpers.setNotification(notificationData);
+
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 
         } catch (error) {

@@ -7,11 +7,11 @@ const schema = {
         radius: {
             type: "number",
             minimum: 0.01, // Set a minimum value greater than 0
-            maximum: 50, // Set a minimum value greater than 0
+            maximum: 300, // Set a minimum value greater than 0
             errorMessage: {
-              type: "The radius field must be a number greater than 0",
-              minimum: "Radius field must be greater than 0",
-              maximum: "Radius field should not be greater than 50",
+                type: "The radius field must be a number greater than 0",
+                minimum: "Radius field must be greater than 0",
+                maximum: "Radius field should not be greater than 300",
             },
         }
     },
