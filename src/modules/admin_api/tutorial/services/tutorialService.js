@@ -48,7 +48,7 @@ class tutorialService {
                         let oldVidName = objToUpdate.name;
     
                         let deleteVideo = `${process.env.S3_BASE_PATH}${this.commonConstants.TUTORIAL_PATH}/${oldVidName}`;
-    
+    console.log("deleteVideo", deleteVideo);
                         await this.FileUpload.deleteFile(deleteVideo);
     
                         await this.tutorialModel.updateObj({ 'videos': JSON.stringify(vidData), 'updated_at': this.DateTimeUtil.getCurrentTimeObjForDB() }, { 'id': tutorial_id }, this.tableConstants.C2C_TUTORIAL);
@@ -161,10 +161,11 @@ class tutorialService {
                     if (objToUpdate) {
 
                         let oldVidName = objToUpdate.name;
-
+console.log("oldVidName", oldVidName);
                         objToUpdate.name = await this.FileUpload.uploadToS3(videos[0], this.commonConstants.TUTORIAL_PATH);
-
+console.log("objToUpdate.name", objToUpdate.name);
                         let deleteVideo = `${process.env.S3_BASE_PATH}${this.commonConstants.TUTORIAL_PATH}/${oldVidName}`;
+                        console.log("deleteVideo", deleteVideo);
 
                         await this.FileUpload.deleteFile(deleteVideo);
 

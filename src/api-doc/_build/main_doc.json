@@ -17108,6 +17108,257 @@
         }
       }
     },
+    "/admin/update-tutorial": {
+      "post": {
+        "summary": "Update tutorial",
+        "description": "Add, update or delete tutorial",
+        "tags": [
+          "Admin- Tutorial"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [],
+                "properties": {
+                  "category_id": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 10,
+                    "errorMessage": {
+                      "type": "The category id field must be a string",
+                      "minLength": "Category id should have minimum 5 characters.",
+                      "maxLength": "Category id may have maximum 10 characters."
+                    }
+                  },
+                  "videos": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Please upload a file with one of the following extensions: .mp4, .avi, .mov, .wmv, .mkv, .flv, .m4v, .mpg, .mpeg, .3gp, .webm, .rmvb, .ogg, .vob, .m2ts, .mts, .divx(MAX-100MB)"
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 500,
+                    "errorMessage": {
+                      "type": "The description field must be a string",
+                      "minLength": "Description should have minimum 2 characters.",
+                      "maxLength": "Description may have maximum 500 characters."
+                    }
+                  },
+                  "type": {
+                    "enum": [
+                      "1",
+                      "2",
+                      "3"
+                    ],
+                    "errorMessage": {
+                      "enum": "Type must be equal to one of the allowed values (1,2,3)"
+                    }
+                  },
+                  "tutorial_id": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 10,
+                    "errorMessage": {
+                      "type": "The tutorial id field must be a string",
+                      "minLength": "Tutorial id should have minimum 5 characters.",
+                      "maxLength": "Tutorial id may have maximum 10 characters."
+                    }
+                  },
+                  "vid_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10,
+                    "errorMessage": {
+                      "type": "The vid id field must be a string",
+                      "minLength": "Vid id should have minimum 1 characters.",
+                      "maxLength": "Vid id may have maximum 10 characters."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When tutorial added, updated or deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "At least one video required",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 242
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Invalid / inactive category id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 148
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Tutorial for this category already exists",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 243
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Invalid tutorial id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 241
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Max video limit exceed",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 240
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Video size exceed",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 199
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Extension not allowed",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 198
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/admin/service-charge-data": {
       "get": {
         "summary": "Service charge data",

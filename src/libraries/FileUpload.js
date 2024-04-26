@@ -305,6 +305,7 @@ class FileUpload {
 						reject(err);
 					} else {
 						resolve(fileName);
+						console.log("fileName uploded>>", fileName);
 					}
 				});
 			});
@@ -353,21 +354,21 @@ class FileUpload {
 						* @returns {Object}
 						*/
 	deleteFile(file) {
-		// console.log("file library", file);
+		console.log("file library", file);
 		return new Promise((resolve, reject) => {
 			const params = {
 				"Bucket": process.env.AWS_S3_BUCKET_NAME,//process.env.BUCKET_NAME,
 				"Key": file
 			};
-			// console.log("params", params);
+			console.log("params", params);
 			s3Obj.deleteObject(params, (err, data) => {
 
 				if (err) {
 					reject(err);
-					// console.log("err", err);
+					console.log("err", err);
 				}
 				resolve(data);
-				// console.log("data", data);
+				console.log("data", data);
 			});
 		});
 	}

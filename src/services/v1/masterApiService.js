@@ -264,11 +264,15 @@ class masterApiService {
                 tutorialList = await this.masterApiModel.fetchtutorialList('', this.tableConstants.C2C_TUTORIAL);
             }
 
-
             tutorialList.forEach(element => {
                 element.id = this.commonHelpers.encrypt(element.id)
                 element.category_id = this.commonHelpers.encrypt(element.category_id)
                 element.videos = JSON.parse(element.videos);
+            
+                for (let index = 0; index < element.videos.length; index++) {
+                    const elemnt = element.videos[index];
+                    elemnt.name =  `${process.env.S3_BASE_PATH}${this.commonConstants.CATEGORY.ICONS.FILE_UPLOAD_PATH}/${elemnt.name}`;
+                }
             });
 
 
