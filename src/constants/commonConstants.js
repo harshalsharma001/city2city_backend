@@ -277,9 +277,14 @@ const commonConstants = {
     },
     COUPON_TYPE_FLAT: 1,
     COUPON_TYPE_PERCENT: 2,
-    COMMISSION: "commission",
-    PAGE: "page",
-    LIFT_TIME: "lift_time"
+    COMMISSION:"commission",
+    PAGE:"page",
+    LIFT_TIME:"lift_time",
+    VIDEO_SIZE:104857600,
+    TUTORIAL_PATH:"tutorial_videos",
+    VIDEO_EXTENTIONS:[".mp4", ".avi", ".mov", ".wmv", ".mkv", ".flv", ".m4v", ".mpg", ".mpeg", ".3gp", ".webm", ".rmvb", ".ogg", ".vob", ".m2ts", ".mts", ".divx"],
+    MAX_VIDEO_LIMIT:3,
+    MINIMUM_VIDEO_LIMIT:2
 
 };
 

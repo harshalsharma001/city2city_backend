@@ -33,7 +33,8 @@ const tableConstants = {
     C2C_COUPONS: "c2c_discount_coupons",
     C2C_JOB_ASSIGNMENTS: "c2c_job_assignments",
     C2C_STATIC_RATINGS: "c2c_static_ratings",
-    C2C_OPTIONS: "c2c_options"
+    C2C_OPTIONS: "c2c_options",
+    C2C_TUTORIAL:"c2c_tutorials"
 
 };
 export default tableConstants;

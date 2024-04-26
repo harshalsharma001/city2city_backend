@@ -628,6 +628,111 @@
                     }
                 }
             }
+        },
+        "fetch-tutorial": {
+            "summary": "Tutorial list data",
+            "description": "This API used to display tutorial list",
+            "tags": [
+                "Driver- MasterData"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "category_type",
+                    "required": false,
+                    "description": "select one category",
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "Furniture & Other Items", 
+                            "Home Removal",
+                            "Business to Business"
+                        ]
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When tutorial list displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "tutorialList": [
+                                    {
+                                        "id": "Rb41dB",
+                                        "category_id": "Rb41dB",
+                                        "description": "dummy desc",
+                                        "videos": [
+                                            {
+                                                "id": 1,
+                                                "name": "4I4OAUCMjY.mp4"
+                                            },
+                                            {
+                                                "id": 2,
+                                                "name": "bn6brXILHi.mp4"
+                                            }
+                                        ],
+                                        "created_at": "2024-04-11T15:55:03.000Z",
+                                        "updated_at": "0000-00-00 00:00:00",
+                                        "parent_id": 0,
+                                        "name": "Furniture & Other Items",
+                                        "icon": "Furniture_ico.png",
+                                        "time": null,
+                                        "is_active": 1
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 102
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

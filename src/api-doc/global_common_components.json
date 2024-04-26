@@ -59,6 +59,10 @@
     {
       "name": "Admin- Coupon",
       "description": "This is coupon admin module."
+    },
+    {
+      "name": "Admin- Tutorial",
+      "description": "This is tutorial admin module."
     }
   ]
 }
