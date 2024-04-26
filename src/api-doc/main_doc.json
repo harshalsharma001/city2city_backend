@@ -494,6 +494,11 @@
                 "$ref": "././admin_api/tutorial/tutorialPath.json#/components/fetch-tutorial"
             }
         },
+        "/admin/update-tutorial": {
+            "post": {
+                "$ref": "././admin_api/tutorial/tutorialPath.json#/components/update-tutorial"
+            }
+        },
         "/admin/service-charge-data": {
             "get": {
                 "$ref": "././admin_api/setting/settingPath.json#/components/service-charge-data"
