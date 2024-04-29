@@ -382,6 +382,15 @@ class masterDataService {
                         metaUpdateObj.time = requestData.time
                     }
 
+                    if (refKey == 'property_types') {
+
+                        if (!requestData.time) {
+                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'TIME_REQUIRED_TO_UPDATED_FLOOR')
+                        }
+
+                        metaUpdateObj.time = requestData.time
+                    }
+
                     const decodedMasterDataId = this.commonHelpers.decrypt(requestData.master_id),
                         //Prepare query
                         whereNot = { id: decodedMasterDataId },

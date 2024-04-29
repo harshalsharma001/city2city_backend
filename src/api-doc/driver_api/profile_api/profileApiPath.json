@@ -1592,7 +1592,7 @@
                                 "radius": {
                                     "type": "number",
                                     "format": "float",
-                                    "description": "Enter radius with up to two decimal places (MIN 2, MAX 50)",
+                                    "description": "Enter radius with up to two decimal places (MIN 2, MAX 300)",
                                     "example": "80.35"
                                 }
                             }

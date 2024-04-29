@@ -593,6 +593,21 @@ class commonJobService {
 
                         await this.baseModel.createObj(InsertcategoriesJson, this.tableConstants.C2C_JOB_ITEMS);
 
+                        let userData = await this.baseModel.fetchFirstObj({ id: userId }, this.tableConstants.C2C_ADMIN);
+
+                        var notificationData = {
+                            "sender_id": userId,
+                            "receiver_id": driver_id,
+                            "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                            "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                            "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                            "type_id": jobData,
+                            "title": "Job offer",
+                            "action": "job_offer",
+                            "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
+                        }
+                        await this.commonHelpers.setNotification(notificationData);
+
                     });
                     return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
                 }
