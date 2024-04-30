@@ -245,9 +245,17 @@ class jobApiService {
                     categoryArray.push(element);
                 });
             }
-            console.log('where', where);
+
+            if (requestData.search != "" && requestData.search != undefined) {
+                var search_value = requestData.search.trim();
+                var search_query = `
+                        (source_location LIKE '%${search_value}%' OR destination_location LIKE '%${search_value}%')`;
+            } else {
+                var search_query = "";
+            }
+
             // Fetch job list based on the query conditions
-            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, orWhere);
+            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, search_query, orWhere);
 
             // Process job list data
             const jobListData = await Promise.all(jobList.map(async job => {
@@ -414,7 +422,7 @@ class jobApiService {
                 const itemsData = await this.jobApiModel.getItemData([jobId], "job_id");
 
                 const items = itemsData.map((item) => {
-                    const { unit, estimated_weight, ...rest } = item; // Destructure the unit key and spread the rest of the properties into a new object
+                    const { unit, ...rest } = item; // Destructure the unit key and spread the rest of the properties into a new object
                     return {
                         ...rest,
                         dimension_units: response.dimension_units.find(

@@ -39,7 +39,15 @@ class profileService {
                 'country_code': requestData.country_code,
                 'updated_at': currentTime
             };
-          
+
+            // Get user data 
+            const userDetail = await this.baseModel.fetchObjWithSingleRecord(where, ['id', 'image'], this.tableConstants.C2C_USERS);
+
+            // user not found response
+            if (!userDetail) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_NOT_FOUND")
+            }
+
             // Check file is empty or not 
             if (requestFiles) {
 
@@ -61,6 +69,10 @@ class profileService {
                 /** Upload profile image **/
                 uploadProfileImage = await this.FileUpload.uploadToS3(profileImage, this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH);
 
+                if (userDetail.image) {
+                    await this.FileUpload.deleteFile(`${this.commonConstants.UPLOAD_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/${userDetail.image}`);
+                }
+
                 /** If profile image not uploded then return error **/
                 if (!uploadProfileImage) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
@@ -68,14 +80,6 @@ class profileService {
 
                 userDataObj.image = uploadProfileImage
 
-            }
-
-            // Get user data 
-            const userDetail = await this.baseModel.fetchObjWithSingleRecord(where, ['id'], this.tableConstants.C2C_USERS);
-          
-            // user not found response
-            if (!userDetail) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_NOT_FOUND")
             }
 
             //Update data of in user table

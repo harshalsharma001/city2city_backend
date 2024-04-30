@@ -444,6 +444,35 @@ class BaseModel {
             });
     }
 
+    /**
+     * Create query for notification list.
+     * @param {*} query 
+     * @param {*} tableName 
+     * @returns 
+     */
+    fetchNotificationData(query = {}, count, limit, offset, tableName = this.table) {
+        var result = db(tableName)
+        if (count === 1) {
+            result.count("id as notification_count")
+        } else {
+            result.select("id", "type", "type_id", "action", "title", "description", "is_read", "created_at")
+        }
+        result.where(query)
+            .orderBy("id", "Desc")
+
+        if (count !== 1) {
+            result.limit(limit)
+                .offset(offset)
+        }
+        return result.then((res) => {
+            if (count === 1) {
+                return res[0].notification_count;
+            } else {
+                return res;
+            }
+        });
+    }
+
 
 }
 export default BaseModel;

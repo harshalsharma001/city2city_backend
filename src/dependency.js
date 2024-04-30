@@ -65,11 +65,16 @@ container.register({
   settingModel: asClass(require('./modules/admin_api/setting/models/settingModel')).singleton()
 });
 
-// Setting api related classes 
+// Job api related classes 
 container.register({
   jobAdminController: asClass(require('./modules/admin_api/job/controllers/jobController')).singleton(),
   jobAdminService: asClass(require('./modules/admin_api/job/services/jobService')).singleton(),
   jobAdminModel: asClass(require('./modules/admin_api/job/models/jobModel')).singleton()
+});
+
+// Notification api related classes 
+container.register({
+  adminNotificationController: asClass(require('./modules/admin_api/notification/controllers/notificationController')).singleton()
 });
 
 // customer master api related classes 
@@ -115,7 +120,10 @@ container.register({
   profileModel: asClass(require('./modules/customer_api/v1/profile/models/profileModel')).singleton()
 });
 
-
+// Notification api related classes 
+container.register({
+  customerNotificationController: asClass(require('./modules/customer_api/v1/notification/controllers/notificationController')).singleton()
+});
 
 // Driver master api related classes 
 
@@ -152,6 +160,10 @@ container.register({
   cronModel: asClass(require('./modules/driver_api/v1/crons/models/cronModel')).singleton()
 });
 
+// Notification api related classes 
+container.register({
+  driverNotificationController: asClass(require('./modules/driver_api/v1/notification/controllers/notificationController')).singleton()
+});
 
 // global files
 container.register({
