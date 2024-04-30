@@ -676,6 +676,21 @@ class jobApiService {
 
             await this.jobApiModel.createObj(insertData, this.tableConstants.C2C_REVIEWS_RATINGS);
 
+            let userData = await this.baseModel.fetchFirstObj({ id: user_id }, this.tableConstants.C2C_USERS);
+
+            var notificationData = {
+                "sender_id": user_id,
+                "receiver_id": jobDriverId.driver_iddriver_id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                "type_id": job_id,
+                "title": "Job rating",
+                "action": "job_rating",
+                "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_RATING")}`,
+            }
+            await this.commonHelpers.setNotification(notificationData);
+
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
 
         } catch (error) {
