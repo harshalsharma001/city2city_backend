@@ -9123,7 +9123,7 @@
                   "radius": {
                     "type": "number",
                     "format": "float",
-                    "description": "Enter radius with up to two decimal places (MIN 2, MAX 50)",
+                    "description": "Enter radius with up to two decimal places (MIN 2, MAX 300)",
                     "example": "80.35"
                   }
                 }
@@ -17153,7 +17153,8 @@
                       "type": "The category id field must be a string",
                       "minLength": "Category id should have minimum 5 characters.",
                       "maxLength": "Category id may have maximum 10 characters."
-                    }
+                    },
+                    "example": "9b6nbE"
                   },
                   "videos": {
                     "type": "string",
@@ -17168,7 +17169,9 @@
                       "type": "The description field must be a string",
                       "minLength": "Description should have minimum 2 characters.",
                       "maxLength": "Description may have maximum 500 characters."
-                    }
+                    },
+                    "description": "It can not be deleted",
+                    "example": "Test description"
                   },
                   "type": {
                     "enum": [
@@ -17188,7 +17191,9 @@
                       "type": "The tutorial id field must be a string",
                       "minLength": "Tutorial id should have minimum 5 characters.",
                       "maxLength": "Tutorial id may have maximum 10 characters."
-                    }
+                    },
+                    "description": "when type 'update' or 'delete' tutorial id is required",
+                    "example": "QdJ2dO"
                   },
                   "vid_id": {
                     "type": "string",
@@ -17198,7 +17203,9 @@
                       "type": "The vid id field must be a string",
                       "minLength": "Vid id should have minimum 1 characters.",
                       "maxLength": "Vid id may have maximum 10 characters."
-                    }
+                    },
+                    "description": "when type 'update' and video is being updated vid_id required ",
+                    "example": "1"
                   }
                 }
               }
