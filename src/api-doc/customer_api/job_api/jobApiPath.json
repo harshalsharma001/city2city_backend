@@ -1341,6 +1341,14 @@
 					"schema": {
 						"type": "integer"
 					}
+				},
+				{
+					"in": "query",
+					"name": "search",
+					"description": "please enter search value",
+					"schema": {
+						"type": "string"
+					}
 				}
 			],
 			"responses": {
