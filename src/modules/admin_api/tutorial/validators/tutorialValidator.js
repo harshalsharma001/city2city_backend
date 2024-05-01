@@ -1,6 +1,6 @@
 import validateSchema from '~/utils/validate'
 
-/** Create schema for request opt api */
+/** Create schema*/
 const schema = {
     type: "object",
 
@@ -33,7 +33,7 @@ const schema = {
         },
     },
 
-    required: ["category_id", "description", "type"], /** Set required paramenter */
+    required: ["type", "category_id", "description"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true */
 }
 
@@ -41,16 +41,6 @@ const updateSchema = {
     type: "object",
 
     properties: {
-        category_id: {
-            type: "string",
-            minLength: 5,
-            maxLength: 10,
-            errorMessage: {
-                type: 'The category id field must be a string',
-                minLength: "Category id should have minimum 5 characters.",
-                maxLength: "Category id may have maximum 10 characters."
-            },
-        },
         description: {
             type: "string",
             minLength: 2,
@@ -89,7 +79,7 @@ const updateSchema = {
         // },
     },
 
-    required: ["category_id", "description", "type", "tutorial_id"], /** Set required paramenter */
+    required: ["type", "tutorial_id"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true */
 }
 
@@ -131,16 +121,6 @@ const deleteSchema = {
 
 // Update password field validation 
 export const tutorialValidator = function (req, res, next) {
-    // if (req.body.type == 1) {
-
-    //     const isValid = validateSchema(req, schema);
-    //     /** Check if isvalid status false return validation response */
-
-    //     if (!isValid.status) {
-    //         /**  Return response */
-    //         return res.status(isValid.status_code).json(isValid.error);
-    //     }
-    // } else 
     if (req.body.type == "update" && (!req.body.vid_id || req.body.vid_id == '')) {
        
         const isValid = validateSchema(req, updateSchema);

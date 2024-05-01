@@ -9,6 +9,7 @@
 
 const commonConstants = {
     STORAGE_PATH: "./uploads/",
+    UPLOAD_PATH: "uploads/",
     DB_DATE_FORMAT: "YYYY-MM-DD HH:mm:ss", // Used in dateTime library
     EMAIL_TEMPLATE_URL: process.env.EMAIL_TEMPLATES || "./src/emails/", // Dynamic email templates path
     PASSWORD_SALT_ROUNDS: 10, // Ensure secure handling

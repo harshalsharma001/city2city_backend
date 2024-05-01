@@ -17,14 +17,10 @@
                     "in": "query",
                     "name": "category_type",
                     "required": false,
-                    "description": "select one category",
+                    "description": "<b>category_type</b>: Furniture & Other Items, Home Removal,Business to Business",
                     "schema": {
                         "type": "string",
-                        "enum": [
-                            "Furniture & Other Items", 
-                            "Home Removal",
-                            "Business to Business"
-                        ]
+                        "example": "Furniture & Other Items"
                     }
                 }
             ],
@@ -34,30 +30,37 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "tutorialList": [
-                                    {
-                                        "id": "Rb41dB",
-                                        "category_id": "Rb41dB",
-                                        "description": "dummy desc",
-                                        "videos": [
-                                            {
-                                                "id": 1,
-                                                "name": "4I4OAUCMjY.mp4"
-                                            },
-                                            {
-                                                "id": 2,
-                                                "name": "bn6brXILHi.mp4"
+                                "type": "object",
+                                "properties": {
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "code": 200,
+                                            "data": {
+                                                "tutorialList": [
+                                                    {
+                                                        "id": "QdJ2dO",
+                                                        "category_id": "9b6nbE",
+                                                        "description": "Test desc",
+                                                        "videos": [
+                                                            {
+                                                                "id": 1,
+                                                                "name": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/c2c_tutorials/SmIBOkWI5z.mp4"
+                                                            }
+                                                        ],
+                                                        "created_at": "2024-04-26T12:13:06.000Z",
+                                                        "updated_at": null,
+                                                        "parent_id": 0,
+                                                        "category_name": "Business to Business",
+                                                        "is_active": 1,
+                                                        "time": null,
+                                                        "icon": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/icons/business_to_business_ico.png"
+                                                    }
+                                                ]
                                             }
-                                        ],
-                                        "created_at": "2024-04-11T15:55:03.000Z",
-                                        "updated_at": "0000-00-00 00:00:00",
-                                        "parent_id": 0,
-                                        "name": "Furniture & Other Items",
-                                        "icon": "Furniture_ico.png",
-                                        "time": null,
-                                        "is_active": 1
+                                        }
                                     }
-                                ]
+                                }
                             }
                         }
                     }
@@ -122,9 +125,7 @@
                     "multipart/form-data": {
                         "schema": {
                             "type": "object",
-                            "required": [
-                               
-                            ],
+                            "required": [],
                             "properties": {
                                 "category_id": {
                                     "type": "string",
@@ -134,13 +135,14 @@
                                         "type": "The category id field must be a string",
                                         "minLength": "Category id should have minimum 5 characters.",
                                         "maxLength": "Category id may have maximum 10 characters."
-                                    }
+                                    },
+                                    "example":"9b6nbE"
                                 },
                                 "videos": {
                                     "type": "string",
                                     "format": "binary",
                                     "description": "Please upload a file with one of the following extensions: .mp4, .avi, .mov, .wmv, .mkv, .flv, .m4v, .mpg, .mpeg, .3gp, .webm, .rmvb, .ogg, .vob, .m2ts, .mts, .divx(MAX-100MB)"
-                                  },
+                                },
                                 "description": {
                                     "type": "string",
                                     "minLength": 2,
@@ -149,10 +151,16 @@
                                         "type": "The description field must be a string",
                                         "minLength": "Description should have minimum 2 characters.",
                                         "maxLength": "Description may have maximum 500 characters."
-                                    }
+                                    },
+                                    "description":"It can not be deleted",
+                                    "example":"Test description"
                                 },
                                 "type": {
-                                    "enum": ["add", "update", "delete"],
+                                    "enum": [
+                                        "add",
+                                        "update",
+                                        "delete"
+                                    ],
                                     "errorMessage": {
                                         "enum": "Type must be equal to one of the allowed values (add, update, delete)"
                                     }
@@ -165,7 +173,9 @@
                                         "type": "The tutorial id field must be a string",
                                         "minLength": "Tutorial id should have minimum 5 characters.",
                                         "maxLength": "Tutorial id may have maximum 10 characters."
-                                    }
+                                    },
+                                    "description":"when type 'update' or 'delete' tutorial id is required",
+                                    "example":"QdJ2dO"
                                 },
                                 "vid_id": {
                                     "type": "string",
@@ -175,7 +185,9 @@
                                         "type": "The vid id field must be a string",
                                         "minLength": "Vid id should have minimum 1 characters.",
                                         "maxLength": "Vid id may have maximum 10 characters."
-                                    }
+                                    },
+                                    "description":"when type 'update' and video is being updated vid_id required ",
+                                    "example":"1"
                                 }
                             }
                         }
