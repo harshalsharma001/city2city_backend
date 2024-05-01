@@ -15,7 +15,7 @@ class jobApiModel extends BaseModel {
       function to fetch job list
       @query  where condition
     */
-    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, offset = "", orWhere = {}) {
+    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, offset = "", search, orWhere = {}) {
 
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
@@ -67,7 +67,11 @@ class jobApiModel extends BaseModel {
             prepareQuery.offset(offset).limit(limit);
         }
 
-        console.log(prepareQuery.toString());
+        if (search && search != "") {
+            prepareQuery.andWhere(this.db.raw(search));
+        }
+
+        // console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });

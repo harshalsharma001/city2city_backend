@@ -41,7 +41,9 @@ class jobApiService {
             const temp_id = await this.commonHelpers.decrypt(req.body.temp_id),
                 intent_id = req.body.payment_intent_id,
                 payment_summary = JSON.parse(req.body.payment_summery),
-                paymentResult = await this.StripeLib.retrivePaymentIntents(intent_id);
+                paymentResult = await this.StripeLib.retrivePaymentIntents(intent_id),
+                currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear();
 
             let fetchExistingTempId = await this.baseModel.fetchFirstObj({ "id": temp_id }, this.tableConstants.C2C_TEMP_JOBS);
 
@@ -142,6 +144,7 @@ class jobApiService {
 
                 let userData = await this.baseModel.fetchFirstObj({ id: userId }, this.tableConstants.C2C_USERS);
 
+                insertJobData.payment_summary = JSON.parse(insertJobData.payment_summary)
                 var notificationData = {
                     "sender_id": userId,
                     "receiver_id": fetchExistingTempId.driver_id,
@@ -154,6 +157,44 @@ class jobApiService {
                     "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
                 }
                 await this.commonHelpers.setNotification(notificationData);
+                console.log('insertJobData', insertJobData);
+                //Get driver info
+                const recieverData = await this.jobApiModel.fetchObjWithSingleRecord({ id: fetchExistingTempId.driver_id }, ["first_name", "last_name", "email", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/', image), image) AS profile_image`)], this.tableConstants.C2C_USERS);
+
+                //Get vehicel Type info
+                const selectedColoumm = [
+                    "vehicle_name",
+                    "vehicle_description",
+                    `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.VEHICLE_TYPE.FILE_UPLOAD_PATH}/', vehicle_image), vehicle_image) AS vehicle_image`
+                ]
+                const vehicelType = await this.jobApiModel.fetchObjWithSingleRecord({ id: insertJobData.vehicle_type_id }, selectedColoumm, this.tableConstants.C2C_VEHICLE_INFOS);
+                console.log("recieverData.email", recieverData.email);
+                /** Code for email **/
+                const mailOptions = {
+                    from: process.env.SMTP_FROM_MAIL, // Sender address 
+                    to: recieverData.email, // Receiver email
+                    subject: 'Job detail ' + process.env.APP_NAME,
+                    template: 'jobDetail', // The name of the template file i.e jobDetail.handlebars
+                    context: {
+                        driverDetail: recieverData,
+                        customerDetail: userData,
+                        appName: process.env.APP_NAME,
+                        logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                        jobData: insertJobData,
+                        payment_summary: insertJobData.payment_summary[0],
+                        vehicelType: vehicelType,
+                        currentYear: currentYear,
+                        nextYear: nextYear
+                    }
+                };
+
+                /** Send email code  */
+                await this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+                    console.log('emailReturn', emailReturn);
+                    if (!emailReturn.status) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+                    }
+                })
 
                 /**Sucess response */
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
@@ -245,9 +286,17 @@ class jobApiService {
                     categoryArray.push(element);
                 });
             }
-            console.log('where', where);
+
+            if (requestData.search != "" && requestData.search != undefined) {
+                var search_value = requestData.search.trim();
+                var search_query = `
+                        (source_location LIKE '%${search_value}%' OR destination_location LIKE '%${search_value}%')`;
+            } else {
+                var search_query = "";
+            }
+
             // Fetch job list based on the query conditions
-            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, orWhere);
+            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, search_query, orWhere);
 
             // Process job list data
             const jobListData = await Promise.all(jobList.map(async job => {
@@ -392,7 +441,7 @@ class jobApiService {
                 //Get vehicel Type info
                 const selectedColoumm = [
                     "vehicle_name",
-                    `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.VEHICLE.FILE_UPLOAD_PATH}/', vehicle_image), vehicle_image) AS vehicle_image`
+                    `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.VEHICLE_TYPE.FILE_UPLOAD_PATH}/', vehicle_image), vehicle_image) AS vehicle_image`
                 ]
                 const vehicelType = await this.jobApiModel.fetchObjWithSingleRecord({ id: jobDetail.vehicle_type_id }, selectedColoumm, this.tableConstants.C2C_VEHICLE_INFOS);
 
@@ -414,7 +463,7 @@ class jobApiService {
                 const itemsData = await this.jobApiModel.getItemData([jobId], "job_id");
 
                 const items = itemsData.map((item) => {
-                    const { unit, estimated_weight, ...rest } = item; // Destructure the unit key and spread the rest of the properties into a new object
+                    const { unit, ...rest } = item; // Destructure the unit key and spread the rest of the properties into a new object
                     return {
                         ...rest,
                         dimension_units: response.dimension_units.find(

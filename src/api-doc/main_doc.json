@@ -176,6 +176,16 @@
                 "$ref": "././customer_api/profile_api/profileApiPath.json#/components/save-location"
             }
         },
+        "/customer-api/v1/notification-list": {
+            "get": {
+                "$ref": "././customer_api/notification/notificationPath.json#/components/notification-list"
+            }
+        },
+        "/customer-api/v1/read-notification": {
+            "get": {
+                "$ref": "././customer_api/notification/notificationPath.json#/components/read-notification"
+            }
+        },
         "/driver-api/v1/vehicle-info-list": {
             "get": {
                 "$ref": "././driver_api/master_api/masterApiPath.json#/components/vehicle-info-list"
@@ -334,6 +344,16 @@
         "/driver-api/v1/track-job-status": {
             "patch": {
                 "$ref": "././driver_api/job_api/jobApiPath.json#/components/track-job-status"
+            }
+        },
+        "/driver-api/v1/notification-list": {
+            "get": {
+                "$ref": "././driver_api/notification/notificationPath.json#/components/notification-list"
+            }
+        },
+        "/driver-api/v1/read-notification": {
+            "get": {
+                "$ref": "././driver_api/notification/notificationPath.json#/components/read-notification"
             }
         },
         "/admin/login": {
@@ -572,6 +592,16 @@
         "/admin/payment-release": {
             "patch": {
                 "$ref": "././admin_api/job/jobPath.json#/components/payment-release"
+            }
+        },
+        "/admin/v1/notification-list": {
+            "get": {
+                "$ref": "././admin_api/notification/notificationPath.json#/components/notification-list"
+            }
+        },
+        "/admin/v1/read-notification": {
+            "get": {
+                "$ref": "././admin_api/notification/notificationPath.json#/components/read-notification"
             }
         }
     },
