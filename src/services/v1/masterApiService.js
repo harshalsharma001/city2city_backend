@@ -244,8 +244,8 @@ class masterApiService {
     async tutorialList(req) {
         try {
 
-            let category_type = req.query.category_type.trim().replace(", ", ",").split(','),
-                tutorialList = [];
+            let category_type = req.query.category_type ? req.query.category_type.trim().replace(", ", ",").split(',') : '',
+            tutorialList = [];
 
             if (category_type && category_type != '') {
 
@@ -271,7 +271,7 @@ class masterApiService {
             
                 for (let index = 0; index < element.videos.length; index++) {
                     const elemnt = element.videos[index];
-                    elemnt.name =  `${process.env.S3_BASE_PATH}${this.commonConstants.CATEGORY.ICONS.FILE_UPLOAD_PATH}/${elemnt.name}`;
+                    elemnt.name =  `${process.env.S3_BASE_PATH}${this.tableConstants.C2C_TUTORIAL}/${elemnt.name}`;
                 }
             });
 
