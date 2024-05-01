@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>City2City</title>
+    <title>{{appName}}</title>
     <link href="https://fonts.google.com/">
 </head>
 
@@ -14,15 +14,15 @@
                 <ul
                     style="width: 100%;display: block;list-style-type: none;margin-bottom: 7px;margin-top: 7px;margin-left: -40px;">
                     <li style="text-align: left;"><img
-                            style="width: 100%;max-width: 80px;text-align: left;margin-left: 30px;"
-                            src="img/city2cityLogo.png"></li>
+                            style="width: 100%;max-width: 80px;text-align: left;margin-left: 30px;" src="{{logo_img}}">
+                    </li>
                 </ul>
             </th>
         </tr>
         <tr style="background-color: #0F7DFF;">
             <td style="color: #fff;font-weight: 400;text-align: left;padding: 20px 30px 0px 30px;font-size: 18px;">Hii,
-                <b style="color: #fff;"> John Doe</b>
-                <p style="font-size: 15px;color: #e4e4e4;margin-top: 9px;">Lorem Ipsum is Simply Dummy Text !</p>
+                <b style="color: #fff;">{{driverDetail.first_name}}{{driverDetail.last_name}}</b>
+                <p style="font-size: 15px;color: #e4e4e4;margin-top: 9px;">Here is your job detail</p>
             </td>
         </tr>
 
@@ -42,53 +42,40 @@
                                 <li style="list-style-type: none;margin-left: 15px;font-size: 14px;"><b
                                         style="font-size: 15px;font-weight: 600;">Source Location</b>
                                     <br>
-                                    <p style="margin: 7px 0px 3px 0px;">743 Mayfair Lane Athens, GA 30605</p>
+                                    <p style="margin: 7px 0px 3px 0px;">{{jobData.source_location}}</p>
                                 </li>
                             </ul>
-                            <div style="display: inline-flex;margin-left: 49px; margin-bottom: 3px;">
+                            {{!-- <div style="display: inline-flex;margin-left: 49px; margin-bottom: 3px;">
                                 <p style="margin: 0px;font-size: 15px;font-weight: 500;">Lift :<span
-                                        style="color: #828282;font-weight: 400;margin-left: 6px;font-size: 14px;">No</span>
+                                        style="color: #828282;font-weight: 400;margin-left: 6px;font-size: 14px;">{{jobData.is_source_lift}}</span>
                                 </p>
-                                <p style="margin: 0px;font-size: 15px;font-weight: 500;margin-left: 15px;">Floor :<span
-                                        style="color: #828282;font-weight: 400;margin-left: 6px;font-size: 14px;">2nd
-                                        floor</span></p>
-                            </div>
-                            <div style="margin-left: 34px;padding-top: 5px;">
+                            </div> --}}
+                            {{!-- <div style="margin-left: 34px;padding-top: 5px;">
                                 <p
                                     style="margin: 0px;font-size: 15px;font-weight: 500;text-align: left;margin-left: 15px;margin-bottom: 10px;">
                                     Stop1 :<span
                                         style="color: #828282;font-weight: 400;margin-left: 6px;font-size:14px;">2885
                                         Coburn Hollow Road North Pekin 61554 Illinois USA</span></p>
-                            </div>
+                            </div> --}}
                         </td>
                     </tr>
                     <tr style="text-align: left;">
                         <td style="color: #333;">
                             <ul
                                 style="display: flex;margin: 0px 15px 0px 9px;padding: 0px 0px;padding-top: 5px;padding-bottom: 5px;">
-                                <img src="img/location.png" style="width: 25px;height: 100%;">
+                                <img src="{{admin_base_url}}/image/location.png" style="width: 25px;height: 100%;">
                                 <li style="list-style-type: none;margin-left: 15px;font-size: 14px;"><b
                                         style="font-size: 15px;font-weight: 600;">Destination Location</b>
                                     <br>
-                                    <p style="margin: 7px 0px 3px 0px;">743 Mayfair Lane Athens, GA 30605</p>
+                                    <p style="margin: 7px 0px 3px 0px;">{{jobData.destination_location}}</p>
                                 </li>
                             </ul>
-                            <div style="display: inline-flex;
+                            {{!-- <div style="display: inline-flex;
                                margin-left: 49px; margin-bottom: 3px;">
                                 <p style="margin: 0px;font-size: 15px;font-weight: 500;">Lift :<span
-                                        style="color: #828282;font-weight: 400;margin-left: 6px;font-size: 14px;">No</span>
+                                        style="color: #828282;font-weight: 400;margin-left: 6px;font-size: 14px;">{{jobData.is_destination_lift}}</span>
                                 </p>
-                                <p style="margin: 0px;font-size: 15px;font-weight: 500;margin-left: 15px;">Floor :<span
-                                        style="color: #828282;font-weight: 400;margin-left: 6px;font-size: 14px;">2nd
-                                        floor</span></p>
-                            </div>
-                            <div style="margin-left: 34px;padding-top: 5px;">
-                                <p
-                                    style="margin: 0px;font-size: 15px;font-weight: 500;text-align: left;margin-left: 15px;margin-bottom: 10px;">
-                                    Stop1 :<span
-                                        style="color: #828282;font-weight: 400;margin-left: 6px;font-size:14px;">2885
-                                        Coburn Hollow Road North Pekin 61554 Illinois USA</span></p>
-                            </div>
+                            </div> --}}
                         </td>
                     </tr>
                 </tbody>
@@ -97,11 +84,11 @@
                         <td style="color: #333;">
                             <ul
                                 style="display: flex;display: flex;margin: 0px 30px 0px 9px;padding: 0px 0px;padding-top: 5px;padding-bottom: 5px;">
-                                <img src="img/timetable.png" style="width: 25px;height: 100%;">
+                                <img src="{{admin_base_url}}/image/timetable.png" style="width: 25px;height: 100%;">
                                 <li style="list-style-type: none;margin-left: 15px;font-size: 14px;"><b
                                         style="font-size: 15px; font-weight: 600;">Date</b>
                                     <br>
-                                    <p style="margin: 3px 0px 0px 0px;">23-04-2024</p>
+                                    <p style="margin: 3px 0px 0px 0px;">{{jobData.availability_date}}</p>
                                 </li>
                             </ul>
                         </td>
@@ -110,11 +97,11 @@
                         <td style="color: #333;">
                             <ul
                                 style="display: flex;display: flex;margin: 0px 30px 0px 9px;padding: 0px 0px;padding-top: 5px;padding-bottom: 5px;">
-                                <img src="img/timetable.png" style="width: 25px;height: 100%;">
+                                <img src="{{admin_base_url}}/image/timetable.png" style="width: 25px;height: 100%;">
                                 <li style="list-style-type: none;margin-left: 15px;font-size: 14px;"><b
                                         style="font-size: 15px;font-weight: 600;">Time</b>
                                     <br>
-                                    <p style="margin: 3px 0px 0px 0px;">12:00 PM</p>
+                                    <p style="margin: 3px 0px 0px 0px;">{{jobData.availability_time}}</p>
                                 </li>
                             </ul>
                         </td>
@@ -132,13 +119,15 @@
                             <ul style="display: inline-flex;text-align: left;margin: 0px;padding: 0px;">
                                 <span style="border: 2px solid #ddd;border-radius: 50%; width: 44px;height: 44px;">
                                     <img style="width: 100%;border-radius: 50%;width: 100%;border-radius: 50%;height: 100%;object-fit: cover;"
-                                        src="img/driverImg.jpg" style="width: 100%;max-width: 42px;"></span>
+                                        src="{{driverDetail.profile_image}}"
+                                        style="width: 100%;max-width: 42px;"></span>
                                 <li style="list-style-type: none;margin-left: 15px;line-height: 30px;">
                                     <b style="padding-bottom: 10px;margin: 0px;">
-                                        <p style="margin: 0px;font-size: 15px;font-weight: 600;">Sushil pal</p>
+                                        <p style="margin: 0px;font-size: 15px;font-weight: 600;">
+                                            {{driverDetail.first_name}}{{driverDetail.last_name}}</p>
                                         <p
                                             style="margin: 0px;font-size: 14px;color: #828282;font-weight: 400;margin-top: -10px;">
-                                            sushil@123gmail.com</p>
+                                            {{driverDetail.email}}</p>
                                 </li>
                             </ul>
                         </td>
@@ -156,13 +145,14 @@
                             <ul style="display: inline-flex;text-align: left;margin: 0px;padding: 0px;">
                                 <span style="border: 2px solid #ddd;border-radius: 50%; width: 44px;height: 44px;">
                                     <img style="width: 100%;border-radius: 50%;width: 100%;border-radius: 50%;height: 100%;object-fit: cover;"
-                                        src="img/VehicleImg.jpg" style="width: 100%;max-width: 42px;"></span>
+                                        src="{{vehicelType.vehicle_image}}" style="width: 100%;max-width: 42px;"></span>
                                 <li style="list-style-type: none;margin-left: 15px;line-height: 30px;">
                                     <b style="padding-bottom: 10px;margin: 0px;">
-                                        <p style="margin: 0px;font-size: 15px;font-weight: 600;">Luton Van</p>
+                                        <p style="margin: 0px;font-size: 15px;font-weight: 600;">
+                                            {{vehicelType.vehicle_name}}</p>
                                         <p
                                             style="margin: 0px;font-size: 14px;color: #828282;font-weight: 400;margin-top: -10px;">
-                                            Lorem Ipsum is simply dummy text</p>
+                                            {{vehicelType.vehicle_description}}</p>
                                 </li>
                             </ul>
                         </td>
@@ -186,13 +176,13 @@
                                 <li
                                     style="list-style-type: none;width: 100%;color: #828282;text-decoration: none;font-weight: 600;font-size: 15px; text-align: right;">
 
-                                    $238.00
+                                    {{payment_summary.amount}}
                                 </li>
                                 </b>
                             </ul>
-                            <ul
+                            {{!-- <ul
                                 style="display: inline-flex;text-align: left;margin: 0px;width: 100%;padding-left: 0px;align-items: center;border-bottom: 1px solid #eaeaea;padding: 5px 0px;">
-                                <li
+                                {{!-- <li
                                     style="list-style-type: none;line-height: 30px;font-weight: 300;color: rgba(27, 27, 27, 1);width: 100%;">
                                     <p style="color:#202020;font-weight:500;margin: 0px;font-size: 15px;">Admin
                                         Commission</p>
@@ -201,20 +191,19 @@
                                     style="list-style-type: none;width: 100%;color: #828282;text-decoration: none;font-weight: 600;font-size: 15px; text-align: right;">
 
                                     $5.00
-                                </li>
+                                </li> --}}
                                 </b>
-                            </ul>
+                            </ul> --}}
                             <ul
                                 style="display: inline-flex;text-align: left;margin: 0px;width: 100%;padding-left: 0px;align-items: center;border-bottom: 1px solid #eaeaea;padding: 5px 0px;">
                                 <li
                                     style="list-style-type: none;line-height: 30px;font-weight: 300;color: rgba(27, 27, 27, 1);width: 100%;">
                                     <p style="color:#202020;font-weight:500;margin: 0px;font-size: 15px;">Applied Coupon
-                                        (5%)</p>
+                                        ({{payment_summary.coupon_code_value}})</p>
                                 </li>
                                 <li
                                     style="list-style-type: none;   width: 100%;color: #D32027;text-decoration: none;font-weight: 600;font-size: 15px;text-align: right;">
-
-                                    -$15.00
+                                    {{payment_summary.discount}}
                                 </li>
                                 </b>
                             </ul>
@@ -227,8 +216,7 @@
                                 </li>
                                 <li
                                     style="list-style-type: none;   width: 100%;color: #828282;text-decoration: none;font-weight: 600;font-size: 15px;text-align: right;">
-
-                                    $228.00
+                                    {{payment_summary.total_amount}}
                                 </li>
                                 </b>
                             </ul>
@@ -237,8 +225,9 @@
                 </td>
             </table>
             <tr style="background-color: #f5f5f5;">
-                <td style="padding: 15px 0 15px;font-size: 16px;color: rgba(158, 158, 158, 1);">Copyright © 2024
-                    City2City.
+                <td style="padding: 15px 0 15px;font-size: 16px;color: rgba(158, 158, 158, 1);">Copyright ©
+                    {{currentYear}} - {{nextYear}}
+                    {{appName}}.
                     All Rights Reserved.
                 </td>
             </tr>
