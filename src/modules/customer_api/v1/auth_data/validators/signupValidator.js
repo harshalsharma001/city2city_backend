@@ -65,11 +65,11 @@ const noramlSignup = {
         dial_code: {
             type: "string",
             minLength: 2,
-            maxLength: 4,
+            maxLength: 5,
             errorMessage: {
                 type: 'The dial code field must be a string',
                 minLength: 'Dial code should have minimum 2 digits',
-                maxLength: 'Dial code may have maximum 4 digits.'
+                maxLength: 'Dial code may have maximum 5 digits.'
             },
         },
         phone_country_code: {

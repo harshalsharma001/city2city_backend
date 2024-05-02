@@ -30,15 +30,21 @@ class profileService {
             // Define query conditions
             const where = { id: userId };
             let uploadProfileImage;
+
             /** Data for update  **/
             let userDataObj = {
                 'first_name': requestData.first_name,
                 'last_name': requestData.last_name,
                 'dial_code': requestData.dial_code,
+                'company_name': requestData.company_name,
                 'phone_number': requestData.phone_number,
                 'country_code': requestData.country_code,
                 'updated_at': currentTime
             };
+
+            if (!requestData.company_name) {
+                delete userDataObj.company_name;
+            }
 
             // Get user data 
             const userDetail = await this.baseModel.fetchObjWithSingleRecord(where, ['id', 'image'], this.tableConstants.C2C_USERS);
@@ -92,6 +98,7 @@ class profileService {
                 'dial_code',
                 'phone_number',
                 'email',
+                'company_name',
                 'country_code',
                 (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', image), image) AS profile_image`)
             ]
@@ -128,6 +135,7 @@ class profileService {
                     'last_name',
                     'dial_code',
                     'phone_number',
+                    'company_name',
                     'email',
                     'country_code',
                     (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', image), image) AS profile_image`),

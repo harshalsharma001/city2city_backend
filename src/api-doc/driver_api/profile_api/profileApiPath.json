@@ -51,14 +51,26 @@
                                 },
                                 "dial_code": {
                                     "type": "string",
-                                    "description": "Enter dial code (minLength : 2, maxLength : 4 )",
+                                    "description": "Enter dial code (minLength : 2, maxLength : 5 )",
                                     "example": "+91",
                                     "minLength": 2,
-                                    "maxLength": 4,
+                                    "maxLength": 5,
                                     "errorMessage": {
                                         "type": "The dial code field must be a string",
                                         "minLength": "Dial code should have minimum 2 digits",
-                                        "maxLength": "Dial code may have maximum 4 digits."
+                                        "maxLength": "Dial code may have maximum 5 digits."
+                                    }
+                                },
+                                "company_name": {
+                                    "type": "string",
+                                    "description": "Enter company name (Min- 2, Max- 100)",
+                                    "example": "Mindiii",
+                                    "minLength": 2,
+                                    "maxLength": 100,
+                                    "errorMessage": {
+                                        "type": "The company name field must be a string",
+                                        "minLength": "Company name should have minimum 2 characters.",
+                                        "maxLength": "Company name may have maximum 100 characters."
                                     }
                                 },
                                 "phone_number": {
@@ -114,6 +126,7 @@
                                             "first_name": "joy",
                                             "last_name": "sinha",
                                             "email": "joy@mailinator.com",
+                                            "company_name": "Mindiii",
                                             "country_code": "IN",
                                             "dial_code": "91",
                                             "phone_number": "789456123",
@@ -274,6 +287,7 @@
                                             "first_name": "joy",
                                             "last_name": "sinha",
                                             "email": "joy@mailinator.com",
+                                            "company_name": "Mindiii",
                                             "country_code": "IN",
                                             "dial_code": "91",
                                             "phone_number": "789456123",
