@@ -994,14 +994,14 @@
                   },
                   "dial_code": {
                     "type": "string",
-                    "description": "Enter dial code (minLength : 2, maxLength : 4 )",
+                    "description": "Enter dial code (minLength : 2, maxLength : 5 )",
                     "example": "+91",
                     "minLength": 2,
-                    "maxLength": 4,
+                    "maxLength": 5,
                     "errorMessage": {
                       "type": "The dial code field must be a string",
                       "minLength": "Dial code should have minimum 2 digits",
-                      "maxLength": "Dial code may have maximum 4 digits."
+                      "maxLength": "Dial code may have maximum 5 digits."
                     }
                   },
                   "phone_country_code": {
@@ -1102,14 +1102,14 @@
                   },
                   "dial_code": {
                     "type": "string",
-                    "description": "Enter dial code (minLength : 2, maxLength : 4 )",
+                    "description": "Enter dial code (minLength : 2, maxLength : 5 )",
                     "example": "+91",
                     "minLength": 2,
-                    "maxLength": 4,
+                    "maxLength": 5,
                     "errorMessage": {
                       "type": "The dial code field must be a string",
                       "minLength": "Dial code should have minimum 2 digits",
-                      "maxLength": "Dial code may have maximum 4 digits."
+                      "maxLength": "Dial code may have maximum 5 digits."
                     }
                   },
                   "phone_country_code": {
@@ -3948,7 +3948,7 @@
                   },
                   "dial_code": {
                     "type": "string",
-                    "description": "Enter dial code (minLength : 2, maxLength : 4 )(normal- required, social- optional)",
+                    "description": "Enter dial code (minLength : 2, maxLength : 5 )(normal- required, social- optional)",
                     "example": "+91",
                     "errorMessage": {
                       "type": "The dial code field must be a string"
@@ -5040,14 +5040,14 @@
                   },
                   "dial_code": {
                     "type": "string",
-                    "description": "Enter dial code (minLength : 2, maxLength : 4 )",
+                    "description": "Enter dial code (minLength : 2, maxLength : 5 )",
                     "example": "+91",
                     "minLength": 2,
-                    "maxLength": 4,
+                    "maxLength": 5,
                     "errorMessage": {
                       "type": "The dial code field must be a string",
                       "minLength": "Dial code should have minimum 2 digits",
-                      "maxLength": "Dial code may have maximum 4 digits."
+                      "maxLength": "Dial code may have maximum 5 digits."
                     }
                   },
                   "phone_number": {
@@ -6930,14 +6930,14 @@
                   },
                   "dial_code": {
                     "type": "string",
-                    "description": "Enter dial code (minLength : 2, maxLength : 4 )(normal- required, social- optional)",
+                    "description": "Enter dial code (minLength : 2, maxLength : 5 )(normal- required, social- optional)",
                     "example": "+91",
                     "minLength": 2,
-                    "maxLength": 4,
+                    "maxLength": 5,
                     "errorMessage": {
                       "type": "The dial code field must be a string",
                       "minLength": "Dial code should have minimum 2 digits",
-                      "maxLength": "Dial code may have maximum 4 digits."
+                      "maxLength": "Dial code may have maximum 5 digits."
                     }
                   },
                   "phone_country_code": {
@@ -6962,6 +6962,18 @@
                       "type": "The phone number field must be a string",
                       "minLength": "Phone number should have minimum 5 digits.",
                       "maxLength": "Phone number may have maximum 15 digits."
+                    }
+                  },
+                  "company_name": {
+                    "type": "string",
+                    "description": "Enter company name (Min- 2, Max- 100)(normal- optional, social- optional)",
+                    "example": "Mindiii",
+                    "minLength": 2,
+                    "maxLength": 100,
+                    "errorMessage": {
+                      "type": "The company name field must be a string",
+                      "minLength": "Company name should have minimum 2 characters.",
+                      "maxLength": "Company name may have maximum 100 characters."
                     }
                   },
                   "licence_plate_number": {
@@ -10254,14 +10266,26 @@
                   },
                   "dial_code": {
                     "type": "string",
-                    "description": "Enter dial code (minLength : 2, maxLength : 4 )",
+                    "description": "Enter dial code (minLength : 2, maxLength : 5 )",
                     "example": "+91",
                     "minLength": 2,
-                    "maxLength": 4,
+                    "maxLength": 5,
                     "errorMessage": {
                       "type": "The dial code field must be a string",
                       "minLength": "Dial code should have minimum 2 digits",
-                      "maxLength": "Dial code may have maximum 4 digits."
+                      "maxLength": "Dial code may have maximum 5 digits."
+                    }
+                  },
+                  "company_name": {
+                    "type": "string",
+                    "description": "Enter company name (Min- 2, Max- 100)",
+                    "example": "Mindiii",
+                    "minLength": 2,
+                    "maxLength": 100,
+                    "errorMessage": {
+                      "type": "The company name field must be a string",
+                      "minLength": "Company name should have minimum 2 characters.",
+                      "maxLength": "Company name may have maximum 100 characters."
                     }
                   },
                   "phone_number": {
@@ -10317,6 +10341,7 @@
                         "first_name": "joy",
                         "last_name": "sinha",
                         "email": "joy@mailinator.com",
+                        "company_name": "Mindiii",
                         "country_code": "IN",
                         "dial_code": "91",
                         "phone_number": "789456123",
@@ -10477,6 +10502,7 @@
                         "first_name": "joy",
                         "last_name": "sinha",
                         "email": "joy@mailinator.com",
+                        "company_name": "Mindiii",
                         "country_code": "IN",
                         "dial_code": "91",
                         "phone_number": "789456123",
@@ -18192,13 +18218,13 @@
                   "option_value": {
                     "type": "string",
                     "minLength": 3,
-                    "maxLength": 5000,
+                    "maxLength": 10000,
                     "errorMessage": {
                       "type": "The option value should be a string",
                       "minLength": "Option value should be at least 3",
-                      "maxLength": "Option value should be at most 5000"
+                      "maxLength": "Option value should be at most 10000"
                     },
-                    "description": "When option_type is 'commission' type then give 1 to 99 or when option_type is 'lift_time' then estimated time (in minutes) else give page content(Min:3, Max:5000) "
+                    "description": "When option_type is 'commission' type then give 1 to 99 or when option_type is 'lift_time' then estimated time (in minutes) else give page content(Min:3, Max:10000) "
                   },
                   "option_type": {
                     "enum": [

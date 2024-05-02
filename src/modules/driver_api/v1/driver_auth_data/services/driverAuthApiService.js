@@ -32,6 +32,7 @@ class authApiService {
                 email = req.body.email,
                 user_type = req.body.user_type,
                 password = req.body.password,
+                company_name = req.body.company_name,
                 dial_code = req.body.dial_code,
                 phone_country_code = req.body.phone_country_code,
                 phone_num = req.body.phone_num,
@@ -270,6 +271,7 @@ class authApiService {
                 'dial_code': dial_code,
                 'phone_number': phone_num,
                 'country_code': phone_country_code,
+                'company_name': company_name,
                 'signup_type': signup_type,
                 'user_role': 'driver',
                 'created_at': currentTime,
@@ -292,16 +294,6 @@ class authApiService {
 
 
             if (userId) {
-
-
-                console.log('req.files.vehicle_image', req.files.vehicle_image);
-                console.log('req.files.driving_lincence', req.files.driving_lincence);
-                console.log('req.files.gt_insurance', req.files.gt_insurance);
-                console.log('req.files.hr_insurance', req.files.hr_insurance);
-                console.log('req.files.pl_insurance', req.files.pl_insurance);
-
-
-
 
                 /** Upload vehicle image **/
                 const uploadedVehImage = await this.FileUpload.uploadToS3(req.files.vehicle_image, this.commonConstants.VEHICLE.FILE_UPLOAD_PATH);

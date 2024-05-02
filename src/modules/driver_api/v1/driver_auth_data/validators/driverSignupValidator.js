@@ -39,6 +39,17 @@ const signupCommon = {
                 maxLength: 'Last name may have maximum 50 characters.'
             },
         },
+
+        company_name: {
+            type: "string",
+            minLength: 2,
+            maxLength: 100,
+            errorMessage: {
+                type: 'The company name field must be a string',
+                minLength: 'Company name should have minimum 2 characters.',
+                maxLength: 'Company name may have maximum 100 characters.'
+            },
+        },
     },
 
     required: ["signup_type", "first_name", "last_name"], /** Set required paramenter */
@@ -93,11 +104,11 @@ const noramlSignup = {
         dial_code: {
             type: "string",
             minLength: 2,
-            maxLength: 4,
+            maxLength: 5,
             errorMessage: {
                 type: 'The dial code field must be a string',
                 minLength: 'Dial code should have minimum 2 digits',
-                maxLength: 'Dial code may have maximum 4 digits.'
+                maxLength: 'Dial code may have maximum 5 digits.'
             },
         },
         phone_country_code: {
@@ -239,6 +250,10 @@ export const driverSignupValidator = function (req, res, next) {
 
 
     const isValid = validateSchema(req, signupCommon);
+
+    if (req.body.company_name !== undefined && req.body.company_name.trim() == '') {
+        delete req.body.company_name;
+    }
 
     /** Check if isvalid status false return validation response */
     if (!isValid.status) {

@@ -115,14 +115,14 @@
                                 },
                                 "dial_code": {
                                     "type": "string",
-                                    "description": "Enter dial code (minLength : 2, maxLength : 4 )",
+                                    "description": "Enter dial code (minLength : 2, maxLength : 5 )",
                                     "example": "+91",
                                     "minLength": 2,
-                                    "maxLength": 4,
+                                    "maxLength": 5,
                                     "errorMessage": {
                                         "type": "The dial code field must be a string",
                                         "minLength": "Dial code should have minimum 2 digits",
-                                        "maxLength": "Dial code may have maximum 4 digits."
+                                        "maxLength": "Dial code may have maximum 5 digits."
                                     }
                                 },
                                 "phone_country_code": {
@@ -223,14 +223,14 @@
                                 },
                                 "dial_code": {
                                     "type": "string",
-                                    "description": "Enter dial code (minLength : 2, maxLength : 4 )",
+                                    "description": "Enter dial code (minLength : 2, maxLength : 5 )",
                                     "example": "+91",
                                     "minLength": 2,
-                                    "maxLength": 4,
+                                    "maxLength": 5,
                                     "errorMessage": {
                                         "type": "The dial code field must be a string",
                                         "minLength": "Dial code should have minimum 2 digits",
-                                        "maxLength": "Dial code may have maximum 4 digits."
+                                        "maxLength": "Dial code may have maximum 5 digits."
                                     }
                                 },
                                 "phone_country_code": {
