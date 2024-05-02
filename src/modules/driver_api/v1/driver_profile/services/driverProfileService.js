@@ -867,9 +867,9 @@ class profileService {
     }
 
     /*
-      Function to fetch order
-      @requestData request company id
-      @reqQuery request page_no
+    Function to fetch order
+    @requestData request company id
+    @reqQuery request page_no
     */
     async getScheduleList(userData) {
         try {
@@ -907,6 +907,106 @@ class profileService {
             return error;
         }
     }
+
+    /*
+    Function to save contact support data
+    @requestData userData data
+    */
+    async saveContactSupportData(req) {
+        try {
+
+            const description = req.body.description,
+                category_id = await this.commonHelpers.decrypt(req.body.category_id),
+                userId = req.user.user_id,
+                user_role = req.user.user_role,
+                title = req.body.title,
+                objectData = {
+                    'user_id': userId,
+                    'title': title,
+                    'category_id': category_id,
+                    'description': description,
+                    'user_role': user_role
+                };
+
+            if (user_role != this.commonConstants.USER_TYPE.DRIVER) {
+                console.log("user type error");
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION");
+            }
+
+            const resultData = await this.profileModel.createObj(objectData, this.tableConstants.C2C_SUPPORTS);
+
+            if (resultData) {
+
+                //Get admin details
+                const adminData = await this.profileModel.fetchAll(this.tableConstants.C2C_ADMIN)
+                //Get user name
+                const userData = await this.profileModel.fetchObjWithSingleRecord({ id: userId }, ['first_name', 'last_name'], this.tableConstants.C2C_USERS);
+
+                /** Code for email  */
+                const mailOptions = {
+                    from: process.env.SMTP_FROM_MAIL, // Sender address 
+                    to: adminData[0].email, // Receiver email
+                    subject: 'Customer - support ' + process.env.APP_NAME,
+                    template: 'support', // The name of the template file i.e support.handlebars
+                    context: {
+                        adminName: adminData[0].fullname,
+                        userName: `${userData.first_name} ${userData.last_name}`,
+                        appName: process.env.APP_NAME,
+                        logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                        title: title,
+                        description: description,
+                        // currentYear: currentYear,
+                        // nextYear: nextYear
+                    }
+                };
+
+                /** Send email code  */
+                await this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+
+                    if (!emailReturn.status) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL', code)
+                    }
+                })
+
+                // return success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+            }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /*
+    Function to save contact support data
+    @requestData userData data
+    */
+    async supportCategoryList(req) {
+        try {
+
+            const fetchCategoryList = await this.profileModel.fetchAll(this.tableConstants.C2C_SUPPORT_CATEGORIES);
+
+            for (let index = 0; index < fetchCategoryList.length; index++) {
+                const element = fetchCategoryList[index];
+                element.id = await this.commonHelpers.decrypt(element.id);
+                element.category_id = await this.commonHelpers.decrypt(element.category_id);
+
+            }
+            // return success response
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { fetchCategoryList })
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
 
 }
 

@@ -117,7 +117,7 @@ class profileController {
         const returnData = await this.profileService.getProfile(req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
-
+    
     // change password controller
     async changePassword(req, res, next) {
         const returnData = await this.profileService.changePassword(req.body,req.user);
@@ -129,8 +129,20 @@ class profileController {
         const returnData = await this.userLocationService.saveLocationData(req.body,req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
+    
+    // save contact support data controller
+    async saveContactSupportData(req, res, next) {
+        const returnData = await this.driverProfileService.saveContactSupportData(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+    
+    // category support list data controller
+    async supportCategoryList(req, res, next) {
 
-
+        const returnData = await this.driverProfileService.supportCategoryList(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+    
     
 }
 

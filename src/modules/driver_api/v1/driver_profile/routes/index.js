@@ -97,4 +97,14 @@ profile.put('/change-password', checkApiHeaders, jwtVerifyToken, changePasswordV
 */
 profile.post('/location', checkApiHeaders, jwtVerifyToken, userLocationValidator, (req, res, next) => { profileController.saveLocationData(req, res, next); });
 
+/**
+ * Create route for save contact suppor
+*/
+profile.post('/save-contact-support', checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.saveContactSupportData(req, res, next); });
+
+/**
+ * Create route to get support category list
+*/
+profile.get('/support-category-list', checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.supportCategoryList(req, res, next); });
+
 export { profile };
