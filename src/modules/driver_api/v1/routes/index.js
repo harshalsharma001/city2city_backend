@@ -4,7 +4,7 @@ import { driverAuth } from "../driver_auth_data/routes";
 import { profile } from "../driver_profile/routes";
 import { job } from "../job_data/routes";
 import { cron } from "../crons/routes";
-
+import { notification } from "../notification/routes";
 
 const driverV1ApiRoutes = new Router();
 
@@ -13,6 +13,7 @@ driverV1ApiRoutes.use('/v1', driverAuth)
 driverV1ApiRoutes.use('/v1', profile)
 driverV1ApiRoutes.use('/v1', job)
 driverV1ApiRoutes.use('/v1', cron)
+driverV1ApiRoutes.use('/v1', notification)
 
 
 export { driverV1ApiRoutes };

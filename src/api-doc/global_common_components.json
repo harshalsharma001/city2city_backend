@@ -17,6 +17,10 @@
       "description": "This is Customer home module."
     },
     {
+      "name": "Customer- Notification",
+      "description": "This is notification Customer module."
+    },
+    {
       "name": "Driver- MasterData",
       "description": "This is Driver meta data module."
     },
@@ -31,6 +35,10 @@
     {
       "name": "Driver- priceSetting",
       "description": "This is Driver price setting module."
+    },
+    {
+      "name": "Driver- Notification",
+      "description": "This is notification driver module."
     },
     {
       "name": "Admin- Driver",
@@ -63,6 +71,10 @@
     {
       "name": "Admin- Tutorial",
       "description": "This is tutorial admin module."
+    },
+    {
+      "name": "Admin- Notification",
+      "description": "This is notification admin module."
     }
   ]
 }

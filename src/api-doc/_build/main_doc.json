@@ -994,14 +994,14 @@
                   },
                   "dial_code": {
                     "type": "string",
-                    "description": "Enter dial code (minLength : 2, maxLength : 4 )",
+                    "description": "Enter dial code (minLength : 2, maxLength : 5 )",
                     "example": "+91",
                     "minLength": 2,
-                    "maxLength": 4,
+                    "maxLength": 5,
                     "errorMessage": {
                       "type": "The dial code field must be a string",
                       "minLength": "Dial code should have minimum 2 digits",
-                      "maxLength": "Dial code may have maximum 4 digits."
+                      "maxLength": "Dial code may have maximum 5 digits."
                     }
                   },
                   "phone_country_code": {
@@ -1102,14 +1102,14 @@
                   },
                   "dial_code": {
                     "type": "string",
-                    "description": "Enter dial code (minLength : 2, maxLength : 4 )",
+                    "description": "Enter dial code (minLength : 2, maxLength : 5 )",
                     "example": "+91",
                     "minLength": 2,
-                    "maxLength": 4,
+                    "maxLength": 5,
                     "errorMessage": {
                       "type": "The dial code field must be a string",
                       "minLength": "Dial code should have minimum 2 digits",
-                      "maxLength": "Dial code may have maximum 4 digits."
+                      "maxLength": "Dial code may have maximum 5 digits."
                     }
                   },
                   "phone_country_code": {
@@ -3405,6 +3405,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "description": "please enter search value",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -3940,7 +3948,7 @@
                   },
                   "dial_code": {
                     "type": "string",
-                    "description": "Enter dial code (minLength : 2, maxLength : 4 )(normal- required, social- optional)",
+                    "description": "Enter dial code (minLength : 2, maxLength : 5 )(normal- required, social- optional)",
                     "example": "+91",
                     "errorMessage": {
                       "type": "The dial code field must be a string"
@@ -5032,14 +5040,14 @@
                   },
                   "dial_code": {
                     "type": "string",
-                    "description": "Enter dial code (minLength : 2, maxLength : 4 )",
+                    "description": "Enter dial code (minLength : 2, maxLength : 5 )",
                     "example": "+91",
                     "minLength": 2,
-                    "maxLength": 4,
+                    "maxLength": 5,
                     "errorMessage": {
                       "type": "The dial code field must be a string",
                       "minLength": "Dial code should have minimum 2 digits",
-                      "maxLength": "Dial code may have maximum 4 digits."
+                      "maxLength": "Dial code may have maximum 5 digits."
                     }
                   },
                   "phone_number": {
@@ -5768,6 +5776,249 @@
                     "code": {
                       "type": "integer",
                       "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/customer-api/v1/notification-list": {
+      "get": {
+        "summary": "Customer notifications",
+        "description": "By using this API displayed notification list.",
+        "tags": [
+          "Customer- Notification"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "description": "Enter page number",
+            "example": 1,
+            "name": "page_no",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When notifications displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {
+                        "loadMore": false,
+                        "totalCount": 2,
+                        "totalUnreadcount": 1,
+                        "notification_list": [
+                          {
+                            "id": "1aKReQ",
+                            "type": 1,
+                            "type_id": "7axk9e",
+                            "action": "job_offer",
+                            "title": "Job offer",
+                            "description": "<strong>vinu chaturvedi</strong> sent a job offer please check it asap.",
+                            "is_read": 1,
+                            "created_at": "2024-05-01T09:14:05.000Z"
+                          },
+                          {
+                            "id": "QdJ2dO",
+                            "type": 1,
+                            "type_id": "DdwpRe",
+                            "action": "job_offer",
+                            "title": "Job offer",
+                            "description": "<strong>vinu chaturvedi</strong> sent a job offer please check it asap.",
+                            "is_read": 0,
+                            "created_at": "2024-05-01T09:13:02.000Z"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Header is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        }
+                      }
+                    },
+                    {
+                      "description": "Access token is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 103
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/customer-api/v1/read-notification": {
+      "get": {
+        "summary": "Customer read notifications",
+        "description": "By using this API change Customer notification read status.",
+        "tags": [
+          "Customer- Notification"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "description": "Enter notification id(Min: 5, Max: 15)",
+            "example": "lejRej",
+            "name": "notification_id",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 5
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When changed notifications is read successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid notification id.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 168
+                        }
+                      }
+                    },
+                    {
+                      "description": "Header is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        }
+                      }
+                    },
+                    {
+                      "description": "Access token is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 103
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
                     }
                   }
                 }
@@ -6679,14 +6930,14 @@
                   },
                   "dial_code": {
                     "type": "string",
-                    "description": "Enter dial code (minLength : 2, maxLength : 4 )(normal- required, social- optional)",
+                    "description": "Enter dial code (minLength : 2, maxLength : 5 )(normal- required, social- optional)",
                     "example": "+91",
                     "minLength": 2,
-                    "maxLength": 4,
+                    "maxLength": 5,
                     "errorMessage": {
                       "type": "The dial code field must be a string",
                       "minLength": "Dial code should have minimum 2 digits",
-                      "maxLength": "Dial code may have maximum 4 digits."
+                      "maxLength": "Dial code may have maximum 5 digits."
                     }
                   },
                   "phone_country_code": {
@@ -6711,6 +6962,18 @@
                       "type": "The phone number field must be a string",
                       "minLength": "Phone number should have minimum 5 digits.",
                       "maxLength": "Phone number may have maximum 15 digits."
+                    }
+                  },
+                  "company_name": {
+                    "type": "string",
+                    "description": "Enter company name (Min- 2, Max- 100)(normal- optional, social- optional)",
+                    "example": "Mindiii",
+                    "minLength": 2,
+                    "maxLength": 100,
+                    "errorMessage": {
+                      "type": "The company name field must be a string",
+                      "minLength": "Company name should have minimum 2 characters.",
+                      "maxLength": "Company name may have maximum 100 characters."
                     }
                   },
                   "licence_plate_number": {
@@ -10003,14 +10266,26 @@
                   },
                   "dial_code": {
                     "type": "string",
-                    "description": "Enter dial code (minLength : 2, maxLength : 4 )",
+                    "description": "Enter dial code (minLength : 2, maxLength : 5 )",
                     "example": "+91",
                     "minLength": 2,
-                    "maxLength": 4,
+                    "maxLength": 5,
                     "errorMessage": {
                       "type": "The dial code field must be a string",
                       "minLength": "Dial code should have minimum 2 digits",
-                      "maxLength": "Dial code may have maximum 4 digits."
+                      "maxLength": "Dial code may have maximum 5 digits."
+                    }
+                  },
+                  "company_name": {
+                    "type": "string",
+                    "description": "Enter company name (Min- 2, Max- 100)",
+                    "example": "Mindiii",
+                    "minLength": 2,
+                    "maxLength": 100,
+                    "errorMessage": {
+                      "type": "The company name field must be a string",
+                      "minLength": "Company name should have minimum 2 characters.",
+                      "maxLength": "Company name may have maximum 100 characters."
                     }
                   },
                   "phone_number": {
@@ -10066,6 +10341,7 @@
                         "first_name": "joy",
                         "last_name": "sinha",
                         "email": "joy@mailinator.com",
+                        "company_name": "Mindiii",
                         "country_code": "IN",
                         "dial_code": "91",
                         "phone_number": "789456123",
@@ -10226,6 +10502,7 @@
                         "first_name": "joy",
                         "last_name": "sinha",
                         "email": "joy@mailinator.com",
+                        "company_name": "Mindiii",
                         "country_code": "IN",
                         "dial_code": "91",
                         "phone_number": "789456123",
@@ -11975,6 +12252,249 @@
                     "code": {
                       "type": "integer",
                       "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/driver-api/v1/notification-list": {
+      "get": {
+        "summary": "Driver notifications",
+        "description": "By using this API displayed notification list.",
+        "tags": [
+          "Driver- Notification"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "description": "Enter page number",
+            "example": 1,
+            "name": "page_no",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When notifications displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {
+                        "loadMore": false,
+                        "totalCount": 2,
+                        "totalUnreadcount": 1,
+                        "notification_list": [
+                          {
+                            "id": "1aKReQ",
+                            "type": 1,
+                            "type_id": "7axk9e",
+                            "action": "job_offer",
+                            "title": "Job offer",
+                            "description": "<strong>vinu chaturvedi</strong> sent a job offer please check it asap.",
+                            "is_read": 1,
+                            "created_at": "2024-05-01T09:14:05.000Z"
+                          },
+                          {
+                            "id": "QdJ2dO",
+                            "type": 1,
+                            "type_id": "DdwpRe",
+                            "action": "job_offer",
+                            "title": "Job offer",
+                            "description": "<strong>vinu chaturvedi</strong> sent a job offer please check it asap.",
+                            "is_read": 0,
+                            "created_at": "2024-05-01T09:13:02.000Z"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Header is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        }
+                      }
+                    },
+                    {
+                      "description": "Access token is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 103
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/driver-api/v1/read-notification": {
+      "get": {
+        "summary": "Driver read notifications",
+        "description": "By using this API change Driver notification read status.",
+        "tags": [
+          "Driver- Notification"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "description": "Enter notification id(Min: 5, Max: 15)",
+            "example": "lejRej",
+            "name": "notification_id",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 5
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When changed notifications is read successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid notification id.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 168
+                        }
+                      }
+                    },
+                    {
+                      "description": "Header is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        }
+                      }
+                    },
+                    {
+                      "description": "Access token is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 103
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
                     }
                   }
                 }
@@ -17698,13 +18218,13 @@
                   "option_value": {
                     "type": "string",
                     "minLength": 3,
-                    "maxLength": 5000,
+                    "maxLength": 10000,
                     "errorMessage": {
                       "type": "The option value should be a string",
                       "minLength": "Option value should be at least 3",
-                      "maxLength": "Option value should be at most 5000"
+                      "maxLength": "Option value should be at most 10000"
                     },
-                    "description": "When option_type is 'commission' type then give 1 to 99 or when option_type is 'lift_time' then estimated time (in minutes) else give page content(Min:3, Max:5000) "
+                    "description": "When option_type is 'commission' type then give 1 to 99 or when option_type is 'lift_time' then estimated time (in minutes) else give page content(Min:3, Max:10000) "
                   },
                   "option_type": {
                     "enum": [
@@ -20470,6 +20990,249 @@
           }
         }
       }
+    },
+    "/admin/v1/notification-list": {
+      "get": {
+        "summary": "Admin notifications",
+        "description": "By using this API displayed notification list.",
+        "tags": [
+          "Admin- Notification"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "description": "Enter page number",
+            "example": 1,
+            "name": "page_no",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When notifications displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {
+                        "loadMore": false,
+                        "totalCount": 2,
+                        "totalUnreadcount": 1,
+                        "notification_list": [
+                          {
+                            "id": "1aKReQ",
+                            "type": 1,
+                            "type_id": "7axk9e",
+                            "action": "job_offer",
+                            "title": "Job offer",
+                            "description": "<strong>vinu chaturvedi</strong> sent a job offer please check it asap.",
+                            "is_read": 1,
+                            "created_at": "2024-05-01T09:14:05.000Z"
+                          },
+                          {
+                            "id": "QdJ2dO",
+                            "type": 1,
+                            "type_id": "DdwpRe",
+                            "action": "job_offer",
+                            "title": "Job offer",
+                            "description": "<strong>vinu chaturvedi</strong> sent a job offer please check it asap.",
+                            "is_read": 0,
+                            "created_at": "2024-05-01T09:13:02.000Z"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Header is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        }
+                      }
+                    },
+                    {
+                      "description": "Access token is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 103
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/v1/read-notification": {
+      "get": {
+        "summary": "Admin read notifications",
+        "description": "By using this API change admin notification read status.",
+        "tags": [
+          "Admin- Notification"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "description": "Enter notification id(Min: 5, Max: 15)",
+            "example": "lejRej",
+            "name": "notification_id",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 5
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When changed notifications is read successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid notification id.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 168
+                        }
+                      }
+                    },
+                    {
+                      "description": "Header is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        }
+                      }
+                    },
+                    {
+                      "description": "Access token is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 103
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "tags": {
@@ -20491,6 +21254,10 @@
         "description": "This is Customer home module."
       },
       {
+        "name": "Customer- Notification",
+        "description": "This is notification Customer module."
+      },
+      {
         "name": "Driver- MasterData",
         "description": "This is Driver meta data module."
       },
@@ -20505,6 +21272,10 @@
       {
         "name": "Driver- priceSetting",
         "description": "This is Driver price setting module."
+      },
+      {
+        "name": "Driver- Notification",
+        "description": "This is notification driver module."
       },
       {
         "name": "Admin- Driver",
@@ -20537,6 +21308,10 @@
       {
         "name": "Admin- Tutorial",
         "description": "This is tutorial admin module."
+      },
+      {
+        "name": "Admin- Notification",
+        "description": "This is notification admin module."
       }
     ]
   },

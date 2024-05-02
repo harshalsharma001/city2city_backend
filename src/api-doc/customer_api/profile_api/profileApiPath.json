@@ -51,14 +51,14 @@
                                 },
                                 "dial_code": {
                                     "type": "string",
-                                    "description": "Enter dial code (minLength : 2, maxLength : 4 )",
+                                    "description": "Enter dial code (minLength : 2, maxLength : 5 )",
                                     "example": "+91",
                                     "minLength": 2,
-                                    "maxLength": 4,
+                                    "maxLength": 5,
                                     "errorMessage": {
                                         "type": "The dial code field must be a string",
                                         "minLength": "Dial code should have minimum 2 digits",
-                                        "maxLength": "Dial code may have maximum 4 digits."
+                                        "maxLength": "Dial code may have maximum 5 digits."
                                     }
                                 },
                                 "phone_number": {
@@ -926,21 +926,21 @@
                                 },
                                 "latitude": {
                                     "type": "string",
-									"example": "22.7196",
-									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
-									"errorMessage": {
-										"type": "The latitude field must be a string",
-										"pattern": "Latitude not valid"
-									}
+                                    "example": "22.7196",
+                                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                                    "errorMessage": {
+                                        "type": "The latitude field must be a string",
+                                        "pattern": "Latitude not valid"
+                                    }
                                 },
                                 "longitude": {
                                     "type": "string",
-									"example": "75.8577",
-									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
-									"errorMessage": {
-										"type": "The longitude field must be a string",
-										"pattern": "Longitude not valid"
-									}
+                                    "example": "75.8577",
+                                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                                    "errorMessage": {
+                                        "type": "The longitude field must be a string",
+                                        "pattern": "Longitude not valid"
+                                    }
                                 }
                             }
                         }
