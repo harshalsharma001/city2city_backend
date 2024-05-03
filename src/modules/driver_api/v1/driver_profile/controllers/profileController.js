@@ -1,6 +1,6 @@
 class profileController {
 
-    constructor({driverProfileService, notificationService, responseHandler, deleteUserService, logoutUserService, profileService, userLocationService}) {
+    constructor({driverProfileService, notificationService, responseHandler, deleteUserService, logoutUserService, profileService, userLocationService, masterApiCommonService}) {
         this.driverProfileService = driverProfileService;
         this.notificationService = notificationService;
         this.responseHandler = responseHandler;
@@ -8,6 +8,7 @@ class profileController {
         this.logoutUserService = logoutUserService;
         this.profileService = profileService;
         this.userLocationService = userLocationService;
+        this.masterApiCommonService = masterApiCommonService;
     }
 
     // save document data controller
@@ -137,12 +138,11 @@ class profileController {
     }
     
     // category support list data controller
+    
     async supportCategoryList(req, res, next) {
-
-        const returnData = await this.driverProfileService.supportCategoryList(req);
+        const returnData = await this.masterApiCommonService.supportCategoryList(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
-    
     
 }
 

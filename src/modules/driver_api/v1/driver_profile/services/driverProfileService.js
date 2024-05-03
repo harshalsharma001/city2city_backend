@@ -9,7 +9,9 @@ class profileService {
         commonHelpers,
         FileUpload,
         commonConstants,
-        tableConstants
+        tableConstants,
+        BaseModel,
+        Email
     }) {
         this.profileModel = profileModel;
         this.DateTimeUtil = DateTimeUtil;
@@ -17,7 +19,9 @@ class profileService {
         this.commonHelpers = commonHelpers;
         this.commonConstants = commonConstants;
         this.FileUpload = FileUpload;
-        this.tableConstants = tableConstants
+        this.tableConstants = tableConstants,
+            this.baseModel = BaseModel,
+            this.Email = Email;
     }
 
     /*
@@ -920,13 +924,23 @@ class profileService {
                 userId = req.user.user_id,
                 user_role = req.user.user_role,
                 title = req.body.title,
-                objectData = {
-                    'user_id': userId,
-                    'title': title,
-                    'category_id': category_id,
-                    'description': description,
-                    'user_role': user_role
-                };
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
+                currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear(),
+                fetchCategory = await this.profileModel.fetchObjWithSingleRecord({ 'id': category_id, 'is_active': this.commonConstants.STATUS.ACTIVE }, ['name'], this.tableConstants.C2C_CATEGORIES);
+
+            if (!fetchCategory) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CATEGORY_ID_NOT_FOUND");
+            }
+
+            const objectData = {
+                'user_id': userId,
+                'title': fetchCategory.name,
+                'category_id': category_id,
+                'description': description,
+                'user_role': user_role,
+                "created_at": currentTime
+            }
 
             if (user_role != this.commonConstants.USER_TYPE.DRIVER) {
                 console.log("user type error");
@@ -940,7 +954,7 @@ class profileService {
                 //Get admin details
                 const adminData = await this.profileModel.fetchAll(this.tableConstants.C2C_ADMIN)
                 //Get user name
-                const userData = await this.profileModel.fetchObjWithSingleRecord({ id: userId }, ['first_name', 'last_name'], this.tableConstants.C2C_USERS);
+                const userData = await this.profileModel.fetchObjWithSingleRecord({ 'id': userId }, ['first_name', 'last_name'], this.tableConstants.C2C_USERS);
 
                 /** Code for email  */
                 const mailOptions = {
@@ -955,8 +969,8 @@ class profileService {
                         logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
                         title: title,
                         description: description,
-                        // currentYear: currentYear,
-                        // nextYear: nextYear
+                        currentYear: currentYear,
+                        nextYear: nextYear
                     }
                 };
 
@@ -980,34 +994,6 @@ class profileService {
             return error;
         }
     }
-
-    /*
-    Function to save contact support data
-    @requestData userData data
-    */
-    async supportCategoryList(req) {
-        try {
-
-            const fetchCategoryList = await this.profileModel.fetchAll(this.tableConstants.C2C_SUPPORT_CATEGORIES);
-
-            for (let index = 0; index < fetchCategoryList.length; index++) {
-                const element = fetchCategoryList[index];
-                element.id = await this.commonHelpers.decrypt(element.id);
-                element.category_id = await this.commonHelpers.decrypt(element.category_id);
-
-            }
-            // return success response
-            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { fetchCategoryList })
-
-        } catch (error) {
-            // Log any errors that occur
-            this.logger.error(error);
-            // Return the error object
-            return error;
-        }
-    }
-
-
 }
 
 module.exports = profileService; // export module 

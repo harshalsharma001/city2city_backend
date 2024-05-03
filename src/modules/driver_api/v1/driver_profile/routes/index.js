@@ -9,6 +9,7 @@ import { changeNotiStatusValidator } from "~/validators/v1/changeNotiStatusValid
 import { updateProfileValidator } from "~/validators/v1/updateProfileValidator"
 import { changePasswordValidator } from "~/validators/v1/changePasswordValidator"
 import { userLocationValidator } from "~/validators/v1/userLocationValidator"
+import { contactSupportValidator } from "../validators/contactSupportValidator";
 
 
 // create object for driver profile controller routes
@@ -100,7 +101,7 @@ profile.post('/location', checkApiHeaders, jwtVerifyToken, userLocationValidator
 /**
  * Create route for save contact suppor
 */
-profile.post('/save-contact-support', checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.saveContactSupportData(req, res, next); });
+profile.post('/save-contact-support', checkApiHeaders, jwtVerifyToken, contactSupportValidator, (req, res, next) => { profileController.saveContactSupportData(req, res, next); });
 
 /**
  * Create route to get support category list

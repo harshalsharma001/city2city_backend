@@ -284,6 +284,49 @@ class masterApiService {
         }
     }
 
+    /*
+    Function to save contact support data
+    @requestData userData data
+    */
+    async supportCategoryList(requestData) {
+        try {
+            // get parent id 
+            let parent_id = requestData.query.id && requestData.query.id == "" ? 0 : requestData.query.id;
+
+            let parent_id_decrypt = await this.commonHelpers.decrypt(parent_id);
+
+            // get category list data
+            let category_list = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': parent_id_decrypt }, ['id', 'parent_id', 'name', 'category_id', 'created_at'], this.tableConstants.C2C_SUPPORT_CATEGORIES, 'id', 'ASC');
+
+            if (category_list.length > 0) { // check category length 
+
+                await Promise.all(category_list.map(async (obj, index) => {
+
+                    if (requestData.query.is_level == "true") {
+
+                        let allSubCatList = await this.subCatList(obj.id, requestData.query.is_level); // function for get subcategory  level
+                        obj.subcategory = allSubCatList;
+                    }
+
+                    obj.id = await this.commonHelpers.encrypt(obj.id);
+                    obj.parent_id = await this.commonHelpers.encrypt(obj.parent_id);
+
+                }));
+
+            }
+
+            // retrun response 
+            return {
+                status_code: StatusCodes.OK,
+                code: this.commonHelpers.getResponseCode('SUCCESS'),
+                response: category_list
+            };
+
+        } catch (error) {
+            this.logger.error(error); // error case 
+            return error;
+        }
+    }
 }
 
 export default masterApiService;
