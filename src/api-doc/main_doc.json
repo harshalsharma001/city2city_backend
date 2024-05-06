@@ -251,9 +251,19 @@
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-schedule-data"
             }
         },
+        "/driver-api/v1/save-contact-support": {
+            "post": {
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-contact-support"
+            }
+        },
         "/driver-api/v1/schedule-list": {
             "get": {
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-schedule-list"
+            }
+        },
+        "/driver-api/v1/support-category-list": {
+            "get": {
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/support-category-list"
             }
         },
         "/driver-api/v1/save-price": {
@@ -507,6 +517,11 @@
         "/admin/setting-options": {
             "get": {
                 "$ref": "././admin_api/setting/settingPath.json#/components/setting-options"
+            }
+        },
+        "/admin/support-category-list": {
+            "get": {
+                "$ref": "././admin_api/setting/settingPath.json#/components/support-category-list"
             }
         },
         "/admin/fetch-tutorial": {
