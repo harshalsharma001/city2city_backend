@@ -923,7 +923,6 @@ class profileService {
                 support_category_id = await this.commonHelpers.decrypt(req.body.support_category_id),
                 userId = req.user.user_id,
                 user_role = req.user.user_role,
-                title = req.body.title,
                 currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
                 currentYear = this.DateTimeUtil.getCurrentYear(),
                 nextYear = this.DateTimeUtil.getNextYear(),
@@ -961,13 +960,13 @@ class profileService {
                     from: process.env.SMTP_FROM_MAIL, // Sender address 
                     to: adminData[0].email, // Receiver email
                     subject: 'Customer - support ' + process.env.APP_NAME,
-                    template: 'support', // The name of the template file i.e support.handlebars
+                    template: 'supportContact', // The name of the template file i.e support.handlebars
                     context: {
                         adminName: adminData[0].fullname,
                         userName: `${userData.first_name} ${userData.last_name}`,
                         appName: process.env.APP_NAME,
                         logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
-                        title: title,
+                        title: objectData.title,
                         description: description,
                         currentYear: currentYear,
                         nextYear: nextYear
