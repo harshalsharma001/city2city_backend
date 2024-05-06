@@ -9,7 +9,6 @@ exports.up = function(knex) {
             table.integer('parent_id', 11).notNullable();
             table.text('description', 250);
             table.string('name', 50).notNullable();
-            table.text('description');
             table.boolean('is_active').defaultTo(1).comment("1: yes, 0: no");
             table.timestamp('created_at').defaultTo(knex.fn.now());
             table.timestamp('updated_at').defaultTo(null);
