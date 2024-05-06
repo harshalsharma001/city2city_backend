@@ -116,12 +116,13 @@ class masterApiService {
     }
 
     // function for get subcategory 
-    async subCatList(id, is_level) {
-
+    async subCatList(id, is_level, table = this.tableConstants.C2C_CATEGORIES, type) {
+        
         const folderPath = this.commonConstants.CATEGORY.ICONS.FILE_UPLOAD_PATH;
 
         try {
-            let subCatList = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': id }, ['id', 'parent_id', 'name', 'time', `IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon`, 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'ASE')
+            let column = (type == "support category") ? ['id', 'parent_id', 'name', 'description', 'created_at'] : ['id', 'parent_id', 'name', 'time', `IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon`, 'created_at'],
+                subCatList = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': id }, column, table, 'id', 'ASC');
 
             if (subCatList.length > 0) { // check length
 
@@ -245,7 +246,7 @@ class masterApiService {
         try {
 
             let category_type = req.query.category_type ? req.query.category_type.trim().replace(", ", ",").split(',') : '',
-            tutorialList = [];
+                tutorialList = [];
 
             if (category_type && category_type != '') {
 
@@ -268,10 +269,10 @@ class masterApiService {
                 element.id = this.commonHelpers.encrypt(element.id)
                 element.category_id = this.commonHelpers.encrypt(element.category_id)
                 element.videos = JSON.parse(element.videos);
-            
+
                 for (let index = 0; index < element.videos.length; index++) {
                     const elemnt = element.videos[index];
-                    elemnt.name =  `${process.env.S3_BASE_PATH}${this.tableConstants.C2C_TUTORIAL}/${elemnt.name}`;
+                    elemnt.name = `${process.env.S3_BASE_PATH}${this.tableConstants.C2C_TUTORIAL}/${elemnt.name}`;
                 }
             });
 
@@ -291,12 +292,13 @@ class masterApiService {
     async supportCategoryList(requestData) {
         try {
             // get parent id 
-            let parent_id = requestData.query.id && requestData.query.id == "" ? 0 : requestData.query.id;
+            let parent_id = requestData.query.parent_id && requestData.query.parent_id == "" ? 0 : requestData.query.parent_id;
 
-            let parent_id_decrypt = await this.commonHelpers.decrypt(parent_id);
+            let parent_id_decrypt = await this.commonHelpers.decrypt(parent_id),
+                where = { 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': parent_id_decrypt };
 
             // get category list data
-            let category_list = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': parent_id_decrypt }, ['id', 'parent_id', 'name', 'category_id', 'created_at'], this.tableConstants.C2C_SUPPORT_CATEGORIES, 'id', 'ASC');
+            let category_list = await this.baseModel.fetchObjWithSelectedFieldsRow(where, ['id', 'parent_id', 'name', 'description', 'created_at'], this.tableConstants.C2C_SUPPORT_CATEGORIES, 'id', 'ASC');
 
             if (category_list.length > 0) { // check category length 
 
@@ -304,13 +306,13 @@ class masterApiService {
 
                     if (requestData.query.is_level == "true") {
 
-                        let allSubCatList = await this.subCatList(obj.id, requestData.query.is_level); // function for get subcategory  level
+                        let allSubCatList = await this.subCatList(obj.id, requestData.query.is_level, this.tableConstants.C2C_SUPPORT_CATEGORIES, "support category"); // function for get subcategory  level
+                        console.log("allSubCatList", allSubCatList);
                         obj.subcategory = allSubCatList;
                     }
 
                     obj.id = await this.commonHelpers.encrypt(obj.id);
                     obj.parent_id = await this.commonHelpers.encrypt(obj.parent_id);
-
                 }));
 
             }
