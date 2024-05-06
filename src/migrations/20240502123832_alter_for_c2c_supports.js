@@ -4,7 +4,7 @@
  */
 exports.up = function (knex) {
     return knex.schema.alterTable('c2c_supports', function (table) {
-        table.integer('category_id', 11).notNullable().after('title');
+        table.integer('support_category_id', 11).notNullable().after('title');
     });
 };
 

@@ -4,7 +4,7 @@ import validateSchema from '~/utils/validate'
 const schema = {
     type: 'object',
     properties: {
-        category_id: {
+        support_category_id: {
             type: "string",
             minLength: 5,
             maxLength: 10,
@@ -26,7 +26,7 @@ const schema = {
         }
     },
 
-    required: ["category_id", "description"], /** Set required paramenter */
+    required: ["support_category_id", "description"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true */
 }
 

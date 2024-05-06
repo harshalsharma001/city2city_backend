@@ -920,14 +920,14 @@ class profileService {
         try {
 
             const description = req.body.description,
-                category_id = await this.commonHelpers.decrypt(req.body.category_id),
+                support_category_id = await this.commonHelpers.decrypt(req.body.support_category_id),
                 userId = req.user.user_id,
                 user_role = req.user.user_role,
                 title = req.body.title,
                 currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
                 currentYear = this.DateTimeUtil.getCurrentYear(),
                 nextYear = this.DateTimeUtil.getNextYear(),
-                fetchCategory = await this.profileModel.fetchObjWithSingleRecord({ 'id': category_id, 'is_active': this.commonConstants.STATUS.ACTIVE }, ['name'], this.tableConstants.C2C_CATEGORIES);
+                fetchCategory = await this.profileModel.fetchObjWithSingleRecord({ 'id': support_category_id, 'is_active': this.commonConstants.STATUS.ACTIVE }, ['name'], this.tableConstants.C2C_SUPPORT_CATEGORIES);
 
             if (!fetchCategory) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CATEGORY_ID_NOT_FOUND");
@@ -936,7 +936,7 @@ class profileService {
             const objectData = {
                 'user_id': userId,
                 'title': fetchCategory.name,
-                'category_id': category_id,
+                'support_category_id': support_category_id,
                 'description': description,
                 'user_role': user_role,
                 "created_at": currentTime
