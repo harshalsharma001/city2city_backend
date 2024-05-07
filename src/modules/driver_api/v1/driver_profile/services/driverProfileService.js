@@ -9,7 +9,9 @@ class profileService {
         commonHelpers,
         FileUpload,
         commonConstants,
-        tableConstants
+        tableConstants,
+        BaseModel,
+        Email
     }) {
         this.profileModel = profileModel;
         this.DateTimeUtil = DateTimeUtil;
@@ -17,7 +19,9 @@ class profileService {
         this.commonHelpers = commonHelpers;
         this.commonConstants = commonConstants;
         this.FileUpload = FileUpload;
-        this.tableConstants = tableConstants
+        this.tableConstants = tableConstants,
+            this.baseModel = BaseModel,
+            this.Email = Email;
     }
 
     /*
@@ -867,9 +871,9 @@ class profileService {
     }
 
     /*
-      Function to fetch order
-      @requestData request company id
-      @reqQuery request page_no
+    Function to fetch order
+    @requestData request company id
+    @reqQuery request page_no
     */
     async getScheduleList(userData) {
         try {
@@ -908,6 +912,87 @@ class profileService {
         }
     }
 
+    /*
+    Function to save contact support data
+    @requestData userData data
+    */
+    async saveContactSupportData(req) {
+        try {
+
+            const description = req.body.description,
+                support_category_id = await this.commonHelpers.decrypt(req.body.support_category_id),
+                userId = req.user.user_id,
+                user_role = req.user.user_role,
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
+                currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear(),
+                fetchCategory = await this.profileModel.fetchObjWithSingleRecord({ 'id': support_category_id, 'is_active': this.commonConstants.STATUS.ACTIVE }, ['name'], this.tableConstants.C2C_SUPPORT_CATEGORIES);
+
+            if (!fetchCategory) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CATEGORY_ID_NOT_FOUND");
+            }
+
+            const objectData = {
+                'user_id': userId,
+                'title': fetchCategory.name,
+                'support_category_id': support_category_id,
+                'description': description,
+                'user_role': user_role,
+                "created_at": currentTime
+            }
+
+            if (user_role != this.commonConstants.USER_TYPE.DRIVER) {
+                console.log("user type error");
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION");
+            }
+
+            const resultData = await this.profileModel.createObj(objectData, this.tableConstants.C2C_SUPPORTS);
+
+            if (resultData) {
+
+                //Get admin details
+                const adminData = await this.profileModel.fetchAll(this.tableConstants.C2C_ADMIN)
+                //Get user name
+                const userData = await this.profileModel.fetchObjWithSingleRecord({ 'id': userId }, ['first_name', 'last_name'], this.tableConstants.C2C_USERS);
+
+                /** Code for email  */
+                const mailOptions = {
+                    from: process.env.SMTP_FROM_MAIL, // Sender address 
+                    to: adminData[0].email, // Receiver email
+                    subject: 'Customer - support ' + process.env.APP_NAME,
+                    template: 'supportContact', // The name of the template file i.e support.handlebars
+                    context: {
+                        adminName: adminData[0].fullname,
+                        userName: `${userData.first_name} ${userData.last_name}`,
+                        appName: process.env.APP_NAME,
+                        logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                        title: objectData.title,
+                        description: description,
+                        currentYear: currentYear,
+                        nextYear: nextYear
+                    }
+                };
+
+                /** Send email code  */
+                await this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+
+                    if (!emailReturn.status) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL', code)
+                    }
+                })
+
+                // return success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+            }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
 }
 
 module.exports = profileService; // export module 

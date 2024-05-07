@@ -33,4 +33,9 @@ setting.get("/setting-options", checkApiHeaders, (req, res, next) => { settingCo
 // Create routes to update commission 
 setting.patch("/update-setting-option", checkApiHeaders, jwtVerifyToken, commissionValidator, (req, res, next) => { settingController.updateCommission(req, res, next); });
 
+/**
+ * Create route to get support category list
+*/
+setting.get('/support-category-list', checkApiHeaders, jwtVerifyToken, (req, res, next) => { settingController.supportCategoryList(req, res, next); });
+
 export { setting };
