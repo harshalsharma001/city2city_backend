@@ -121,7 +121,7 @@ function getRandomPassword() {
         numbers: true,
         uppercase: true,
         lowercase: true,
-        symbols: "#$%^&*@!",
+        symbols: "#$%^&*@~!!",
         strict: true,
     });
 }

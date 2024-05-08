@@ -22,13 +22,9 @@
 								"source_location",
 								"source_latitude",
 								"source_longitude",
-								"source_floor_id",
-								"is_source_lift",
 								"destination_location",
 								"destination_latitude",
 								"destination_longitude",
-								"destination_floor_id",
-								"is_destination_lift",
 								"category_json",
 								"vehicle_type_id",
 								"availability_date",
@@ -500,13 +496,9 @@
 								"source_location",
 								"source_latitude",
 								"source_longitude",
-								"source_floor_id",
-								"is_source_lift",
 								"destination_location",
 								"destination_latitude",
 								"destination_longitude",
-								"destination_floor_id",
-								"is_destination_lift",
 								"category_json",
 								"vehicle_type_id",
 								"availability_date",
@@ -1346,6 +1338,24 @@
 					"in": "query",
 					"name": "search",
 					"description": "please enter search value",
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "filter_by_start_date",
+					"required": false,
+					"description": "Enter start date to get filtered data(yyyy-mm-dd)",
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "filter_by_end_date",
+					"required": false,
+					"description": "Enter end date to get filtered data(yyyy-mm-dd)",
 					"schema": {
 						"type": "string"
 					}

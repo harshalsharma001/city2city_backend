@@ -77,7 +77,7 @@ const noramlSignup = {
             type: "string",
             minLength: 6,
             maxLength: 12,
-            pattern: "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+            pattern: "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
             errorMessage: {
                 type: 'The password field must be a string.',
                 minLength: 'Password should have minimum 6 characters.',
@@ -92,7 +92,7 @@ const noramlSignup = {
             type: "string",
             minLength: 6,
             maxLength: 12,
-            pattern: "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+            pattern: "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
             errorMessage: {
                 const: 'The password does not match with the confirmed password.',
                 type: 'The confirm password field must be a string.',

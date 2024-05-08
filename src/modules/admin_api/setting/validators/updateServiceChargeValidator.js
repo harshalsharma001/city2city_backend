@@ -23,11 +23,11 @@ const schema = {
         flat_value: {
             "type": "number",
             "minimum": 0,
-            "maximum": 5000,
+            "maximum": 999,
             "errorMessage": {
                 "type": "The flat value field must be an integer",
                 "minimum": "Flat value should not be negative.",
-                "maximum": "Flat value should not exceed 5000."
+                "maximum": "Flat value should not exceed 999."
             }
         },
         percent_value: {

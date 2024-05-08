@@ -1,6 +1,12 @@
 import Path from "path";
 import { StatusCodes } from "http-status-codes";
 import { response } from "express";
+import i18n from "~/config/i18n.config";
+import {
+    LocaleService
+} from "~/utils/localeService";
+
+var localeService = new LocaleService(i18n);
 
 class commonJobService {
     constructor({ BaseModel, DateTimeUtil, passwordHash, logger, Email, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService, commonJobModel, StripeLib }) {
@@ -26,8 +32,6 @@ class commonJobService {
             const requestData = req.body;
             /** Get requestion body */
             const category_type_id = await this.commonHelpers.decrypt(requestData.category_type_id),
-                source_floor_id = await this.commonHelpers.decrypt(requestData.source_floor_id),
-                destination_floor_id = await this.commonHelpers.decrypt(requestData.destination_floor_id),
                 vehicle_type_id = this.commonHelpers.decrypt(requestData.vehicle_type_id),
                 category_json = requestData.category_json,
                 helper_id = this.commonHelpers.decrypt(requestData.helper_id),
@@ -36,6 +40,13 @@ class commonJobService {
                 destination_property_type_id = this.commonHelpers.decrypt(requestData.destination_property_type_id),
                 availability_date = req.body.availability_date,
                 coupon_code = req.body.coupon_code;
+
+            if (requestData.source_floor_id) {
+                var source_floor_id = await this.commonHelpers.decrypt(requestData.source_floor_id)
+            }
+            if (requestData.destination_floor_id) {
+                var destination_floor_id = await this.commonHelpers.decrypt(requestData.destination_floor_id)
+            }
 
             /** Check category id */
             const fetchExistingCategoryId = await this.baseModel.fetchFirstObj({ "id": category_type_id, "parent_id": this.commonConstants.PARENTID, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_CATEGORIES);
@@ -75,22 +86,24 @@ class commonJobService {
                 }
             }
 
-            /** Check source floor id */
-            const fetchExistingSourceFloorId = await this.baseModel.fetchFirstObj({ "id": source_floor_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.FLOORS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+            if (requestData.source_floor_id) {
+                /** Check source floor id */
+                const fetchExistingSourceFloorId = await this.baseModel.fetchFirstObj({ "id": source_floor_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.FLOORS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
-            if (fetchExistingSourceFloorId == undefined) {
-                /** If floor id not found then return error */
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOURCE_FLOOR_ID_NOT_FOUND')
-
+                if (fetchExistingSourceFloorId == undefined) {
+                    /** If floor id not found then return error */
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOURCE_FLOOR_ID_NOT_FOUND')
+                }
             }
 
-            /** Check destination floor id */
-            const fetchExistingDestinationFloorId = await this.baseModel.fetchFirstObj({ "id": destination_floor_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.FLOORS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+            if (requestData.destination_floor_id) {
+                /** Check destination floor id */
+                const fetchExistingDestinationFloorId = await this.baseModel.fetchFirstObj({ "id": destination_floor_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.FLOORS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
-            if (fetchExistingDestinationFloorId == undefined) {
-                /** If floor id not found then return error */
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DESTINATION_FLOOR_ID_NOT_FOUND')
-
+                if (fetchExistingDestinationFloorId == undefined) {
+                    /** If floor id not found then return error */
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DESTINATION_FLOOR_ID_NOT_FOUND')
+                }
             }
 
             /** Check vehicle type id */
@@ -192,12 +205,10 @@ class commonJobService {
                 source_location = req.body.source_location,
                 source_latitude = req.body.source_latitude,
                 source_longitude = req.body.source_longitude,
-                source_floor_id = await this.commonHelpers.decrypt(req.body.source_floor_id),
                 is_source_lift = req.body.is_source_lift,
                 destination_location = req.body.destination_location,
                 destination_latitude = req.body.destination_latitude,
                 destination_longitude = req.body.destination_longitude,
-                destination_floor_id = await this.commonHelpers.decrypt(req.body.destination_floor_id),
                 is_destination_lift = req.body.is_destination_lift,
                 vehicle_type_id = this.commonHelpers.decrypt(req.body.vehicle_type_id),
                 availability_date = req.body.availability_date,
@@ -213,6 +224,13 @@ class commonJobService {
                 destination_property_type_id = this.commonHelpers.decrypt(req.body.destination_property_type_id),
                 total_distance = req.body.total_distance,
                 coupon_code = req.body.coupon_code;
+
+            if (req.body.source_floor_id) {
+                var source_floor_id = await this.commonHelpers.decrypt(req.body.source_floor_id)
+            }
+            if (req.body.destination_floor_id) {
+                var destination_floor_id = await this.commonHelpers.decrypt(req.body.destination_floor_id)
+            }
 
             /** Check category id */
             const fetchExistingCategoryId = await this.baseModel.fetchFirstObj({ "id": category_type_id, "parent_id": this.commonConstants.PARENTID, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_CATEGORIES);
@@ -249,20 +267,24 @@ class commonJobService {
                 }
             }
 
-            /** Check source floor id */
-            const fetchExistingSourceFloorId = await this.baseModel.fetchFirstObj({ "id": source_floor_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.FLOORS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+            if (req.body.source_floor_id) {
+                /** Check source floor id */
+                const fetchExistingSourceFloorId = await this.baseModel.fetchFirstObj({ "id": source_floor_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.FLOORS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
-            if (fetchExistingSourceFloorId == undefined) {
-                /** If floor id not found then return error */
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOURCE_FLOOR_ID_NOT_FOUND')
+                if (fetchExistingSourceFloorId == undefined) {
+                    /** If floor id not found then return error */
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOURCE_FLOOR_ID_NOT_FOUND')
+                }
             }
 
-            /** Check destination floor id */
-            const fetchExistingDestinationFloorId = await this.baseModel.fetchFirstObj({ "id": destination_floor_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.FLOORS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+            if (req.body.destination_floor_id) {
+                /** Check destination floor id */
+                const fetchExistingDestinationFloorId = await this.baseModel.fetchFirstObj({ "id": destination_floor_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.FLOORS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
-            if (fetchExistingDestinationFloorId == undefined) {
-                /** If floor id not found then return error */
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DESTINATION_FLOOR_ID_NOT_FOUND')
+                if (fetchExistingDestinationFloorId == undefined) {
+                    /** If floor id not found then return error */
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DESTINATION_FLOOR_ID_NOT_FOUND')
+                }
             }
 
             /** Check vehicle type id */
@@ -426,7 +448,7 @@ class commonJobService {
                 insertJobData.source_property_type_id = source_property_type_id,
                     insertJobData.destination_property_type_id = destination_property_type_id
             }
-
+            console.log('userRole', userRole);
             if (userRole == this.commonConstants.USER_TYPE.CUSTOMER) { // For customer
 
                 //Get processing fee 
@@ -525,7 +547,7 @@ class commonJobService {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOMETHING_WENT_WRONG')
                 }
 
-            } else { // For admin
+            } else if (userRole == this.commonConstants.USER_TYPE.ADMIN) { // For admin
 
                 const applyProcessingFee = 0;
                 let total_amount = Number(amount) + Number(applyProcessingFee);
@@ -594,7 +616,7 @@ class commonJobService {
                         await this.baseModel.createObj(InsertcategoriesJson, this.tableConstants.C2C_JOB_ITEMS);
 
                         let userData = await this.baseModel.fetchFirstObj({ id: userId }, this.tableConstants.C2C_ADMIN);
-
+                        console.log(userId);
                         var notificationData = {
                             "sender_id": userId,
                             "receiver_id": driver_id,
@@ -611,6 +633,8 @@ class commonJobService {
                     });
                     return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
                 }
+            } else {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVER_DOES_NOT_PERMISSION')
             }
         } catch (error) {
             this.logger.error(error);
