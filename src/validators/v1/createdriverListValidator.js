@@ -340,21 +340,21 @@ export const createdriverListValidator = async function (req, res, next) {
         req.body.category_json = JSON.parse(req.body.category_json)
     }
 
-    if (req.body.is_destination_lift !== undefined && req.body.is_destination_lift.trim() == '') {
-        delete req.body.is_destination_lift;
-    }
+    // if (req.body.is_destination_lift !== undefined && req.body.is_destination_lift.trim() == '') {
+    //     delete req.body.is_destination_lift;
+    // }
 
-    if (req.body.destination_floor_id !== undefined && req.body.destination_floor_id.trim() == '') {
-        delete req.body.destination_floor_id;
-    }
+    // if (req.body.destination_floor_id !== undefined && req.body.destination_floor_id.trim() == '') {
+    //     delete req.body.destination_floor_id;
+    // }
 
-    if (req.body.source_floor_id !== undefined && req.body.source_floor_id.trim() == '') {
-        delete req.body.source_floor_id;
-    }
+    // if (req.body.source_floor_id !== undefined && req.body.source_floor_id.trim() == '') {
+    //     delete req.body.source_floor_id;
+    // }
 
-    if (req.body.is_source_lift !== undefined && req.body.is_source_lift.trim() == '') {
-        delete req.body.is_source_lift;
-    }
+    // if (req.body.is_source_lift !== undefined && req.body.is_source_lift.trim() == '') {
+    //     delete req.body.is_source_lift;
+    // }
 
     const isValid = validateSchema(req, schema);
     /** Check if isvalid status false return validation response */
