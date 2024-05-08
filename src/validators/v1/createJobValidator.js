@@ -363,26 +363,10 @@ const addStopSchema = {
 /** Create job validation  */
 export const createJobValidator = async function (req, res, next) {
 
-    // /**Check if category json is a valid JSON */
-    // if (req.body.category_json && (await commonHelpers.isValidJson(req.body.category_json) != false)) {
-    //     /** Parse the category json data */
-    //     req.body.category_json = JSON.parse(req.body.category_json)
-    // }
-
-    // if (req.body.is_destination_lift !== undefined && req.body.is_destination_lift.trim() == '') {
-    //     delete req.body.is_destination_lift;
-    // }
-
-    // if (req.body.destination_floor_id !== undefined && req.body.destination_floor_id.trim() == '') {
-    //     delete req.body.destination_floor_id;
-    // }
-
-    // if (req.body.source_floor_id !== undefined && req.body.source_floor_id.trim() == '') {
-    //     delete req.body.source_floor_id;
-    // }
-
-    if (req.body.is_source_lift !== undefined && req.body.is_source_lift.trim() == '') {
-        delete req.body.is_source_lift;
+    /**Check if category json is a valid JSON */
+    if (req.body.category_json && (await commonHelpers.isValidJson(req.body.category_json) != false)) {
+        /** Parse the category json data */
+        req.body.category_json = JSON.parse(req.body.category_json)
     }
 
     const isValid = validateSchema(req, schema);
