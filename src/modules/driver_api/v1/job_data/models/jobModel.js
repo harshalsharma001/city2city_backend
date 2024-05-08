@@ -15,7 +15,7 @@ class jobModel extends BaseModel {
       function to fetch job list
       @query  where condition
     */
-    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere) {
+    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere) {
 
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
@@ -59,6 +59,9 @@ class jobModel extends BaseModel {
             prepareQuery.havingRaw(`distance <= ${redius}`)
         }
 
+        if (filter_by_start_date && filter_by_end_date) {
+            prepareQuery.whereBetween(`job.availability_date`, [filter_by_start_date, filter_by_end_date]);
+        }
 
         //If offset not empty
         if (offset) {
@@ -70,7 +73,7 @@ class jobModel extends BaseModel {
             prepareQuery.andWhere(this.db.raw(search));
         }
 
-        console.log(prepareQuery.toString());
+        // console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });

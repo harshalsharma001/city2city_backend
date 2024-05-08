@@ -324,8 +324,6 @@ class jobModel extends BaseModel {
         //Assing values
         const vehicle_type_id = await this.commonHelpers.decrypt(requestData.vehicle_type_id),
             helper_id = await this.commonHelpers.decrypt(requestData.helper_id),
-            source_floor_id = await this.commonHelpers.decrypt(requestData.source_floor_id),
-            destination_floor_id = await this.commonHelpers.decrypt(requestData.destination_floor_id),
             id = result.id,
             sourceToDrivermiles = result.distance.toFixed(),
             totalmilleageData = requestData.total_distance, /** Total distance */
@@ -333,6 +331,13 @@ class jobModel extends BaseModel {
             totalStopaageCount = requestData.add_stop != undefined && requestData.add_stop != "" ? JSON.parse(requestData.add_stop).length : 0, /** Total count of stop  */
             totalEstimatedTime = Number(requestData.estimated_time), /** Total estimated time in minutes */
             totalItemCount = requestData.category_json != undefined && requestData.category_json != "" ? JSON.parse(requestData.category_json).length : 0; /** Total count of stop  */
+
+        if (requestData.source_floor_id) {
+            var source_floor_id = await this.commonHelpers.decrypt(requestData.source_floor_id)
+        }
+        if (requestData.destination_floor_id) {
+            var destination_floor_id = await this.commonHelpers.decrypt(requestData.destination_floor_id)
+        }
 
         //Get price data
         let priceData = await this.fetchObjWithSelectedFields({ 'vehicle_type_id': vehicle_type_id, 'driver_id': id }, ["price_value", "price_type", "driver_id"], tableConstants.C2C_DRIVER_PRICE_SETTING);
@@ -453,28 +458,32 @@ class jobModel extends BaseModel {
             /** Get final amount of helper */
             getDriverHelpAmount = perHourAmount.toFixed(2);
 
-            /** Get stair amount */
-            if (!JSON.parse(requestData.is_source_lift)) {
+            if (requestData.source_floor_id) {
+                /** Get stair amount */
+                if (!JSON.parse(requestData.is_source_lift)) {
 
-                /** Check source floor id exists or not  */
-                var getSourceFloorData = await this.fetchFirstObj({ 'id': source_floor_id, 'is_active': this.commonConstants.STATUS.YES, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.FLOORS }, tableConstants.C2C_MASTER_DATA);
+                    /** Check source floor id exists or not  */
+                    var getSourceFloorData = await this.fetchFirstObj({ 'id': source_floor_id, 'is_active': this.commonConstants.STATUS.YES, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.FLOORS }, tableConstants.C2C_MASTER_DATA);
 
-                if (!getSourceFloorData) {
-                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOURCE_FLOOR_ID_NOT_FOUND')
+                    if (!getSourceFloorData) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOURCE_FLOOR_ID_NOT_FOUND')
+                    }
+                    sourceFloorValue = Number(getSourceFloorData.value_code);
                 }
-                sourceFloorValue = Number(getSourceFloorData.value_code);
             }
 
-            /** If lift is not available */
-            if (!JSON.parse(requestData.is_destination_lift)) {
+            if (requestData.destination_floor_id) {
+                /** If lift is not available */
+                if (!JSON.parse(requestData.is_destination_lift)) {
 
-                /** Get destination floors id  */
-                var getDestinationFloorData = await this.fetchFirstObj({ 'id': destination_floor_id, 'is_active': this.commonConstants.STATUS.YES, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.FLOORS }, tableConstants.C2C_MASTER_DATA);
+                    /** Get destination floors id  */
+                    var getDestinationFloorData = await this.fetchFirstObj({ 'id': destination_floor_id, 'is_active': this.commonConstants.STATUS.YES, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.FLOORS }, tableConstants.C2C_MASTER_DATA);
 
-                if (!getDestinationFloorData) {
-                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DESTINATION_FLOOR_ID_NOT_FOUND')
+                    if (!getDestinationFloorData) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DESTINATION_FLOOR_ID_NOT_FOUND')
+                    }
+                    destinationFloorValue = Number(getDestinationFloorData.value_code);
                 }
-                destinationFloorValue = Number(getDestinationFloorData.value_code);
             }
 
             /** Get total floors */
