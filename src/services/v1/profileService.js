@@ -49,6 +49,15 @@ class profileService {
             if (!requestData.company_name) {
                 delete userDataObj.company_name;
             }
+            if (!requestData.location) {
+                delete userDataObj.location;
+            }
+            if (!requestData.latitude) {
+                delete userDataObj.latitude;
+            }
+            if (!requestData.longitude) {
+                delete userDataObj.longitude;
+            }
 
             // Get user data 
             const userDetail = await this.baseModel.fetchObjWithSingleRecord(where, ['id', 'image'], this.tableConstants.C2C_USERS);

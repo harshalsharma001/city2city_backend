@@ -3,7 +3,7 @@ import { driverSignupValidator } from "../validators/driverSignupValidator";
 import { driverLoginValidator } from "../validators/driverLoginValidator";
 import { driverForgotPasswordValidator } from "../validators/driverForgotPasswordValidator";
 import { driverUpdatePasswordValidator } from "../validators/driverUpdatePasswordValidator";
-import { userLocationValidator } from "../../../../../validators/v1/userLocationValidator";
+import { userLocationValidator } from "~/validators/v1/userLocationValidator";
 
 /** Create object for auth controller routes */
 const driverAuth = new Router();

@@ -104,7 +104,7 @@ const updateProfileSchema = {
         }
     },
 
-    required: ["first_name", "last_name", "dial_code", "phone_number", "country_code", "location", "latitude", "longitude", "email"], /** Set required paramenter */
+    required: ["first_name", "last_name", "dial_code", "phone_number", "country_code", "email"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true */
 }
 
@@ -113,6 +113,15 @@ export const updateProfileValidator = function (req, res, next) {
 
     if (req.body.company_name !== undefined && req.body.company_name.trim() == '') {
         delete req.body.company_name;
+    }
+    if (req.body.latitude !== undefined && req.body.latitude.trim() == '') {
+        delete req.body.latitude;
+    }
+    if (req.body.longitude !== undefined && req.body.longitude.trim() == '') {
+        delete req.body.longitude;
+    }
+    if (req.body.location !== undefined && req.body.location.trim() == '') {
+        delete req.body.location;
     }
 
     const isValid = validateSchema(req, updateProfileSchema);
