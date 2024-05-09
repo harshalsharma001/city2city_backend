@@ -15,7 +15,7 @@ class jobApiModel extends BaseModel {
       function to fetch job list
       @query  where condition
     */
-    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", search, orWhere = {}) {
+    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", search, andWhere = {}, orWhere = {}) {
 
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
@@ -44,9 +44,10 @@ class jobApiModel extends BaseModel {
             .orderBy("job.created_at", "DESC")
         // .groupBy("job_item.id");
 
-        if (orWhere) {
-
-            prepareQuery = prepareQuery.orWhere(orWhere);
+        if (orWhere && andWhere) {
+            prepareQuery.where(function (q) {
+                q.orWhere(andWhere).orWhere(orWhere);
+            });
         }
         if (wherein.length > 0) {
             prepareQuery = prepareQuery.whereIn(whereinkey, wherein);
@@ -76,10 +77,64 @@ class jobApiModel extends BaseModel {
             prepareQuery.andWhere(this.db.raw(search));
         }
 
-        // console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
+        return prepareQuery;
+    }
+
+    /** 
+      Function to fetch job count
+      @query where condition
+    */
+    async jobCount(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, search, andWhere = {}, orWhere = {}) {
+
+        // Initialize a query builder with the same base as `jobList`
+        let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`);
+
+        // Apply joins similar to the `jobList`
+        prepareQuery
+            .innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as v`, "v.id", "job.vehicle_type_id")
+            .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md1`, "md1.id", "job.helper_id")
+            .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md2`, "md2.id", "job.source_floor_id")
+            .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md3`, "md3.id", "job.destination_floor_id")
+            .innerJoin(`${tableConstants.C2C_CATEGORIES} as c`, "c.id", "job.category_id")
+            .where(query)
+
+        // Apply conditions from the `jobList`
+        if (orWhere && andWhere) {
+            prepareQuery.where(function (q) {
+                q.orWhere(andWhere).orWhere(orWhere);
+            });
+        }
+
+        if (wherein.length > 0) {
+            prepareQuery.whereIn(whereinkey, wherein);
+        }
+
+        if (date !== undefined && date !== "") {
+            prepareQuery.whereRaw(`date(job.availability_date) = '${date}'`);
+        }
+
+        if (filter_by_start_date && filter_by_end_date) {
+            prepareQuery.whereBetween(`job.availability_date`, [filter_by_start_date, filter_by_end_date]);
+        }
+
+        if (categoryArray.length > 0) {
+            prepareQuery.whereIn('job.category_id', categoryArray);
+        }
+
+        if (search && search !== "") {
+            prepareQuery.andWhere(this.db.raw(search));
+        }
+
+        // Get the count of records based on the applied conditions
+        prepareQuery = prepareQuery.count({ jobCount: 'job.id' });
+
+        prepareQuery = prepareQuery.then((res) => {
+            return res[0].jobCount; // Return the count from the response
+        });
+
         return prepareQuery;
     }
 

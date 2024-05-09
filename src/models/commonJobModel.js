@@ -171,9 +171,15 @@ class jobModel extends BaseModel {
                                 delete res[index].radius;
                                 delete res[index].distance;
                                 delete res[index].time_slots;
-                            }
 
-                            return await res;
+                                // if (res[index].total_amount < 0) {
+                                //     delete res[index];
+                                // }
+
+                            }
+                            res.sort((a, b) => a.total_amount - b.total_amount);
+                            const finalRes = res.filter(a => a.total_amount >= 0);
+                            return await finalRes;
                         } else {
                             return resultData;
 

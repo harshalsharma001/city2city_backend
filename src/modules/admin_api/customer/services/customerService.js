@@ -26,7 +26,7 @@ class customerService {
                 page_no = 1;
             }
 
-            let limit = 10,
+            let limit = this.commonConstants.ADMIN.LIST_LIMIT,
                 offset = (page_no - 1) * limit,
                 search = req.query.search;
 
