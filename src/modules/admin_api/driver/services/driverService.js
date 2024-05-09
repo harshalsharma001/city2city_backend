@@ -27,7 +27,7 @@ class driverService {
                 page_no = 1;
             }
 
-            let limit = 10,
+            let limit = this.commonConstants.ADMIN.LIST_LIMIT,
                 offset = (page_no - 1) * limit,
                 search = req.query.search,
                 filter_by_doc = req.query.filter_by_doc,
@@ -230,7 +230,7 @@ class driverService {
                 page_no = 1;
             }
 
-            let limit = 10,
+            let limit = this.commonConstants.ADMIN.LIST_LIMIT,
                 offset = (page_no - 1) * limit;
 
             let totalData = offset + limit,

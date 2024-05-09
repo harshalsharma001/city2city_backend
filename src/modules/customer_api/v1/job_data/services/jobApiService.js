@@ -157,7 +157,7 @@ class jobApiService {
                     "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
                 }
                 await this.commonHelpers.setNotification(notificationData);
-                console.log('insertJobData', insertJobData);
+
                 //Get driver info
                 const recieverData = await this.jobApiModel.fetchObjWithSingleRecord({ id: fetchExistingTempId.driver_id }, ["first_name", "last_name", "email", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/', image), image) AS profile_image`)], this.tableConstants.C2C_USERS);
 
@@ -168,7 +168,7 @@ class jobApiService {
                     `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.VEHICLE_TYPE.FILE_UPLOAD_PATH}/', vehicle_image), vehicle_image) AS vehicle_image`
                 ]
                 const vehicelType = await this.jobApiModel.fetchObjWithSingleRecord({ id: insertJobData.vehicle_type_id }, selectedColoumm, this.tableConstants.C2C_VEHICLE_INFOS);
-                console.log("recieverData.email", recieverData.email);
+
                 /** Code for email **/
                 const mailOptions = {
                     from: process.env.SMTP_FROM_MAIL, // Sender address 
@@ -190,7 +190,6 @@ class jobApiService {
 
                 /** Send email code  */
                 await this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-                    console.log('emailReturn', emailReturn);
                     if (!emailReturn.status) {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
                     }
@@ -231,7 +230,7 @@ class jobApiService {
             }
 
             // Define query conditions when list type is pending 
-            let where, whereInKey, whereInReq, offset, loadMore, orWhere;
+            let where, whereInKey, whereInReq, offset, loadMore, orWhere, andWhere;
             if (listType == this.commonConstants.JOB_LIST_TYPE.PENDING) { // For pending job list
                 where = {
                     user_id: userData.user_id,
@@ -247,11 +246,13 @@ class jobApiService {
                 }
             } else { // For job history list
                 where = {
-                    user_id: userData.user_id,
-                    request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_CUSTOMER
+                    user_id: userData.user_id
                 },
-                    orWhere = {
+                    andWhere = {
                         request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT
+                    },
+                    orWhere = {
+                        request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_CUSTOMER
                     }
                 whereInKey = "job_status"
                 whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER, this.commonConstants.JOB.JOB_STATUS.CANCLE_BY_ADMIN]
@@ -266,7 +267,8 @@ class jobApiService {
                 offset = (page_no - 1) * limit;
 
                 // Fetch total count of job 
-                const jobCount = await this.jobApiModel.getCount(this.tableConstants.C2C_JOBS, where);
+                // const jobCount = await this.jobApiModel.getCount(this.tableConstants.C2C_JOBS, where);
+                const jobCount = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, search_query, andWhere, orWhere);
 
                 const totalData = offset + limit;
                 loadMore = false;
@@ -298,7 +300,7 @@ class jobApiService {
             }
 
             // Fetch job list based on the query conditions
-            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, search_query, orWhere);
+            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, search_query, andWhere, orWhere);
 
             // Process job list data
             const jobListData = await Promise.all(jobList.map(async job => {
@@ -357,7 +359,7 @@ class jobApiService {
 
             // Fetch job details based on the query conditions
             const jobData = await this.jobApiModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);
-            const ratingData = await this.jobApiModel.fetchObjWithSingleRecord({ customer_id: userData.user_id, job_id: jobId }, ['review'], this.tableConstants.C2C_REVIEWS_RATINGS);
+            const ratingData = await this.jobApiModel.fetchObjWithSingleRecord({ customer_id: userData.user_id, job_id: jobId }, ['rating', 'review'], this.tableConstants.C2C_REVIEWS_RATINGS);
             const Itemimages = await this.jobApiModel.fetchObjWithSelectedFieldsRow({ job_id: jobId }, ["action", "image"], this.tableConstants.C2C_JOB_TRACKS);
 
             Itemimages.forEach(element => {
