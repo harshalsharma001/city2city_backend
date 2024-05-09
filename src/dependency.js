@@ -65,6 +65,20 @@ container.register({
   settingModel: asClass(require('./modules/admin_api/setting/models/settingModel')).singleton()
 });
 
+// support api related classes 
+container.register({
+  supportController: asClass(require('./modules/admin_api/support/controllers/supportController')).singleton(),
+  supportService: asClass(require('./modules/admin_api/support/services/supportService')).singleton(),
+  supportModel: asClass(require('./modules/admin_api/support/models/supportModel')).singleton()
+});
+
+// profile api related classes 
+// container.register({
+//   profileController: asClass(require('./modules/admin_api/profile/controllers/profileController')).singleton(),
+//   profileService: asClass(require('./modules/admin_api/profile/services/profileService')).singleton(),
+//   profileModel: asClass(require('./modules/admin_api/profile/models/profileModel')).singleton()
+// });
+
 // Job api related classes 
 container.register({
   jobAdminController: asClass(require('./modules/admin_api/job/controllers/jobController')).singleton(),
