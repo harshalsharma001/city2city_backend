@@ -17962,7 +17962,7 @@
         "summary": "Get support category list.",
         "description": "Get support category list",
         "tags": [
-          "Admin- Setting"
+          "Admin- Support"
         ],
         "consumes": [
           "application/json"
@@ -18099,6 +18099,138 @@
                       "example": 103
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/support-list": {
+      "get": {
+        "summary": "Support list data",
+        "description": "This API is used to display support list data.",
+        "tags": [
+          "Admin- Support"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "list_type",
+            "required": true,
+            "description": "Choose type of list",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "customer",
+                "driver"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When support list fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "supportList": [
+                              {
+                                "id": "lejRej",
+                                "user_id": "nel5aK",
+                                "support_category_id": "7e5Ba2",
+                                "title": "Test",
+                                "description": "Test desc",
+                                "email": "anshul@gmail.com",
+                                "first_name": "Anshul",
+                                "last_name": "payasi",
+                                "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
+                                "category": "It’s happening now>Home removals>About a booking"
+                              },
+                              {
+                                "id": "9avmeG",
+                                "user_id": "nel5aK",
+                                "support_category_id": "Rb41dB",
+                                "title": "Other",
+                                "description": "Test desc",
+                                "email": "anshul@gmail.com",
+                                "first_name": "Anshul",
+                                "last_name": "payasi",
+                                "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
+                                "category": "Other>Home removals>About a booking"
+                              },
+                              {
+                                "id": "DdwRb1",
+                                "user_id": "nel5aK",
+                                "support_category_id": "lejRej",
+                                "title": "About a booking",
+                                "description": "Test desc",
+                                "email": "anshul@gmail.com",
+                                "first_name": "Anshul",
+                                "last_name": "payasi",
+                                "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
+                                "category": "About a booking"
+                              },
+                              {
+                                "id": "Pdy7aQ",
+                                "user_id": "nel5aK",
+                                "support_category_id": "Le31Mb",
+                                "title": "About a booking",
+                                "description": "Test desc",
+                                "email": "anshul@gmail.com",
+                                "first_name": "Anshul",
+                                "last_name": "payasi",
+                                "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
+                                "category": "Collection time/date is wrong>Business to business>About a booking"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -21875,6 +22007,10 @@
       {
         "name": "Admin- Notification",
         "description": "This is notification admin module."
+      },
+      {
+        "name": "Admin- Support",
+        "description": "This is support admin module."
       }
     ]
   },

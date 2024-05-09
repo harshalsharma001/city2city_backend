@@ -10,6 +10,7 @@ import { job } from "../job/routes";
 import { coupon } from "../coupon/routes";
 import { tutorial } from "../tutorial/routes";
 import { notification } from "../notification/routes";
+import { support } from "../support/routes";
 
 const adminApiRoutes = new Router();
 adminApiRoutes.use("/", master);
@@ -23,5 +24,6 @@ adminApiRoutes.use("/", job);
 adminApiRoutes.use("/", coupon);
 adminApiRoutes.use("/", tutorial);
 adminApiRoutes.use("/", notification);
+adminApiRoutes.use("/", support)
 
 export { adminApiRoutes };
