@@ -75,6 +75,10 @@
     {
       "name": "Admin- Notification",
       "description": "This is notification admin module."
+    },
+    {
+      "name": "Admin- Support",
+      "description": "This is support admin module."
     }
   ]
 }

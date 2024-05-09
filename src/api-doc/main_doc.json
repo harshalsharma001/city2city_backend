@@ -521,7 +521,12 @@
         },
         "/admin/support-category-list": {
             "get": {
-                "$ref": "././admin_api/setting/settingPath.json#/components/support-category-list"
+                "$ref": "././admin_api/support/supportPath.json#/components/support-category-list"
+            }
+        },
+        "/admin/support-list": {
+            "get": {
+                "$ref": "././admin_api/support/supportPath.json#/components/support-list"
             }
         },
         "/admin/fetch-tutorial": {

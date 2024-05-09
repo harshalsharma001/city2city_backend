@@ -1,0 +1,31 @@
+import BaseModel from '~/models/BaseModel';
+
+class supportModel extends BaseModel {
+    constructor({ db, logger, commonConstants, tableConstants }) {
+        super();
+        this.db = db;
+        this.logger = logger;
+        this.commonConstants = commonConstants;
+        this.tableConstants = tableConstants;
+    }
+
+    fetchSupportList(where, tableName = this.table) {
+        const folderPathDefault = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
+        const folderPath = this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH;
+
+
+        let result = this.db(tableName)
+       
+            .select(`${tableName}.id`, `${tableName}.user_id`, `${tableName}.support_category_id`, `${tableName}.title`, `${tableName}.description`, 'email', 'first_name', 'last_name', this.db.raw(`CASE WHEN users.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', users.image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS profile_image`), `s_category.name`)
+            .leftJoin(`${this.tableConstants.C2C_USERS} as users`, 'users.id', `${tableName}.user_id`)
+            .leftJoin(`${this.tableConstants.C2C_SUPPORT_CATEGORIES} as s_category`, 's_category.id', `${tableName}.support_category_id`)
+            .where(where)
+
+        console.log("result", result.toString());
+        return result.then((res) => {
+            return res;
+        })
+    }
+}
+
+module.exports = supportModel;

@@ -93,7 +93,7 @@ exports.seed = async function (knex) {
     { parent_id: 61, name: "Need more details", description: "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout."},
     { parent_id: 61, name: "Booking not on app", description: "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout."},
     { parent_id: 61, name: "Customer wants to reschedule", description: "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout."},
-    { parent_id: 61, name: "Pay doesn't look right", description: "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout."},
+    { parent_id: 61, name: "Pay doesn't look right", description: "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout."}
     
   ]);
 };
