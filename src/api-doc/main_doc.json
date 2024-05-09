@@ -524,9 +524,29 @@
                 "$ref": "././admin_api/support/supportPath.json#/components/support-category-list"
             }
         },
+        "/admin/delete-support-data": {
+            "delete": {
+                "$ref": "././admin_api/support/supportPath.json#/components/delete-support-data"
+            }
+        },
         "/admin/support-list": {
             "get": {
                 "$ref": "././admin_api/support/supportPath.json#/components/support-list"
+            }
+        },
+        "/admin/fetch-admin-profile": {
+            "get": {
+                "$ref": "././admin_api/profile/profilePath.json#/components/fetch-admin-profile"
+            }
+        },
+        "/admin/change-password": {
+            "patch": {
+                "$ref": "././admin_api/profile/profilePath.json#/components/change-password"
+            }
+        },
+        "/admin/update-profile": {
+            "patch": {
+                "$ref": "././admin_api/profile/profilePath.json#/components/update-profile"
             }
         },
         "/admin/fetch-tutorial": {

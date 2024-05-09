@@ -6,16 +6,23 @@ class supportController {
         this.masterApiCommonService = masterApiCommonService;
     }
     
-    //Service Charge data controller
+    //Support list data controller
     async supportList(req, res, next) {
         const returnData = await this.supportService.supportList(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
-     // category support list data controller
+     // Category support list data controller
     
      async supportCategoryList(req, res, next) {
         const returnData = await this.masterApiCommonService.supportCategoryList(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+    
+    // Delete support data controller
+    
+     async deleteSupportData(req, res, next) {
+        const returnData = await this.supportService.deleteSupportData(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 }

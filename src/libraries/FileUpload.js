@@ -305,7 +305,6 @@ class FileUpload {
 						reject(err);
 					} else {
 						resolve(fileName);
-						console.log("fileName uploded>>", fileName);
 					}
 				});
 			});
