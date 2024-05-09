@@ -178,7 +178,7 @@ class jobModel extends BaseModel {
 
                             }
                             res.sort((a, b) => a.total_amount - b.total_amount);
-                            const finalRes = res.filter(a => a.total_amount >= 0);
+                            const finalRes = res.filter(a => a.total_amount > 0);
                             return await finalRes;
                         } else {
                             return resultData;
