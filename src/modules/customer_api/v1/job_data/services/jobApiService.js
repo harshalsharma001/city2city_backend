@@ -196,8 +196,8 @@ class jobApiService {
                     }
                 })
 
-                /**Sucess response */
-                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                /**Success response */
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { 'id': this.commonHelpers.encrypt(jobData) })
 
             } else {
                 /** Error response */
@@ -221,7 +221,9 @@ class jobApiService {
         try {
             const requestData = request.query,
                 userData = request.user,
-                listType = requestData.type
+                listType = requestData.type,
+                filter_by_start_date = requestData.filter_by_start_date,
+                filter_by_end_date = requestData.filter_by_end_date;
 
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.CUSTOMER) {
@@ -296,7 +298,7 @@ class jobApiService {
             }
 
             // Fetch job list based on the query conditions
-            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, search_query, orWhere);
+            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, search_query, orWhere);
 
             // Process job list data
             const jobListData = await Promise.all(jobList.map(async job => {

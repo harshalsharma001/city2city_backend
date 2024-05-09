@@ -52,11 +52,11 @@ const pageSchema = {
         option_value: {
             type: "string",
             minLength: 3,
-            maxLength: 10000,
+            maxLength: 20000,
             errorMessage: {
                 type: "The option value should be a string",
                 minLength: "Option value should be at least 3",
-                maxLength: "Option value should be at most 10000",
+                maxLength: "Option value should be at most 20000",
             }
         },
         option_type: {

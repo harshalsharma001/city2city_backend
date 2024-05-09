@@ -863,13 +863,13 @@
                                 "option_value": {
                                     "type": "string",
                                     "minLength": 3,
-                                    "maxLength": 10000,
+                                    "maxLength": 20000,
                                     "errorMessage": {
                                         "type": "The option value should be a string",
                                         "minLength": "Option value should be at least 3",
-                                        "maxLength": "Option value should be at most 10000"
+                                        "maxLength": "Option value should be at most 20000"
                                     },
-                                    "description": "When option_type is 'commission' type then give 1 to 99 or when option_type is 'lift_time' then estimated time (in minutes) else give page content(Min:3, Max:10000) "
+                                    "description": "When option_type is 'commission' type then give 1 to 99 or when option_type is 'lift_time' then estimated time (in minutes) else give page content(Min:3, Max:20000) "
                                 },
                                 "option_type": {
                                     "enum": [
@@ -989,6 +989,8 @@
                     }
                 }
             }
+<<<<<<< HEAD
+=======
         }
     }
 }

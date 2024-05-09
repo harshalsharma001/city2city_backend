@@ -14,13 +14,23 @@ class jobModel extends BaseModel {
         var result = this.db(tableName)
         var self = this;
         if (count === 1) {
-            result.count(`${tableName}.id as job_count`)
-                .select(`job_track.action as track_status`)
-                .leftJoin(`${this.tableConstants.C2C_JOB_TRACKS} as job_track`, function (q) {
-                    q.on(`job_track.job_id`, '=', `${tableName}.id`);
-                    // Subquery to get the last entry for each job
-                    q.on(`job_track.id`, '=', self.db.raw(`(SELECT MAX(id) FROM ${self.tableConstants.C2C_JOB_TRACKS} WHERE job_id = ${tableName}.id)`));
-                })
+            result
+                .count(`${tableName}.id as job_count`)
+                .leftJoin(
+                    this.db.raw(`(SELECT job_id, MAX(id) as latest_track_id FROM ${self.tableConstants.C2C_JOB_TRACKS} GROUP BY job_id) as latest_track`),
+                    'latest_track.job_id',
+                    `${tableName}.id`
+                )
+                .leftJoin(
+                    `${self.tableConstants.C2C_JOB_TRACKS} as job_track`,
+                    'job_track.id',
+                    'latest_track.latest_track_id'
+                );
+
+            if (filter_by_track_job) {
+                result.where(`job_track.action`, filter_by_track_job);
+            }
+
         } else {
             result.select(
                 `${tableName}.id`,
@@ -55,6 +65,10 @@ class jobModel extends BaseModel {
                 .groupBy(`${tableName}.id`)
                 .limit(limit)
                 .offset(offset)
+
+            if (filter_by_track_job) {
+                result.havingRaw(`track_status = ?`, filter_by_track_job);
+            }
 
         }
 
@@ -105,9 +119,6 @@ class jobModel extends BaseModel {
             result.where(`${tableName}.job_status`, filter_by_job_status);
         }
 
-        if (filter_by_track_job) {
-            result.havingRaw(`track_status = ?`, filter_by_track_job);
-        }
         console.log(result.toString());
         return result.then((res) => {
             if (count === 1) {

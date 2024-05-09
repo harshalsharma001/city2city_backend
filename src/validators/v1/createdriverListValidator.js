@@ -182,17 +182,17 @@ const schema = {
                     },
                 },
 
-                required: ["is_custom_item","quantity","width","height","depth","unit_id","estimated_weight", "estimated_weight_unit_id"],
+                required: ["is_custom_item", "quantity", "width", "height", "depth", "unit_id", "estimated_weight", "estimated_weight_unit_id"],
                 if: {
                     properties: { is_custom_item: { const: "1" } }
                 },
                 then: {
                     required: ["item_name"]
                 },
-                else: { 
-                    required: ["category_id", "item_id"] 
+                else: {
+                    required: ["category_id", "item_id"]
                 }
-               
+
             },
             errorMessage: {
                 type: "Category has invalid json format"
@@ -264,7 +264,7 @@ const schema = {
     },
 
 
-    required: ["category_type_id", "source_location", "source_latitude", "source_longitude", "source_floor_id", "is_source_lift", "destination_location", "destination_latitude", "destination_longitude", "destination_floor_id", "is_destination_lift", "category_json", "vehicle_type_id", "helper_id", "availability_date", "availability_time", "estimated_time", "total_distance", "is_packing"], /** Set required paramenter */
+    required: ["category_type_id", "source_location", "source_latitude", "source_longitude", "destination_location", "destination_latitude", "destination_longitude", "category_json", "vehicle_type_id", "helper_id", "availability_date", "availability_time", "estimated_time", "total_distance", "is_packing"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true  */
 }
 
@@ -338,7 +338,6 @@ export const createdriverListValidator = async function (req, res, next) {
     if (req.body.category_json && (await commonHelpers.isValidJson(req.body.category_json) != false)) {
         /** Parse the category json data */
         req.body.category_json = JSON.parse(req.body.category_json)
-
     }
 
     const isValid = validateSchema(req, schema);

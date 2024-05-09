@@ -29,7 +29,9 @@ class jobService {
         try {
             const requestData = request.query,
                 userData = request.user,
-                listType = requestData.type;
+                listType = requestData.type,
+                filter_by_start_date = requestData.filter_by_start_date,
+                filter_by_end_date = requestData.filter_by_end_date;
 
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
@@ -122,7 +124,7 @@ class jobService {
             }
 
             // Fetch job list based on the query conditions
-            const list = await this.jobModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query, orWhere);
+            const list = await this.jobModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query, orWhere);
             const updatedJobList = list.map(job => ({ ...job, is_direct_job: job.is_admin_assign == this.commonConstants.STATUS.YES ? this.commonConstants.JOB_DIRECT_STATUS.INDIRECT : this.commonConstants.JOB_DIRECT_STATUS.DIRECT }));
 
             let jobList = [...cancelJobList, ...updatedJobList];

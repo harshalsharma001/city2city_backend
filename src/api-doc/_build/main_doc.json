@@ -966,7 +966,7 @@
                     "example": "Mindiii@123",
                     "minLength": 6,
                     "maxLength": 12,
-                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                     "errorMessage": {
                       "type": "The password field must be a string.",
                       "minLength": "Password should have minimum 6 characters.",
@@ -983,7 +983,7 @@
                     "example": "Mindiii@123",
                     "minLength": 6,
                     "maxLength": 12,
-                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                     "errorMessage": {
                       "const": "The password does not match with the confirmed password.",
                       "type": "The confirm password field must be a string.",
@@ -1745,7 +1745,7 @@
                     "example": "Mindiii@123",
                     "minLength": 6,
                     "maxLength": 12,
-                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                     "errorMessage": {
                       "type": "The password field must be a string.",
                       "minLength": "Password should have minimum 6 characters.",
@@ -1762,7 +1762,7 @@
                     "example": "Mindiii@123",
                     "minLength": 6,
                     "maxLength": 12,
-                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                     "errorMessage": {
                       "const": "The password does not match with the confirmed password.",
                       "type": "The confirm password field must be a string.",
@@ -1925,13 +1925,9 @@
                   "source_location",
                   "source_latitude",
                   "source_longitude",
-                  "source_floor_id",
-                  "is_source_lift",
                   "destination_location",
                   "destination_latitude",
                   "destination_longitude",
-                  "destination_floor_id",
-                  "is_destination_lift",
                   "category_json",
                   "vehicle_type_id",
                   "availability_date",
@@ -2484,13 +2480,9 @@
                   "source_location",
                   "source_latitude",
                   "source_longitude",
-                  "source_floor_id",
-                  "is_source_lift",
                   "destination_location",
                   "destination_latitude",
                   "destination_longitude",
-                  "destination_floor_id",
-                  "is_destination_lift",
                   "category_json",
                   "vehicle_type_id",
                   "availability_date",
@@ -3410,6 +3402,24 @@
             "in": "query",
             "name": "search",
             "description": "please enter search value",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "filter_by_start_date",
+            "required": false,
+            "description": "Enter start date to get filtered data(yyyy-mm-dd)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "filter_by_end_date",
+            "required": false,
+            "description": "Enter end date to get filtered data(yyyy-mm-dd)",
             "schema": {
               "type": "string"
             }
@@ -4831,7 +4841,7 @@
                     "example": "Abcd@123",
                     "minLength": 6,
                     "maxLength": 12,
-                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                     "errorMessage": {
                       "type": "The password field must be a string.",
                       "minLength": "Password should have minimum 6 characters.",
@@ -4845,7 +4855,7 @@
                     "example": "Mindiii@123",
                     "minLength": 6,
                     "maxLength": 12,
-                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                     "errorMessage": {
                       "type": "The password field must be a string.",
                       "minLength": "Password should have minimum 6 characters.",
@@ -4859,7 +4869,7 @@
                     "example": "Abcd@123",
                     "minLength": 6,
                     "maxLength": 12,
-                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                     "errorMessage": {
                       "type": "The password field must be a string.",
                       "minLength": "Password should have minimum 6 characters.",
@@ -6902,7 +6912,7 @@
                     "example": "Mindiii@123",
                     "minLength": 6,
                     "maxLength": 12,
-                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                     "errorMessage": {
                       "type": "The password field must be a string.",
                       "minLength": "Password should have minimum 6 characters.",
@@ -6919,7 +6929,7 @@
                     "example": "Mindiii@123",
                     "minLength": 6,
                     "maxLength": 12,
-                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                     "errorMessage": {
                       "const": "The password does not match with the confirmed password.",
                       "type": "The confirm password field must be a string.",
@@ -7657,7 +7667,7 @@
                     "example": "Mindiii@123",
                     "minLength": 6,
                     "maxLength": 12,
-                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                     "errorMessage": {
                       "type": "The password field must be a string.",
                       "minLength": "Password should have minimum 6 characters.",
@@ -7674,7 +7684,7 @@
                     "example": "Mindiii@123",
                     "minLength": 6,
                     "maxLength": 12,
-                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                     "errorMessage": {
                       "const": "The password does not match with the confirmed password.",
                       "type": "The confirm password field must be a string.",
@@ -8067,7 +8077,7 @@
                     "example": "Abcd@123",
                     "minLength": 6,
                     "maxLength": 12,
-                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                     "errorMessage": {
                       "type": "The password field must be a string.",
                       "minLength": "Password should have minimum 6 characters.",
@@ -8081,7 +8091,7 @@
                     "example": "Mindiii@123",
                     "minLength": 6,
                     "maxLength": 12,
-                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                     "errorMessage": {
                       "type": "The password field must be a string.",
                       "minLength": "Password should have minimum 6 characters.",
@@ -8095,7 +8105,7 @@
                     "example": "Abcd@123",
                     "minLength": 6,
                     "maxLength": 12,
-                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                     "errorMessage": {
                       "type": "The password field must be a string.",
                       "minLength": "Password should have minimum 6 characters.",
@@ -11650,6 +11660,24 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "filter_by_start_date",
+            "required": false,
+            "description": "Enter start date to get filtered data(yyyy-mm-dd)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "filter_by_end_date",
+            "required": false,
+            "description": "Enter end date to get filtered data(yyyy-mm-dd)",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -13156,7 +13184,7 @@
                     "example": "Mindiii@123",
                     "minLength": 6,
                     "maxLength": 12,
-                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                     "errorMessage": {
                       "type": "The password field must be a string.",
                       "minLength": "Password should have minimum 6 characters.",
@@ -13173,7 +13201,7 @@
                     "example": "Mindiii@123",
                     "minLength": 6,
                     "maxLength": 12,
-                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                     "errorMessage": {
                       "const": "The password does not match with the confirmed password.",
                       "type": "The confirm password field must be a string.",
@@ -18816,13 +18844,13 @@
                   "option_value": {
                     "type": "string",
                     "minLength": 3,
-                    "maxLength": 10000,
+                    "maxLength": 20000,
                     "errorMessage": {
                       "type": "The option value should be a string",
                       "minLength": "Option value should be at least 3",
-                      "maxLength": "Option value should be at most 10000"
+                      "maxLength": "Option value should be at most 20000"
                     },
-                    "description": "When option_type is 'commission' type then give 1 to 99 or when option_type is 'lift_time' then estimated time (in minutes) else give page content(Min:3, Max:10000) "
+                    "description": "When option_type is 'commission' type then give 1 to 99 or when option_type is 'lift_time' then estimated time (in minutes) else give page content(Min:3, Max:20000) "
                   },
                   "option_type": {
                     "enum": [
@@ -19246,13 +19274,9 @@
                   "source_location",
                   "source_latitude",
                   "source_longitude",
-                  "source_floor_id",
-                  "is_source_lift",
                   "destination_location",
                   "destination_latitude",
                   "destination_longitude",
-                  "destination_floor_id",
-                  "is_destination_lift",
                   "category_json",
                   "vehicle_type_id",
                   "availability_date",
@@ -19803,13 +19827,9 @@
                   "source_location",
                   "source_latitude",
                   "source_longitude",
-                  "source_floor_id",
-                  "is_source_lift",
                   "destination_location",
                   "destination_latitude",
                   "destination_longitude",
-                  "destination_floor_id",
-                  "is_destination_lift",
                   "category_json",
                   "vehicle_type_id",
                   "availability_date",

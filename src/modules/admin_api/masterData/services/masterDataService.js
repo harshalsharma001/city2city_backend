@@ -439,6 +439,15 @@ class masterDataService {
                     metaObj.value_code = requestData.value_code
                 }
 
+                if (refKey == 'property_types') {
+
+                    if (!requestData.time) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'TIME_REQUIRED_TO_UPDATED_FLOOR')
+                    }
+
+                    metaObj.time = requestData.time
+                }
+
                 //Check name is unique or not
                 const checkMasterData = await this.masterDataModel.fetchObjWithSingleRecord({ "value_name": requestData.name, data_ref_key: refKey }, ["id"], this.tableConstants.C2C_MASTER_DATA);
 
