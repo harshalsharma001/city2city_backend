@@ -34,7 +34,10 @@
                                 "dl_expire_date",
                                 "gt_expire_date",
                                 "hr_expire_date",
-                                "pl_expire_date"
+                                "pl_expire_date",
+                                "location",
+                                "latitude",
+                                "longitude"
                             ],
                             "properties": {
                                 "signup_type": {
@@ -182,6 +185,34 @@
                                         "type": "The phone number field must be a string",
                                         "minLength": "Phone number should have minimum 5 digits.",
                                         "maxLength": "Phone number may have maximum 15 digits."
+                                    }
+                                },
+                                "location": {
+                                    "type": "string",
+                                    "description": "Enter Location (minLength : 2)",
+                                    "example": "Vijay Nagar",
+                                    "minLength": 2,
+                                    "errorMessage": {
+                                        "type": "The location field must be a string",
+                                        "minLength": "Location should have minimum 2 characters"
+                                    }
+                                },
+                                "latitude": {
+                                    "type": "string",
+                                    "example": "22.7196",
+                                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                                    "errorMessage": {
+                                        "type": "The latitude field must be a string",
+                                        "pattern": "Latitude not valid"
+                                    }
+                                },
+                                "longitude": {
+                                    "type": "string",
+                                    "example": "75.8577",
+                                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                                    "errorMessage": {
+                                        "type": "The longitude field must be a string",
+                                        "pattern": "Longitude not valid"
                                     }
                                 },
                                 "company_name": {

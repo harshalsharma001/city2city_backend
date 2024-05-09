@@ -63,10 +63,48 @@ const updateProfileSchema = {
                 minLength: 'Company name should have minimum 2 characters.',
                 maxLength: 'Company name may have maximum 100 characters.'
             },
+        },
+        location: {
+            type: "string",
+            minLength: 2,
+            errorMessage: {
+                type: 'The location field must be a string',
+                minLength: 'Location should have minimum 2 characters.',
+            }
+        },
+        latitude: {
+            type: "string",
+            pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+            errorMessage: {
+                type: 'The latitude field must be a string',
+                pattern: 'Latitude not valid '
+
+            },
+        },
+        longitude: {
+            type: "string",
+            pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+            errorMessage: {
+                type: 'The longitude field must be a string',
+                pattern: 'Longitude not valid '
+
+            },
+        },
+        email: {
+            type: "string",
+            minLength: 5,
+            maxLength: 100,
+            format: "email",
+            errorMessage: {
+                type: 'The email field must be a string',
+                minLength: 'Email should have minimum 5 characters.',
+                maxLength: 'Email may have maximum 100 characters.',
+                format: 'Invalid email format.'
+            },
         }
     },
 
-    required: ["first_name", "last_name", "dial_code", "phone_number", "country_code"], /** Set required paramenter */
+    required: ["first_name", "last_name", "dial_code", "phone_number", "country_code", "location", "latitude", "longitude", "email"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true */
 }
 

@@ -205,6 +205,35 @@ const setNotification = async (notificationData, sendPushNotification = true) =>
     }
 }
 
+/**
+ * Generate a random numeric string based on the current time
+ * @param {number} length - Desired length of the output numeric string
+ * @param {string} [prefix=""] - Optional prefix to add to the beginning of the string
+ * @returns {string} A random numeric string derived from the current time
+ */
+async function generateRandomNumericStringFromTime(length, prefix = "") {
+    // Get the current time in milliseconds
+    const currentTime = new Date().getTime();
+
+    // Convert the current time to a string
+    let timeString = currentTime.toString();
+    timeString = timeString.split('').sort(() => Math.random() - 0.5).join('');
+
+    while (timeString.length < length) {
+        timeString += Math.floor(Math.random() * 10).toString();
+    }
+    let uniqueId = prefix + timeString.slice(0, length - prefix.length);
+
+    const uniqueIdCheck = await baseModelObj.fetchObjWithSingleRecord({ 'unique_id': uniqueId }, ['id'], tableConstants.C2C_USERS);
+    console.log(uniqueIdCheck);
+    if (uniqueIdCheck) {
+        await generateRandomNumericStringFromTime(length, prefix);
+    } else {
+        console.log('uniqueId', uniqueId);
+        return await uniqueId;
+    }
+}
+
 const commonHelpers = {
     getOtp,
     encrypt,
@@ -216,7 +245,8 @@ const commonHelpers = {
     prepareResponse,
     isValidJson,
     getRandomString,
-    setNotification
+    setNotification,
+    generateRandomNumericStringFromTime
 }
 
 export default commonHelpers

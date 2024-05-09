@@ -73,7 +73,7 @@ class jobModel extends BaseModel {
 
             prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_PRICE_SETTING} as dps`, "dps.driver_id", "users.id")
 
-            prepareQuery.innerJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "users.id");
+            // prepareQuery.innerJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "users.id");
 
             prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_AVAILABILITY} as driver_avail`, "driver_avail.driver_id", "users.id");
 
@@ -532,12 +532,12 @@ class jobModel extends BaseModel {
             const column = [
                 "latitude",
                 "longitude",
-                this.db.raw(`HaversineDistance('${source_latitude}', '${source_longitude}', location.latitude, location.longitude) AS distance`)
+                this.db.raw(`HaversineDistance('${source_latitude}', '${source_longitude}', users.latitude, users.longitude) AS distance`)
             ];
 
-            const res = this.db(`${tableConstants.C2C_USER_LOCATION} as location`)
+            const res = this.db(`${tableConstants.C2C_USERS} as users`)
                 .select(column)
-                .where({ "user_id": driver_id })
+                .where({ "id": driver_id })
 
             return res;
 
