@@ -139,6 +139,9 @@ class jobService {
 
             jobData.vehicle_type_id = this.commonHelpers.encrypt(jobData.vehicle_type_id)
             jobData.category_type_id = this.commonHelpers.encrypt(jobData.category_id)
+            jobData.helper_id = this.commonHelpers.encrypt(jobData.helper_id)
+            jobData.source_floor_id = this.commonHelpers.encrypt(jobData.source_floor_id)
+            jobData.destination_floor_id = this.commonHelpers.encrypt(jobData.destination_floor_id)
 
             var driverList = await this.commonJobModel.getDriverList(jobData, '', 1);
 
@@ -150,8 +153,6 @@ class jobService {
                     delete element.radius;
                     delete element.distance;
                     delete element.user_doc_status;
-                    delete element.rating;
-                    element.id = this.commonHelpers.encrypt(element.id)
                 }
             }
 
