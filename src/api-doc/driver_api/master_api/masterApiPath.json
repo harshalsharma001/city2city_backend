@@ -487,7 +487,7 @@
                 {
                     "in": "query",
                     "name": "type",
-                    "required": false,
+                    "required": true,
                     "description": "type",
                     "schema": {
                         "type": "string",

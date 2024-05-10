@@ -12,7 +12,7 @@ const schema = {
                 const: 'The password does not match with the confirmed password.',
                 type: 'The confirm password field must be a string.',
                 minLength: 'Old password should have minimum 6 characters.',
-                maxLength: 'Confirm password  should be a maximum of 12 characters.'
+                maxLength: 'Confirm password should be a maximum of 12 characters.'
             },
         },
         password: {
@@ -39,7 +39,7 @@ const schema = {
                 const: 'The password does not match with the confirmed password.',
                 type: 'The confirm password field must be a string.',
                 minLength: 'Password should have minimum 6 characters.',
-                maxLength: 'Confirm password  should be a maximum of 12 characters.',
+                maxLength: 'Confirm password should be a maximum of 12 characters.',
                 pattern: 'Password must contain at least one uppercase, lowercase, number, and a special character.'
             },
         }

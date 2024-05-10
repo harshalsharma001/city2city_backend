@@ -23,7 +23,7 @@ class profileService {
         try {
             let profileData = await this.profileModel.fetchObj({}, this.tableConstants.C2C_ADMIN);
             const folderPathDefault = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
-            const folderPath = this.commonConstants.ADMIN.FILE_UPLOAD_PATH;
+            const folderPath = this.commonConstants.ADMIN_CONSTANT.FILE_UPLOAD_PATH;
             profileData.forEach(element => {
                 element.id = this.commonHelpers.encrypt(element.id);
                 element.profile_img = element.profile_img == null ? `${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg` : `${process.env.S3_BASE_PATH}${folderPath}/${element.profile_img}`
@@ -101,31 +101,32 @@ class profileService {
 
             if (req.files) {
                 let profile_img = req.files.profile_img;
-                if (Math.round(profile_img.size) > this.commonConstants.ADMIN.MAX_ALLOW_SIZE) {
+                if (Math.round(profile_img.size) > this.commonConstants.ADMIN_CONSTANT.MAX_ALLOW_SIZE) {
                     // set response
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "IMAGE_SIZE_IS_GREATOR");
                 }
 
                 //Checking extention of profile_img
                 const extensionName = Path.extname(profile_img.name).toLowerCase(),
-                    allowedExtention = this.commonConstants.ADMIN.ALLOW_EXTENSIONS;
+                    allowedExtention = this.commonConstants.ADMIN_CONSTANT.ALLOW_EXTENSIONS;
+                    
                 if (!allowedExtention.includes(extensionName)) {
                     // set response
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "EXTENSION_NOT_ALLOWED");
                 }
 
-                const uploadeProfileImg = await this.FileUpload.uploadToS3(profile_img, this.commonConstants.ADMIN.FILE_UPLOAD_PATH);
+                var uploadeProfileImg = await this.FileUpload.uploadToS3(profile_img, this.commonConstants.ADMIN_CONSTANT.FILE_UPLOAD_PATH);
                 updateData.profile_img = uploadeProfileImg;
 
-                if (uploadeProfileImg) {
-                    let deleteImg = `${this.commonConstants.UPLOAD_PATH}${this.commonConstants.ADMIN.FILE_UPLOAD_PATH}/${adminData.profile_img}`;
-
-                    await this.FileUpload.deleteFile(deleteImg);
-
-                }
             }
-
+            
             const updateProfile = this.profileModel.updateObj(updateData, where, this.tableConstants.C2C_ADMIN);
+
+            if (uploadeProfileImg && updateProfile) {
+                let deleteImg = `${this.commonConstants.UPLOAD_PATH}${this.commonConstants.ADMIN_CONSTANT.FILE_UPLOAD_PATH}/${adminData.profile_img}`;
+
+                await this.FileUpload.deleteFile(deleteImg);
+            }
 
             if (updateProfile) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, "SUCCESS");
