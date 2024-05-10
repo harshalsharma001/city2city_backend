@@ -18555,7 +18555,7 @@
       }
     },
     "/admin/update-profile": {
-      "patch": {
+      "post": {
         "summary": "Update admin profile",
         "description": "Update profile by admin",
         "tags": [
