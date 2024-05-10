@@ -1,5 +1,6 @@
 import BaseModel from '~/models/BaseModel';
 import tableConstants from '~/constants/tableConstants';
+import { StatusCodes } from "http-status-codes";
 
 class jobModel extends BaseModel {
 
@@ -18,7 +19,7 @@ class jobModel extends BaseModel {
     */
 
     async getDriverList(requestData, id, for_admin = 0) {
-        console.log(requestData);
+
         var currentDate = new Date(requestData.availability_date);
         const date = new Date()
         /** Create an array to store the names of the days */
@@ -106,84 +107,77 @@ class jobModel extends BaseModel {
 
             if (id == undefined || id == "") {
                 let resultData = await prepareQuery.then(async (res) => {
+                    console.log('res', res);
+                    if (res != undefined) {
+                        for (let index = 0; index < res.length; index++) {
 
-                    if (for_admin == 1) {
-
-                        return await res;
-
-                    } else {
-
-                        if (res != undefined) {
-                            for (let index = 0; index < res.length; index++) {
-
-                                //Manage email visible like that xxx@mailinator.com
-                                if (res[index].email != undefined && res[index].email != "") {
-                                    const emailIndex = res[index].email.indexOf('@');
-                                    if (emailIndex !== -1) {
-                                        const beforeText = res[index].email.slice(0, emailIndex);
-                                        const replacText = 'x'.repeat(beforeText.length);
-                                        const domainPart = res[index].email.slice(emailIndex);
-                                        res[index].email = replacText + domainPart;
-                                    } else {
-                                        res[index].email = res[index].email; // Return the original email if '@' is not found
-                                    }
+                            //Manage email visible like that xxx@mailinator.com
+                            if (res[index].email != undefined && res[index].email != "") {
+                                const emailIndex = res[index].email.indexOf('@');
+                                if (emailIndex !== -1) {
+                                    const beforeText = res[index].email.slice(0, emailIndex);
+                                    const replacText = 'x'.repeat(beforeText.length);
+                                    const domainPart = res[index].email.slice(emailIndex);
+                                    res[index].email = replacText + domainPart;
+                                } else {
+                                    res[index].email = res[index].email; // Return the original email if '@' is not found
                                 }
-
-                                //manage phone number like that xxxxxxx2134
-                                if (res[index].phone_number != undefined && res[index].phone_number != "") {
-                                    const visibleDigits = 4;
-                                    const lastFourDigits = res[index].phone_number.slice(-visibleDigits);
-                                    const obfuscatedPart = 'x'.repeat(res[index].phone_number.length - visibleDigits);
-                                    res[index].phone_number = obfuscatedPart + lastFourDigits;
-                                }
-
-                                //Calculate extra hour price
-                                const hour = Number(requestData.estimated_time) / Number(this.commonConstants.PER_HOUR_VALUE)
-
-                                res[index].amount = await this.driverCalculation(res[index], requestData);
-                                res[index].discount = 0.0;
-                                res[index].coupon_code = "";
-                                res[index].coupon_code_value = "";
-
-                                if (requestData.coupon_code) {
-                                    const checkCouponCode = await this.fetchFirstObj({ "coupon_code": requestData.coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, tableConstants.C2C_COUPONS),
-                                        currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
-                                    if (checkCouponCode && (currentDate < await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
-                                        if (checkCouponCode.type == this.commonConstants.COUPON_TYPE_FLAT) {
-                                            res[index].discount = parseFloat(checkCouponCode.value)
-                                            res[index].coupon_code = checkCouponCode.coupon_code
-                                            res[index].coupon_code_value = checkCouponCode.value
-                                        } else {
-                                            res[index].discount = parseFloat((res[index].amount * checkCouponCode.value) / 100)
-                                            res[index].coupon_code = checkCouponCode.coupon_code
-                                            res[index].coupon_code_value = checkCouponCode.value
-                                        }
-                                    }
-                                }
-                                res[index].total_amount = parseFloat(res[index].amount - res[index].discount);
-                                res[index].extra_per_hours_price = Number(res[index].amount / hour).toFixed(2);
-                                res[index].currency_code = this.commonConstants.CURRENCY.CODE;
-                                res[index].currency_symbol = this.commonConstants.CURRENCY.SYMBOL;
-                                res[index].rating = JSON.parse(res[index].rating)
-                                let jobs_booked = await this.getCount(tableConstants.C2C_JOBS, { 'driver_id': res[index].id, 'job_status': this.commonConstants.JOB.JOB_STATUS.COMPLETE })
-                                res[index].jobs_booked = jobs_booked;
-                                res[index].id = await this.commonHelpers.encrypt(res[index].id);
-                                delete res[index].radius;
-                                delete res[index].distance;
-                                delete res[index].time_slots;
-
-                                // if (res[index].total_amount < 0) {
-                                //     delete res[index];
-                                // }
-
                             }
-                            res.sort((a, b) => a.total_amount - b.total_amount);
-                            const finalRes = res.filter(a => a.total_amount > 0);
-                            return await finalRes;
-                        } else {
-                            return resultData;
+
+                            //manage phone number like that xxxxxxx2134
+                            if (res[index].phone_number != undefined && res[index].phone_number != "") {
+                                const visibleDigits = 4;
+                                const lastFourDigits = res[index].phone_number.slice(-visibleDigits);
+                                const obfuscatedPart = 'x'.repeat(res[index].phone_number.length - visibleDigits);
+                                res[index].phone_number = obfuscatedPart + lastFourDigits;
+                            }
+
+                            //Calculate extra hour price
+                            const hour = Number(requestData.estimated_time) / Number(this.commonConstants.PER_HOUR_VALUE)
+
+                            res[index].amount = await this.driverCalculation(res[index], requestData);
+                            res[index].discount = 0.0;
+                            res[index].coupon_code = "";
+                            res[index].coupon_code_value = "";
+
+                            if (requestData.coupon_code) {
+                                const checkCouponCode = await this.fetchFirstObj({ "coupon_code": requestData.coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, tableConstants.C2C_COUPONS),
+                                    currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
+                                if (checkCouponCode && (currentDate < await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
+                                    if (checkCouponCode.type == this.commonConstants.COUPON_TYPE_FLAT) {
+                                        res[index].discount = parseFloat(checkCouponCode.value)
+                                        res[index].coupon_code = checkCouponCode.coupon_code
+                                        res[index].coupon_code_value = checkCouponCode.value
+                                    } else {
+                                        res[index].discount = parseFloat((res[index].amount * checkCouponCode.value) / 100)
+                                        res[index].coupon_code = checkCouponCode.coupon_code
+                                        res[index].coupon_code_value = checkCouponCode.value
+                                    }
+                                }
+                            }
+                            res[index].total_amount = parseFloat(res[index].amount - res[index].discount);
+                            res[index].extra_per_hours_price = Number(res[index].amount / hour).toFixed(2);
+                            res[index].currency_code = this.commonConstants.CURRENCY.CODE;
+                            res[index].currency_symbol = this.commonConstants.CURRENCY.SYMBOL;
+                            res[index].rating = JSON.parse(res[index].rating)
+                            let jobs_booked = await this.getCount(tableConstants.C2C_JOBS, { 'driver_id': res[index].id, 'job_status': this.commonConstants.JOB.JOB_STATUS.COMPLETE })
+                            res[index].jobs_booked = jobs_booked;
+                            res[index].id = await this.commonHelpers.encrypt(res[index].id);
+                            delete res[index].radius;
+                            delete res[index].distance;
+                            delete res[index].time_slots;
+
+                            // if (res[index].total_amount < 0) {
+                            //     delete res[index];
+                            // }
 
                         }
+
+                        res.sort((a, b) => a.total_amount - b.total_amount);
+                        const finalRes = res.filter(a => a.total_amount > 0);
+                        return await finalRes;
+                    } else {
+                        return resultData;
                     }
                 });
 
@@ -281,6 +275,7 @@ class jobModel extends BaseModel {
             }
 
         } catch (error) {
+            console.log(error);
             return error;
         }
 
