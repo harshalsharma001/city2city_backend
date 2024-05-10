@@ -11,15 +11,14 @@ const auth = new Router();
 // Import the container
 const container = require('~/dependency'),
     authApiController = container.resolve("authApiController"),
-    checkApiHeaders = container.resolve("checkApiHeaders"),
-    jwtVerifyToken = container.resolve("jwtVerifyToken");
+    checkApiHeaders = container.resolve("checkApiHeaders");
 
 /*
 * Create routes for sign up method in authController
 */
 
 
-auth.post('/signup',checkApiHeaders,signupValidator, (req, res, next) => { authApiController.signup(req, res, next); });
+auth.post('/signup', checkApiHeaders, signupValidator, (req, res, next) => { authApiController.signup(req, res, next); });
 
 
 

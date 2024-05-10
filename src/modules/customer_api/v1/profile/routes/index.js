@@ -12,43 +12,44 @@ const profile = new Router();
 const container = require('~/dependency'),
     profileController = container.resolve("profileController"),
     checkApiHeaders = container.resolve("checkApiHeaders"),
+    verifyAccess = container.resolve("verifyAccess"),
     jwtVerifyToken = container.resolve("jwtVerifyToken");
 
 // Create routes for save support  method in profileController
-profile.post("/support", checkApiHeaders, jwtVerifyToken, supportValidator, (req, res, next) => { profileController.saveSupportData(req, res, next); });
+profile.post("/support", checkApiHeaders, jwtVerifyToken, verifyAccess, supportValidator, (req, res, next) => { profileController.saveSupportData(req, res, next); });
 
 // Create routes for change notification status service method in profileController
-profile.put("/change-notifiaction-status", checkApiHeaders, jwtVerifyToken, changeNotiStatusValidator, (req, res, next) => { profileController.changeNotificationStatus(req, res, next); });
+profile.put("/change-notifiaction-status", checkApiHeaders, jwtVerifyToken, verifyAccess, changeNotiStatusValidator, (req, res, next) => { profileController.changeNotificationStatus(req, res, next); });
 
 /**
  * Create route for delete account
  */
-profile.delete('/delete-account', checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.deleteAccount(req, res, next); });
+profile.delete('/delete-account', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.deleteAccount(req, res, next); });
 
 /**
  * Create route for logout account
  */
-profile.put('/logout-account', checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.logoutAccount(req, res, next); });
+profile.put('/logout-account', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.logoutAccount(req, res, next); });
 
 /**
  * Create route for update profile
 */
-profile.put('/profile', checkApiHeaders, jwtVerifyToken, updateProfileValidator, (req, res, next) => { profileController.updateProfile(req, res, next); });
+profile.put('/profile', checkApiHeaders, jwtVerifyToken, verifyAccess, updateProfileValidator, (req, res, next) => { profileController.updateProfile(req, res, next); });
 
 /**
  * Create route for get profile
 */
-profile.get('/profile', checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.getProfile(req, res, next); });
+profile.get('/profile', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.getProfile(req, res, next); });
 
 /**
  * Create route for change password
 */
-profile.put('/change-password', checkApiHeaders, jwtVerifyToken, changePasswordValidator, (req, res, next) => { profileController.changePassword(req, res, next); });
+profile.put('/change-password', checkApiHeaders, jwtVerifyToken, verifyAccess, changePasswordValidator, (req, res, next) => { profileController.changePassword(req, res, next); });
 
 /**
  * Create route for save location data
 */
-profile.post('/location', checkApiHeaders, jwtVerifyToken, userLocationValidator, (req, res, next) => { profileController.saveLocationData(req, res, next); });
+profile.post('/location', checkApiHeaders, jwtVerifyToken, verifyAccess, userLocationValidator, (req, res, next) => { profileController.saveLocationData(req, res, next); });
 
 
 export { profile };

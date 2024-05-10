@@ -408,11 +408,14 @@ class jobModel extends BaseModel {
                 }
             });
 
-            //Get the arrival distance 
-            Arrivalmiles = Number(sourceToDrivermiles).toFixed(2) - miles_before_running_mileage.toFixed(2);
+            if (sourceToDrivermiles > miles_before_running_mileage) {
+                //Get the arrival distance 
+                Arrivalmiles = Number(sourceToDrivermiles).toFixed(2) - miles_before_running_mileage.toFixed(2);
 
-            /** Get amount of arrival miles */
-            arrivalMilesAmount = Arrivalmiles.toFixed(2) * arrvival_running_milleage.toFixed(2);
+                /** Get amount of arrival miles */
+                arrivalMilesAmount = Arrivalmiles.toFixed(2) * arrvival_running_milleage.toFixed(2);
+            }
+
 
             /** Get Amount of per milleage */
             totalmilleageAmount = Number(totalmilleageData).toFixed(2) * milleage.toFixed(2);

@@ -12,27 +12,28 @@ const driver = new Router();
 const container = require('~/dependency'),
     driverController = container.resolve("driverController"),
     checkApiHeaders = container.resolve("checkApiHeaders"),
-    jwtVerifyToken = container.resolve("jwtVerifyToken");
+    jwtVerifyToken = container.resolve("jwtVerifyToken"),
+    verifyAccess = container.resolve("verifyAccess");
 
 // Create routes for driver list service method in driverController
-driver.get("/driver-list", checkApiHeaders, jwtVerifyToken, (req, res, next) => { driverController.driverList(req, res, next); });
+driver.get("/driver-list", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { driverController.driverList(req, res, next); });
 
 // Create routes for driver details service method in driverController
-driver.post("/driver-details", checkApiHeaders, jwtVerifyToken, driverIdValidator, (req, res, next) => { driverController.driverDetails(req, res, next); });
+driver.post("/driver-details", checkApiHeaders, jwtVerifyToken, verifyAccess, driverIdValidator, (req, res, next) => { driverController.driverDetails(req, res, next); });
 
 // Create routes for change driver documents status service method in driverController
-driver.patch("/change-driver-document-status", checkApiHeaders, jwtVerifyToken, changeDriverDocStatusValidator, (req, res, next) => { driverController.changeDriverDocStatus(req, res, next); });
+driver.patch("/change-driver-document-status", checkApiHeaders, jwtVerifyToken, verifyAccess, changeDriverDocStatusValidator, (req, res, next) => { driverController.changeDriverDocStatus(req, res, next); });
 
 // Create routes for change user status service method in driverController
-driver.patch("/change-user-status", checkApiHeaders, jwtVerifyToken, userIdValidator, (req, res, next) => { driverController.changeUserStatus(req, res, next); });
+driver.patch("/change-user-status", checkApiHeaders, jwtVerifyToken, verifyAccess, userIdValidator, (req, res, next) => { driverController.changeUserStatus(req, res, next); });
 
 // Create routes for change driver service status service method in driverController
-driver.patch("/change-driver-service-status", checkApiHeaders, jwtVerifyToken, changeDriverServiceStatusValidator, (req, res, next) => { driverController.changeDriverServiceStatus(req, res, next); });
+driver.patch("/change-driver-service-status", checkApiHeaders, jwtVerifyToken, verifyAccess, changeDriverServiceStatusValidator, (req, res, next) => { driverController.changeDriverServiceStatus(req, res, next); });
 
 // Create routes for change driver vehicle status service method in driverController
-driver.patch("/change-driver-vehicle-status", checkApiHeaders, jwtVerifyToken, changeDriverVehicleStatusValidator, (req, res, next) => { driverController.changeDriverVehicleStatus(req, res, next); });
+driver.patch("/change-driver-vehicle-status", checkApiHeaders, jwtVerifyToken, verifyAccess, changeDriverVehicleStatusValidator, (req, res, next) => { driverController.changeDriverVehicleStatus(req, res, next); });
 
 // Create routes for driver review list service method in driverController
-driver.get("/driver-review-list", checkApiHeaders, jwtVerifyToken, (req, res, next) => { driverController.driverReviewList(req, res, next); });
+driver.get("/driver-review-list", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { driverController.driverReviewList(req, res, next); });
 
 export { driver };

@@ -7,12 +7,13 @@ const notification = new Router();
 const container = require('~/dependency'),
     adminNotificationController = container.resolve("adminNotificationController"),
     checkApiHeaders = container.resolve("checkApiHeaders"),
+    verifyAccess = container.resolve("verifyAccess"),
     jwtVerifyToken = container.resolve("jwtVerifyToken");
 
 // Create routes for notification list method in adminNotificationController
-notification.get("/notification-list", checkApiHeaders, jwtVerifyToken, (req, res, next) => { adminNotificationController.notificationList(req, res, next); });
+notification.get("/notification-list", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { adminNotificationController.notificationList(req, res, next); });
 
 // Create routes for read notification method in adminNotificationController
-notification.get("/read-notification", checkApiHeaders, jwtVerifyToken, (req, res, next) => { adminNotificationController.readNotification(req, res, next); });
+notification.get("/read-notification", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { adminNotificationController.readNotification(req, res, next); });
 
 export { notification };
