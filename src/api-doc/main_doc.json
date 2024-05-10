@@ -545,7 +545,7 @@
             }
         },
         "/admin/update-profile": {
-            "patch": {
+            "post": {
                 "$ref": "././admin_api/profile/profilePath.json#/components/update-profile"
             }
         },

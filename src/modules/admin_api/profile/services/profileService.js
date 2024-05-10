@@ -21,7 +21,10 @@ class profileService {
 
     async fetchProfileData(req) {
         try {
-            let profileData = await this.profileModel.fetchObj({}, this.tableConstants.C2C_ADMIN);
+            const where = {
+                'id': req.user.user_id
+            };
+            let profileData = await this.profileModel.fetchObj(where, this.tableConstants.C2C_ADMIN);
             const folderPathDefault = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
             const folderPath = this.commonConstants.ADMIN_CONSTANT.FILE_UPLOAD_PATH;
             profileData.forEach(element => {
