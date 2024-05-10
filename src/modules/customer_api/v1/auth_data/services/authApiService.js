@@ -40,7 +40,9 @@ class authApiService {
             social_id = req.body.social_id,
             social_type = req.body.social_type,
             is_guest_user = req.body.is_guest_user,
-            currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
+            currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
+            currentYear = this.DateTimeUtil.getCurrentYear(),
+            nextYear = this.DateTimeUtil.getNextYear();
 
 
         // social signup validation for social id 
@@ -143,13 +145,15 @@ class authApiService {
                         password: randomPassword,
                         admin_base_url: process.env.ASSETS_URL_BASE,
                         logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
-                        app_name: process.env.APP_NAME
+                        app_name: process.env.APP_NAME,
+                        currentYear: currentYear,
+                        nextYear: nextYear
                     }
                 };
 
                 this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+                    console.log('welcome mail sent', emailReturn);
                     if (emailReturn.emailReturn == true) {
-                        console.log('welcome mail sent', emailReturn);
                     }
 
                 })
@@ -195,6 +199,7 @@ class authApiService {
         var userData = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userId[0] }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
         var response = await this.commonHelpers.getLoginResponse(userData);
 
+        console.log('is_guest_user', is_guest_user);
         if (!is_guest_user) {
             const mailOptions = {
                 from: process.env.SMTP_FROM_MAIL, // sender address 
@@ -210,6 +215,8 @@ class authApiService {
             };
 
             this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+                console.log('emailReturn', emailReturn);
+
                 if (emailReturn.emailReturn == true) {
                     console.log('welcome mail sent', emailReturn);
                 }
