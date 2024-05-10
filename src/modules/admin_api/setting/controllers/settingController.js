@@ -48,7 +48,7 @@ class settingController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
-    // Category List controller
+    // Option List controller
     async fetchCommission(req, res, next) {
         const returnData = await this.masterApiCommonService.fetchCommission(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);

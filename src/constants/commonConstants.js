@@ -72,7 +72,11 @@ const commonConstants = {
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp"],
         FILE_UPLOAD_PATH: "vehicle"
     },
-
+    ADMIN_CONSTANT: {
+        MAX_ALLOW_SIZE: 10485760, // 10MB
+        ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp"],
+        FILE_UPLOAD_PATH: "admin"
+    },
 
     DOCUMENTS_TYPE: {
         DRIVING_LINCENCE: 'driving_lincence',

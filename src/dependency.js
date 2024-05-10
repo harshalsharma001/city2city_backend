@@ -73,11 +73,11 @@ container.register({
 });
 
 // profile api related classes 
-// container.register({
-//   profileController: asClass(require('./modules/admin_api/profile/controllers/profileController')).singleton(),
-//   profileService: asClass(require('./modules/admin_api/profile/services/profileService')).singleton(),
-//   profileModel: asClass(require('./modules/admin_api/profile/models/profileModel')).singleton()
-// });
+container.register({
+  adminProfileController: asClass(require('./modules/admin_api/profile/controllers/profileController')).singleton(),
+  adminProfileService: asClass(require('./modules/admin_api/profile/services/profileService')).singleton(),
+  profileModel: asClass(require('./modules/admin_api/profile/models/profileModel')).singleton()
+});
 
 // Job api related classes 
 container.register({
