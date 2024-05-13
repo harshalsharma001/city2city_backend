@@ -118,6 +118,7 @@ class authApiService {
             'last_name': last_name,
             'email': email,
             'dial_code': dial_code,
+            "unique_id": await this.commonHelpers.generateRandomNumericStringFromTime(8, 'D'),
             'phone_number': phone_num,
             'country_code': phone_country_code,
             'signup_type': signup_type,

@@ -6,20 +6,21 @@ const coupon = new Router();
 
 // Import the container
 const container = require('~/dependency'),
-couponController = container.resolve("couponController"),
+    couponController = container.resolve("couponController"),
     checkApiHeaders = container.resolve("checkApiHeaders"),
+    verifyAccess = container.resolve("verifyAccess"),
     jwtVerifyToken = container.resolve("jwtVerifyToken");
 
 // Create routes for coupon list service method in couponController
-coupon.get("/coupon-list", checkApiHeaders, jwtVerifyToken, (req, res, next) => { couponController.couponList(req, res, next); });
+coupon.get("/coupon-list", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { couponController.couponList(req, res, next); });
 
 // Create routes for add coupon service method in couponController
-coupon.post("/add-coupon", checkApiHeaders, jwtVerifyToken, couponValidator, (req, res, next) => { couponController.addCoupon(req, res, next); });
+coupon.post("/add-coupon", checkApiHeaders, jwtVerifyToken, verifyAccess, couponValidator, (req, res, next) => { couponController.addCoupon(req, res, next); });
 
 // Create routes for delete coupon service method in couponController
-coupon.delete("/delete-coupon", checkApiHeaders, jwtVerifyToken, (req, res, next) => { couponController.deleteCoupon(req, res, next); });
+coupon.delete("/delete-coupon", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { couponController.deleteCoupon(req, res, next); });
 
 // Create routes for delete coupon service method in couponController
-coupon.patch("/change-coupon-status", checkApiHeaders, jwtVerifyToken, (req, res, next) => { couponController.changeCouponStatus(req, res, next); });
+coupon.patch("/change-coupon-status", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { couponController.changeCouponStatus(req, res, next); });
 
 export { coupon };

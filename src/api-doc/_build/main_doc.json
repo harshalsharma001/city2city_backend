@@ -5021,7 +5021,8 @@
                   "last_name",
                   "dial_code",
                   "phone_number",
-                  "country_code"
+                  "country_code",
+                  "email"
                 ],
                 "properties": {
                   "first_name": {
@@ -5076,6 +5077,20 @@
                     "type": "string",
                     "format": "binary",
                     "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Enter email (minLength : 50, maxLength : 100 )",
+                    "example": "customer@mailinator.com",
+                    "minLength": 5,
+                    "maxLength": 100,
+                    "format": "email",
+                    "errorMessage": {
+                      "type": "The email field must be a string",
+                      "minLength": "Email should have minimum 5 characters.",
+                      "maxLength": "Email may have maximum 100 characters.",
+                      "format": "Invalid email format."
+                    }
                   },
                   "country_code": {
                     "type": "string",
@@ -6824,7 +6839,10 @@
                   "dl_expire_date",
                   "gt_expire_date",
                   "hr_expire_date",
-                  "pl_expire_date"
+                  "pl_expire_date",
+                  "location",
+                  "latitude",
+                  "longitude"
                 ],
                 "properties": {
                   "signup_type": {
@@ -6972,6 +6990,34 @@
                       "type": "The phone number field must be a string",
                       "minLength": "Phone number should have minimum 5 digits.",
                       "maxLength": "Phone number may have maximum 15 digits."
+                    }
+                  },
+                  "location": {
+                    "type": "string",
+                    "description": "Enter Location (minLength : 2)",
+                    "example": "Vijay Nagar",
+                    "minLength": 2,
+                    "errorMessage": {
+                      "type": "The location field must be a string",
+                      "minLength": "Location should have minimum 2 characters"
+                    }
+                  },
+                  "latitude": {
+                    "type": "string",
+                    "example": "22.7196",
+                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                    "errorMessage": {
+                      "type": "The latitude field must be a string",
+                      "pattern": "Latitude not valid"
+                    }
+                  },
+                  "longitude": {
+                    "type": "string",
+                    "example": "75.8577",
+                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                    "errorMessage": {
+                      "type": "The longitude field must be a string",
+                      "pattern": "Longitude not valid"
                     }
                   },
                   "company_name": {
@@ -10564,7 +10610,11 @@
                   "last_name",
                   "dial_code",
                   "phone_number",
-                  "country_code"
+                  "country_code",
+                  "location",
+                  "latitude",
+                  "longitude",
+                  "email"
                 ],
                 "properties": {
                   "first_name": {
@@ -10615,6 +10665,20 @@
                       "maxLength": "Company name may have maximum 100 characters."
                     }
                   },
+                  "email": {
+                    "type": "string",
+                    "description": "Enter email (minLength : 50, maxLength : 100 )",
+                    "example": "driver@mailinator.com",
+                    "minLength": 5,
+                    "maxLength": 100,
+                    "format": "email",
+                    "errorMessage": {
+                      "type": "The email field must be a string",
+                      "minLength": "Email should have minimum 5 characters.",
+                      "maxLength": "Email may have maximum 100 characters.",
+                      "format": "Invalid email format."
+                    }
+                  },
                   "phone_number": {
                     "type": "string",
                     "description": "Enter phone number (minLength : 5, maxLength : 15 )",
@@ -10642,6 +10706,34 @@
                       "type": "The country code field must be a string",
                       "minLength": "Country code should have minimum 2 characters",
                       "maxLength": "Country code may have maximum 4 characters."
+                    }
+                  },
+                  "location": {
+                    "type": "string",
+                    "description": "Enter Location (minLength : 2)",
+                    "example": "Vijay Nagar",
+                    "minLength": 2,
+                    "errorMessage": {
+                      "type": "The location field must be a string",
+                      "minLength": "Location should have minimum 2 characters"
+                    }
+                  },
+                  "latitude": {
+                    "type": "string",
+                    "example": "22.7196",
+                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                    "errorMessage": {
+                      "type": "The latitude field must be a string",
+                      "pattern": "Latitude not valid"
+                    }
+                  },
+                  "longitude": {
+                    "type": "string",
+                    "example": "75.8577",
+                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                    "errorMessage": {
+                      "type": "The longitude field must be a string",
+                      "pattern": "Longitude not valid"
                     }
                   }
                 }

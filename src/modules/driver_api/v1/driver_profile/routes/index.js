@@ -17,95 +17,96 @@ const profile = new Router();
 
 // Import the container
 const container = require('~/dependency'),
-profileController = container.resolve("profileController"),
+    profileController = container.resolve("profileController"),
     checkApiHeaders = container.resolve("checkApiHeaders"),
-    jwtVerifyToken = container.resolve("jwtVerifyToken");
+    jwtVerifyToken = container.resolve("jwtVerifyToken"),
+    verifyAccess = container.resolve("verifyAccess");
 
 // Create routes for save document service method in profileController
-profile.post("/document", checkApiHeaders, jwtVerifyToken, documentValidator, (req, res, next) => { profileController.saveDocument(req, res, next); });
+profile.post("/document", checkApiHeaders, jwtVerifyToken, verifyAccess, documentValidator, (req, res, next) => { profileController.saveDocument(req, res, next); });
 
 // Create routes for get driver document method in profileController
-profile.get("/document", checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.getDocumentList(req, res, next); });
+profile.get("/document", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.getDocumentList(req, res, next); });
 
 
 // Create routes for save driver radius method in profileController
-profile.put("/radius", checkApiHeaders, jwtVerifyToken, driverRadiusvalidator, (req, res, next) => { profileController.saveRadiusData(req, res, next); });
+profile.put("/radius", checkApiHeaders, jwtVerifyToken, verifyAccess, driverRadiusvalidator, (req, res, next) => { profileController.saveRadiusData(req, res, next); });
 
 // Create routes for get driver radius method in profileController
-profile.get("/radius", checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.driverRadiusList(req, res, next); });
+profile.get("/radius", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.driverRadiusList(req, res, next); });
 
 // Create routes for save driver services method in profileController
-profile.post("/service", checkApiHeaders, jwtVerifyToken, driverServiceValidator, (req, res, next) => { profileController.saveServiceData(req, res, next); });
+profile.post("/service", checkApiHeaders, jwtVerifyToken, verifyAccess, driverServiceValidator, (req, res, next) => { profileController.saveServiceData(req, res, next); });
 
 // Create routes for get driver service method in profileController
-profile.get("/service", checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.driverServiceList(req, res, next); });
+profile.get("/service", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.driverServiceList(req, res, next); });
 
 // Create routes for save vehicle service method in profileController
-profile.post("/vehicle", checkApiHeaders, jwtVerifyToken, vehicleValidator, (req, res, next) => { profileController.saveVehicleData(req, res, next); });
+profile.post("/vehicle", checkApiHeaders, jwtVerifyToken, verifyAccess, vehicleValidator, (req, res, next) => { profileController.saveVehicleData(req, res, next); });
 
 // Create routes for get driver vehicle method in profileController
-profile.get("/vehicle", checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.getVehicleList(req, res, next); });
+profile.get("/vehicle", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.getVehicleList(req, res, next); });
 
 // Create routes for delete driver vehicle method in profileController
-profile.delete("/vehicle/:driver_vehicle_id", checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.deleteVehicle(req, res, next); });
+profile.delete("/vehicle/:driver_vehicle_id", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.deleteVehicle(req, res, next); });
 
 // Create routes for save price setting method in profileController
-profile.post("/save-price", checkApiHeaders, jwtVerifyToken, priceSettingValidator, (req, res ,next) => {profileController.savePriceData(req, res ,next); });
+profile.post("/save-price", checkApiHeaders, jwtVerifyToken, verifyAccess, priceSettingValidator, (req, res, next) => { profileController.savePriceData(req, res, next); });
 
 // Create routes for get price setting method in profileController
-profile.get("/price-setting-list", checkApiHeaders, jwtVerifyToken, (req, res ,next) => {profileController.priceSettingList(req, res ,next); });
+profile.get("/price-setting-list", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.priceSettingList(req, res, next); });
 
 /*
  * create routes for save driver schedule method in profileController
 */
-profile.post("/save-schedule", checkApiHeaders, jwtVerifyToken, scheduleValidation, (req, res, next) => {profileController.saveSchedule(req, res, next); });
+profile.post("/save-schedule", checkApiHeaders, jwtVerifyToken, verifyAccess, scheduleValidation, (req, res, next) => { profileController.saveSchedule(req, res, next); });
 
 /*
  * create routes for get driver schedule list method in profileController
 */
-profile.get("/schedule-list", checkApiHeaders, jwtVerifyToken, (req, res, next) => {profileController.getScheduleList(req, res, next); });
+profile.get("/schedule-list", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.getScheduleList(req, res, next); });
 
 // Create routes for change notification status service method in profileController
-profile.put("/change-notifiaction-status", checkApiHeaders, jwtVerifyToken, changeNotiStatusValidator, (req, res, next) => { profileController.changeNotificationStatus(req, res, next); });
+profile.put("/change-notifiaction-status", checkApiHeaders, jwtVerifyToken, verifyAccess, changeNotiStatusValidator, (req, res, next) => { profileController.changeNotificationStatus(req, res, next); });
 
 /**
  * Create route for delete account
  */
-profile.delete('/delete-account', checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.deleteAccount(req, res, next); });
+profile.delete('/delete-account', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.deleteAccount(req, res, next); });
 
 /**
  * Create route for logout account
  */
-profile.put('/logout-account', checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.logoutAccount(req, res, next); });
+profile.put('/logout-account', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.logoutAccount(req, res, next); });
 
 /**
  * Create route for update profile
 */
-profile.put('/profile', checkApiHeaders, jwtVerifyToken, updateProfileValidator, (req, res, next) => { profileController.updateProfile(req, res, next); });
+profile.put('/profile', checkApiHeaders, jwtVerifyToken, verifyAccess, updateProfileValidator, (req, res, next) => { profileController.updateProfile(req, res, next); });
 
 /**
  * Create route for get profile
 */
-profile.get('/profile', checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.getProfile(req, res, next); });
+profile.get('/profile', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.getProfile(req, res, next); });
 
 /**
  * Create route for change password
 */
-profile.put('/change-password', checkApiHeaders, jwtVerifyToken, changePasswordValidator, (req, res, next) => { profileController.changePassword(req, res, next); });
+profile.put('/change-password', checkApiHeaders, jwtVerifyToken, verifyAccess, changePasswordValidator, (req, res, next) => { profileController.changePassword(req, res, next); });
 
 /**
  * Create route for save location data
 */
-profile.post('/location', checkApiHeaders, jwtVerifyToken, userLocationValidator, (req, res, next) => { profileController.saveLocationData(req, res, next); });
+profile.post('/location', checkApiHeaders, jwtVerifyToken, verifyAccess, userLocationValidator, (req, res, next) => { profileController.saveLocationData(req, res, next); });
 
 /**
  * Create route for save contact suppor
 */
-profile.post('/save-contact-support', checkApiHeaders, jwtVerifyToken, contactSupportValidator, (req, res, next) => { profileController.saveContactSupportData(req, res, next); });
+profile.post('/save-contact-support', checkApiHeaders, jwtVerifyToken, verifyAccess, contactSupportValidator, (req, res, next) => { profileController.saveContactSupportData(req, res, next); });
 
 /**
  * Create route to get support category list
 */
-profile.get('/support-category-list', checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.supportCategoryList(req, res, next); });
+profile.get('/support-category-list', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.supportCategoryList(req, res, next); });
 
 export { profile };

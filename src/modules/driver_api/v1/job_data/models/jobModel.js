@@ -198,8 +198,6 @@ class jobModel extends BaseModel {
 
             .innerJoin(`${tableConstants.C2C_DRIVER_AVAILABILITY} as driver_avail`, "driver_avail.driver_id", "u2.id")
 
-            .innerJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "u2.id")
-
             .innerJoin(`${tableConstants.C2C_USER_VEHICLES} as uv`, "uv.user_id", "u2.id")
 
             .where(query)

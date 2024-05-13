@@ -74,7 +74,7 @@ class authService {
 
             //Assing device values in adminDataObj
             adminData.device_id = requestHeader["device-id"];
-        
+
             //call helper function to get prepare login response
             let responseData = await this.commonHelpers.getLoginResponse(adminData, adminType);
 
