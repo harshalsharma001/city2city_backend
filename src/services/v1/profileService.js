@@ -70,7 +70,7 @@ class profileService {
             const emailCheck = await this.baseModel.fetchObjWithSingleRecord({ 'email': requestData.email }, ['id'], this.tableConstants.C2C_USERS);
 
             // Email already exist
-            if (emailCheck && emailCheck.id != userId) {
+            if (emailCheck && emailCheck.id != userId && emailCheck.is_deleted == this.commonConstants.STATUS.NO) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "EMAIL_EXIST")
             }
 
