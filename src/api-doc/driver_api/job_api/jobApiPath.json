@@ -1,0 +1,1034 @@
+{
+    "components": {
+        "get-job-list": {
+            "summary": "Get job list.",
+            "description": "Get job list",
+            "tags": [
+                "Driver- Jobs"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "type",
+                    "description": "please select any one type (pending, current, all)",
+                    "required": true,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "pending",
+                            "current",
+                            "all"
+                        ]
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "date",
+                    "description": "please enter date (When you want to filter list according to date)",
+                    "type": "string",
+                    "format": "date",
+                    "example": "2024-03-29",
+                    "schema": {
+                        "type": "staring"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "category_ids",
+                    "description": "please enter encrypted comma sperated category ids when filter with category ids (lejRej,mbk5ez)",
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "page_no",
+                    "description": "page no (only need to when select type ALL)",
+                    "schema": {
+                        "type": "integer"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "source_latitude",
+                    "description": "please enter source latitude when you want to filter data according to distance",
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "source_longitude",
+                    "description": "please enter source longitude when you want to filter data according to distance",
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "distance",
+                    "description": "please enter distance when you want to filter data according to distance",
+                    "schema": {
+                        "type": "float"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "location",
+                    "description": "please enter location",
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "search",
+                    "description": "please enter search value",
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "filter_by_start_date",
+                    "required": false,
+                    "description": "Enter start date to get filtered data(yyyy-mm-dd)",
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "filter_by_end_date",
+                    "required": false,
+                    "description": "Enter end date to get filtered data(yyyy-mm-dd)",
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When job list get successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "jobList": [
+                                                        {
+                                                            "id": "mbk5ez",
+                                                            "source_location": "pipliyahana indore",
+                                                            "source_latitude": 22.7196,
+                                                            "source_longitude": 75.8577,
+                                                            "destination_location": "Dewas",
+                                                            "destination_latitude": 22.7196,
+                                                            "destination_longitude": 75.8577,
+                                                            "availability_date": "2024-03-01T00:00:00.000Z",
+                                                            "availability_time": "11:30:00",
+                                                            "job_status": "inprogress",
+                                                            "request_status": "accept",
+                                                            "category_id": "lejRej",
+                                                            "helper": "1 helper",
+                                                            "category_name": "furniture and all items",
+                                                            "stopCount": 2,
+                                                            "amount": 50,
+                                                            "payment_release": null,
+                                                            "is_direct_job": 1,
+                                                            "time_frame": 480,
+                                                            "items": [
+                                                                {
+                                                                    "sub_category": "",
+                                                                    "item": null,
+                                                                    "is_custom_item": 0
+                                                                },
+                                                                {
+                                                                    "sub_category": "",
+                                                                    "item": "lamp",
+                                                                    "is_custom_item": 1
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "jobList": [
+                                                        {
+                                                            "id": "nel5aK",
+                                                            "source_location": "pipliyahana indore",
+                                                            "source_latitude": 22.7196,
+                                                            "source_longitude": 75.8577,
+                                                            "destination_location": "Dewas",
+                                                            "destination_latitude": 22.7196,
+                                                            "destination_longitude": 75.8577,
+                                                            "availability_date": "2024-03-01T00:00:00.000Z",
+                                                            "availability_time": "11:30:00",
+                                                            "job_status": "complete",
+                                                            "request_status": "accept",
+                                                            "category_id": "lejRej",
+                                                            "helper": "1 helper",
+                                                            "category_name": "furniture and all items",
+                                                            "stopCount": 2,
+                                                            "amount": 50,
+                                                            "payment_release": null,
+                                                            "items": [
+                                                                {
+                                                                    "sub_category": "",
+                                                                    "item": null,
+                                                                    "is_custom_item": 0
+                                                                },
+                                                                {
+                                                                    "sub_category": "",
+                                                                    "item": "lamp",
+                                                                    "is_custom_item": 1
+                                                                }
+                                                            ]
+                                                        }
+                                                    ],
+                                                    "loadMore": false
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "jobList": []
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 162
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "get-job-details": {
+            "summary": "Get job details.",
+            "description": "Get job details",
+            "tags": [
+                "Driver- Jobs"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "job_id",
+                    "required": true,
+                    "description": "job_id (encrypted)",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When job detail get successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "source_location": "pipliyahana indore",
+                                                    "source_latitude": 22.7196,
+                                                    "source_longitude": 75.8577,
+                                                    "destination_location": "Dewas",
+                                                    "destination_latitude": 22.7196,
+                                                    "destination_longitude": 75.8577,
+                                                    "availability_date": "2024-03-01T00:00:00.000Z",
+                                                    "availability_time": "11:30:00",
+                                                    "job_status": "complete",
+                                                    "request_status": "accept",
+                                                    "is_source_lift": 0,
+                                                    "is_destination_lift": 0,
+                                                    "estimated_time": "2",
+                                                    "stops": [
+                                                        {
+                                                            "location": "dewas",
+                                                            "latitude": "22.7196",
+                                                            "longitide": "22.7196"
+                                                        },
+                                                        {
+                                                            "location": "indore",
+                                                            "latitude": "22.7196",
+                                                            "longitide": "22.7196"
+                                                        }
+                                                    ],
+                                                    "payment_summary": {
+                                                        "amount": "318",
+                                                        "processing_fee": "10",
+                                                        "total_amount": "328"
+                                                    },
+                                                    "helper": "1 helper",
+                                                    "source_floor": "1 floors",
+                                                    "destination_floor": "2 floors",
+                                                    "source_property_type": "",
+                                                    "destination_property_type": "flat",
+                                                    "category_name": "furniture and all items",
+                                                    "customer_vehicle": {
+                                                        "vehicle_name": "Van",
+                                                        "vehicle_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/vehicle/3eWFFjPsK1.webp"
+                                                    },
+                                                    "customer_info": {
+                                                        "first_name": "vaishali",
+                                                        "last_name": "rathore",
+                                                        "email": "vaishali@mailinator.com",
+                                                        "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/qjlTwtejYZ.webp"
+                                                    },
+                                                    "pickup_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/XeSkFIGgY2.webp",
+                                                    "delivered_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/JQSj8FSMGC.webp",
+                                                    "tracking_status": "delivered",
+                                                    "items": [
+                                                        {
+                                                            "subcategory": "Almirah",
+                                                            "item": "4X6 (3Door)",
+                                                            "is_custom_item": 0,
+                                                            "quantity": 1,
+                                                            "width": 10,
+                                                            "height": 20,
+                                                            "depth": 10,
+                                                            "weight_unit": "KG",
+                                                            "dimension_units": "Inch"
+                                                        },
+                                                        {
+                                                            "subcategory": null,
+                                                            "item": "lamp",
+                                                            "is_custom_item": 1,
+                                                            "quantity": 1,
+                                                            "width": 10,
+                                                            "height": 20,
+                                                            "depth": 10,
+                                                            "weight_unit": "KG",
+                                                            "dimension_units": "Inch"
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 162
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "change-job-request-status": {
+            "summary": "Change request status accpet/reject",
+            "description": "This API used to change request status accpet/reject.",
+            "tags": [
+                "Driver- Jobs"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "job_id",
+                    "required": true,
+                    "description": "job_id (encrypted)",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "request_status"
+                            ],
+                            "properties": {
+                                "request_status": {
+                                    "type": "string",
+                                    "enum": [
+                                        "accept",
+                                        "reject_driver"
+                                    ],
+                                    "description": "Select accpet or reject status"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When job request status change successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key or token",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 162
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid job id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 187
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Already exists this status in db",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 188
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "track-job-status": {
+            "summary": "Track job status",
+            "description": "This API used to Track job status.",
+            "tags": [
+                "Driver- Jobs"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "action"
+                            ],
+                            "properties": {
+                                "job_id": {
+                                    "type": "string",
+                                    "description": "Enter encrypted job id",
+                                    "example": "lejRej"
+                                },
+                                "action": {
+                                    "type": "string",
+                                    "enum": [
+                                        "start",
+                                        "pickup",
+                                        "on-the-way",
+                                        "reached",
+                                        "delivered"
+                                    ],
+                                    "description": "Select action for job track"
+                                },
+                                "images": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string",
+                                        "format": "binary",
+                                        "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp (MAX-10MB) (Required for - pickup & delivered)"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When job track status changed successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key or token",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 162
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid job id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 187
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Already exists this status in db",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 188
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "request-for-payout": {
+            "summary": "Request for payout",
+            "description": "This API used to request for payout to admin.",
+            "tags": [
+                "Driver- Jobs"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "job_id",
+                    "required": true,
+                    "description": "job_id (encrypted)",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When payment request sent successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key or token",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 162
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid job id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 187
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Already exists this status in db",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 188
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

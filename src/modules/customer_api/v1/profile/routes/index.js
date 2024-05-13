@@ -1,0 +1,54 @@
+import { Router } from "express"
+import { supportValidator } from "../validators/supportValidator";
+import { changeNotiStatusValidator } from "~/validators/v1/changeNotiStatusValidator";
+import { updateProfileValidator } from "~/validators/v1/updateProfileValidator"
+import { changePasswordValidator } from "~/validators/v1/changePasswordValidator"
+import { userLocationValidator } from "~/validators/v1/userLocationValidator"
+
+// create object for profile controller routes
+const profile = new Router();
+
+// Import the container
+const container = require('~/dependency'),
+    profileController = container.resolve("profileController"),
+    checkApiHeaders = container.resolve("checkApiHeaders"),
+    jwtVerifyToken = container.resolve("jwtVerifyToken");
+
+// Create routes for save support  method in profileController
+profile.post("/support", checkApiHeaders, jwtVerifyToken, supportValidator, (req, res, next) => { profileController.saveSupportData(req, res, next); });
+
+// Create routes for change notification status service method in profileController
+profile.put("/change-notifiaction-status", checkApiHeaders, jwtVerifyToken, changeNotiStatusValidator, (req, res, next) => { profileController.changeNotificationStatus(req, res, next); });
+
+/**
+ * Create route for delete account
+ */
+profile.delete('/delete-account', checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.deleteAccount(req, res, next); });
+
+/**
+ * Create route for logout account
+ */
+profile.put('/logout-account', checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.logoutAccount(req, res, next); });
+
+/**
+ * Create route for update profile
+*/
+profile.put('/profile', checkApiHeaders, jwtVerifyToken, updateProfileValidator, (req, res, next) => { profileController.updateProfile(req, res, next); });
+
+/**
+ * Create route for get profile
+*/
+profile.get('/profile', checkApiHeaders, jwtVerifyToken, (req, res, next) => { profileController.getProfile(req, res, next); });
+
+/**
+ * Create route for change password
+*/
+profile.put('/change-password', checkApiHeaders, jwtVerifyToken, changePasswordValidator, (req, res, next) => { profileController.changePassword(req, res, next); });
+
+/**
+ * Create route for save location data
+*/
+profile.post('/location', checkApiHeaders, jwtVerifyToken, userLocationValidator, (req, res, next) => { profileController.saveLocationData(req, res, next); });
+
+
+export { profile };

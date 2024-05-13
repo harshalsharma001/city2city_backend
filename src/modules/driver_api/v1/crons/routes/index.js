@@ -1,0 +1,16 @@
+import { Router } from "express"
+
+// create object for cron controller routes
+const cron = new Router();
+
+// Import the container
+const container = require('~/dependency'),
+    cronController = container.resolve("cronController"),
+    checkApiHeaders = container.resolve("checkApiHeaders"),
+    jwtVerifyToken = container.resolve("jwtVerifyToken");
+
+// Create routes for can job request status
+cron.put("/cron-cancle-status", (req, res, next) => { cronController.automaticCancelJobRequest(req, res, next); });
+
+
+export { cron };

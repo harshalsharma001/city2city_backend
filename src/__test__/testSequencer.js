@@ -11,7 +11,8 @@ class TestSequencer extends Sequencer {
   sort(tests) {
     const orderPath = [
       path.join(process.cwd(), 'src/__test__/config.test.js'),
-      path.join(process.cwd(), 'src/__test__/module/customer_api/masterApi/masterApi.test.js')
+      path.join(process.cwd(), 'src/__test__/module/customer_api/masterApi.test.js'),
+      path.join(process.cwd(), 'src/__test__/module/customer_api/authApi.test.js'),
 
     ];
 

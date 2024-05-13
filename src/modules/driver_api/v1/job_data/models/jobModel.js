@@ -1,0 +1,275 @@
+import BaseModel from '~/models/BaseModel';
+import tableConstants from '~/constants/tableConstants';
+
+class jobModel extends BaseModel {
+
+    constructor({ db, logger, commonConstants, DateTimeUtil }) {
+        super();
+        this.db = db;
+        this.logger = logger;
+        this.commonConstants = commonConstants;
+        this.DateTimeUtil = DateTimeUtil;
+    }
+
+    /** 
+      function to fetch job list
+      @query  where condition
+    */
+    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere) {
+
+        // Define the columns to be selected
+        const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
+            "job.job_status", "job.request_status", "job.category_id", "md.value_name as helper", "c.name as category_name",
+            this.db.raw(`JSON_LENGTH(add_stop) as stopCount`), "amount", "payment_release", "u.first_name as customer_first_name", "u.last_name as customer_last_name", "job.is_admin_assign", "job.is_admin_created"];
+
+        let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
+            .select(column)
+
+            .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md`, "md.id", "job.helper_id")
+
+            .innerJoin(`${tableConstants.C2C_CATEGORIES} as c`, "c.id", "job.category_id")
+
+            // .innerJoin(`${tableConstants.C2C_USERS} as u`, "u.id", "job.user_id")
+            .leftJoin(`${tableConstants.C2C_USERS} as u`, "u.id", "job.user_id")
+            .leftJoin(`${tableConstants.C2C_JOB_ASSIGNMENTS} as ja`, "ja.job_id", "job.id")
+
+            .leftJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "job.driver_id")
+
+            .where(query)
+            .orWhere(orWhere)
+            .orderBy("job.created_at", "DESC")
+        // .groupBy("job_item.id");
+
+        if (wherein.length > 0) {
+            prepareQuery = prepareQuery.whereIn(whereinkey, wherein);
+
+        }
+        //For date filter
+        if (date !== undefined && date !== "") {
+            prepareQuery.whereRaw(`date(job.availability_date) = '${date}'`)
+        }
+        // For category filter
+        if (categoryArray.length > 0) {
+            prepareQuery.whereIn('job.category_id', categoryArray);
+        }
+
+        if (source_latitude !== undefined && source_latitude !== "" && source_longitude !== undefined && source_longitude !== "" && redius != undefined && redius != "") {
+            const distanceColumn = `HaversineDistance(job.source_latitude, job.source_latitude, '${source_longitude}', '${source_longitude}') AS distance`;
+            prepareQuery.select(this.db.raw(distanceColumn))
+            prepareQuery.havingRaw(`distance <= ${redius}`)
+        }
+
+        if (filter_by_start_date && filter_by_end_date) {
+            prepareQuery.whereBetween(`job.availability_date`, [filter_by_start_date, filter_by_end_date]);
+        }
+
+        //If offset not empty
+        if (offset) {
+            let limit = 10
+            prepareQuery.offset(offset).limit(limit);
+        }
+
+        if (search && search != "") {
+            prepareQuery.andWhere(this.db.raw(search));
+        }
+
+        // console.log(prepareQuery.toString());
+        prepareQuery = prepareQuery.then((res) => {
+            return res;
+        });
+        return prepareQuery;
+    }
+
+    async getJobItem(whereIn, whereKey) {
+
+        try {
+
+            // Define the columns to be selected
+            const column = ["c1.name as subcategory", "c2.name as inner_sub_category", "job_item.job_id"];
+
+            const res = this.db(`${tableConstants.C2C_JOB_ITEMS} as job_item`)
+                .select(column)
+
+                .innerJoin(`${tableConstants.C2C_CATEGORIES} as c1`, function () {
+                    this.on("c1.id", "job_item.category_id");
+                })
+
+                .innerJoin(`${tableConstants.C2C_CATEGORIES} as c2`, function () {
+                    this.on("c2.id", "job_item.item_id");
+                })
+                .whereIn(whereKey, whereIn)
+
+            const result = await res;
+            return result;
+
+        } catch (error) {
+            return error;
+        }
+    }
+
+    //Get job item for job details
+    async getItem(query) {
+
+        try {
+
+            // Define the columns to be selected
+            const column = ["quantity", "width", "height", "depth", "unit", "estimated_weight", "weight_unit", "c1.name as subcategory", "c2.name as inner_sub_category"];
+
+            const res = this.db(`${tableConstants.C2C_JOB_ITEMS} as job_item`)
+                .select(column)
+
+                .innerJoin(`${tableConstants.C2C_CATEGORIES} as c1`, function () {
+                    this.on("c1.id", "job_item.category_id");
+                })
+
+                .innerJoin(`${tableConstants.C2C_CATEGORIES} as c2`, function () {
+                    this.on("c2.id", "job_item.item_id");
+                })
+                .where(query)
+
+            const result = await res;
+            return result;
+
+        } catch (error) {
+            return error;
+        }
+    }
+
+    async getItemData(whereIn, whereKey) {
+
+        try {
+
+            // Define the columns to be selected
+            const column = ["category_name as subcategory", "item_name as item", "is_custom_item", "quantity", "width", "height", "depth", "unit", "estimated_weight", "weight_unit"];
+
+            const res = this.db(`${tableConstants.C2C_JOB_ITEMS} as job_item`)
+                .select(column)
+                .whereIn(whereKey, whereIn)
+
+            const result = await res;
+            return result;
+
+        } catch (error) {
+            return error;
+        }
+    }
+
+
+    /** 
+      function to fetch cancel job list
+      @query  where condition
+    */
+    async cancelJobList(query = {}, wherNot = {}, categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search = "", driverId) {
+
+        const currentDate = new Date(),
+            formattedDate = this.DateTimeUtil.changeFormat(currentDate, 'YYYY-MM-DD');
+
+        const distanceColumn = `HaversineDistance(job.source_latitude, job.source_longitude, latitude, longitude) AS distance`;
+
+        // Define the columns to be selected
+        const column = `job.id, job.source_location, job.source_latitude, job.source_longitude, job.destination_location, job.destination_latitude, job.destination_longitude, job.availability_date, job.availability_time,
+            job.job_status, job.request_status, job.category_id, job.is_admin_assign, md.value_name as helper, c1.name as category_name,
+            JSON_LENGTH(add_stop) as stopCount, amount, payment_release, u1.first_name as customer_first_name, u1.last_name as customer_last_name, u2.radius, ${distanceColumn}, driver_avail.time_slots, job.is_admin_assign, job.is_admin_created`;
+
+        let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
+            .select(this.db.raw(column))
+
+            .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md`, "md.id", "job.helper_id")
+
+            .innerJoin(`${tableConstants.C2C_CATEGORIES} as c1`, function () {
+                this.on("c1.id", "job.category_id");
+            })
+
+            .leftJoin(`${tableConstants.C2C_USERS} as u1`, function () {
+                this.on("u1.id", "job.user_id");
+            })
+
+            .innerJoin(`${tableConstants.C2C_USERS} as u2`, function () {
+                this.on("u2.id", driverId);
+            })
+
+            .innerJoin(`${tableConstants.C2C_DRIVER_PRICE_SETTING} as dps`, "dps.driver_id", "u2.id")
+
+            .innerJoin(`${tableConstants.C2C_DRIVER_SERVICES} as ds`, "ds.driver_id", "u2.id")
+
+            .innerJoin(`${tableConstants.C2C_CATEGORIES} as c2`, function () {
+                this.on("c2.id", "ds.category_id");
+            })
+
+            .innerJoin(`${tableConstants.C2C_DRIVER_AVAILABILITY} as driver_avail`, "driver_avail.driver_id", "u2.id")
+
+            .innerJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "u2.id")
+
+            .innerJoin(`${tableConstants.C2C_USER_VEHICLES} as uv`, "uv.user_id", "u2.id")
+
+            .where(query)
+            .whereNot(wherNot)
+            .whereRaw(`days = DAYNAME(availability_date) AND availability_date >= '${formattedDate}' AND c2.id = job.category_id AND dps.vehicle_type_id = job.vehicle_type_id`)
+            .havingRaw(`distance <= u2.radius AND distance <= ${this.commonConstants.DEFAULT_REDIUS}`)
+
+        if (source_latitude !== undefined && source_latitude !== "" && source_longitude !== undefined && source_longitude !== "" && redius != undefined && redius != "") {
+            const distance = source_latitude && source_longitude ?
+                `HaversineDistance(job.source_latitude, job.source_longitude, '${source_latitude}', '${source_longitude}') AS dis` :
+                'NULL AS dis';
+            prepareQuery.select(this.db.raw(distance))
+            prepareQuery.havingRaw(`dis <= ${redius}`)
+        }
+        // prepareQuery.havingRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= job.availability_time
+        //         AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= job.availability_time
+        //     OR (JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= job.availability_time
+        //         AND JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= job.availability_time)`)
+
+
+        prepareQuery.andWhere(function () {
+            this.where(function () {
+                this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= job.availability_time`)
+                    .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].end_time')) >= job.availability_time`);
+            }).orWhere(function () {
+                this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].start_time')) <= job.availability_time`)
+                    .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= job.availability_time`);
+            });
+        })
+        prepareQuery.whereNotExists(function () {
+            this.select(1)
+                .from(`${tableConstants.C2C_JOB_CANCELLATIONS} as jc`)
+                .whereRaw('jc.job_id = job.id')
+                .andWhere('jc.driver_id', driverId);
+        })
+            .orderBy("job.created_at", "DESC")
+            .groupBy('job.id', 'u2.id')
+
+        // console.log("query", prepareQuery.toString())
+
+        //For date filter
+        if (date !== undefined && date !== "") {
+            prepareQuery.whereRaw(`date(job.created_at) = '${date}'`)
+        }
+        // For category filter
+        if (categoryArray.length > 0) {
+            prepareQuery.whereIn('job.category_id', categoryArray);
+        }
+
+        //If offset not empty
+        if (offset) {
+            let limit = 10
+            prepareQuery.offset(offset).limit(limit);
+        }
+
+        if (search && search != "") {
+
+            var search_value = search.trim();
+            var search_query = `
+                        (u1.first_name LIKE '%${search_value}%' OR u2.last_name LIKE '%${search_value}%' OR source_location LIKE '%${search_value}%' OR destination_location LIKE '%${search_value}%')`;
+
+            prepareQuery.andWhere(this.db.raw(search_query));
+        }
+
+        // console.log("aaaaaaaaaaaaaaaaaaaaa",prepareQuery.toString());
+        prepareQuery = prepareQuery.then((res) => {
+            return res;
+        });
+        return prepareQuery;
+    }
+}
+
+module.exports = jobModel

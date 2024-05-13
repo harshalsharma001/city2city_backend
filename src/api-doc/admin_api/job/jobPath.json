@@ -1,0 +1,2342 @@
+{
+	"components": {
+		"job-list": {
+			"summary": "Job list",
+			"description": "This API used to display job list.",
+			"tags": [
+				"Admin- Job"
+			],
+			"consumes": [
+				"application/json"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "query",
+					"name": "page_no",
+					"required": false,
+					"description": "Page no",
+					"schema": {
+						"type": "integer",
+						"example": "1"
+					}
+				},
+				{
+					"in": "query",
+					"name": "search",
+					"required": false,
+					"description": "Enter search value",
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "list_for",
+					"description": "Select list type (1- driver, 2-company )",
+					"required": false,
+					"schema": {
+						"type": "enum",
+						"enum": [
+							"1",
+							"2"
+						]
+					}
+				},
+				{
+					"in": "query",
+					"name": "driver_id",
+					"required": false,
+					"description": "Enter driver id to get driver job list",
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "customer_id",
+					"required": false,
+					"description": "Enter customer id to get customer job list",
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "filter_by_start_date",
+					"required": false,
+					"description": "Enter start date to get filtered data(yyyy-mm-dd)",
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "filter_by_end_date",
+					"required": false,
+					"description": "Enter end date to get filtered data(yyyy-mm-dd)",
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "filter_by_category",
+					"required": false,
+					"description": "Select category to get filtered data(Encrypted category id)",
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "filter_by_job_status",
+					"description": "Select job status (pending,inprogress,complete,cancel_driver,cancel_customer)",
+					"required": false,
+					"schema": {
+						"type": "enum",
+						"enum": [
+							"pending",
+							"inprogress",
+							"complete",
+							"cancel_driver",
+							"cancel_customer",
+							"cancel_by_admin"
+						]
+					}
+				},
+				{
+					"in": "query",
+					"name": "filter_by_track_job",
+					"description": "Select track job status (start,pickup,on-the-way,reached,delivered)",
+					"required": false,
+					"schema": {
+						"type": "enum",
+						"enum": [
+							"start",
+							"pickup",
+							"on-the-way",
+							"reached",
+							"delivered"
+						]
+					}
+				}
+			],
+			"responses": {
+				"200": {
+					"description": "When job list displayed successfully.",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
+											"data": {
+												"type": "object",
+												"example": {
+													"jobList": [
+														{
+															"id": "YerEdO",
+															"source_location": "indore",
+															"destination_location": "Ujjain",
+															"date": "2024-03-19",
+															"payment_status": "pending",
+															"stops": 2,
+															"job_status": "complete",
+															"name": "Furniture & Other Items",
+															"customer_first_name": "vaishali",
+															"customer_last_name": "rathore",
+															"driver_first_name": "shivi",
+															"driver_last_name": "sharma",
+															"amount": 1042.5,
+															"track_status": "delivered"
+														},
+														{
+															"id": "zbq2dp",
+															"source_location": "indore",
+															"destination_location": "Ujjain",
+															"date": "2024-03-19",
+															"payment_status": "pending",
+															"stops": 2,
+															"job_status": "pending",
+															"name": "Furniture & Other Items",
+															"customer_first_name": "vaishali",
+															"customer_last_name": "rathore",
+															"driver_first_name": "driver user",
+															"driver_last_name": "Singha",
+															"amount": 1035,
+															"track_status": null
+														}
+													],
+													"loadMore": false,
+													"jobListCount": 2
+												}
+											}
+										}
+									},
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
+											"data": {
+												"type": "object",
+												"example": {}
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors.",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 102
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"job-detail": {
+			"summary": "Job details data.",
+			"description": "Job details data",
+			"tags": [
+				"Admin- Job"
+			],
+			"consumes": [
+				"application/json"
+			],
+			"produces": [
+				"application/json"
+			],
+			"requestBody": {
+				"content": {
+					"multipart/form-data": {
+						"schema": {
+							"type": "object",
+							"required": [
+								"job_id"
+							],
+							"properties": {
+								"job_id": {
+									"type": "string",
+									"description": "Enter encrypted job id",
+									"example": "lejRej"
+								}
+							}
+						}
+					}
+				},
+				"required": true
+			},
+			"responses": {
+				"200": {
+					"description": "When job detail displayed successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									},
+									"data": {
+										"type": "object",
+										"example": {
+											"id": "YerEdO",
+											"source_location": "indore",
+											"source_latitude": 22.7196,
+											"source_longitude": 75.8577,
+											"source_property": null,
+											"source_floor_name": "3rd floor",
+											"is_source_lift": 1,
+											"destination_location": "Ujjain",
+											"destination_latitude": 22.7196,
+											"destination_longitude": 75.8577,
+											"destination_property": null,
+											"destination_floor_name": null,
+											"is_destination_lift": 0,
+											"availability_date": "2024-03-19T00:00:00.000Z",
+											"availability_time": "11:30:00",
+											"helper_type": "Driver + 2",
+											"payment_status": "pending",
+											"stops": [
+												{
+													"latitude": "22.7196",
+													"location": "vijay nagar indore",
+													"longitide": "22.7196"
+												},
+												{
+													"latitude": "22.7196",
+													"location": "ujjain bypass",
+													"longitide": "22.7196"
+												}
+											],
+											"job_status": "complete",
+											"vehicle_name": "Large Van",
+											"vehicle_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/vehicle_type/3eWFFjPsK1.webp",
+											"name": "Furniture & Other Items",
+											"customer_first_name": "vaishali",
+											"customer_last_name": "rathore",
+											"customer_profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
+											"driver_first_name": "shivi",
+											"driver_last_name": "sharma",
+											"driver_profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
+											"amount": 1042.5,
+											"payment_release": null,
+											"items": [
+												{
+													"sub_category": "Dinning Table",
+													"item": "4 seater dinning table",
+													"quantity": 1,
+													"width": 10,
+													"height": 30,
+													"depth": 20,
+													"unit": "CM",
+													"estimated_weight": 50,
+													"weight_unit": "KG"
+												}
+											],
+											"jobTrackList": [
+												{
+													"id": "mbk5ez",
+													"action": "start",
+													"image": null,
+													"created_at": "2024-03-18T14:12:04.000Z"
+												},
+												{
+													"id": "nel5aK",
+													"action": "pickup",
+													"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/xu7heNONJ8.webp",
+													"created_at": "2024-03-18T14:14:30.000Z"
+												},
+												{
+													"id": "zbq2dp",
+													"action": "on-the-way",
+													"image": null,
+													"created_at": "2024-03-18T14:18:17.000Z"
+												},
+												{
+													"id": "YerEdO",
+													"action": "reached",
+													"image": null,
+													"created_at": "2024-03-18T14:18:54.000Z"
+												},
+												{
+													"id": "9avmeG",
+													"action": "delivered",
+													"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/job_track/eADrW8lCs4.webp",
+													"created_at": "2024-03-18T14:18:59.000Z"
+												}
+											],
+											"track_job": "delivered"
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api key is missing.",
+													"api access key is missing."
+												]
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"driver-list": {
+			"summary": "Driver quotation list.",
+			"description": "This api is used to get driver list with amount",
+			"tags": [
+				"Admin- Job"
+			],
+			"consumes": [
+				"application/json"
+			],
+			"produces": [
+				"application/json"
+			],
+			"requestBody": {
+				"content": {
+					"multipart/form-data": {
+						"schema": {
+							"type": "object",
+							"required": [
+								"category_type_id",
+								"source_location",
+								"source_latitude",
+								"source_longitude",
+								"destination_location",
+								"destination_latitude",
+								"destination_longitude",
+								"category_json",
+								"vehicle_type_id",
+								"availability_date",
+								"availability_time",
+								"estimated_time",
+								"is_packing",
+								"helper_id",
+								"total_distance"
+							],
+							"properties": {
+								"category_type_id": {
+									"type": "string",
+									"description": "Enter category type id (get from category list api)",
+									"example": "lejRej",
+									"minLength": 1,
+									"errorMessage": {
+										"type": "The categoty type id field must be a string",
+										"minLength": "categoty type id should have minimum 1 digits."
+									}
+								},
+								"source_location": {
+									"type": "string",
+									"minLength": 2,
+									"example": "pipliyahana indore",
+									"errorMessage": {
+										"type": "The source location field must be a string",
+										"minLength": "Source location should have minimum 2 characters"
+									}
+								},
+								"source_latitude": {
+									"type": "string",
+									"example": "22.7196",
+									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+									"errorMessage": {
+										"type": "The source latitude field must be a string",
+										"pattern": "Source latitude not valid"
+									}
+								},
+								"source_longitude": {
+									"type": "string",
+									"example": "75.8577",
+									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+									"errorMessage": {
+										"type": "The source longitude field must be a string",
+										"pattern": "Source longitude not valid"
+									}
+								},
+								"source_floor_id": {
+									"type": "string",
+									"example": "lejRej",
+									"description": "Enter source floor id (get from master data list api)",
+									"errorMessage": {
+										"type": "The source floor id field must be a string"
+									}
+								},
+								"is_source_lift": {
+									"type": "boolean",
+									"example": "ture",
+									"errorMessage": {
+										"type": "The source lift field must be a boolean"
+									}
+								},
+								"destination_location": {
+									"type": "string",
+									"example": "Dewas",
+									"minLength": 2,
+									"errorMessage": {
+										"type": "The  destination location field must be a string",
+										"minLength": "Destination location should have minimum 2 characters"
+									}
+								},
+								"destination_latitude": {
+									"type": "string",
+									"example": "22.7196",
+									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+									"errorMessage": {
+										"type": "The destination latitude field must be a string",
+										"pattern": "Destination latitude not valid"
+									}
+								},
+								"destination_longitude": {
+									"type": "string",
+									"example": "75.8577",
+									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+									"errorMessage": {
+										"type": "The destination longitude field must be a string",
+										"pattern": "Destination longitude not valid"
+									}
+								},
+								"destination_floor_id": {
+									"type": "string",
+									"example": "lejRej",
+									"description": "Enter destination floor id (get from master data list api)",
+									"errorMessage": {
+										"type": "The destination floor id field must be a string"
+									}
+								},
+								"is_destination_lift": {
+									"type": "boolean",
+									"example": "ture",
+									"errorMessage": {
+										"type": "The destination lift field must be a boolean"
+									}
+								},
+								"add_stop": {
+									"type": "object",
+									"description": "Enter valid add stop JSON object",
+									"example": [
+										{
+											"location": "vijay nagar indore",
+											"latitude": "22.7196",
+											"longitide": "22.7196"
+										},
+										{
+											"location": "dewas bypass",
+											"latitude": "22.7196",
+											"longitide": "22.7196"
+										}
+									]
+								},
+								"category_json": {
+									"type": "object",
+									"description": "Enter valid category JSON object (required)",
+									"example": [
+										{
+											"is_custom_item": "0",
+											"category_id": "oeEPKd",
+											"item_id": "rb29Pa",
+											"item_name": "sofa",
+											"quantity": "1",
+											"width": null,
+											"height": null,
+											"depth": null,
+											"unit_id": null,
+											"estimated_weight": null,
+											"estimated_weight_unit_id": null
+										},
+										{
+											"is_custom_item": "1",
+											"category_id": null,
+											"item_id": null,
+											"item_name": "lamp",
+											"quantity": "3",
+											"width": "10",
+											"height": "20",
+											"depth": "10",
+											"unit_id": "PdRqbG",
+											"estimated_weight": "30",
+											"estimated_weight_unit_id": "ZdPwbK"
+										}
+									]
+								},
+								"vehicle_type_id": {
+									"example": "lejRej",
+									"type": "string",
+									"description": "Enter vehicle type id (get from vehicle data list api)",
+									"errorMessage": {
+										"type": "The vehicle type id field must be a string"
+									}
+								},
+								"helper_id": {
+									"example": "lejRej",
+									"type": "string",
+									"description": "Enter helper id (get from master data list api)",
+									"errorMessage": {
+										"type": "The helper id field must be a string"
+									}
+								},
+								"availability_date": {
+									"type": "string",
+									"format": "date",
+									"example": "2024-03-28",
+									"errorMessage": {
+										"type": "The availability date field must be a string",
+										"format": "The availability date field must match format YYYY-MM-DD"
+									}
+								},
+								"availability_time": {
+									"type": "string",
+									"example": "11:30:00",
+									"minLength": 1,
+									"maxLength": 20,
+									"errorMessage": {
+										"type": "The estimated arrival time field must be a string",
+										"minLength": "Estimated arrival time should have minimum 1 characters.",
+										"maxLength": "Estimated arrival time may have maximum 20 characters."
+									}
+								},
+								"estimated_time": {
+									"type": "string",
+									"example": "180",
+									"minLength": 1,
+									"maxLength": 20,
+									"description": "Enter estimated time (in minutes)",
+									"errorMessage": {
+										"type": "The estimated arrival time field must be a string",
+										"minLength": "Estimated arrival time should have minimum 1 characters.",
+										"maxLength": "Estimated arrival time may have maximum 20 characters."
+									}
+								},
+								"is_packing": {
+									"type": "boolean",
+									"example": "true",
+									"errorMessage": {
+										"type": "The packing field must be a boolean"
+									}
+								},
+								"total_distance": {
+									"type": "number",
+									"example": "60",
+									"description": "Enter totalmilleage (get from google place api)",
+									"errorMessage": {
+										"type": "The totalmilleage field must be a number"
+									}
+								},
+								"source_property_type_id": {
+									"type": "string",
+									"example": "",
+									"description": "Required for Home removal (get from master data list api)",
+									"errorMessage": {
+										"type": "The source property type id field must be a string"
+									}
+								},
+								"destination_property_type_id": {
+									"type": "string",
+									"example": "",
+									"description": "Required for Home removal (get from master data list api)",
+									"errorMessage": {
+										"type": "The destination property type id field must be a string"
+									}
+								},
+								"id": {
+									"type": "string",
+									"example": "",
+									"description": "Enter id (for get driver detail)",
+									"errorMessage": {
+										"type": "The driver id field must be a string"
+									}
+								},
+								"page_no": {
+									"name": "page_no",
+									"example": "",
+									"description": "page no (only need to detail)",
+									"schema": {
+										"type": "integer"
+									}
+								},
+								"coupon_code": {
+									"type": "string",
+									"example": "",
+									"description": "Enter coupon code(Get from coupon list)",
+									"errorMessage": {
+										"type": "The coupon_code field must be a string"
+									}
+								}
+							}
+						}
+					}
+				},
+				"required": true
+			},
+			"responses": {
+				"200": {
+					"description": "When driver list get successfully.",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
+											"data": {
+												"type": "object",
+												"example": [
+													{
+														"id": "lejRej",
+														"first_name": "Back",
+														"last_name": "Camera",
+														"email": "xxx@mailinator.com",
+														"dial_code": "+91",
+														"phone_number": "xxxxxx8745",
+														"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
+														"amount": 209,
+														"currency_code": "GBP",
+														"currency_symbol": "£",
+														"rating": {
+															"average_rating": "4.7",
+															"rating_count": "1"
+														}
+													},
+													{
+														"id": "lejRej",
+														"first_name": "jake",
+														"last_name": "Camera",
+														"email": "xxx@gmail.com",
+														"dial_code": "+91",
+														"phone_number": "xxxxxx9655",
+														"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
+														"amount": 1035.22,
+														"currency_code": "GBP",
+														"currency_symbol": "£",
+														"rating": {
+															"average_rating": "3.3",
+															"rating_count": "3"
+														}
+													}
+												]
+											}
+										}
+									},
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
+											"data": {
+												"type": "object",
+												"example": {
+													"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp",
+													"email": "xxx@mailinator.com",
+													"first_name": "Joyy.....",
+													"last_name": "Singh",
+													"dial_code": "+91",
+													"phone_number": "xxxxxx8745",
+													"rating": {
+														"average_rating": "4.5",
+														"rating_count": "2"
+													},
+													"amount": "667.50",
+													"reviews": [
+														{
+															"review": "Lorem Ipsum is simply dummy text of the printing and typesetting industry",
+															"rating": 4,
+															"created_at": "2024-03-14T11:23:25.000Z",
+															"first_name": "shivay",
+															"last_name": "test",
+															"email": "shivay@mailinator.com",
+															"profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/0tfYeFjn1h.webp"
+														}
+													],
+													"loadMore": true
+												}
+											}
+										}
+									},
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
+											"data": {
+												"type": "object",
+												"example": {}
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 102
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors.",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 105
+											},
+											"message": {
+												"type": "string",
+												"example": "must have required property 'helper_id"
+											},
+											"data": {
+												"fields": {
+													"": [
+														"Must have required property 'helper_id'"
+													],
+													"category_type_id": [
+														"undefined"
+													],
+													"source_location": [
+														"undefined"
+													],
+													"source_latitude": [
+														"undefined"
+													],
+													"source_longitude": [
+														"undefined"
+													],
+													"source_floor_id": [
+														"undefined"
+													],
+													"is_source_lift": [
+														"undefined"
+													],
+													"destination_location": [
+														"undefined"
+													],
+													"destination_latitude": [
+														"undefined"
+													],
+													"destination_longitude": [
+														"undefined"
+													],
+													"destination_floor_id": [
+														"undefined"
+													],
+													"is_destination_lift": [
+														"undefined"
+													],
+													"category_json/0/category_id": [
+														"undefined"
+													],
+													"category_json/0/item_id": [
+														"undefined"
+													],
+													"category_json/0/quantity": [
+														"undefined"
+													],
+													"category_json/0/width": [
+														"undefined"
+													],
+													"category_json/0/height": [
+														"undefined"
+													],
+													"category_json/0/depth": [
+														"undefined"
+													],
+													"category_json/0/unit_id": [
+														"undefined"
+													],
+													"category_json/0/estimated_weight": [
+														"undefined"
+													],
+													"category_json/0/estimated_weight_unit_id": [
+														"undefined"
+													],
+													"category_json/1/category_id": [
+														"undefined"
+													],
+													"category_json/1/item_id": [
+														"undefined"
+													],
+													"category_json/1/quantity": [
+														"undefined"
+													],
+													"category_json/1/width": [
+														"undefined"
+													],
+													"category_json/1/height": [
+														"undefined"
+													],
+													"category_json/1/depth": [
+														"undefined"
+													],
+													"category_json/1/unit_id": [
+														"undefined"
+													],
+													"category_json/1/estimated_weight": [
+														"undefined"
+													],
+													"category_json/1/estimated_weight_unit_id": [
+														"undefined"
+													],
+													"category_json": [
+														"undefined"
+													],
+													"vehicle_type_id": [
+														"undefined"
+													],
+													"availability_date": [
+														"undefined"
+													],
+													"availability_time": [
+														"undefined"
+													],
+													"estimated_time": [
+														"undefined"
+													],
+													"is_packing": [
+														"undefined"
+													],
+													"driver_id": [
+														"undefined"
+													]
+												}
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"create-job": {
+			"summary": "Create Job API.",
+			"description": "Create job",
+			"tags": [
+				"Admin- Job"
+			],
+			"consumes": [
+				"application/json"
+			],
+			"produces": [
+				"application/json"
+			],
+			"requestBody": {
+				"content": {
+					"multipart/form-data": {
+						"schema": {
+							"type": "object",
+							"required": [
+								"category_type_id",
+								"source_location",
+								"source_latitude",
+								"source_longitude",
+								"destination_location",
+								"destination_latitude",
+								"destination_longitude",
+								"category_json",
+								"vehicle_type_id",
+								"availability_date",
+								"availability_time",
+								"estimated_time",
+								"is_packing",
+								"driver_id",
+								"helper_id",
+								"amount",
+								"total_distance"
+							],
+							"properties": {
+								"category_type_id": {
+									"type": "string",
+									"description": "Enter category type id (get from category list api)",
+									"example": "lejRej",
+									"minLength": 1,
+									"errorMessage": {
+										"type": "The categoty type id field must be a string",
+										"minLength": "vehicle id should have minimum 1 digits."
+									}
+								},
+								"source_location": {
+									"type": "string",
+									"minLength": 2,
+									"example": "pipliyahana indore",
+									"errorMessage": {
+										"type": "The source location field must be a string",
+										"minLength": "Source location should have minimum 2 characters"
+									}
+								},
+								"source_latitude": {
+									"type": "string",
+									"example": "22.7196",
+									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+									"errorMessage": {
+										"type": "The source latitude field must be a string",
+										"pattern": "Source latitude not valid"
+									}
+								},
+								"source_longitude": {
+									"type": "string",
+									"example": "75.8577",
+									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+									"errorMessage": {
+										"type": "The source longitude field must be a string",
+										"pattern": "Source longitude not valid"
+									}
+								},
+								"source_floor_id": {
+									"type": "string",
+									"example": "lejRej",
+									"description": "Enter source type id (get from master data list api)",
+									"errorMessage": {
+										"type": "The source floor id field must be a string"
+									}
+								},
+								"is_source_lift": {
+									"type": "boolean",
+									"example": "ture",
+									"errorMessage": {
+										"type": "The source lift field must be a boolean"
+									}
+								},
+								"destination_location": {
+									"type": "string",
+									"example": "Dewas",
+									"minLength": 2,
+									"errorMessage": {
+										"type": "The  destination location field must be a string",
+										"minLength": "Destination location should have minimum 2 characters"
+									}
+								},
+								"destination_latitude": {
+									"type": "string",
+									"example": "22.7196",
+									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+									"errorMessage": {
+										"type": "The destination latitude field must be a string",
+										"pattern": "Destination latitude not valid"
+									}
+								},
+								"destination_longitude": {
+									"type": "string",
+									"example": "75.8577",
+									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+									"errorMessage": {
+										"type": "The destination longitude field must be a string",
+										"pattern": "Destination longitude not valid"
+									}
+								},
+								"destination_floor_id": {
+									"type": "string",
+									"example": "lejRej",
+									"description": "Enter destination floor id (get from master data list api)",
+									"errorMessage": {
+										"type": "The destination floor id field must be a string"
+									}
+								},
+								"is_destination_lift": {
+									"type": "boolean",
+									"example": "false",
+									"errorMessage": {
+										"type": "The destination lift field must be a boolean"
+									}
+								},
+								"add_stop": {
+									"type": "object",
+									"description": "Enter valid add stop JSON object",
+									"example": [
+										{
+											"location": "vijay nagar indore",
+											"latitude": "22.7196",
+											"longitide": "52.7196"
+										},
+										{
+											"location": "dewas bypass",
+											"latitude": "12.7196",
+											"longitide": "72.7196"
+										}
+									]
+								},
+								"category_json": {
+									"type": "object",
+									"description": "Enter valid category JSON object (required)",
+									"example": [
+										{
+											"is_custom_item": "0",
+											"category_id": "oeEPKd",
+											"item_id": "rb29Pa",
+											"item_name": "sofa",
+											"quantity": "1",
+											"width": null,
+											"height": null,
+											"depth": null,
+											"unit_id": null,
+											"estimated_weight": null,
+											"estimated_weight_unit_id": null
+										},
+										{
+											"is_custom_item": "1",
+											"category_id": null,
+											"item_id": null,
+											"item_name": "lamp",
+											"quantity": "3",
+											"width": "10",
+											"height": "20",
+											"depth": "10",
+											"unit_id": "PdRqbG",
+											"estimated_weight": "30",
+											"estimated_weight_unit_id": "ZdPwbK"
+										}
+									]
+								},
+								"vehicle_type_id": {
+									"example": "lejRej",
+									"type": "string",
+									"description": "Enter vehicle type id (get from vehicle data list api)",
+									"errorMessage": {
+										"type": "The vehicle type id field must be a string"
+									}
+								},
+								"helper_id": {
+									"example": "lejRej",
+									"type": "string",
+									"description": "Enter helper id (get from master data list api)",
+									"errorMessage": {
+										"type": "The helper id field must be a string"
+									}
+								},
+								"availability_date": {
+									"type": "string",
+									"format": "date",
+									"example": "2024-03-28",
+									"errorMessage": {
+										"type": "The availability date field must be a string",
+										"format": "The availability date field must match format YYYY-MM-DD"
+									}
+								},
+								"availability_time": {
+									"type": "string",
+									"example": "11:30:00",
+									"minLength": 1,
+									"maxLength": 20,
+									"errorMessage": {
+										"type": "The estimated arrival time field must be a string",
+										"minLength": "Estimated arrival time should have minimum 1 characters.",
+										"maxLength": "Estimated arrival time may have maximum 20 characters."
+									}
+								},
+								"estimated_time": {
+									"in": "query",
+									"name": "estimated_time",
+									"required": true,
+									"schema": {
+										"type": "number",
+										"example": "180"
+									},
+									"description": "Enter estimated time (in minutes)"
+								},
+								"is_packing": {
+									"type": "boolean",
+									"example": "true",
+									"errorMessage": {
+										"type": "The packing field must be a boolean"
+									}
+								},
+								"driver_id": {
+									"type": "string",
+									"example": "lejRej",
+									"description": "Enter driver id (get from driver list api)",
+									"errorMessage": {
+										"type": "The driver id field must be a string"
+									}
+								},
+								"amount": {
+									"type": "number",
+									"example": "700",
+									"errorMessage": {
+										"type": "The amount field must be a number"
+									}
+								},
+								"source_property_type_id": {
+									"type": "string",
+									"example": "",
+									"description": "Required for Home removal (get from master data list api)",
+									"errorMessage": {
+										"type": "The source property type id field must be a string"
+									}
+								},
+								"destination_property_type_id": {
+									"type": "string",
+									"example": "",
+									"description": "Required for Home removal (get from master data list api)",
+									"errorMessage": {
+										"type": "The destination property type id field must be a string"
+									}
+								},
+								"total_distance": {
+									"type": "number",
+									"example": "60",
+									"description": "Enter totalmilleage (get from google place api)",
+									"errorMessage": {
+										"type": "The totalmilleage field must be a number"
+									}
+								},
+								"coupon_code": {
+									"type": "string",
+									"example": "",
+									"description": "Enter coupon code(Get from coupon list)",
+									"errorMessage": {
+										"type": "The coupon_code field must be a string"
+									}
+								}
+							}
+						}
+					}
+				},
+				"required": true
+			},
+			"responses": {
+				"200": {
+					"description": "When job created successfully.",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									},
+									"data": {
+										"type": "object",
+										"example": {
+											"code": 200,
+											"data": {}
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 102
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors.",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 105
+											},
+											"message": {
+												"type": "string",
+												"example": "must have required property 'helper_id"
+											},
+											"data": {
+												"fields": {
+													"": [
+														"Must have required property 'helper_id'"
+													],
+													"category_type_id": [
+														"undefined"
+													],
+													"source_location": [
+														"undefined"
+													],
+													"source_latitude": [
+														"undefined"
+													],
+													"source_longitude": [
+														"undefined"
+													],
+													"source_floor_id": [
+														"undefined"
+													],
+													"is_source_lift": [
+														"undefined"
+													],
+													"destination_location": [
+														"undefined"
+													],
+													"destination_latitude": [
+														"undefined"
+													],
+													"destination_longitude": [
+														"undefined"
+													],
+													"destination_floor_id": [
+														"undefined"
+													],
+													"is_destination_lift": [
+														"undefined"
+													],
+													"category_json/0/category_id": [
+														"undefined"
+													],
+													"category_json/0/item_id": [
+														"undefined"
+													],
+													"category_json/0/quantity": [
+														"undefined"
+													],
+													"category_json/0/width": [
+														"undefined"
+													],
+													"category_json/0/height": [
+														"undefined"
+													],
+													"category_json/0/depth": [
+														"undefined"
+													],
+													"category_json/0/unit_id": [
+														"undefined"
+													],
+													"category_json/0/estimated_weight": [
+														"undefined"
+													],
+													"category_json/0/estimated_weight_unit_id": [
+														"undefined"
+													],
+													"category_json/1/category_id": [
+														"undefined"
+													],
+													"category_json/1/item_id": [
+														"undefined"
+													],
+													"category_json/1/quantity": [
+														"undefined"
+													],
+													"category_json/1/width": [
+														"undefined"
+													],
+													"category_json/1/height": [
+														"undefined"
+													],
+													"category_json/1/depth": [
+														"undefined"
+													],
+													"category_json/1/unit_id": [
+														"undefined"
+													],
+													"category_json/1/estimated_weight": [
+														"undefined"
+													],
+													"category_json/1/estimated_weight_unit_id": [
+														"undefined"
+													],
+													"category_json": [
+														"undefined"
+													],
+													"vehicle_type_id": [
+														"undefined"
+													],
+													"availability_date": [
+														"undefined"
+													],
+													"availability_time": [
+														"undefined"
+													],
+													"estimated_time": [
+														"undefined"
+													],
+													"is_packing": [
+														"undefined"
+													],
+													"driver_id": [
+														"undefined"
+													]
+												}
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"assign-driver-list": {
+			"summary": "Assign driver list",
+			"description": "This API used to get driver list.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"requestBody": {
+				"content": {
+					"multipart/form-data": {
+						"schema": {
+							"type": "object",
+							"required": [
+								"job_id"
+							],
+							"properties": {
+								"job_id": {
+									"type": "string",
+									"example": "lejRej",
+									"description": "Please enter job id (encrypted)"
+								}
+							}
+						}
+					}
+				},
+				"required": true
+			},
+			"responses": {
+				"200": {
+					"description": "When assign driver list displayed successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									},
+									"data": {
+										"type": "object",
+										"example": [
+											{
+												"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
+												"email": "driver@mailinator.com",
+												"id": "mep2bM",
+												"first_name": "driver user",
+												"last_name": "Singha",
+												"dial_code": "+91",
+												"phone_number": "997702134"
+											},
+											{
+												"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
+												"email": "shivi@mailinator.com",
+												"id": "6dBXa7",
+												"first_name": "shivi",
+												"last_name": "sharma",
+												"dial_code": "+91",
+												"phone_number": "89654112222"
+											}
+										]
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid job id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"assign-job": {
+			"summary": "Assign job to driver",
+			"description": "This API used to assign job to driver.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "path",
+					"name": "job_id",
+					"required": true,
+					"description": "job_id (encrypted)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					}
+				}
+			],
+			"requestBody": {
+				"content": {
+					"multipart/form-data": {
+						"schema": {
+							"type": "object",
+							"required": [
+								"driver_id"
+							],
+							"properties": {
+								"driver_id": {
+									"type": "string",
+									"example": "lejRej",
+									"description": "Please enter driver id (encrypted)"
+								}
+							}
+						}
+					}
+				},
+				"required": true
+			},
+			"responses": {
+				"200": {
+					"description": "When job assign to driver successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid job id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"cancel-job": {
+			"summary": "Cancel job",
+			"description": "This API used to cancel job.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "path",
+					"name": "job_id",
+					"required": true,
+					"description": "job_id (encrypted)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					}
+				}
+			],
+			"responses": {
+				"200": {
+					"description": "When job cancelled successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid job id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Cant cancel this job",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 223
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Refund payment is incomplete",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 224
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"update-job-amount": {
+			"summary": "Update job amount",
+			"description": "This API used to update job amount.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "path",
+					"name": "job_id",
+					"required": true,
+					"description": "job_id (encrypted)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					}
+				}
+			],
+			"requestBody": {
+				"content": {
+					"multipart/form-data": {
+						"schema": {
+							"type": "object",
+							"required": [
+								"amount"
+							],
+							"properties": {
+								"amount": {
+									"type": "number",
+									"example": "0.5",
+									"errorMessage": {
+										"type": "The amount field must be a number"
+									}
+								}
+							}
+						}
+					}
+				},
+				"required": true
+			},
+			"responses": {
+				"200": {
+					"description": "When job amount updated successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid job id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"remove-assigned-user": {
+			"summary": "Remove assigned user",
+			"description": "This API used to remove assigned user.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "path",
+					"name": "id",
+					"required": true,
+					"description": "id (encrypted)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					}
+				}
+			],
+			"responses": {
+				"200": {
+					"description": "When remove assigned user successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 197
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"payment-release": {
+			"summary": "Release payment",
+			"description": "This API used to Release payment.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"requestBody": {
+				"content": {
+					"multipart/form-data": {
+						"schema": {
+							"type": "object",
+							"required": [
+								"job_id"
+							],
+							"properties": {
+								"job_id": {
+									"type": "string",
+									"example": "lejRej,meb1xs",
+									"description": "Please enter job id in comma seprate (encrypted)"
+								}
+							}
+						}
+					}
+				},
+				"required": true
+			},
+			"responses": {
+				"200": {
+					"description": "When payment released successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid idjob id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Job is still incomplete",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 221
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Payment already released",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 230
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

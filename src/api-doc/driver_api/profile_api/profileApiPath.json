@@ -1,0 +1,3712 @@
+{
+    "components": {
+        "update-profile": {
+            "summary": "Update user profile data.",
+            "description": "Update user profile data",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "first_name",
+                                "last_name",
+                                "dial_code",
+                                "phone_number",
+                                "country_code"
+                            ],
+                            "properties": {
+                                "first_name": {
+                                    "type": "string",
+                                    "description": "Enter first name (minLength : 2, maxLength : 50 )",
+                                    "example": "Jack",
+                                    "minLength": 2,
+                                    "maxLength": 50,
+                                    "errorMessage": {
+                                        "type": "The name field must be a string",
+                                        "minLength": "First name should have minimum 2 characters",
+                                        "maxLength": "Name may have maximum 50 characters."
+                                    }
+                                },
+                                "last_name": {
+                                    "type": "string",
+                                    "description": "Enter last name (minLength : 2, maxLength : 50 )",
+                                    "example": "sharma",
+                                    "minLength": 2,
+                                    "maxLength": 50,
+                                    "errorMessage": {
+                                        "type": "The name field must be a string",
+                                        "minLength": "Last name should have minimum 2 characters",
+                                        "maxLength": "Name may have maximum 50 characters."
+                                    }
+                                },
+                                "dial_code": {
+                                    "type": "string",
+                                    "description": "Enter dial code (minLength : 2, maxLength : 5 )",
+                                    "example": "+91",
+                                    "minLength": 2,
+                                    "maxLength": 5,
+                                    "errorMessage": {
+                                        "type": "The dial code field must be a string",
+                                        "minLength": "Dial code should have minimum 2 digits",
+                                        "maxLength": "Dial code may have maximum 5 digits."
+                                    }
+                                },
+                                "company_name": {
+                                    "type": "string",
+                                    "description": "Enter company name (Min- 2, Max- 100)",
+                                    "example": "Mindiii",
+                                    "minLength": 2,
+                                    "maxLength": 100,
+                                    "errorMessage": {
+                                        "type": "The company name field must be a string",
+                                        "minLength": "Company name should have minimum 2 characters.",
+                                        "maxLength": "Company name may have maximum 100 characters."
+                                    }
+                                },
+                                "phone_number": {
+                                    "type": "string",
+                                    "description": "Enter phone number (minLength : 5, maxLength : 15 )",
+                                    "example": "7854122211",
+                                    "minLength": 5,
+                                    "maxLength": 15,
+                                    "errorMessage": {
+                                        "type": "The phone number field must be a string",
+                                        "minLength": "Phone number should have minimum 5 digits.",
+                                        "maxLength": "Phone number may have maximum 15 digits."
+                                    }
+                                },
+                                "profile_image": {
+                                    "type": "string",
+                                    "format": "binary",
+                                    "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
+                                },
+                                "country_code": {
+                                    "type": "string",
+                                    "description": "Enter country code (minLength : 2, maxLength : 4 )",
+                                    "example": "IN",
+                                    "minLength": 2,
+                                    "maxLength": 4,
+                                    "errorMessage": {
+                                        "type": "The country code field must be a string",
+                                        "minLength": "Country code should have minimum 2 characters",
+                                        "maxLength": "Country code may have maximum 4 characters."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When driver profile update successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "first_name": "joy",
+                                            "last_name": "sinha",
+                                            "email": "joy@mailinator.com",
+                                            "company_name": "Mindiii",
+                                            "country_code": "IN",
+                                            "dial_code": "91",
+                                            "phone_number": "789456123",
+                                            "profile_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/profile/fnQfSDBbim.webp"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid file extentions",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 170
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid file size",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 169
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "File is required",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 168
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "File is not uploaded",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 143
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "get-profile": {
+            "summary": "Get driver profile data.",
+            "description": "Get driver profile data",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When driver data get successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "first_name": "joy",
+                                            "last_name": "sinha",
+                                            "email": "joy@mailinator.com",
+                                            "company_name": "Mindiii",
+                                            "country_code": "IN",
+                                            "dial_code": "91",
+                                            "phone_number": "789456123",
+                                            "profile_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/profile/fnQfSDBbim.webp",
+                                            "notification_enable": 1
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "change-password": {
+            "summary": "Change Password",
+            "description": "This API is used for change password",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "old_password",
+                                "new_password",
+                                "conf_password"
+                            ],
+                            "properties": {
+                                "old_password": {
+                                    "type": "string",
+                                    "description": "Enter password",
+                                    "example": "Abcd@123",
+                                    "minLength": 6,
+                                    "maxLength": 12,
+                                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
+                                    "errorMessage": {
+                                        "type": "The password field must be a string.",
+                                        "minLength": "Password should have minimum 6 characters.",
+                                        "maxLength": "Password should be a maximum of 12 characters.",
+                                        "pattern": "Password must contain at least one uppercase, lowercase, number, and a special character."
+                                    }
+                                },
+                                "new_password": {
+                                    "type": "string",
+                                    "description": "Enter password",
+                                    "example": "Mindiii@123",
+                                    "minLength": 6,
+                                    "maxLength": 12,
+                                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
+                                    "errorMessage": {
+                                        "type": "The password field must be a string.",
+                                        "minLength": "Password should have minimum 6 characters.",
+                                        "maxLength": "Password should be a maximum of 12 characters.",
+                                        "pattern": "Password must contain at least one uppercase, lowercase, number, and a special character."
+                                    }
+                                },
+                                "conf_password": {
+                                    "type": "string",
+                                    "description": "Enter password",
+                                    "example": "Abcd@123",
+                                    "minLength": 6,
+                                    "maxLength": 12,
+                                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
+                                    "errorMessage": {
+                                        "type": "The password field must be a string.",
+                                        "minLength": "Password should have minimum 6 characters.",
+                                        "maxLength": "Password should be a maximum of 12 characters.",
+                                        "pattern": "Password must contain at least one uppercase, lowercase, number, and a special character."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When driver change password successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Old password not match",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 115
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "New password and confrim password not match",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 175
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "upload-document": {
+            "summary": "Save/update driver document.",
+            "description": "Save/update driver document",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "document_file",
+                                "document_type",
+                                "expiry_date"
+                            ],
+                            "properties": {
+                                "document_type": {
+                                    "type": "string",
+                                    "description": "Enter document type name. one of these (driving_lincence, goods_in_transit_insurance, hire_reward_insurance, public_liability_insurance)",
+                                    "example": "goods_in_transit_insurance"
+                                },
+                                "document_file": {
+                                    "type": "string",
+                                    "format": "binary",
+                                    "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
+                                },
+                                "expiry_date": {
+                                    "type": "string",
+                                    "description": "Enter expiry date of document",
+                                    "example": "2024-05-06"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When driver document data saved successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "document_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/documents/2UDna20Nke.webp"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 152
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid file extentions",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 173
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid file size",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 172
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "File is required",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 171
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "File is invalid",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 174
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "File is not uploaded",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 143
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "get-document-list": {
+            "summary": "Get driver document list.",
+            "description": "Get driver document list",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When driver document list get successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "documentList": [
+                                                        {
+                                                            "id": "lejRej",
+                                                            "document_type": "goods_in_transit_insurance",
+                                                            "status": "pending",
+                                                            "document_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/documents/GHiTvMVIBr.webp"
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "documentList": []
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 152
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "save-location": {
+            "summary": "Save driver location data.",
+            "description": "Save driver location data",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "location",
+                                "latitude",
+                                "longitude"
+                            ],
+                            "properties": {
+                                "location": {
+                                    "type": "string",
+                                    "description": "Enter Location (minLength : 2)",
+                                    "example": "Vijay Nagar",
+                                    "minLength": 2,
+                                    "errorMessage": {
+                                        "type": "The location field must be a string",
+                                        "minLength": "Location should have minimum 2 characters"
+                                    }
+                                },
+                                "latitude": {
+                                    "type": "string",
+                                    "example": "22.7196",
+                                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                                    "errorMessage": {
+                                        "type": "The latitude field must be a string",
+                                        "pattern": "Latitude not valid"
+                                    }
+                                },
+                                "longitude": {
+                                    "type": "string",
+                                    "example": "75.8577",
+                                    "pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+                                    "errorMessage": {
+                                        "type": "The longitude field must be a string",
+                                        "pattern": "Longitude not valid"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            },
+            "responses": {
+                "200": {
+                    "description": "When driver save location data successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "change-status": {
+            "summary": "Update notification status enable/disable.",
+            "description": "Update notification status",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "status"
+                            ],
+                            "properties": {
+                                "status": {
+                                    "type": "number",
+                                    "enum": [
+                                        0,
+                                        1
+                                    ],
+                                    "description": "Select 1 for enable and  0 for disable"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When notification status update successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Notification status already exists",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 176
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "save-price-setting-data": {
+            "summary": "Save/update price setting data.",
+            "description": "Save/update price setting data",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "price_setting",
+                                "vehicle_type_id"
+                            ],
+                            "properties": {
+                                "price_setting": {
+                                    "type": "object",
+                                    "description": "Enter valid price setting items JSON object",
+                                    "example": [
+                                        {
+                                            "price_type": "miles_before_running_mileage",
+                                            "price_value": "5"
+                                        },
+                                        {
+                                            "price_type": "arrvival_running_milleage",
+                                            "price_value": "6.5"
+                                        },
+                                        {
+                                            "price_type": "milleage",
+                                            "price_value": "5.5"
+                                        },
+                                        {
+                                            "price_type": "out_of_hours_charge",
+                                            "price_value": "2.5"
+                                        },
+                                        {
+                                            "price_type": "stoppage",
+                                            "price_value": "3"
+                                        },
+                                        {
+                                            "price_type": "no_help_required",
+                                            "price_value": "5.5"
+                                        },
+                                        {
+                                            "price_type": "driver_assistance",
+                                            "price_value": "4.5"
+                                        },
+                                        {
+                                            "price_type": "driver_helper",
+                                            "price_value": "4.5"
+                                        },
+                                        {
+                                            "price_type": "driver_2_helper",
+                                            "price_value": "0"
+                                        },
+                                        {
+                                            "price_type": "stair_charge",
+                                            "price_value": "5"
+                                        },
+                                        {
+                                            "price_type": "packing_price",
+                                            "price_value": "4"
+                                        }
+                                    ]
+                                },
+                                "vehicle_type_id": {
+                                    "type": "string",
+                                    "description": "Enter vehicle id (get from vechicle list api",
+                                    "example": "lejRej",
+                                    "minLength": 1,
+                                    "errorMessage": {
+                                        "type": "The vehicle id field must be a string",
+                                        "minLength": "vehicle id should have minimum 1 digits."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When price setting data saved successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid price setting item json object",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 163
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 152
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "get-price-setting-list": {
+            "summary": "Get price setting list.",
+            "description": "Get price setting list",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "vehicle_type_id",
+                    "required": true,
+                    "description": "vehicle type id",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When price setting data list get successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "priceSettingList": [
+                                                {
+                                                    "price_type": "miles_before_running_mileage",
+                                                    "price_value": 5.21
+                                                },
+                                                {
+                                                    "price_type": "arrvival_running_milleage",
+                                                    "price_value": 6.5
+                                                },
+                                                {
+                                                    "price_type": "milleage",
+                                                    "price_value": 1.5
+                                                },
+                                                {
+                                                    "price_type": "out_of_hours_charge",
+                                                    "price_value": 2.5
+                                                },
+                                                {
+                                                    "price_type": "stoppage",
+                                                    "price_value": 3
+                                                },
+                                                {
+                                                    "price_type": "no_help_required",
+                                                    "price_value": 5.5
+                                                },
+                                                {
+                                                    "price_type": "driver_assistance",
+                                                    "price_value": 4.5
+                                                },
+                                                {
+                                                    "price_type": "driver_helper",
+                                                    "price_value": 4.5
+                                                },
+                                                {
+                                                    "price_type": "driver_2_helper",
+                                                    "price_value": 0
+                                                },
+                                                {
+                                                    "price_type": "stair_charge",
+                                                    "price_value": 5
+                                                },
+                                                {
+                                                    "price_type": "packing_price",
+                                                    "price_value": 4
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 152
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "save-radius-data": {
+            "summary": "Save/update driver radius data.",
+            "description": "Save/update driver radius data",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "radius"
+                            ],
+                            "properties": {
+                                "radius": {
+                                    "type": "number",
+                                    "format": "float",
+                                    "description": "Enter radius with up to two decimal places (MIN 2, MAX 300)",
+                                    "example": "80.35"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When driver radius data saved successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 152
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "get-radius-data": {
+            "summary": "Get driver radius data.",
+            "description": "Get driver radius data",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When driver radius data get successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "radius": 15.55
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 152
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "save-schedule-data": {
+            "summary": "Save/update schedule data.",
+            "description": "Save/update schedule data",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "availability_json"
+                            ],
+                            "properties": {
+                                "availability_json": {
+                                    "type": "object",
+                                    "description": "Enter valid schedule items JSON object",
+                                    "example": [
+                                        {
+                                            "days": "monday",
+                                            "is_available": "1",
+                                            "time_slots": [
+                                                {
+                                                    "start_time": "09:00:00",
+                                                    "end_time": "10:30:00"
+                                                },
+                                                {
+                                                    "start_time": "13:00:00",
+                                                    "end_time": "14:30:00"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "days": "tuesday",
+                                            "is_available": "1",
+                                            "time_slots": [
+                                                {
+                                                    "start_time": "09:00:00",
+                                                    "end_time": "11:30:00"
+                                                },
+                                                {
+                                                    "start_time": "14:00:00",
+                                                    "end_time": "15:30:00"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "days": "wednesday",
+                                            "is_available": "0",
+                                            "time_slots": []
+                                        },
+                                        {
+                                            "days": "thursday",
+                                            "is_available": "1",
+                                            "time_slots": [
+                                                {
+                                                    "start_time": "09:00:00",
+                                                    "end_time": "11:30:00"
+                                                },
+                                                {
+                                                    "start_time": "12:00:00",
+                                                    "end_time": "14:30:00"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "days": "friday",
+                                            "is_available": "1",
+                                            "time_slots": [
+                                                {
+                                                    "start_time": "09:00:00",
+                                                    "end_time": "11:30:00"
+                                                },
+                                                {
+                                                    "start_time": "12:00:00",
+                                                    "end_time": "14:30:00"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "days": "saturday",
+                                            "is_available": "1",
+                                            "time_slots": [
+                                                {
+                                                    "start_time": "09:00:00",
+                                                    "end_time": "11:30:00"
+                                                },
+                                                {
+                                                    "start_time": "12:00:00",
+                                                    "end_time": "14:30:00"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "days": "sunday",
+                                            "time_slots": [
+                                                {
+                                                    "start_time": "09:00:00",
+                                                    "end_time": "11:30:00"
+                                                },
+                                                {
+                                                    "start_time": "12:00:00",
+                                                    "end_time": "14:30:00"
+                                                }
+                                            ],
+                                            "is_available": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When schedule data saved successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid schedule item json object",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 150
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Slot time already exits for this day",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 151
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 152
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "get-schedule-list": {
+            "summary": "Get schedule data list.",
+            "description": "Get schedule data list",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When schedule data list get successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "scheduleList": [
+                                                {
+                                                    "days": "monday",
+                                                    "time_slots": [
+                                                        {
+                                                            "start_time": "09:00:00",
+                                                            "end_time": "10:30:00"
+                                                        },
+                                                        {
+                                                            "start_time": "13:00:00",
+                                                            "end_time": "14:30:00"
+                                                        }
+                                                    ],
+                                                    "is_available": 1
+                                                },
+                                                {
+                                                    "days": "tuesday",
+                                                    "time_slots": [
+                                                        {
+                                                            "start_time": "09:00:00",
+                                                            "end_time": "11:30:00"
+                                                        },
+                                                        {
+                                                            "start_time": "14:00:00",
+                                                            "end_time": "15:30:00"
+                                                        }
+                                                    ],
+                                                    "is_available": 1
+                                                },
+                                                {
+                                                    "days": "wednesday",
+                                                    "time_slots": [
+                                                        {
+                                                            "start_time": "09:00:00",
+                                                            "end_time": "11:30:00"
+                                                        },
+                                                        {
+                                                            "start_time": "13:00:00",
+                                                            "end_time": "15:30:00"
+                                                        }
+                                                    ],
+                                                    "is_available": 1
+                                                },
+                                                {
+                                                    "days": "thursday",
+                                                    "time_slots": [
+                                                        {
+                                                            "start_time": "09:00:00",
+                                                            "end_time": "11:30:00"
+                                                        },
+                                                        {
+                                                            "start_time": "12:00:00",
+                                                            "end_time": "14:30:00"
+                                                        }
+                                                    ],
+                                                    "is_available": 1
+                                                },
+                                                {
+                                                    "days": "friday",
+                                                    "time_slots": [
+                                                        {
+                                                            "start_time": "09:00:00",
+                                                            "end_time": "11:30:00"
+                                                        },
+                                                        {
+                                                            "start_time": "12:00:00",
+                                                            "end_time": "14:30:00"
+                                                        }
+                                                    ],
+                                                    "is_available": 1
+                                                },
+                                                {
+                                                    "days": "saturday",
+                                                    "time_slots": [
+                                                        {
+                                                            "start_time": "09:00:00",
+                                                            "end_time": "11:30:00"
+                                                        },
+                                                        {
+                                                            "start_time": "12:00:00",
+                                                            "end_time": "14:30:00"
+                                                        }
+                                                    ],
+                                                    "is_available": 1
+                                                },
+                                                {
+                                                    "days": "sunday",
+                                                    "time_slots": [
+                                                        {
+                                                            "start_time": "09:00:00",
+                                                            "end_time": "11:30:00"
+                                                        },
+                                                        {
+                                                            "start_time": "12:00:00",
+                                                            "end_time": "14:30:00"
+                                                        }
+                                                    ],
+                                                    "is_available": 1
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 152
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "save-service-data": {
+            "summary": "Save/update driver service data.",
+            "description": "Save/update driver service data",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "category_ids"
+                            ],
+                            "properties": {
+                                "category_ids": {
+                                    "type": "string",
+                                    "description": "Enter comma separated ids",
+                                    "example": "nel5aK,mbk5ez,lejRej",
+                                    "minLength": 1,
+                                    "errorMessage": {
+                                        "type": "The category field must be a string",
+                                        "minLength": "category id should have minimum 1 characters"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When driver service data saved successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 152
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "get-service-list": {
+            "summary": "Get driver service list.",
+            "description": "Get driver service list",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When driver service list get successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "serviceList": [
+                                                {
+                                                    "id": "9avmeG",
+                                                    "name": "furniture and all items",
+                                                    "category_id": "nel5aK",
+                                                    "icon_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/icons/furniture.png"
+                                                },
+                                                {
+                                                    "id": "YerEdO",
+                                                    "name": "home removal",
+                                                    "category_id": "mbk5ez",
+                                                    "icon_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/icons/home_removal.png"
+                                                },
+                                                {
+                                                    "id": "zbq2dp",
+                                                    "name": "Business to Business",
+                                                    "category_id": "lejRej",
+                                                    "icon_image": "https://c2c-assets-production.s3.us-east-1.amazonaws.com/icons/business.png"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 152
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "save-vehicle-data": {
+            "summary": "Save/update driver vehicle data.",
+            "description": "Save/update driver vehicle data",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "licence_plate_number",
+                                "vehicle_type_id",
+                                "vehicle_colour_id",
+                                "vehicle_year",
+                                "vehicle_description"
+                            ],
+                            "properties": {
+                                "driver_vehicle_id": {
+                                    "type": "string",
+                                    "description": "Enter encrypted driver vehicle id for updation",
+                                    "example": "lejRej"
+                                },
+                                "licence_plate_number": {
+                                    "type": "string",
+                                    "description": "Enter license plate number (Min- 2, Max- 50)",
+                                    "example": "MP09HH12",
+                                    "minLength": 2,
+                                    "maxLength": 50,
+                                    "errorMessage": {
+                                        "type": "The license plate number field must be a string",
+                                        "minLength": "license plate number should have minimum 2 characters.",
+                                        "maxLength": "license plate number may have maximum 50 characters."
+                                    }
+                                },
+                                "vehicle_type_id": {
+                                    "type": "string",
+                                    "description": "Enter vehicle id (get from vechicle list api",
+                                    "example": "lejRej",
+                                    "minLength": 1,
+                                    "errorMessage": {
+                                        "type": "The vehicle id field must be a string",
+                                        "minLength": "vehicle id should have minimum 1 digits."
+                                    }
+                                },
+                                "vehicle_colour_id": {
+                                    "type": "string",
+                                    "description": "Enter vehicle color id (get from master data list api)",
+                                    "example": "lejRej",
+                                    "minLength": 1,
+                                    "errorMessage": {
+                                        "type": "The vehicle color id field must be a string",
+                                        "minLength": "Vehicle color id should have minimum 1 digits."
+                                    }
+                                },
+                                "vehicle_description": {
+                                    "type": "string",
+                                    "description": "Enter description (minLength :2, maxLength : 300 )",
+                                    "example": "test data",
+                                    "minLength": 2,
+                                    "maxLength": 300,
+                                    "errorMessage": {
+                                        "type": "The description field must be a string",
+                                        "minLength": "Description should have minimum 1 characters.",
+                                        "maxLength": "Description may have maximum 300 characters. ."
+                                    }
+                                },
+                                "vehicle_year": {
+                                    "type": "integer",
+                                    "description": "Enter vehicle year",
+                                    "example": "2004",
+                                    "minimum": 1000,
+                                    "maximum": 9999,
+                                    "errorMessage": {
+                                        "type": "Vehicle year should be an integer",
+                                        "minimum": "Vehicle year should be greater than or equal to 1000",
+                                        "maximum": "Vehicle year should be less than or equal to 9999"
+                                    }
+                                },
+                                "vehicle_image": {
+                                    "type": "string",
+                                    "format": "binary",
+                                    "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When driver vehicle data saved successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 152
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid file extentions",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 130
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid file size",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 129
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "File is required",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 124
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "File is not uploaded",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 143
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid vehicle id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 131
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid colour id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 132
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "License number already exists",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 167
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "get-vehicle-list": {
+            "summary": "Get driver vehicle list.",
+            "description": "Get driver vehicle list",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "page_no",
+                    "description": "page no",
+                    "schema": {
+                        "type": "integer"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When driver vehicle list get successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "first_name": "joy",
+                                                    "last_name": "sinha",
+                                                    "email": "joy@mailinator.com",
+                                                    "dial_code": "91",
+                                                    "phone_number": "789456123",
+                                                    "profile_image": null,
+                                                    "average_rating": 0,
+                                                    "vehicleList": [
+                                                        {
+                                                            "id": "nel5aK",
+                                                            "licence_plate_number": "MP09HH12",
+                                                            "year": 2004,
+                                                            "vehicle_description": "test data",
+                                                            "vehicle_type_id": "xbojag",
+                                                            "colour_id": "lejRej",
+                                                            "value_name": "red",
+                                                            "vehicle_name": "van",
+                                                            "vehicle_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/vehicle/KgVZruCqxE.webp"
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "first_name": "joy",
+                                                    "last_name": "sinha",
+                                                    "email": "joy@mailinator.com",
+                                                    "dial_code": "91",
+                                                    "phone_number": "789456123",
+                                                    "profile_image": null,
+                                                    "average_rating": 0,
+                                                    "vehicleList": []
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 152
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "delete-vehicle": {
+            "summary": "Delete driver vehicle data.",
+            "description": "Delete driver vehicle data",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "driver_vehicle_id",
+                    "required": true,
+                    "description": "driver_vehicle_id (encrypted)",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When driver vehicle data deleted successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key or token",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 152
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid vehicle id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 131
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "delete-account": {
+            "summary": "Delete user account.",
+            "description": "Delete user account",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When driver account deleted successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Driver can not delete this account",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 166
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "logout-account": {
+            "summary": "Logout user account.",
+            "description": "Logout user account",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When driver account Logout successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "save-contact-support": {
+            "summary": "Contact support for driver",
+            "description": "Update user profile data",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "description",
+                                "support_category_id"
+                            ],
+                            "properties": {
+                                "support_category_id": {
+                                    "type": "string",
+                                    "minLength": 5,
+                                    "maxLength": 10,
+                                    "errorMessage": {
+                                        "type": "The category id field must be a string",
+                                        "minLength": "Category id should have minimum 5 characters.",
+                                        "maxLength": "Category id may have maximum 10 characters."
+                                    }
+                                },
+                                "description": {
+                                    "type": "string",
+                                    "minLength": 2,
+                                    "maxLength": 300,
+                                    "errorMessage": {
+                                        "type": "The description field must be a string",
+                                        "minLength": "Description should have minimum 2 characters.",
+                                        "maxLength": "Description may have maximum 300 characters."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When contact support save successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid / inactive category id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 148
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Customer does not have permission for this action",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 162
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "support-category-list": {
+            "summary": "Get support category list.",
+            "description": "Get support category list",
+            "tags": [
+                "Driver- driverSetting"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "parent_id",
+                    "required": false,
+                    "description": "parent_id (encrypted) to fetch data according to parent category id",
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "is_level",
+                    "required": false,
+                    "description": "is_level true ( to fetch data with it's level or sub-category)",
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When support category list fetched successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "id": "nel5aK",
+                                                    "parent_id": "lejRej",
+                                                    "name": "child of l1",
+                                                    "created_at": "2024-05-06T15:30:22.000Z",
+                                                    "subcategory": [
+                                                        {
+                                                            "id": "vbmOeY",
+                                                            "parent_id": "nel5aK",
+                                                            "name": "child of 3",
+                                                            "description":"Test description",
+                                                            "created_at": "2024-05-06T15:30:22.000Z",
+                                                            "subcategory": []
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

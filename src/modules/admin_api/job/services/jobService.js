@@ -1,0 +1,381 @@
+import { StatusCodes } from "http-status-codes";
+
+//Job service
+class jobService {
+
+    constructor({ jobAdminModel, DateTimeUtil, logger, commonHelpers, commonConstants, folderConstants, tableConstants, StripeLib, db, commonJobModel }) {
+        this.jobAdminModel = jobAdminModel;
+        this.DateTimeUtil = DateTimeUtil;
+        this.logger = logger;
+        this.commonHelpers = commonHelpers;
+        this.commonConstants = commonConstants;
+        this.folderConstants = folderConstants;
+        this.tableConstants = tableConstants;
+        this.StripeLib = StripeLib;
+        this.db = db;
+        this.commonJobModel = commonJobModel;
+    }
+
+    async jobList(req) {
+        try {
+
+            let page_no = req.query.page_no;
+            if (page_no <= 0 || page_no == undefined) {
+                page_no = 1;
+            }
+
+            let limit = this.commonConstants.ADMIN.LIST_LIMIT,
+                offset = (page_no - 1) * limit,
+                search = req.query.search,
+                list_for = req.query.list_for,
+                driver_id = req.query.driver_id != undefined ? this.commonHelpers.decrypt(req.query.driver_id) : '0',
+                customer_id = req.query.customer_id != undefined ? this.commonHelpers.decrypt(req.query.customer_id) : '0',
+                filter_by_start_date = req.query.filter_by_start_date,
+                filter_by_end_date = req.query.filter_by_end_date,
+                filter_by_job_status = req.query.filter_by_job_status,
+                filter_by_track_job = req.query.filter_by_track_job,
+                filter_by_category = req.query.filter_by_category != undefined ? this.commonHelpers.decrypt(req.query.filter_by_category) : null
+
+            let totalData = offset + limit,
+                loadMore = false;
+
+            let [jobList, jobListCount] = await Promise.all([
+                this.jobAdminModel.fetchJobList(driver_id, customer_id, list_for, filter_by_start_date, filter_by_end_date, filter_by_job_status, filter_by_category, filter_by_track_job, search, limit, offset, this.tableConstants.C2C_JOBS),
+                this.jobAdminModel.fetchJobList(driver_id, customer_id, list_for, filter_by_start_date, filter_by_end_date, filter_by_job_status, filter_by_category, filter_by_track_job, search, limit, offset, this.tableConstants.C2C_JOBS, 1)
+            ]);
+
+            jobList.forEach(async element => {
+                element.id = this.commonHelpers.encrypt(element.id)
+                element.stops = element.stops != null && element.stops != "" ? (JSON.parse(element.stops)).length : 0
+                element.date = await this.DateTimeUtil.changeFormat(element.date, "YYYY-MM-DD")
+                element.payment_summary = JSON.parse(element.payment_summary)
+
+                //For driver job list
+                if (list_for == 1) {
+                    delete element.driver_first_name;
+                    delete element.driver_last_name;
+                } //For customer job list
+                else if (list_for == 2) {
+                    delete element.customer_first_name;
+                    delete element.customer_last_name;
+                }
+            });
+
+            if (totalData <= jobListCount) {
+                loadMore = true;
+            }
+
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList, loadMore, jobListCount })
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+    }
+
+    async jobDetail(req) {
+        try {
+            const userFolderPath = this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH,
+                folderPathDefault = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
+            let job_id = this.commonHelpers.decrypt(req.body.job_id),
+                jobDetail = await this.jobAdminModel.fetchJobDetail(job_id, this.tableConstants.C2C_JOBS);
+            const folderPath = this.commonConstants.JOB_TRACK.FILE_UPLOAD_PATH;
+
+            if (!jobDetail) {
+                return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            [jobDetail.driverList, jobDetail.items, jobDetail.rating, jobDetail.jobTrackList] = await Promise.all([
+                this.jobAdminModel.fetchJoinObjWithSelectedFields({ 'job_id': job_id }, [`${this.tableConstants.C2C_JOB_ASSIGNMENTS}.id`, `first_name as driver_first_name`,
+                    `last_name as driver_last_name`,
+                    `email as driver_email`,
+                this.db.raw(`CASE WHEN image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${userFolderPath}/', image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS driver_profile_image`)], 'id', this.tableConstants.C2C_USERS, `driver_id`, this.tableConstants.C2C_JOB_ASSIGNMENTS),
+
+                this.jobAdminModel.fetchJobItems(job_id, this.tableConstants.C2C_JOB_ITEMS),
+
+                this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ['review', 'rating'], this.tableConstants.C2C_REVIEWS_RATINGS),
+
+                this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ["id", "action", "image", "created_at"], this.tableConstants.C2C_JOB_TRACKS)
+            ]);
+
+            jobDetail.jobTrackList.forEach(element => {
+                element.id = this.commonHelpers.encrypt(element.id)
+                element.image = JSON.parse(element.image);
+
+                if (element.image) {
+                    element.image.forEach((e, i) => {
+                        element.image[i] = element.image[i] ? `${process.env.S3_BASE_PATH}${folderPath}/${element.image[i]}` : null;
+                    });
+                }
+
+                jobDetail.track_job = element.action;
+            });
+
+            jobDetail.driverList.forEach(element => {
+                element.id = this.commonHelpers.encrypt(element.id);
+            });
+
+            jobDetail.stops = JSON.parse(jobDetail.stops)
+            jobDetail.id = this.commonHelpers.encrypt(jobDetail.id)
+            jobDetail.payment_summary = JSON.parse(jobDetail.payment_summary)
+
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobDetail)
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+    }
+
+    async assignDriverList(req) {
+        try {
+
+            var jobId = this.commonHelpers.decrypt(req.body.job_id),
+                jobData = await this.jobAdminModel.fetchFirstObj({ 'id': jobId }, this.tableConstants.C2C_JOBS);
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            jobData.vehicle_type_id = this.commonHelpers.encrypt(jobData.vehicle_type_id)
+            jobData.category_type_id = this.commonHelpers.encrypt(jobData.category_id)
+            jobData.helper_id = this.commonHelpers.encrypt(jobData.helper_id)
+            jobData.source_floor_id = this.commonHelpers.encrypt(jobData.source_floor_id)
+            jobData.destination_floor_id = this.commonHelpers.encrypt(jobData.destination_floor_id)
+
+            var driverList = await this.commonJobModel.getDriverList(jobData, '', 1);
+
+            if (driverList) {
+                for (let index = 0; index < driverList.length; index++) {
+                    const element = driverList[index];
+
+                    delete element.time_slots;
+                    delete element.radius;
+                    delete element.distance;
+                    delete element.user_doc_status;
+                }
+            }
+
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', driverList);
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+    }
+
+    /*
+    Function to assign job to driver
+    @requestData request req body
+   */
+    async assignJob(reqParam, requestData) {
+        try {
+
+            // Decrypt the job_id from the request parameters
+            const jobId = this.commonHelpers.decrypt(reqParam.job_id),
+                driverId = this.commonHelpers.decrypt(requestData.driver_id);
+
+            // Define conditions for fetching job data details
+            const where = { id: jobId, request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER };
+
+            // Fetch job details from the database
+            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["request_status"], this.tableConstants.C2C_JOBS);
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            const insertData = { job_id: jobId, driver_id: driverId, created_at: this.DateTimeUtil.getCurrentTimeObjForDB() }
+
+            await this.jobAdminModel.createObj(insertData, this.tableConstants.C2C_JOB_ASSIGNMENTS);
+
+            let userData = await this.jobAdminModel.fetchFirstObj({ id: req.user.user_id }, this.tableConstants.C2C_ADMIN);
+
+            var notificationData = {
+                "sender_id": userId,
+                "receiver_id": fetchExistingTempId.driver_id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                "type_id": jobData,
+                "title": "Job offer",
+                "action": "job_offer",
+                "description": `<strong>${fullname}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
+            }
+            await this.commonHelpers.setNotification(notificationData);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /*
+    Function to cancel job
+    @requestData request req body
+   */
+    async cancelJob(reqParam, requestData) {
+        try {
+
+            // Decrypt the job_id from the request parameters
+            const jobId = this.commonHelpers.decrypt(reqParam.job_id);
+
+            // Define conditions for fetching job data details
+            const where = { 'id': jobId };
+
+            // Fetch job details from the database
+            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["job_status", "amount", "payment_intent"], this.tableConstants.C2C_JOBS);
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            if (jobData.job_status != this.commonConstants.JOB.JOB_STATUS.PENDING && jobData.job_status != this.commonConstants.JOB.JOB_STATUS.INPROGRESS) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CANT_CANCEL_THIS_JOB')
+            }
+
+            if (jobData.is_admin_created = this.commonConstants.STATUS.YES) {
+
+                const refund = await this.StripeLib.refundAmount(jobData.payment_intent, jobData.amount);
+
+                if (refund.status == false) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'REFUND_PAYMENT_IS_INCOMPLETE')
+                }
+            }
+
+            const updateCondition = { "job_status": this.commonConstants.JOB.JOB_STATUS.CANCLE_BY_ADMIN, "payment_status": this.commonConstants.JOB.PAYMENT_STATUS.REFUNDED }
+
+            let updateResult = await this.jobAdminModel.updateObj(updateCondition, { id: jobId }, this.tableConstants.C2C_JOBS);
+
+            if (updateResult) {
+                // return login success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /*
+    Function to remove assigned user
+    @requestData request req body
+   */
+    async removeAssignedUser(reqParam, requestData) {
+        try {
+
+            // Decrypt the id from the request parameters
+            const id = this.commonHelpers.decrypt(reqParam.id);
+
+            // Define conditions for fetching details
+            const where = { 'id': id };
+
+            // Fetch details from the database
+            const getData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["id"], this.tableConstants.C2C_JOB_ASSIGNMENTS);
+
+            if (!getData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_ID')
+            }
+
+            await this.jobAdminModel.deleteObj(where, this.tableConstants.C2C_JOB_ASSIGNMENTS);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /*
+   Function to update job amount
+   @requestData request req body
+  */
+    async updateJobAmount(reqParam, requestData) {
+        try {
+
+            // Decrypt the job_id from the request parameters
+            const jobId = this.commonHelpers.decrypt(reqParam.job_id),
+                amount = parseFloat(requestData.amount).toFixed(2);
+
+            // Define conditions for fetching job data details
+            const where = { 'id': jobId };
+
+            // Fetch job details from the database
+            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["id", "payment_summary"], this.tableConstants.C2C_JOBS);
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            var updateData = JSON.parse(jobData.payment_summary);
+            updateData[0].admin_amount = amount;
+
+            await this.jobAdminModel.updateObj({ 'payment_summary': JSON.stringify(updateData) }, where, this.tableConstants.C2C_JOBS);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /*
+  Function to release payment
+  @requestData request req body
+ */
+    async paymentRelease(requestData) {
+        try {
+
+            // Decrypt the job_id from the request parameters
+            const jobId = (requestData.job_id).split(',');
+
+            for (let index = 0; index < jobId.length; index++) {
+                const element = this.commonHelpers.decrypt(jobId[index]);
+
+                // Define conditions for fetching job data details
+                const where = { 'id': element };
+
+                // Fetch job details from the database
+                const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["id", "payment_release", "job_status"], this.tableConstants.C2C_JOBS);
+
+                if (!jobData) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+                }
+                console.log(jobData);
+                if (jobData.payment_release == this.commonConstants.JOB.PAYMENT_STATUS.RELEASE_PAYMENT) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_ALREADY_RELEASED')
+                }
+
+                if (jobData.job_status != this.commonConstants.JOB.JOB_STATUS.COMPLETE) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_IS_INCOMPLETE')
+                }
+
+                await this.jobAdminModel.updateObj({ 'payment_release': this.commonConstants.JOB.PAYMENT_STATUS.RELEASE_PAYMENT }, where, this.tableConstants.C2C_JOBS);
+            }
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+}
+
+module.exports = jobService;

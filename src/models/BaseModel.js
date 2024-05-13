@@ -27,7 +27,7 @@ class BaseModel {
      * @param {String} tableName The query to match against.
      * @returns {Array} An array holding resultant models.
      */
-    fetchObj(query = {}, tableName = this.table) {
+    fetchObj(query = {}, tableName = this.table, orderBy = 'asc') {
         return db(tableName)
             .select()
             .where(query)
@@ -57,7 +57,23 @@ class BaseModel {
 
     }
 
+    /**
+         * Get a collection of models matching a given query.
+         *
+         * @param {Object} query The query to match against.
+         * @param {String} tableName The query to match against.
+         * @returns {Array} An array holding resultant models.
+         */
+    fetchJoinObjWithSelectedFields(query = {}, opts = {}, joinKey, joinTable, tableKey, tableName = this.table) {
+        return db(tableName)
+            .select(db.raw(opts))
+            .join(joinTable, `${tableName}.${tableKey}`, `${joinTable}.${joinKey}`)
+            .where(query)
+            .then((res) => {
+                return res;
+            });
 
+    }
 
     /**
      * Get a collection of models matching a given query.
@@ -98,8 +114,22 @@ class BaseModel {
         prepareQuery.where(query)
         prepareQuery.orWhere(orQuery)
         prepareQuery.whereNot(queryNot)
-        prepareQuery .first();
-        console.log(prepareQuery.toString());
+        prepareQuery.first();
+        // console.log(prepareQuery.toString());
+
+        // prepareQuery.then((res) => {
+        //     return res;
+        // });
+        return prepareQuery;
+    }
+
+    fetchLastObj(query = {}, tableName = this.table) {
+        let prepareQuery = db(tableName)
+        prepareQuery.select()
+        prepareQuery.where(query)
+        prepareQuery.orderBy('id', 'desc')
+        prepareQuery.first();
+        // console.log(prepareQuery.toString());
 
         // prepareQuery.then((res) => {
         //     return res;
@@ -155,6 +185,35 @@ class BaseModel {
         return prepareQuery;
     }
 
+
+
+    /**
+ * Get a collection of models matching a given query.
+ *
+ * @param {Object} query The query to match against.
+ * @param {Object} opts Options.
+ * @param {String} tableName The query to match against.
+ * @param {Object} orderby
+ * @param {Object} order
+ * @returns {Array} An array holding resultant models.
+ */
+    fetchObjWithSelectedFieldsRow(query = {}, opts = {}, tableName = this.table, orderby, order) {
+        let prepareQuery = db(tableName)
+        prepareQuery.select(db.raw(opts))
+        prepareQuery.where(query);
+
+        if (orderby !== undefined && order !== undefined) {
+            prepareQuery = prepareQuery.orderBy(orderby, order);
+        }
+
+        // console.log(prepareQuery.toString());
+        prepareQuery = prepareQuery.then((res) => {
+            return res;
+        });
+
+        return prepareQuery;
+    }
+
     /**
      * Get a collection of models matching a given query.
      *
@@ -183,16 +242,16 @@ class BaseModel {
      * @param {String} tableName The query to match against.
      * @returns {Array} An array holding resultant models.
      */
-    fetchObjWhereIn(query = {},whereinkey,wherein = [], tableName = this.table) {
+    fetchObjWhereIn(query = {}, whereinkey, wherein = [], tableName = this.table) {
         let prepareQuery = db(tableName)
         prepareQuery.select()
         prepareQuery.where(query);
 
         if (wherein.length > 0) {
-            prepareQuery = prepareQuery.whereIn(whereinkey,wherein);
-            
+            prepareQuery = prepareQuery.whereIn(whereinkey, wherein);
+
         }
-        console.log(prepareQuery.toString());
+        // console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
@@ -249,6 +308,18 @@ class BaseModel {
             .then((res) => {
                 return res;
             });
+    }
+
+    /**
+     * Asynchronous function to delete records from a specified database table.
+     *
+     * @param {string} tableName - The name of the database table from which records will be deleted.
+     * @param {Array} ids - An array of identifiers (e.g., primary keys) specifying the records to delete.
+     * @param {string} columnName - The name of the column representing the identifier in the database table.
+     * @returns {Promise} - A promise representing the completion of the delete operation.
+    */
+    async deleteData(tableName, ids, columnName) {
+        return this.db(tableName).whereIn(columnName, ids).del();
     }
 
     /**
@@ -326,7 +397,7 @@ class BaseModel {
      * truncate all the tables
      * @returns 
      */
-    async truncateTables(){
+    async truncateTables() {
         const queryResult = await db.raw(`CALL truncate_tables()`);
         return queryResult[0];
     }
@@ -349,6 +420,57 @@ class BaseModel {
     async toggleUserDelete(query) {
         const queryResult = await db.raw(`CALL toggle_user_delete(?)`, [query.user_id]);
         return queryResult[0];
+    }
+
+    /**
+     * Inserts a new model into the database then returns an instantiation of the model.
+     *
+     * @param {Object} properties The Model properties.
+     * @param {array} returningId Options.
+     * @returns {*} An instantiation of the model.
+    */
+    async batchinsertObjWithIds(properties, tableName = this.table) {
+        let propertie = properties;
+
+        if (this._hasTimestamps) {
+            propertie = this._timestampAppender(propertie, "insert");
+        }
+
+        return db.batchInsert(tableName, properties, 1000)
+            .then(function (ids) {
+                return ids;
+            }).catch(function (error) {
+                return 0;
+            });
+    }
+
+    /**
+     * Create query for notification list.
+     * @param {*} query 
+     * @param {*} tableName 
+     * @returns 
+     */
+    fetchNotificationData(query = {}, count, limit, offset, tableName = this.table) {
+        var result = db(tableName)
+        if (count === 1) {
+            result.count("id as notification_count")
+        } else {
+            result.select("id", "type", "type_id", "action", "title", "description", "is_read", "created_at")
+        }
+        result.where(query)
+            .orderBy("id", "Desc")
+
+        if (count !== 1) {
+            result.limit(limit)
+                .offset(offset)
+        }
+        return result.then((res) => {
+            if (count === 1) {
+                return res[0].notification_count;
+            } else {
+                return res;
+            }
+        });
     }
 
 

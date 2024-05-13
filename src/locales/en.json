@@ -1,0 +1,12 @@
+{
+	"NOTIFY_JOB_OFFER": "sent a job offer please check it asap.",
+	"NOTIFY_JOB_ACCEPTED": "has accepted your job request.",
+	"NOTIFY_JOB_DECLINED": "has declined your job request.",
+	"NOTIFY_JOB_RATING": "has rated you.",
+	"NOTIFY_JOB_START": "has started your job.",
+	"NOTIFY_JOB_DELIVERED": "has delivered your job.",
+	"NOTIFY_JOB_PICKUP": "has picked up your job.",
+	"NOTIFY_JOB_ONTHEWAY": "is on the way to your job.",
+	"NOTIFY_JOB_REACHED": "has reached your job.",
+	"NOTIFY_JOB_REQUEST_PAYOUT": "has request payment for job"
+}

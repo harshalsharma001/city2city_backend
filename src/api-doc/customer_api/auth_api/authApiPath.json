@@ -1,10 +1,10 @@
 {
     "components": {
         "signup": {
-            "summary": "signup.",
+            "summary": "Signup API.",
             "description": "Register a user and returns an access token",
             "tags": [
-                "Auth"
+                "Customer- Auth"
             ],
             "consumes": [
                 "application/json"
@@ -21,43 +21,56 @@
                                 "first_name",
                                 "last_name",
                                 "email",
-                                "cnf_password",
-                                "password",
                                 "dial_code",
                                 "phone_country_code",
-                                "phone_num"
-                                
+                                "phone_num",
+                                "signup_type"
                             ],
                             "properties": {
+                                "signup_type": {
+                                    "type": "enum",
+                                    "enum": [
+                                        "normal",
+                                        "social"
+                                    ],
+                                    "description": "Enter signup type (normal, social)",
+                                    "example": "normal",
+                                    "minLength": 2,
+                                    "maxLength": 50,
+                                    "errorMessage": {
+                                        "type": "The signup type field must be a string",
+                                        "minLength": "Signup type should have minimum 2 characters",
+                                        "maxLength": "Social type may have maximum 50 characters."
+                                    }
+                                },
                                 "first_name": {
                                     "type": "string",
-                                    "description": "Enter first name",
-                                    "example": "Neha",
+                                    "description": "Enter first name (minLength : 2, maxLength : 50 )",
+                                    "example": "customer",
                                     "minLength": 2,
                                     "maxLength": 50,
                                     "errorMessage": {
                                         "type": "The name field must be a string",
-                                        "minLength": "Must have required property name",
+                                        "minLength": "First name should have minimum 2 characters",
                                         "maxLength": "Name may have maximum 50 characters."
                                     }
                                 },
-
                                 "last_name": {
                                     "type": "string",
-                                    "description": "Enter last name",
-                                    "example": "sharma",
+                                    "description": "Enter last name (minLength : 2, maxLength : 50 )",
+                                    "example": "singh",
                                     "minLength": 2,
                                     "maxLength": 50,
                                     "errorMessage": {
                                         "type": "The name field must be a string",
-                                        "minLength": "Must have required property name",
+                                        "minLength": "Last name should have minimum 2 characters",
                                         "maxLength": "Name may have maximum 50 characters."
                                     }
                                 },
                                 "email": {
                                     "type": "string",
-                                    "description": "Enter email",
-                                    "example": "neha@mailinator.com",
+                                    "description": "Enter email (minLength : 50, maxLength : 100 )",
+                                    "example": "customer@mailinator.com",
                                     "minLength": 5,
                                     "maxLength": 100,
                                     "format": "email",
@@ -70,11 +83,11 @@
                                 },
                                 "password": {
                                     "type": "string",
-                                    "description": "Enter password",
+                                    "description": "Enter password (minLength : 6, maxLength : 12 )(Required for normal login)",
                                     "example": "Mindiii@123",
                                     "minLength": 6,
                                     "maxLength": 12,
-                                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                                     "errorMessage": {
                                         "type": "The password field must be a string.",
                                         "minLength": "Password should have minimum 6 characters.",
@@ -87,11 +100,11 @@
                                         "$data": "1/password"
                                     },
                                     "type": "string",
-                                    "description": "Enter confirm password",
+                                    "description": "Enter confirm password (minLength : 6, maxLength : 12 )(Required for normal login)",
                                     "example": "Mindiii@123",
                                     "minLength": 6,
                                     "maxLength": 12,
-                                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@])",
+                                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
                                     "errorMessage": {
                                         "const": "The password does not match with the confirmed password.",
                                         "type": "The confirm password field must be a string.",
@@ -102,42 +115,177 @@
                                 },
                                 "dial_code": {
                                     "type": "string",
-                                    "description": "Enter dial code",
+                                    "description": "Enter dial code (minLength : 2, maxLength : 5 )",
                                     "example": "+91",
                                     "minLength": 2,
-                                    "maxLength": 4,
+                                    "maxLength": 5,
                                     "errorMessage": {
                                         "type": "The dial code field must be a string",
-                                        "minLength": "Must have required property dial code",
-                                        "maxLength": "dial code may have maximum 4 characters."
+                                        "minLength": "Dial code should have minimum 2 digits",
+                                        "maxLength": "Dial code may have maximum 5 digits."
                                     }
                                 },
                                 "phone_country_code": {
                                     "type": "string",
-                                    "description": "Enter country code",
+                                    "description": "Enter country code (minLength : 2, maxLength : 4 )",
                                     "example": "IN",
                                     "minLength": 2,
                                     "maxLength": 4,
                                     "errorMessage": {
                                         "type": "The phone country code field must be a string",
-                                        "minLength": "Must have required property phone country code",
-                                        "maxLength": "phone country code may have maximum 4 characters."
+                                        "minLength": "Phone country code should have minimum 2 characters",
+                                        "maxLength": "Phone country code may have maximum 4 characters."
                                     }
                                 },
                                 "phone_num": {
                                     "type": "string",
-                                    "description": "Enter phone number",
+                                    "description": "Enter phone number (minLength : 5, maxLength : 15 )",
                                     "example": "997702134",
                                     "minLength": 5,
                                     "maxLength": 15,
                                     "errorMessage": {
                                         "type": "The phone number field must be a string",
-                                        "minLength": "Phone number should have minimum 5 characters.",
-                                        "maxLength": "Phone number may have maximum 15 characters."
+                                        "minLength": "Phone number should have minimum 5 digits.",
+                                        "maxLength": "Phone number may have maximum 15 digits."
+                                    }
+                                },
+                                "is_guest_user": {
+                                    "type": "string",
+                                    "description": "Enter 1 if it is a guest user and for normal user let it empty"
+                                }
+                            }
+                        }
+                    },
+                    "application/x-www-form-urlencoded": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "first_name",
+                                "last_name",
+                                "social_id",
+                                "social_type",
+                                "signup_type"
+                            ],
+                            "properties": {
+                                "signup_type": {
+                                    "type": "enum",
+                                    "enum": [
+                                        "social",
+                                        "normal"
+                                    ],
+                                    "description": "Enter signup type (normal, social)",
+                                    "example": "social",
+                                    "minLength": 2,
+                                    "maxLength": 50,
+                                    "errorMessage": {
+                                        "type": "The signup type field must be a string",
+                                        "minLength": "Signup type should have minimum 2 characters",
+                                        "maxLength": "Social type may have maximum 50 characters."
+                                    }
+                                },
+                                "first_name": {
+                                    "type": "string",
+                                    "description": "Enter first name (minLength : 2, maxLength : 50 )",
+                                    "example": "Neha",
+                                    "minLength": 2,
+                                    "maxLength": 50,
+                                    "errorMessage": {
+                                        "type": "The name field must be a string",
+                                        "minLength": "First name should have minimum 2 characters",
+                                        "maxLength": "First name may have maximum 50 characters."
+                                    }
+                                },
+                                "last_name": {
+                                    "type": "string",
+                                    "description": "Enter last name (minLength : 2, maxLength : 50 )",
+                                    "example": "sharma",
+                                    "minLength": 2,
+                                    "maxLength": 50,
+                                    "errorMessage": {
+                                        "type": "The name field must be a string",
+                                        "minLength": "Last name should have minimum 2 characters",
+                                        "maxLength": "Last name may have maximum 50 characters."
+                                    }
+                                },
+                                "email": {
+                                    "type": "string",
+                                    "description": "Enter email (minLength : 50, maxLength : 100 )",
+                                    "example": "neha@mailinator.com",
+                                    "minLength": 5,
+                                    "maxLength": 100,
+                                    "format": "email",
+                                    "errorMessage": {
+                                        "type": "The email field must be a string",
+                                        "minLength": "Email should have minimum 5 characters.",
+                                        "maxLength": "Email may have maximum 100 characters.",
+                                        "format": "Invalid email format."
+                                    }
+                                },
+                                "dial_code": {
+                                    "type": "string",
+                                    "description": "Enter dial code (minLength : 2, maxLength : 5 )",
+                                    "example": "+91",
+                                    "minLength": 2,
+                                    "maxLength": 5,
+                                    "errorMessage": {
+                                        "type": "The dial code field must be a string",
+                                        "minLength": "Dial code should have minimum 2 digits",
+                                        "maxLength": "Dial code may have maximum 5 digits."
+                                    }
+                                },
+                                "phone_country_code": {
+                                    "type": "string",
+                                    "description": "Enter country code (minLength : 2, maxLength : 4 )",
+                                    "example": "IN",
+                                    "minLength": 2,
+                                    "maxLength": 4,
+                                    "errorMessage": {
+                                        "type": "The phone country code field must be a string",
+                                        "minLength": "Phone country code should have minimum 2 characters",
+                                        "maxLength": "Phone country code may have maximum 4 characters."
+                                    }
+                                },
+                                "phone_num": {
+                                    "type": "string",
+                                    "description": "Enter phone number (minLength : 5, maxLength : 15 )",
+                                    "example": "997702134",
+                                    "minLength": 5,
+                                    "maxLength": 15,
+                                    "errorMessage": {
+                                        "type": "The phone number field must be a string",
+                                        "minLength": "Phone number should have minimum 5 digits.",
+                                        "maxLength": "Phone number may have maximum 15 digits."
+                                    }
+                                },
+                                "social_id": {
+                                    "type": "string",
+                                    "description": "Enter social id (minLength : 5, maxLength : 50 )",
+                                    "example": "abcxyz",
+                                    "minLength": 2,
+                                    "maxLength": 50,
+                                    "errorMessage": {
+                                        "type": "The signup type field must be a string",
+                                        "minLength": "Social id should have minimum 2 characters.",
+                                        "maxLength": "Social id  may have maximum 50 characters."
+                                    }
+                                },
+                                "social_type": {
+                                    "type": "enum",
+                                    "description": "Enter social type (google, facebook, apple)",
+                                    "enum": [
+                                        "google",
+                                        "facebook",
+                                        "apple"
+                                    ],
+                                    "example": "google",
+                                    "minLength": 2,
+                                    "maxLength": 50,
+                                    "errorMessage": {
+                                        "type": "The social type field must be a string",
+                                        "minLength": "Social type should have minimum 2 characters.",
+                                        "maxLength": "Social type  may have maximum 50 characters."
                                     }
                                 }
-                                
-                              
                             }
                         }
                     }
@@ -146,7 +294,7 @@
             },
             "responses": {
                 "200": {
-                    "description": "When  signup successfully.",
+                    "description": "When signup successfully.",
                     "content": {
                         "application/json": {
                             "schema": {
@@ -162,13 +310,13 @@
                                             "code": 200,
                                             "data": {
                                                 "id": "7ax9by",
-                                                "first_name": "neha",
-                                                "last_name": "sharma",
-                                                "email": "671@mailinator.com",
+                                                "first_name": "customer",
+                                                "last_name": "singh",
+                                                "email": "customer@mailinator.com",
                                                 "user_role": "customer",
                                                 "image": null,
                                                 "pass_code": null,
-                                                "dial_code": "91",
+                                                "dial_code": "+91",
                                                 "phone_number": "1236541",
                                                 "country_code": "in",
                                                 "is_block": 0,
@@ -183,14 +331,12 @@
                                                 "is_deleted": 0,
                                                 "deleted_at": null,
                                                 "last_login": null,
-                                                "user_id": 12,
                                                 "device_id": "DEVICE-IDCJLLLLL",
                                                 "device_token": "dwedddddddddddddd",
                                                 "device_type": "web",
                                                 "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiN2F4OWJ5IiwiZGV2aWNlX2lkIjoiREVWSUNFLUlEQ0pMTExMTCIsImlhdCI6MTcwNzIwMjkxNSwiZXhwIjoxODY0OTkwOTE1fQ.J_chbLExwQ2tYQK9TYObAmjYgQBalWDQNKD5wqLmWo8"
                                             }
                                         }
-
                                     }
                                 }
                             }
@@ -260,7 +406,6 @@
                                                         "phn": [
                                                             "undefined"
                                                         ],
-                                                        
                                                         "password": [
                                                             "undefined"
                                                         ],
@@ -290,13 +435,11 @@
                 }
             }
         },
-
-        
         "login": {
-            "summary": "App Login API.",
+            "summary": "Login API.",
             "description": "Authenticates a user and returns an access token",
             "tags": [
-                "App- Auth"
+                "Customer- Auth"
             ],
             "consumes": [
                 "application/json"
@@ -311,18 +454,74 @@
                             "type": "object",
                             "required": [
                                 "email",
-                                "password"
+                                "password",
+                                "signup_type"
                             ],
                             "properties": {
+                                "signup_type": {
+                                    "type": "enum",
+                                    "enum": [
+                                        "normal",
+                                        "social"
+                                    ],
+                                    "description": "Enter signup type (normal, social)",
+                                    "example": "normal",
+                                    "minLength": 2,
+                                    "maxLength": 50,
+                                    "errorMessage": {
+                                        "type": "The signup type field must be a string",
+                                        "minLength": "Signup type should have minimum 2 characters",
+                                        "maxLength": "Social type may have maximum 50 characters."
+                                    }
+                                },
                                 "email": {
                                     "type": "string",
                                     "description": "Enter unique email of user.",
-                                    "example": "user@gmail.com"
+                                    "example": "customer@mailinator.com"
                                 },
                                 "password": {
                                     "type": "string",
                                     "description": "Enter password that contain at least one uppercase, lowercase, number, and a special character.",
-                                    "example": "Anything#12"
+                                    "example": "Mindiii@123"
+                                }
+                            }
+                        }
+                    },
+                    "application/x-www-form-urlencoded": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "signup_type",
+                                "social_id"
+                            ],
+                            "properties": {
+                                "signup_type": {
+                                    "type": "enum",
+                                    "enum": [
+                                        "social",
+                                        "normal"
+                                    ],
+                                    "description": "Enter signup type (normal, social)",
+                                    "example": "social",
+                                    "minLength": 2,
+                                    "maxLength": 50,
+                                    "errorMessage": {
+                                        "type": "The signup type field must be a string",
+                                        "minLength": "Signup type should have minimum 2 characters",
+                                        "maxLength": "Social type may have maximum 50 characters."
+                                    }
+                                },
+                                "social_id": {
+                                    "type": "string",
+                                    "description": "Enter social id (minLength : 5, maxLength : 50 )",
+                                    "example": "abcxyz",
+                                    "minLength": 2,
+                                    "maxLength": 50,
+                                    "errorMessage": {
+                                        "type": "The signup type field must be a string",
+                                        "minLength": "Social id should have minimum 2 characters.",
+                                        "maxLength": "Social id  may have maximum 50 characters."
+                                    }
                                 }
                             }
                         }
@@ -345,39 +544,35 @@
                                     "data": {
                                         "type": "object",
                                         "example": {
-                                            "id": "QdJ2dO",
-                                            "name": "Raj choudhary",
-                                            "email": "raj.mindii@gmail.com",
-                                            "register_type": "self",
-                                            "company_id": null,
-                                            "dial_code": "+91",
-                                            "phone_number": "98651468764",
-                                            "country_code": "IN",
-                                            "birthday": "2000-05-05T00:00:00.000Z",
-                                            "address": "Pipliyahana,indore",
-                                            "national_id": "BS454SS5",
-                                            "home_dial_code": "+91",
-                                            "home_phone_number": "457978",
-                                            "home_country_code": "IN",
-                                            "company_name": "Raj bike service",
-                                            "blood_type_id": 6,
-                                            "health_issue_id": "4,3",
-                                            "is_block": 0,
-                                            "block_reason": null,
-                                            "is_active": 1,
-                                            "signup_type": "normal",
-                                            "social_id": null,
-                                            "social_type": null,
-                                            "notification_enable": 1,
-                                            "device_type": "ios",
-                                            "device_id": "mydevideid",
-                                            "device_token": "mydevicetoken",
-                                            "created_at": "2024-02-02T08:35:33.000Z",
-                                            "updated_at": null,
-                                            "is_deleted": 0,
-                                            "deleted_at": null,
-                                            "last_login": null,
-                                            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiUWRKMmRPIiwiZGV2aWNlX2lkIjoibXlkZXZpZGVpZCIsImlhdCI6MTcwNjg2NDkxNywiZXhwIjoxODY0NjUyOTE3fQ.M0-1dn852CTHmPjWWjAEQ_e--cJaNMwrFJvUN2ghj1A"
+                                            "code": 200,
+                                            "data": {
+                                                "id": "Pdy7aQ",
+                                                "first_name": "customer",
+                                                "last_name": "singh",
+                                                "email": "customer@mailinator.com",
+                                                "user_role": "customer",
+                                                "image": null,
+                                                "pass_code": null,
+                                                "dial_code": "+91",
+                                                "phone_number": "1236548",
+                                                "country_code": "in",
+                                                "is_block": 0,
+                                                "block_reason": null,
+                                                "is_active": 1,
+                                                "signup_type": "normal",
+                                                "social_id": null,
+                                                "social_type": null,
+                                                "notification_enable": 1,
+                                                "created_at": "2024-02-06T08:56:12.000Z",
+                                                "updated_at": null,
+                                                "is_deleted": 0,
+                                                "deleted_at": null,
+                                                "last_login": null,
+                                                "device_id": "DEVICE-IDCJLLLLL",
+                                                "device_token": "dwedddddddddddddd",
+                                                "device_type": "web",
+                                                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiUGR5N2FRIiwiZGV2aWNlX2lkIjoiREVWSUNFLUlEQ0pMTExMTCIsImlhdCI6MTcwNzIwOTc5MCwiZXhwIjoxODY0OTk3NzkwfQ.-fVLBvlNvdzaVRP8bSfEAEIpuTk87a2i61YG86b84Ok"
+                                            }
                                         }
                                     }
                                 }
@@ -457,6 +652,339 @@
                                                 "example": 111
                                             },
                                             "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "When user account inactive",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 113
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "When user account deleted",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 114
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "forgot-password": {
+            "summary": "Forgot password API.",
+            "description": "User will get code on her/his email to forgot password ",
+            "tags": [
+                "Customer- Auth"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "email"
+                            ],
+                            "properties": {
+                                "email": {
+                                    "type": "string",
+                                    "description": "Enter unique email of user.",
+                                    "example": "customer@mailinator.com"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When email sent successfully for forgot password.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {}
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 102
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "device id is missing.",
+                                                    "device type is missing.",
+                                                    "device token is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Validation errors.",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 105
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Invalid email format."
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "fields": {
+                                                        "email": [
+                                                            "Invalid email format."
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "When user account inactive",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 113
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "When user account deleted",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 114
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "update-password": {
+            "summary": "Update password API.",
+            "description": "User update password ",
+            "tags": [
+                "Customer- Auth"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "email",
+                                "code",
+                                "password",
+                                "cnf_password"
+                            ],
+                            "properties": {
+                                "email": {
+                                    "type": "string",
+                                    "description": "Enter unique email of user.",
+                                    "example": "user@gmail.com"
+                                },
+                                "password": {
+                                    "type": "string",
+                                    "description": "Enter password",
+                                    "example": "Mindiii@123",
+                                    "minLength": 6,
+                                    "maxLength": 12,
+                                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
+                                    "errorMessage": {
+                                        "type": "The password field must be a string.",
+                                        "minLength": "Password should have minimum 6 characters.",
+                                        "maxLength": "Password should be a maximum of 12 characters.",
+                                        "pattern": "Password must contain at least one uppercase, lowercase, number, and a special character."
+                                    }
+                                },
+                                "cnf_password": {
+                                    "const": {
+                                        "$data": "1/d_password"
+                                    },
+                                    "type": "string",
+                                    "description": "Enter confirm password",
+                                    "example": "Mindiii@123",
+                                    "minLength": 6,
+                                    "maxLength": 12,
+                                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
+                                    "errorMessage": {
+                                        "const": "The password does not match with the confirmed password.",
+                                        "type": "The confirm password field must be a string.",
+                                        "minLength": "Password should have minimum 6 characters.",
+                                        "maxLength": "Confirm password  should be a maximum of 12 characters.",
+                                        "pattern": "Password must contain at least one uppercase, lowercase, number, and a special character."
+                                    }
+                                },
+                                "code": {
+                                    "type": "string",
+                                    "description": "Enter code from email",
+                                    "example": "1234",
+                                    "minLength": 4,
+                                    "maxLength": 4,
+                                    "pattern": "^[0-9]*$",
+                                    "errorMessage": {
+                                        "type": "code should be string type",
+                                        "minLength": "code must be exactly 4 digits",
+                                        "maxLength": "code must be exactly 4 digits",
+                                        "pattern": "code must contain only numeric characters"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When password is updated successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {}
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 102
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "device id is missing.",
+                                                    "device type is missing.",
+                                                    "device token is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Validation errors.",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 105
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Invalid email format."
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "fields": {
+                                                        "email": [
+                                                            "Invalid email format."
+                                                        ]
+                                                    }
+                                                }
+                                            }
                                         }
                                     },
                                     {

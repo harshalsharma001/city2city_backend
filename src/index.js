@@ -8,7 +8,9 @@ const fileUpload = require("express-fileupload");
 import swaggerUI from "swagger-ui-express";
 import { adminApiRoutes } from "./modules/admin_api/routes";
 import { customerV1ApiRoutes } from "./modules/customer_api/v1/routes";
-import { driverApiRoutes } from "./modules/driver_api/routes";
+import { driverV1ApiRoutes } from "./modules/driver_api/v1/routes";
+import { cronRun } from "~/cron";
+
 const swaggerDefination = require('~/api-doc/_build/main_doc.json');
 const cors = require('cors');
 
@@ -34,24 +36,26 @@ app.use(express.static(Path.join(__dirname, 'public')));
 
 //To allow multiple domain
 
-// var allowedDomains = process.env.CORS_ALLOW_DOMAIN;
-// allowedDomains = allowedDomains.split(',');
-// app.use(
-//     cors({
-//         origin: allowedDomains,
-//         credentials: true
-//     })
-// )
+var allowedDomains = process.env.CORS_ALLOW_DOMAIN;
+allowedDomains = allowedDomains.split(',');
+app.use(
+    cors({
+        origin: allowedDomains,
+        credentials: true
+    })
+)
 
 /**
  * router managment for different modules
  */
 app.use("/customer-api", customerV1ApiRoutes);
-app.use("/driver", driverApiRoutes);
+app.use("/driver-api", driverV1ApiRoutes);
 app.use("/admin", adminApiRoutes);
 
 /*set error middleware*/
 app.use(notFound); //return default error message not found
+
+cronRun();
 
 global.errorObj = { "status_code": 500, "message": "Internal server error" };
 if (process.env.NODE_ENV !== 'test') {
@@ -70,5 +74,7 @@ process.on('unhandledRejection', reason => {
     logger.error("unhandledRejection: " + reason)
     process.exit(1);
 })
+
+
 
 export default app;

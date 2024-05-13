@@ -1,15 +1,88 @@
 {
   "tags": [
-   
     {
       "name": "Customer- MasterData",
       "description": "This is Customer meta data module."
     },
     {
-      "name": "Auth",
+      "name": "Customer- Auth",
       "description": "This is Customer meta data module."
+    },
+    {
+      "name": "Customer- Jobs",
+      "description": "This is Customer job module."
+    },
+    {
+      "name": "Customer- home",
+      "description": "This is Customer home module."
+    },
+    {
+      "name": "Customer- Notification",
+      "description": "This is notification Customer module."
+    },
+    {
+      "name": "Driver- MasterData",
+      "description": "This is Driver meta data module."
+    },
+    {
+      "name": "Driver- Auth",
+      "description": "This is Driver meta data module."
+    },
+    {
+      "name": "Driver- Schedule",
+      "description": "This is Driver schedule data module."
+    },
+    {
+      "name": "Driver- priceSetting",
+      "description": "This is Driver price setting module."
+    },
+    {
+      "name": "Driver- Notification",
+      "description": "This is notification driver module."
+    },
+    {
+      "name": "Admin- Driver",
+      "description": "This is Driver list admin module."
+    },
+    {
+      "name": "Admin- Customer",
+      "description": "This is Customer list admin module."
+    },
+    {
+      "name": "Admin- B2BEnquiry",
+      "description": "This is b2b enquiry list admin module."
+    },
+    {
+      "name": "Admin- Setting",
+      "description": "This is setting admin module."
+    },
+    {
+      "name": "Admin- Job",
+      "description": "This is job admin module."
+    },
+    {
+      "name": "Admin- Category",
+      "description": "This is category admin module."
+    },
+    {
+      "name": "Admin- Coupon",
+      "description": "This is coupon admin module."
+    },
+    {
+      "name": "Admin- Tutorial",
+      "description": "This is tutorial admin module."
+    },
+    {
+      "name": "Admin- Notification",
+      "description": "This is notification admin module."
+    },
+    {
+      "name": "Admin- Support",
+      "description": "This is support admin module."
+    },
+    {
+      "name": "Admin- Profile",
+      "description": "This is admin profile module."
     }
-
-   
   ]
 }
