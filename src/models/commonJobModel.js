@@ -81,6 +81,11 @@ class jobModel extends BaseModel {
             prepareQuery.innerJoin(`${tableConstants.C2C_USER_DOCUMENTS} as user_doc`, `user_doc.user_id`, `users.id`)
             prepareQuery.where(query)
             prepareQuery.andWhere({ "days": currentDayName })
+
+            if (for_admin == 1) {
+                prepareQuery.select(`(CASE WHEN job_assign.driver_id = users.id THEN 1 ELSE 0 END) AS assigned_driver`)
+                prepareQuery.leftJoin(`${tableConstants.C2C_JOB_ASSIGNMENTS} as job_assign`, "job_assign.driver_id", "users.id")
+            }
             // prepareQuery.andWhere('start_time', '<', req.query.availability_time);
             // prepareQuery.andWhere('end_time', '>', req.query.availability_time);
 

@@ -23,7 +23,7 @@ const verifyAccess = async (req, res, next) => {
     // Get the HTTP method
     const httpMethod = req.method;
 
-    let apiEndPoint = pathSegments[pathSegments.length - 1].toLowerCase(); // Get the last segment
+    let apiEndPoint = pathSegments[1].toLowerCase(); // Get the last segment
 
     if (httpMethod == 'DELETE') {
         apiEndPoint = pathSegments[1].toLowerCase();
