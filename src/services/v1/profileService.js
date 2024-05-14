@@ -64,10 +64,10 @@ class profileService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_NOT_FOUND")
             }
 
-            const emailCheck = await this.baseModel.fetchObjWithSingleRecord({ 'email': requestData.email }, ['id'], this.tableConstants.C2C_USERS);
+            const emailCheck = await this.baseModel.fetchObjWithSingleRecord({ 'email': requestData.email }, ['id', 'is_deleted'], this.tableConstants.C2C_USERS);
 
             // Email already exist
-            if (emailCheck && emailCheck.id != userId && emailCheck.is_deleted == this.commonConstants.STATUS.YES) {
+            if (emailCheck && emailCheck.id != userId && emailCheck.is_deleted == this.commonConstants.STATUS.NO) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "EMAIL_EXIST")
             }
 
