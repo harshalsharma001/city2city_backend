@@ -36,14 +36,24 @@ class profileService {
                 'first_name': requestData.first_name,
                 'last_name': requestData.last_name,
                 'dial_code': requestData.dial_code,
-                'company_name': requestData.company_name,
+                'company_name': !requestData.company_name ? null : requestData.company_name,
                 'phone_number': requestData.phone_number,
                 'country_code': requestData.country_code,
+                'location': requestData.location,
+                'longitude': requestData.longitude,
+                'latitude': requestData.latitude,
+                'email': requestData.email,
                 'updated_at': currentTime
             };
 
-            if (!requestData.company_name) {
-                delete userDataObj.company_name;
+            if (!requestData.location) {
+                delete userDataObj.location;
+            }
+            if (!requestData.latitude) {
+                delete userDataObj.latitude;
+            }
+            if (!requestData.longitude) {
+                delete userDataObj.longitude;
             }
 
             // Get user data 
@@ -52,6 +62,13 @@ class profileService {
             // user not found response
             if (!userDetail) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_NOT_FOUND")
+            }
+
+            const emailCheck = await this.baseModel.fetchObjWithSingleRecord({ 'email': requestData.email }, ['id', 'is_deleted'], this.tableConstants.C2C_USERS);
+
+            // Email already exist
+            if (emailCheck && emailCheck.id != userId && emailCheck.is_deleted == this.commonConstants.STATUS.NO) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "EMAIL_EXIST")
             }
 
             // Check file is empty or not 
@@ -97,6 +114,10 @@ class profileService {
                 'last_name',
                 'dial_code',
                 'phone_number',
+                'location',
+                'longitude',
+                'latitude',
+                'unique_id',
                 'email',
                 'company_name',
                 'country_code',
@@ -136,6 +157,10 @@ class profileService {
                     'dial_code',
                     'phone_number',
                     'company_name',
+                    'location',
+                    'longitude',
+                    'latitude',
+                    'unique_id',
                     'email',
                     'country_code',
                     (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', image), image) AS profile_image`),

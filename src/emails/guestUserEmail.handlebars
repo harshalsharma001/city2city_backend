@@ -2,110 +2,67 @@
 <html>
 
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>{{appName}} B2B Enquiry</title>
-    <style>
-        body {
-            font-family: 'Source Sans Pro', sans-serif;
-            padding: 0;
-            margin: 0;
-            background-color: #f3f3f3;
-        }
-
-        table {
-            max-width: 750px;
-            margin: 0 auto;
-            width: 100% !important;
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.1);
-        }
-
-        img {
-            display: block;
-            margin: 0 auto;
-        }
-
-        p {
-            color: #333;
-            font-size: 16px;
-            line-height: 1.6;
-            margin-bottom: 15px;
-        }
-
-        strong {
-            font-weight: bold;
-        }
-
-        .footer {
-            font-size: 14px;
-            color: #595959;
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .footer a {
-            color: #0F7DFF;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .thanks {
-            font-weight: 600;
-            font-size: 18px;
-            color: #0F7DFF;
-            margin-top: 30px;
-            margin-bottom: 10px;
-        }
-
-        .message {
-            background-color: #dde4f1;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 20px;
-        }
-    </style>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{app_name}} - Login Credentials</title>
+    <link rel="stylesheet" href="{{css_file_path}}css2.css">
 </head>
 
-<body>
-    <table>
+<body style=" font-family: 'Montserrat' , sans-serif;">
+    <table style="width: 100% ! important;background: #f4f6ff;" width="100% !important">
         <tr>
-            <td style="text-align: center; background: #0F7DFF;">
-                <img height="75" width="175" src="{{logo_img}}" alt="Logo">
-            </td>
-        </tr>
-        <tr>
-            <td style="text-align: center;">
-                <p>
-                    {{#if admin}}
-                    Hello user,
-                </p>
-                <p>Here is your login credentails. Below are the details for login as customer:</p>
-                {{/if}}
-            </td>
-        </tr>
-        <tr>
-            <td class="message">
-                <strong>Email:</strong> {{email}}<br>
-                <strong>Password:</strong> {{password}}<br>
-            </td>
-        </tr>
-        <tr>
-            <td class="thanks">Thank you,</td>
-        </tr>
-        <tr>
-            <td style="text-align: left;">
-                Team {{appName}}
+            <td>
+                <table
+                    style="max-width: 450px; margin: 100px auto; width: 100% ! important; background: #fff; padding: 20px 20px 40px 20px;border-radius: 10px;"
+                    width="100% !important" border="0" cellpadding="0" cellspacing="0">
+                    <tbody>
+                        <tr>
+                            <td>
+                                <table style="margin: 0 auto; width: 100%;border-radius: 15px;">
+                                    <tr>
+                                        <td>
+                                            <img src="{{admin_base_url}}/image/logo.png"
+                                                style="width:15%;max-width:125px;max-height:100px;object-fit:cover;float:right;margin: -6px;">
+                                            <p style="font-size: 15px;">Hello,</p>
+                                            <p style="font-size: 15px;">Here are your login credentials. Below are the
+                                                details to log in as a customer:</p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p
+                                                style="padding: 15px;text-align: center;background: #0F7DFF;color: #020000;font-size: 15px;margin: 5px;border-radius: 5px;">
+                                                <strong>Email:</strong> {{email}}<br>
+                                                <strong>Password:</strong> {{password}}
+                                            </p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p style="font-size: 15px;">Thank you,</p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center;">
+                                            Team {{app_name}}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center;">
+                                            {{app_name}} © {{currentYear}}-{{nextYear}} | <a href="#"
+                                                style="text-decoration: none;">#{{app_name}}</a> | All
+                                            rights reserved.
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </td>
         </tr>
     </table>
-    <div class="footer">
-        {{appName}} © {{currentYear}}-{{nextYear}} | <a href="#"
-            style="color: #0F7DFF; text-decoration: none;">#{{appName}}</a>
-        | All rights reserved.
-    </div>
 </body>
 
 </html>

@@ -17,14 +17,15 @@ const container = require('~/dependency'),
     jobApiController = container.resolve("jobApiController"),
     paymentApiController = container.resolve("paymentApiController"),
     checkApiHeaders = container.resolve("checkApiHeaders"),
-    jwtVerifyToken = container.resolve("jwtVerifyToken");
+    jwtVerifyToken = container.resolve("jwtVerifyToken"),
+    verifyAccess = container.resolve("verifyAccess");
 
 /*
 * Jobs routes for create job method in jobApiController
 */
 
 
-job.post('/accept-job', checkApiHeaders, jwtVerifyToken, createJobValidator, (req, res, next) => { jobApiController.createJob(req, res, next); });
+job.post('/accept-job', checkApiHeaders, jwtVerifyToken, verifyAccess, createJobValidator, (req, res, next) => { jobApiController.createJob(req, res, next); });
 
 
 /*
@@ -38,19 +39,19 @@ job.post('/driver-list', checkApiHeaders, createdriverListValidator, (req, res, 
 * Jobs routes for save job
 */
 
-job.post('/save-job', checkApiHeaders, jwtVerifyToken, saveJobValidation, (req, res, next) => { jobApiController.saveJob(req, res, next); });
+job.post('/save-job', checkApiHeaders, jwtVerifyToken, verifyAccess, saveJobValidation, (req, res, next) => { jobApiController.saveJob(req, res, next); });
 
 /*
 * Jobs routes for job list
 */
 
-job.get('/job-list', checkApiHeaders, jwtVerifyToken, jobListValidator, (req, res, next) => { jobApiController.jobList(req, res, next); });
+job.get('/job-list', checkApiHeaders, jwtVerifyToken, verifyAccess, jobListValidator, (req, res, next) => { jobApiController.jobList(req, res, next); });
 
 /*
 * Jobs routes for job details
 */
 
-job.get('/job-details/:job_id', checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobApiController.jobDetail(req, res, next); });
+job.get('/job-details/:job_id', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { jobApiController.jobDetail(req, res, next); });
 
 
 /*
@@ -63,24 +64,24 @@ job.post('/save-b2b-enquiry', checkApiHeaders, b2bEnquiryValidator, (req, res, n
 * Jobs routes for payment summary
 */
 
-job.get('/payment-summary', checkApiHeaders, jwtVerifyToken, paymentSummaryValidator, (req, res, next) => { jobApiController.paymentSummary(req, res, next); });
+job.get('/payment-summary', checkApiHeaders, jwtVerifyToken, verifyAccess, paymentSummaryValidator, (req, res, next) => { jobApiController.paymentSummary(req, res, next); });
 
 /*
 * Jobs track routes for save b2b enquiry
 */
 
-job.get('/track-job', checkApiHeaders, jwtVerifyToken, (req, res, next) => { jobApiController.trackJob(req, res, next); });
+job.get('/track-job', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { jobApiController.trackJob(req, res, next); });
 
 /*
 * Give review rating routes for save b2b enquiry
 */
 
-job.post('/give-review-rating', checkApiHeaders, jwtVerifyToken, giveRatingValidator, (req, res, next) => { jobApiController.giveReviewRating(req, res, next); });
+job.post('/give-review-rating', checkApiHeaders, jwtVerifyToken, verifyAccess, giveRatingValidator, (req, res, next) => { jobApiController.giveReviewRating(req, res, next); });
 
 /**
  *  Create payment intent route
  */
-job.post('/create-payment-intent', checkApiHeaders, jwtVerifyToken, paymentIntentValidator, (req, res, next) => { paymentApiController.createPaymentIntent(req, res, next); });
+job.post('/create-payment-intent', checkApiHeaders, jwtVerifyToken, verifyAccess, paymentIntentValidator, (req, res, next) => { paymentApiController.createPaymentIntent(req, res, next); });
 
 /**
  *  Coupon list
