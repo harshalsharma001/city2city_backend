@@ -1,4 +1,10 @@
 import { StatusCodes } from "http-status-codes";
+import i18n from "~/config/i18n.config";
+import {
+    LocaleService
+} from "~/utils/localeService";
+
+var localeService = new LocaleService(i18n);
 
 //Job service
 class jobService {
@@ -168,7 +174,7 @@ class jobService {
     Function to assign job to driver
     @requestData request req body
    */
-    async assignJob(reqParam, requestData) {
+    async assignJob(reqParam, requestData, req) {
         try {
 
             // Decrypt the job_id from the request parameters
@@ -192,15 +198,15 @@ class jobService {
             let userData = await this.jobAdminModel.fetchFirstObj({ id: req.user.user_id }, this.tableConstants.C2C_ADMIN);
 
             var notificationData = {
-                "sender_id": userId,
-                "receiver_id": fetchExistingTempId.driver_id,
+                "sender_id": userData.id,
+                "receiver_id": driverId,
                 "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
                 "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
                 "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
-                "type_id": jobData,
+                "type_id": jobId,
                 "title": "Job offer",
                 "action": "job_offer",
-                "description": `<strong>${fullname}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
+                "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
             }
             await this.commonHelpers.setNotification(notificationData);
 
