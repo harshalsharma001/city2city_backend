@@ -93,7 +93,7 @@
 				{
 					"in": "query",
 					"name": "filter_by_job_status",
-					"description": "Select job status (pending,inprogress,complete,reject_driver,reject_customer,cancel_by_admin)",
+					"description": "Select job status (pending,inprogress,complete,cancel_driver,cancel_customer,cancel_by_admin)",
 					"required": false,
 					"schema": {
 						"type": "enum",
@@ -101,8 +101,8 @@
 							"pending",
 							"inprogress",
 							"complete",
-							"reject_driver",
-							"reject_customer",
+							"cancel_driver",
+							"cancel_customer",
 							"cancel_by_admin"
 						]
 					}

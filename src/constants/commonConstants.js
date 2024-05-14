@@ -204,8 +204,8 @@ const commonConstants = {
             PENDING: "pending",
             INPROGRESS: "inprogress",
             COMPLETE: "complete",
-            CANCEL_DRIVER: "reject_driver",
-            CANCLE_CUSTOMER: "reject_customer",
+            CANCEL_DRIVER: "cancel_driver",
+            CANCLE_CUSTOMER: "cancel_customer",
             CANCLE_BY_ADMIN: "cancel_by_admin"
         },
         PAYMENT_STATUS: {

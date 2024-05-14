@@ -43,7 +43,7 @@ exports.up = function (knex) {
 
             table.enum('request_status', ['pending', 'accept', 'reject_driver', 'reject_customer']).defaultTo('pending').comment('pending, accept, reject_driver, reject_customer');
 
-            table.enum('job_status', ['pending', 'inprogress', 'complete', 'reject_driver', 'reject_customer', 'cancel_by_admin']).defaultTo('pending').comment('pending, inprogress, complete, reject_driver, reject_customer, cancel_by_admin');
+            table.enum('job_status', ['pending', 'inprogress', 'complete', 'cancel_driver', 'cancel_customer']).defaultTo('pending').comment('pending, inprogress, complete, cancel_driver, cancel_customer');
 
             table.json('payment_json');
 
