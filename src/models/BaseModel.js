@@ -27,13 +27,19 @@ class BaseModel {
      * @param {String} tableName The query to match against.
      * @returns {Array} An array holding resultant models.
      */
-    fetchObj(query = {}, tableName = this.table, orderBy = 'asc') {
-        return db(tableName)
+    fetchObj(query = {}, tableName = this.table, orderBy = 'asc', search) {
+        var result = db(tableName)
             .select()
             .where(query)
-            .then((res) => {
-                return res;
-            });
+        if (search) {
+            result.where(builder => {
+                builder.where(`${tableName}.first_name`, 'like', `%${search}%`)
+                    .orWhere(`${tableName}.email`, 'like', `%${search}%`)
+                    .orWhere(`${tableName}.last_name`, 'like', `%${search}%`)
+            })
+        }
+
+        return result
     }
 
 

@@ -16,6 +16,19 @@ class notificationController {
         const returnData = await this.notificationService.readNotification(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData)
     }
+    
+    //Read notification controller
+    async broadcastUserList(req, res, next) {
+        const returnData = await this.notificationService.broadcastUserList(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData)
+    }
+   
+    //broadcast notification controller
+    async broadcastNotification(req, res, next) {
+
+        const returnData = await this.notificationService.broadcastNotification(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData)
+    }
 
 }
 

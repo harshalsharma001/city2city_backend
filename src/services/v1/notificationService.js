@@ -182,6 +182,112 @@ class notificationService {
         }
     }
 
+    async broadcastUserList(req) {
+        try {
+            const user_type = req.query.user_type,
+                search = req.query.search,
+                where = {
+                    'user_role': user_type,
+                    'is_block': 0,
+                    'is_active': 1,
+                    "is_deleted": 0
+                };
+
+            if (!user_type || user_type == '') {
+                delete where.user_role;
+            };
+
+            const fetchUserList = await this.baseModel.fetchObj(where, this.tableConstants.C2C_USERS, 'desc', search);
+            console.log("fetchUserList", fetchUserList);
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', fetchUserList);
+        } catch (error) {
+            this.logger.error(error);
+            return await this.commonHelpers.prepareResponse(StatusCodes.INTERNAL_SERVER_ERROR, 'INTERNAL_ERROR');
+        }
+    }
+
+    async broadcastNotification(req) {
+        try {
+            const user_type = req.body.user_type,
+                title = req.body.title,
+                description = req.body.description,
+                admin_id = req.user.user_id;
+            let user_id = user_id && user_id != '' ? req.body.user_id.split(',') : '';
+
+            if (user_id) {
+                if (Array.isArray(user_id) == false) {
+                    user_id = [user_id];
+                }
+            }
+
+            this.sendNotificationToUsers(user_id, user_type, title, description, admin_id)
+
+
+            return false;
+        } catch (error) {
+            this.logger.error(error);
+            return await this.commonHelpers.prepareResponse(StatusCodes.INTERNAL_SERVER_ERROR, 'INTERNAL_ERROR');
+        }
+    }
+
+    async sendNotificationToUsers(user_id, user_type, title, description, admin_id) {
+
+        try {
+            var notificationData = {
+                "sender_id": admin_id,
+                "sender_type": 0,
+                "type": 3,//broadcast
+                "title": title,
+                "action": "broadcast",
+                "description": description,
+            }
+console.log("user_id", user_id);
+            if (user_id && user_id.length > 0) {
+                console.log("user_id.length", user_id.length);
+                for (let index = 0; index < user_id.length; index++) {
+                    const element = user_id[index];
+                    console.log("element", element);
+                    element.id = await this.commonHelpers.decrypt(element)
+                    console.log("element>>>>", element.id);
+                    const userDetail = await this.baseModel.fetchObj({'id':element.id,'is_block': 0, 'is_active': 1, "is_deleted": 0 }, this.tableConstants.C2C_USERS);
+                    notificationData.receiver_id = element.id;
+                    notificationData.receiver_type = userDetail[0].user_role == "driver" ? 1 : 2;
+                }
+            } else {
+
+                const where = {
+                    'user_role': user_type,
+                    'is_block': 0,
+                    'is_active': 1,
+                    "is_deleted": 0
+                };
+
+                // when selected all
+                if (!user_type || user_type == '') {
+                    delete where.user_role;
+                }
+
+                const userDetail = await this.baseModel.fetchObj(where, this.tableConstants.C2C_USERS);
+
+                
+
+                for (let index = 0; index < userDetail.length; index++) {
+                    const element = userDetail[index];
+
+                    notificationData.receiver_id = element.id;
+                    notificationData.receiver_type = user_type == "driver" ? 1 : 2,
+                    notificationData.action = user_type == "driver" ? "broadcast_to_driver" : (user_type === "customer" ? "broadcast_to_customer" : "broadcast");
+
+                    await this.commonHelpers.setNotification(notificationData);
+                }
+            }
+
+            return true;
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
 }
 
 export default notificationService;

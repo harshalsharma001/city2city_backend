@@ -88,7 +88,10 @@ container.register({
 
 // Notification api related classes 
 container.register({
-  adminNotificationController: asClass(require('./modules/admin_api/notification/controllers/notificationController')).singleton()
+  adminNotificationController: asClass(require('./modules/admin_api/notification/controllers/notificationController')).singleton(),
+  notificationController: asClass(require('./modules/admin_api/notification/controllers/notificationController')).singleton(),
+  notificationService: asClass(require('./modules/admin_api/notification/services/notificationService')).singleton(),
+  // notificationModel: asClass(require('./modules/admin_api/notification/models/notificationModel')).singleton()
 });
 
 // customer master api related classes 
