@@ -36,7 +36,7 @@ class profileService {
                 'first_name': requestData.first_name,
                 'last_name': requestData.last_name,
                 'dial_code': requestData.dial_code,
-                'company_name': requestData.company_name,
+                'company_name': !requestData.company_name ? null : requestData.company_name,
                 'phone_number': requestData.phone_number,
                 'country_code': requestData.country_code,
                 'location': requestData.location,
@@ -46,9 +46,6 @@ class profileService {
                 'updated_at': currentTime
             };
 
-            if (!requestData.company_name) {
-                delete userDataObj.company_name;
-            }
             if (!requestData.location) {
                 delete userDataObj.location;
             }

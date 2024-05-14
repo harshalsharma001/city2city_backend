@@ -33,7 +33,7 @@ class jobModel extends BaseModel {
             .leftJoin(`${tableConstants.C2C_USERS} as u`, "u.id", "job.user_id")
             .leftJoin(`${tableConstants.C2C_JOB_ASSIGNMENTS} as ja`, "ja.job_id", "job.id")
 
-            .leftJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "job.driver_id")
+            // .leftJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "job.driver_id")
 
             .where(query)
             .orWhere(orWhere)
@@ -79,6 +79,46 @@ class jobModel extends BaseModel {
         });
         return prepareQuery;
     }
+
+    async countJobs(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere) {
+        let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
+            .count('* as total')
+            .where(query)
+            .orWhere(orWhere);
+
+        if (wherein.length > 0) {
+            prepareQuery = prepareQuery.whereIn(whereinkey, wherein);
+        }
+
+        // For date filter
+        if (date !== undefined && date !== "") {
+            prepareQuery.whereRaw(`date(job.availability_date) = '${date}'`);
+        }
+
+        // For category filter
+        if (categoryArray.length > 0) {
+            prepareQuery.whereIn('job.category_id', categoryArray);
+        }
+
+        if (source_latitude !== undefined && source_latitude !== "" && source_longitude !== undefined && source_longitude !== "" && redius != undefined && redius != "") {
+            const distanceColumn = `HaversineDistance(job.source_latitude, job.source_latitude, '${source_longitude}', '${source_longitude}') AS distance`;
+            prepareQuery.select(this.db.raw(distanceColumn));
+            prepareQuery.havingRaw(`distance <= ${redius}`);
+        }
+
+        if (filter_by_start_date && filter_by_end_date) {
+            prepareQuery.whereBetween(`job.availability_date`, [filter_by_start_date, filter_by_end_date]);
+        }
+
+        if (search && search != "") {
+            prepareQuery.andWhere(this.db.raw(search));
+        }
+
+        const countResult = await prepareQuery.first();
+
+        return countResult.total;
+    }
+
 
     async getJobItem(whereIn, whereKey) {
 
@@ -164,7 +204,7 @@ class jobModel extends BaseModel {
         const currentDate = new Date(),
             formattedDate = this.DateTimeUtil.changeFormat(currentDate, 'YYYY-MM-DD');
 
-        const distanceColumn = `HaversineDistance(job.source_latitude, job.source_longitude, latitude, longitude) AS distance`;
+        const distanceColumn = `HaversineDistance(job.source_latitude, job.source_longitude, u2.latitude, u2.longitude) AS distance`;
 
         // Define the columns to be selected
         const column = `job.id, job.source_location, job.source_latitude, job.source_longitude, job.destination_location, job.destination_latitude, job.destination_longitude, job.availability_date, job.availability_time,

@@ -114,7 +114,7 @@ class jobService {
                 offset = (page_no - 1) * limit;
 
                 // Fetch total count of job 
-                const jobCount = await this.jobModel.getCount(this.tableConstants.C2C_JOBS, { driver_id: userData.user_id });
+                const jobCount = await this.jobModel.countJobs(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query, orWhere);
 
                 const totalData = offset + limit;
                 loadMore = false;
