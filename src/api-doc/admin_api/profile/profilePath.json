@@ -1,0 +1,427 @@
+{
+    "components": {
+        "fetch-admin-profile": {
+            "summary": "Fetch admin profile data",
+            "description": "This API is used to fetch admin profile data",
+            "tags": [
+                "Admin- Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When admin profile data fetched successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": [
+                                                    {
+                                                        "id": "7ax9by",
+                                                        "fullname": "Admin owner",
+                                                        "email": "admin@swiftvan.com",
+                                                        "password": "$2a$10$AyHPZm.ajtfx9oqyZfAZYeA4l56SzvwHW55gkg8OCQBmeSrfuLkq.",
+                                                        "profile_img": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/admin/HoC3Z0VNH9.webp",
+                                                        "is_active": 1,
+                                                        "device_id": "DEVICE-ADMINASSS",
+                                                        "device_token": "ADMINASNJNSNJNJANJANA",
+                                                        "device_type": "web",
+                                                        "pass_code": null,
+                                                        "created_at": "2024-05-08T16:26:38.000Z",
+                                                        "updated_at": "2024-05-09T13:29:34.000Z"
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "change-password": {
+            "summary": "Change password",
+            "description": "Change password by admin",
+            "tags": [
+                "Admin- Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "password", 
+                                "confirm_password", 
+                                "old_password"
+                            ],
+                            "properties": {
+                                "old_password": {
+                                    "type": "string",
+                                    "minLength": 6,
+                                    "maxLength": 12,
+                                    "errorMessage": {
+                                        "const": "The password does not match with the confirmed password.",
+                                        "type": "The confirm password field must be a string.",
+                                        "minLength": "Old password should have minimum 6 characters.",
+                                        "maxLength": "Confirm password should be a maximum of 12 characters."
+                                    }
+                                },
+                                "password": {
+                                    "type": "string",
+                                    "minLength": 6,
+                                    "maxLength": 12,
+                                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
+                                    "errorMessage": {
+                                        "type": "The password field must be a string.",
+                                        "minLength": "Password should have minimum 6 characters.",
+                                        "maxLength": "Password should be a maximum of 12 characters.",
+                                        "pattern": "Password must contain at least one uppercase, lowercase, number, and a special character."
+                                    }
+                                },
+                                "confirm_password": {
+                                    "const": {
+                                        "$data": "1/password"
+                                    },
+                                    "type": "string",
+                                    "minLength": 6,
+                                    "maxLength": 12,
+                                    "pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[#$%^&*@~!])",
+                                    "errorMessage": {
+                                        "const": "The password does not match with the confirmed password.",
+                                        "type": "The confirm password field must be a string.",
+                                        "minLength": "Password should have minimum 6 characters.",
+                                        "maxLength": "Confirm password should be a maximum of 12 characters.",
+                                        "pattern": "Password must contain at least one uppercase, lowercase, number, and a special character."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When password changed successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "When user type in not admin",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 247
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "When old password does not match",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 248
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "update-profile": {
+            "summary": "Update admin profile",
+            "description": "Update profile by admin",
+            "tags": [
+                "Admin- Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "full_name"
+                            ],
+                            "properties": {
+                                "full_name": {
+                                    "type": "string",
+                                    "minLength": 3,
+                                    "maxLength": 50,
+                                    "errorMessage": {
+                                        "type": "The full name field must be a string",
+                                        "minLength": "full name should have minimum 3 characters.",
+                                        "maxLength": "full name may have maximum 50 characters."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When profile updated successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "When user type in not admin",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 247
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "When image size is greator",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 249
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "description": "Extension not allowed",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 198
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

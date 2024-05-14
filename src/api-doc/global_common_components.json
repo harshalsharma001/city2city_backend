@@ -79,6 +79,10 @@
     {
       "name": "Admin- Support",
       "description": "This is support admin module."
+    },
+    {
+      "name": "Admin- Profile",
+      "description": "This is admin profile module."
     }
   ]
 }

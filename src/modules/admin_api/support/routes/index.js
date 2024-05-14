@@ -20,4 +20,6 @@ support.get('/support-list', checkApiHeaders, jwtVerifyToken, verifyAccess, (req
 */
 support.get('/support-category-list', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { supportController.supportCategoryList(req, res, next); });
 
+support.delete('/delete-support-data', checkApiHeaders, jwtVerifyToken, (req, res, next) => { supportController.deleteSupportData(req, res, next); });
+
 export { support };

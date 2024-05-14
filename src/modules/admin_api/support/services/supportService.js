@@ -114,6 +114,31 @@ class supportService {
             return error;
         }
     }
+
+    async deleteSupportData(req) {
+        try {
+            // Decrypt the id from the request parameters
+            const support_id = this.commonHelpers.decrypt(req.query.support_id);
+
+            // Define conditions for fetching support data details
+            const where = { 'id': support_id };
+
+            // Fetch support details from the database
+            const supportData = await this.supportModel.fetchObjWithSingleRecord(where, ["id"], this.tableConstants.C2C_SUPPORTS);
+
+            if (!supportData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_SUPPORT_ID')
+            }
+
+            await this.supportModel.deleteObj(where, this.tableConstants.C2C_SUPPORTS);
+
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+        } catch (error) {
+            this.logger.error(error); // error case 
+            return error;
+        }
+    }
 }
 
 module.exports = supportService;
