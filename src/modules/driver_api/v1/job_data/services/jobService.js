@@ -127,7 +127,9 @@ class jobService {
             const list = await this.jobModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query, orWhere);
             const updatedJobList = list.map(job => ({ ...job, is_direct_job: job.is_admin_assign == this.commonConstants.STATUS.YES ? this.commonConstants.JOB_DIRECT_STATUS.INDIRECT : this.commonConstants.JOB_DIRECT_STATUS.DIRECT }));
 
-            let jobList = [...cancelJobList, ...updatedJobList];
+            let mergedJobList = [...cancelJobList, ...updatedJobList];
+
+            const jobList = Array.from(new Map(mergedJobList.map(job => [job.id, job])).values());
 
             // Process job list data
             const jobListData = await Promise.all(jobList.map(async job => {
@@ -196,7 +198,7 @@ class jobService {
                 'id': jobId
             },
                 selectedColoumm = ["source_location", "source_latitude", "source_longitude", "destination_location", "destination_latitude", "destination_longitude", "availability_date", "availability_time", "source_floor_id", "destination_floor_id",
-                    "job_status", "request_status", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "estimated_time", "add_stop as stops", "user_id", "payment_summary", "is_admin_assign", "is_admin_created"];
+                    "job_status", "request_status", "payment_release", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "estimated_time", "add_stop as stops", "user_id", "payment_summary", "is_admin_assign", "is_admin_created"];
 
             // Fetch job details based on the query conditions
             const jobData = await this.jobModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);
@@ -212,7 +214,6 @@ class jobService {
                 }
             });
 
-            console.log('Itemimages', Itemimages);
             const filteredImages = Itemimages.reduce((acc, item) => {
                 if (item.action === this.commonConstants.JOB_TRACK_ACTION.PICKUP || item.action === this.commonConstants.JOB_TRACK_ACTION.DELIVERED) {
                     acc[item.action] = item;
@@ -220,7 +221,6 @@ class jobService {
                 return acc;
             }, {});
 
-            console.log('filteredImages', filteredImages);
             const pickupImage = Itemimages.length > 0 && filteredImages.pickup ? filteredImages.pickup.image : null;
             const deliveredImage = Itemimages.length > 0 && filteredImages.delivered ? filteredImages.delivered.image : null;
 
@@ -309,7 +309,7 @@ class jobService {
                     delete jobDetail.user_id
 
                 const itemsData = await this.jobModel.getItemData([jobId], "job_id");
-                console.log('itemsData', itemsData);
+
                 const items = itemsData.map((item) => {
                     const { unit, estimated_weight, ...rest } = item; // Destructure the unit key and spread the rest of the properties into a new object
                     return {
@@ -322,7 +322,6 @@ class jobService {
                         )?.value_name || null
                     };
                 });
-                console.log('items', items);
 
                 jobDetail.items = items;
             }
