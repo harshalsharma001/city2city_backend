@@ -3,7 +3,7 @@ import { StatusCodes } from "http-status-codes";
 
 class customerProfileService {
     constructor({
-        profileModel,
+        customerProfileModel,
         DateTimeUtil,
         logger,
         commonHelpers,
@@ -11,7 +11,7 @@ class customerProfileService {
         tableConstants,
         Email
     }) {
-        this.profileModel = profileModel;
+        this.profileModel = customerProfileModel;
         this.DateTimeUtil = DateTimeUtil;
         this.logger = logger;
         this.commonHelpers = commonHelpers;
