@@ -634,9 +634,19 @@
                 "$ref": "././admin_api/job/jobPath.json#/components/payment-release"
             }
         },
-        "/admin/v1/notification-list": {
+        "/admin/notification-list": {
             "get": {
                 "$ref": "././admin_api/notification/notificationPath.json#/components/notification-list"
+            }
+        },
+        "/admin/broadcast-user-list": {
+            "get": {
+                "$ref": "././admin_api/notification/notificationPath.json#/components/broadcast-user-list"
+            }
+        },
+        "/admin/send-broadcast-notification": {
+            "post": {
+                "$ref": "././admin_api/notification/notificationPath.json#/components/send-broadcast-notification"
             }
         },
         "/admin/v1/read-notification": {

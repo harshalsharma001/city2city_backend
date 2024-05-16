@@ -27,13 +27,19 @@ class BaseModel {
      * @param {String} tableName The query to match against.
      * @returns {Array} An array holding resultant models.
      */
-    fetchObj(query = {}, tableName = this.table, orderBy = 'asc') {
-        return db(tableName)
+    fetchObj(query = {}, tableName = this.table, orderBy = 'asc', search) {
+        var result = db(tableName)
             .select()
             .where(query)
-            .then((res) => {
-                return res;
-            });
+        if (search) {
+            result.where(builder => {
+                builder.where(`${tableName}.first_name`, 'like', `%${search}%`)
+                    .orWhere(`${tableName}.email`, 'like', `%${search}%`)
+                    .orWhere(`${tableName}.last_name`, 'like', `%${search}%`)
+            })
+        }
+
+        return result
     }
 
 
@@ -44,16 +50,19 @@ class BaseModel {
      * @param {String} tableName The query to match against.
      * @returns {Array} An array holding resultant models.
      */
-    fetchJoinObj(query = {}, joinKey, joinTable, tableKey, tableName = this.table) {
-        return db(tableName)
+    fetchJoinObj(query = {}, joinKey, joinTable, tableKey, tableName = this.table, first = true) {
+        var result = db(tableName)
             .select(db.raw(`*`))
             .join(joinTable, `${tableName}.${tableKey}`, `${joinTable}.${joinKey}`)
             .where(query)
-            .first()
+        if (first == true) {
 
-            .then((res) => {
-                return res;
-            });
+            result.first()
+        }
+        return result;
+        // .then((res) => {
+        //     return res;
+        // });
 
     }
 

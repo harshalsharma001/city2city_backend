@@ -182,6 +182,130 @@ class notificationService {
         }
     }
 
+    async broadcastUserList(req) {
+        try {
+            const user_type = req.query.user_type,
+                search = req.query.search,
+                where = {
+                    'user_role': user_type,
+                    'is_block': 0,
+                    'is_active': 1,
+                    "is_deleted": 0
+                };
+
+            if (!user_type || user_type == '') {
+                delete where.user_role;
+            };
+
+            const fetchUserList = await this.baseModel.fetchObj(where, this.tableConstants.C2C_USERS, 'desc', search);
+
+                    for (let index = 0; index < fetchUserList.length; index++) {
+                        const element = fetchUserList[index];
+                        element.id = await this.commonHelpers.encrypt(element.id);
+                    }
+
+
+            // console.log("fetchUserList", fetchUserList);
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', fetchUserList);
+        } catch (error) {
+            this.logger.error(error);
+            return await this.commonHelpers.prepareResponse(StatusCodes.INTERNAL_SERVER_ERROR, 'INTERNAL_ERROR');
+        }
+    }
+
+    async broadcastNotification(req) {
+        try {
+            const user_type = req.body.user_type,
+                title = req.body.title,
+                description = req.body.description;
+            let user_id = req.body.user_id.split(',');
+
+            if (user_id) {
+                if (Array.isArray(user_id) == false) {
+                    user_id = [user_id];
+                }
+            }
+
+            this.sendNotificationToUsers(user_id, user_type, title, description)
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
+
+        } catch (error) {
+            this.logger.error(error);
+            return await this.commonHelpers.prepareResponse(StatusCodes.INTERNAL_SERVER_ERROR, 'INTERNAL_ERROR');
+        }
+    }
+
+    async sendNotificationToUsers(user_id, user_type, title, description) {
+
+        try {
+            var notificationData = {
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                "type": this.commonConstants.NOTIFICATION_TYPE.BROADCAST,//broadcast
+                "title": title,
+                "action": this.commonConstants.NOTIFICATION_TYPE.ACTION_BROADCAST,
+                "description": description,
+            }
+
+            if (user_id && user_id.length > 0 && user_id[0] != '') {
+
+                // if (user_id[0] == '') {
+                //     console.log("user id should have value");
+                //     return false;
+                // }
+
+                // console.log("user_id.length", user_id.length);
+                for (let index = 0; index < user_id.length; index++) {
+                    let element = user_id[index];
+
+                    element = await this.commonHelpers.decrypt(element)
+
+                    const userDetail = await this.baseModel.fetchJoinObj({ 'c2c_users.id': element, 'is_block': this.commonConstants.STATUS.UNBLOCK, 'is_active': this.commonConstants.STATUS.ACTIVE, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
+                    // console.log("userDetail", userDetail);
+                    notificationData.receiver_id = element;
+                    // console.log("userDetail", userDetail.user_role);
+                    notificationData.receiver_type = userDetail.user_role == "driver" ? 1 : 2;
+
+                    await this.commonHelpers.setNotification(notificationData);
+
+                }
+            } else {
+
+                const where = {
+                    'user_role': user_type,
+                    'is_block': this.commonConstants.STATUS.UNBLOCK,
+                    'is_active': this.commonConstants.STATUS.ACTIVE,
+                    "is_deleted": this.commonConstants.STATUS.NOT_DELETED
+                };
+
+                // when selected all
+                if (!user_type || user_type == '') {
+                    delete where.user_role;
+                }
+
+                // console.log("where", where);
+                const userDetail = await this.baseModel.fetchJoinObj(where, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS, false);
+
+                for (let index = 0; index < userDetail.length; index++) {
+                    const element = userDetail[index];
+
+                    notificationData.receiver_id = element.id;
+                    notificationData.receiver_type = user_type == "driver" ? 1 : (user_type === "customer" ? 2 : 3);
+
+                    // notificationData.action = user_type == "driver" ? "broadcast_to_driver" : (user_type === "customer" ? "broadcast_to_customer" : "broadcast");
+                    let notificationType = index == 0 ? false : true,
+                        notifyId = notificationType == true ? false : true;
+
+                    await this.commonHelpers.setNotification(notificationData, true, notificationType, notifyId);
+                }
+            }
+
+            return true;
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
 }
 
 export default notificationService;

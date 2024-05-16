@@ -238,6 +238,375 @@
                     }
                 }
             }
+        },
+        "broadcast-user-list": {
+            "summary": "Broadcase user list",
+            "description": "By using this API displayed broadcast user list.",
+            "tags": [
+                "Admin- Notification"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "description": "Give search value",
+                    "example": 1,
+                    "name": "search",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "description": "Give user_type value customer, driver or '' for all",
+                    "example": 1,
+                    "name": "user_type",
+                    "required": false,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "customer",
+                            "driver"
+                        ]
+                    }
+                },
+                {
+                    "in": "query",
+                    "description": "Enter page number",
+                    "example": 1,
+                    "name": "page_no",
+                    "required": false,
+                    "schema": {
+                        "type": "integer",
+                        "minLength": 1
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When broadcast user list displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": [
+                                            {
+                                                "id": "lejRej",
+                                                "first_name": "vinu",
+                                                "last_name": "chaturvedi",
+                                                "email": "vinmindiii@mailinator.com",
+                                                "password": "$2a$10$YwwnEHNbNhkZtciCMTzH8eO5WxwC/to0GZqUbKImoZO2cfS2Q531i",
+                                                "user_role": "customer",
+                                                "company_name": null,
+                                                "image": null,
+                                                "pass_code": null,
+                                                "dial_code": "91",
+                                                "phone_number": "78944444",
+                                                "country_code": "in",
+                                                "is_block": 0,
+                                                "block_reason": null,
+                                                "is_active": 1,
+                                                "signup_type": "normal",
+                                                "social_id": null,
+                                                "social_type": null,
+                                                "stripe_customer_id": "cus_PtlTXzytonyIE8",
+                                                "radius": null,
+                                                "notification_enable": 1,
+                                                "created_at": "2024-04-10T10:00:07.000Z",
+                                                "updated_at": null,
+                                                "is_deleted": 0,
+                                                "deleted_at": null,
+                                                "last_login": null
+                                            },
+                                            {
+                                                "id": "mbk5ez",
+                                                "first_name": "vineet kumar",
+                                                "last_name": "chaturvedi",
+                                                "email": "vinmindiii97@gmail.com",
+                                                "password": "$2a$10$nkbZTu9fQFjy8PScuRjnbOVLJuRqOw2v.ObjB1Ox316mN/sdXs2T.",
+                                                "user_role": "customer",
+                                                "company_name": null,
+                                                "image": null,
+                                                "pass_code": 5290,
+                                                "dial_code": "+91",
+                                                "phone_number": "8602851985",
+                                                "country_code": "IN",
+                                                "is_block": 0,
+                                                "block_reason": null,
+                                                "is_active": 1,
+                                                "signup_type": "normal",
+                                                "social_id": null,
+                                                "social_type": null,
+                                                "stripe_customer_id": "cus_PtlEFcMERBykL4",
+                                                "radius": null,
+                                                "notification_enable": 1,
+                                                "created_at": "2024-04-10T12:55:00.000Z",
+                                                "updated_at": null,
+                                                "is_deleted": 0,
+                                                "deleted_at": null,
+                                                "last_login": "2024-05-06T12:54:59.000Z"
+                                            },
+                                            {
+                                                "id": "nel5aK",
+                                                "first_name": "Anshul",
+                                                "last_name": "payasi",
+                                                "email": "anshul@gmail.com",
+                                                "password": "$2a$10$6Fq/NsH84zHXQbQDSNUCbuhXOicsLOQamiuhW7Qr6ytC9NWAP.Eg2",
+                                                "user_role": "driver",
+                                                "company_name": null,
+                                                "image": null,
+                                                "pass_code": null,
+                                                "dial_code": "+91",
+                                                "phone_number": "9876543210",
+                                                "country_code": "IN",
+                                                "is_block": 0,
+                                                "block_reason": null,
+                                                "is_active": 1,
+                                                "signup_type": "normal",
+                                                "social_id": null,
+                                                "social_type": null,
+                                                "stripe_customer_id": null,
+                                                "radius": null,
+                                                "notification_enable": 1,
+                                                "created_at": "2024-04-10T14:37:22.000Z",
+                                                "updated_at": null,
+                                                "is_deleted": 0,
+                                                "deleted_at": null,
+                                                "last_login": "2024-05-06T08:56:06.000Z"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 102
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Header is missing.",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Access token is missing.",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token.",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "send-broadcast-notification": {
+            "summary": "Send broadcast notification",
+            "description": "Send broadcast notification API",
+            "tags": [
+                "Admin- Notification"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "title",
+                                "description"
+                            ],
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 2,
+                                    "maxLength": 150,
+                                    "errorMessage": {
+                                        "type": "The title field must be a string",
+                                        "minLength": "Title should have minimum 2 characters.",
+                                        "maxLength": "Title may have maximum 150 characters."
+                                    },
+                                    "description": "Minimum: 2, maximum: 150"
+                                },
+                                "description": {
+                                    "type": "string",
+                                    "description": "Enter description (minLength : 2)",
+                                    "example": "Testing description ",
+                                    "minLength": 2,
+                                    "errorMessage": {
+                                        "type": "The description field must be a string",
+                                        "minLength": "Description should have minimum 2 characters"
+                                    }
+                                },
+                                "user_id": {
+                                    "type": "string",
+                                    "example": "lejRej,mbk5ez",
+                                    "description": "Please enter user id in comma seprate (encrypted)"
+                                },
+                                "user_type": {
+                                    "type": "string",
+                                    "enum": [
+                                        "cumtomer",
+                                        "driver"
+                                    ],
+                                    "description": "Select user type customer, driver or '' for all"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When broadcast notification send successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
