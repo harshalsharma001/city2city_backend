@@ -482,7 +482,34 @@ class BaseModel {
         });
     }
 
-
+    fetchBroadcastUsers(query = {}, limit, offset, tableName = this.table, search, count) {
+        var result = db(tableName)
+        if (count === 1) {
+            result.count("id as user_count")
+        } else {
+            result.select()
+        }
+        result.where(query)
+            .orderBy("id", "Desc")
+        if (search) {
+            result.where(builder => {
+                builder.where(`${tableName}.first_name`, 'like', `%${search}%`)
+                    .orWhere(`${tableName}.email`, 'like', `%${search}%`)
+                    .orWhere(`${tableName}.last_name`, 'like', `%${search}%`)
+            })
+        }
+        if (count !== 1) {
+            result.limit(limit)
+                .offset(offset)
+        }
+        return result.then((res) => {
+            if (count === 1) {
+                return res[0].user_count;
+            } else {
+                return res;
+            }
+        });
+    }
 }
 export default BaseModel;
 // module.exports = BaseModel
