@@ -50,16 +50,19 @@ class BaseModel {
      * @param {String} tableName The query to match against.
      * @returns {Array} An array holding resultant models.
      */
-    fetchJoinObj(query = {}, joinKey, joinTable, tableKey, tableName = this.table) {
-        return db(tableName)
+    fetchJoinObj(query = {}, joinKey, joinTable, tableKey, tableName = this.table, first = true) {
+        var result = db(tableName)
             .select(db.raw(`*`))
             .join(joinTable, `${tableName}.${tableKey}`, `${joinTable}.${joinKey}`)
             .where(query)
-            .first()
+        if (first == true) {
 
-            .then((res) => {
-                return res;
-            });
+            result.first()
+        }
+        return result;
+        // .then((res) => {
+        //     return res;
+        // });
 
     }
 

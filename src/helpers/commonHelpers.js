@@ -171,13 +171,11 @@ const setNotification = async (notificationData, sendPushNotification = true, no
                 // notifyId == true;
                 delete insertData.receiver_id;
                 const insertNotification = await baseModelObj.createObj(insertData, tableConstants.C2C_NOTIFICATIONS);
-                // console.log("insertNotification", insertNotification);
                 notificationId = insertNotification[0];
                 insertData.receiver_id = receiverId
             }
             else{
                 const insertNotification = await baseModelObj.createObj(insertData, tableConstants.C2C_NOTIFICATIONS);
-                // console.log("insertNotification", insertNotification);
                 notificationId = insertNotification[0];
             }
         }
