@@ -126,6 +126,7 @@ class driverModel extends BaseModel {
             this.db.raw(`CASE WHEN ${tableName}.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS profile_image`),
             `${tableName}.country_code`,
             `${tableName}.phone_number`,
+            'location',
             'radius',
             `${tableName}.is_active`,
             this.db.raw(`(

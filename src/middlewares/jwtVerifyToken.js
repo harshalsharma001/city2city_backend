@@ -15,7 +15,7 @@ const jwtVerifyToken = async (req, res, next) => {
     if (!secretKey) {
         throw new Error('jwt-secret-key is not defined in the env file');
     }
-    
+
     /*get jwt token from requet*/
     const token =
         req.body.token || req.query.token || req.headers["access-token"];
@@ -31,19 +31,22 @@ const jwtVerifyToken = async (req, res, next) => {
     try {
         /*verify token and add user key in response */
         const decoded = Jwt.verify(token, secretKey);
-        let deviceId; 
-      
+        let deviceId;
+
         // fetch device id from DB
         const userId = await commonHelpers.decrypt(decoded.user_id);
 
-        if( decoded.user_role == commonConstants.USER_TYPE.ADMIN ) {
-            deviceId = await baseModelObj.fetchObjWithSingleRecord({ 'id': userId }, ['device_id'], tableConstants.C2C_ADMIN);
-        }else{
+        if (decoded.user_role == commonConstants.USER_TYPE.ADMIN) {
+            deviceId = await baseModelObj.fetchObjWithSingleRecord({ 'admin_id': userId, 'device_id': decoded.device_id }, ['device_id'], tableConstants.C2C_USER_DEVICES);
+
+        } else {
             deviceId = await baseModelObj.fetchObjWithSingleRecord({ 'user_id': userId }, ['device_id'], tableConstants.C2C_USER_DEVICES);
+
         }
-  
+
         // check divice specific check if header divice id and token divice id not match then set invalid token
         if (decoded.device_id != deviceId.device_id) {
+
             const responseObj = {
                 "code": commonHelpers.getResponseCode('INVALID_TOKEN'),
             };

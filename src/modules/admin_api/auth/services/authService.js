@@ -60,19 +60,36 @@ class authService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INACTIVE_USER')
             }
 
-            //update header data
+            const query = {
+                'device_id': requestHeader["device-id"],
+                'admin_id': adminData.id
+            }
+            // fetch device data
+            let deviceData = await this.authModel.fetchObjWithSingleRecord(query, ['id'], this.tableConstants.C2C_USER_DEVICES);
+
             let updateData = {
                 'device_token': requestHeader["device-token"],
                 'device_id': requestHeader["device-id"],
                 'device_type': requestHeader["device-type"],
+                'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
+                'admin_id': adminData.id,
                 "updated_at": this.DateTimeUtil.getCurrentTimeObjForDB(),
+            }
+            if (deviceData) {
+                delete updateData.created_at;
+                delete updateData.admin_id;
+                await this.authModel.updateObj(updateData, { 'id': deviceData.id }, this.tableConstants.C2C_USER_DEVICES);
+            } else {
+                delete updateData.updated_at;
+                await this.authModel.createObj(updateData, this.tableConstants.C2C_USER_DEVICES);
             }
 
             /** Update device id and token in login user detail */
-            await this.authModel.updateObj(updateData, where, this.tableConstants.C2C_ADMIN);
+            // await this.authModel.updateObj(updateData, where, this.tableConstants.C2C_ADMIN);
             const adminType = this.commonConstants.USER_TYPE.ADMIN;
 
             //Assing device values in adminDataObj
+            // adminData.device_id = requestHeader["device-id"];
             adminData.device_id = requestHeader["device-id"];
 
             //call helper function to get prepare login response
