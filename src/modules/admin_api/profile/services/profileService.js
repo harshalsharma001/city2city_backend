@@ -4,8 +4,8 @@ import { StatusCodes } from "http-status-codes";
 //profile service
 class profileService {
 
-    constructor({ profileModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants }) {
-        this.profileModel = profileModel;
+    constructor({ adminProfileModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants }) {
+        this.profileModel = adminProfileModel;
         this.DateTimeUtil = DateTimeUtil;
         this.passwordHash = passwordHash;
         this.logger = logger;

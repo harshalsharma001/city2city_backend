@@ -142,30 +142,44 @@ async function isValidJson(jsonData) {
   @param {} notificationData 
   @param {} sendPushNotification 
  */
-const setNotification = async (notificationData, sendPushNotification = true) => {
+const setNotification = async (notificationData, sendPushNotification = true, notificationType = false, notifyId) => {
 
     try {
         const currentTime = await DateTimeUtilObj.getCurrentTimeObjForDB(),
             whereUserId = {
                 "id": notificationData.sender_id
             };
-
-        // insert into users_notification insertData
-        const insertData = {
-            "sender_id": notificationData.sender_id,
-            "receiver_id": notificationData.receiver_id,
-            "sender_type": notificationData.sender_type,
-            "receiver_type": notificationData.receiver_type,
-            "type": notificationData.type,
-            "type_id": notificationData.type_id,
-            "title": notificationData.title,
-            "action": notificationData.action,
-            "description": notificationData.description,
-            "created_at": currentTime
-        };
-        const insertNotification = await baseModelObj.createObj(insertData, tableConstants.C2C_NOTIFICATIONS);
-        const notificationId = insertNotification[0];
-
+            var notificationId;
+        if (notificationType == false) {
+        
+            // insert into users_notification insertData
+            const insertData = {
+                "sender_id": notificationData.sender_id,
+                "receiver_id": notificationData.receiver_id,
+                "sender_type": notificationData.sender_type,
+                "receiver_type": notificationData.receiver_type,
+                "type": notificationData.type,
+                "type_id": notificationData.type_id,
+                "title": notificationData.title,
+                "action": notificationData.action,
+                "description": notificationData.description,
+                "created_at": currentTime
+            };
+            // console.log("insertData", insertData);
+            let receiverId = insertData.receiver_id;
+            if (notifyId == true ) {
+                // notifyId == true;
+                delete insertData.receiver_id;
+                const insertNotification = await baseModelObj.createObj(insertData, tableConstants.C2C_NOTIFICATIONS);
+                notificationId = insertNotification[0];
+                insertData.receiver_id = receiverId
+            }
+            else{
+                const insertNotification = await baseModelObj.createObj(insertData, tableConstants.C2C_NOTIFICATIONS);
+                notificationId = insertNotification[0];
+            }
+        }
+// console.log("notificationId", notificationId);
         //To send notification
         if (sendPushNotification) {
 
