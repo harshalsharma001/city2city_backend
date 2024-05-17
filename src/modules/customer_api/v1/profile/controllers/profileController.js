@@ -35,7 +35,7 @@ class profileController {
 
     // update profile controller
     async updateProfile(req, res, next) {
-        const returnData = await this.profileService.updateProfile(req.user);
+        const returnData = await this.profileService.updateProfile(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 

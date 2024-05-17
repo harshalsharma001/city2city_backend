@@ -9,7 +9,7 @@ const fs = require('fs'),
     BaseModel = container.resolve("BaseModel"),
     tableConstants = container.resolve("tableConstants"),
     commonConstants = container.resolve("commonConstants");
-    
+
 
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
@@ -19,9 +19,9 @@ var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/local
 
 describe('driver auth test cases', () => {
 
-    beforeAll(async () => {
-        await BaseModel.truncateTable(tableConstants.C2C_USERS);
-    });
+    // beforeAll(async () => {
+    //     await BaseModel.truncateTable(tableConstants.C2C_USERS);
+    // });
 
 
     // Test cases for driver signup api 
@@ -173,7 +173,7 @@ describe('driver auth test cases', () => {
     test('test endpoint /driver-api/v1/forgot-password when email is entered wrong or account doesnt exist', async () => {
         let sendData = { email: `a${normalUserDetail.email}` };
         const response = await request(app).patch('/driver-api/v1/forgot-password').set(apiHeader).send(sendData),
-        resBody = response.body;
+            resBody = response.body;
         expect(response.body.code).toBe(107);
     });
 
