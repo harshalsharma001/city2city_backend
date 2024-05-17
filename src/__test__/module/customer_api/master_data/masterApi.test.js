@@ -26,6 +26,42 @@ describe('Master api test cases', () => {
       expect(response.body).toHaveProperty('data');
    });
 
+   // Test cases for category list API
+   test('test endpoint /customer-api/v1/category-list when any header missing or entered wrong', async () => {
+      const response = await request(app).get('/customer-api/v1/category-list').set({}); // set header send body data 
+      expect(response.body.code).toBe(100);
+   });
+
+   test('test endpoint /customer-api/v1/category-list for test success response', async () => {
+      const response = await request(app).get(`/customer-api/v1/category-list`).set(apiHeader)
+      expect(response.body.code).toBe(200);
+      expect(response.body).toHaveProperty('data');
+   });
+
+   // Test cases for fetch tutorial API
+   test('test endpoint /customer-api/v1/fetch-tutorial when any header missing or entered wrong', async () => {
+      const response = await request(app).get('/customer-api/v1/fetch-tutorial').set({}); // set header send body data 
+      expect(response.body.code).toBe(100);
+   });
+
+   test('test endpoint /customer-api/v1/fetch-tutorial for test success response', async () => {
+      const response = await request(app).get(`/customer-api/v1/fetch-tutorial`).set(apiHeader)
+      expect(response.body.code).toBe(200);
+      expect(response.body).toHaveProperty('data');
+   });
+
+   // Test cases for setting options API
+   test('test endpoint /customer-api/v1/setting-options when any header missing or entered wrong', async () => {
+      const response = await request(app).get('/customer-api/v1/setting-options').set({}); // set header send body data 
+      expect(response.body.code).toBe(100);
+   });
+
+   test('test endpoint /customer-api/v1/setting-options for test success response', async () => {
+      const response = await request(app).get(`/customer-api/v1/setting-options`).set(apiHeader)
+      expect(response.body.code).toBe(200);
+      expect(response.body).toHaveProperty('data');
+   });
+
    // Test cases for master data API
    test('test endpoint /customer-api/v1/master-data-list when any header missing or entered wrong', async () => {
       const response = await request(app).get('/customer-api/v1/master-data-list').set({});

@@ -440,6 +440,8 @@ class authApiService {
             // send mail code
             return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
 
+                console.log('emailReturn', emailReturn);
+
                 if (emailReturn.status) {
                     await this.baseModel.updateObj({ 'pass_code': code }, { 'email': email }, this.tableConstants.C2C_USERS);
 
