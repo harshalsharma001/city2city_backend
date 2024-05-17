@@ -294,12 +294,13 @@ class BaseModel {
      * @returns {Array} A collection of the updated models.
      */
     updateObj(properties, query = {}, tableName = this.table) {
-        return db(tableName)
+        let res = db(tableName)
             .update(properties)
             .where(query)
-            .then((res) => {
+            console.log("res", res.toString());
+            // .then((res) => {
                 return res;
-            });
+            // });
     }
 
     /**
@@ -482,12 +483,12 @@ class BaseModel {
         });
     }
 
-    fetchBroadcastUsers(query = {}, limit, offset, tableName = this.table, search, count) {
+    fetchBroadcastUsers(query = {}, limit, offset, tableName = this.table, search, count, selectColumn) {
         var result = db(tableName)
         if (count === 1) {
             result.count("id as user_count")
         } else {
-            result.select()
+            result.select(selectColumn)
         }
         result.where(query)
             .orderBy("id", "Desc")

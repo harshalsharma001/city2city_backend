@@ -15,7 +15,6 @@ const container = require('~/dependency'),
 /*
 * Create routes for login method in admin auth controller
 */
-console.log("checkApiHeaders", checkApiHeaders);
 adminAuth.post('/login', checkApiHeaders, loginValidator, (req, res, next) => { authController.adminLogin(req, res, next); });
 
 /*

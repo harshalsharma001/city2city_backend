@@ -202,13 +202,14 @@ class notificationService {
                     'is_block': this.commonConstants.STATUS.UNBLOCK,
                     'is_active': this.commonConstants.STATUS.ACTIVE,
                     "is_deleted": this.commonConstants.STATUS.NOT_DELETED
-                };
+                },
+                selectColumn = ['id', 'first_name', 'last_name', 'email', 'user_role', 'signup_type', 'stripe_customer_id', 'created_at'];
 
             if (!user_type || user_type == '') {
                 delete where.user_role;
             };
             const [fetchUserList, fetchUserListCount] = await Promise.all([  
-            this.baseModel.fetchBroadcastUsers(where, limit, offset, this.tableConstants.C2C_USERS, search),
+            this.baseModel.fetchBroadcastUsers(where, limit, offset, this.tableConstants.C2C_USERS, search, 0, selectColumn),
             this.baseModel.fetchBroadcastUsers(where, limit, offset,this.tableConstants.C2C_USERS, search, 1)
             ])
 
