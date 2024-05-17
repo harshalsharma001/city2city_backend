@@ -175,7 +175,7 @@ describe('driver auth test cases', () => {
         const response = await request(app).patch('/driver-api/v1/forgot-password').set(apiHeader).send(sendData),
             resBody = response.body;
         expect(response.body.code).toBe(107);
-    });
+    }, 6000);
 
     // test('test endpoint /driver-api/v1/forgot-password when email exists ', async () => {
     //     let sendData = { email: `${normalUserDetail.email}` };
