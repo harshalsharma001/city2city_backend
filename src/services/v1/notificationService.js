@@ -184,29 +184,46 @@ class notificationService {
 
     async broadcastUserList(req) {
         try {
+
+            let page_no = req.query.page_no;
+            if (page_no <= 0 || page_no == undefined) {
+                page_no = 1;
+            }
+
+            let limit = this.commonConstants.ADMIN.LIST_LIMIT,
+                offset = (page_no - 1) * limit;
+            let totalData = offset + limit,
+                loadMore = false;
+
             const user_type = req.query.user_type,
                 search = req.query.search,
                 where = {
                     'user_role': user_type,
-                    'is_block': 0,
-                    'is_active': 1,
-                    "is_deleted": 0
-                };
+                    'is_block': this.commonConstants.STATUS.UNBLOCK,
+                    'is_active': this.commonConstants.STATUS.ACTIVE,
+                    "is_deleted": this.commonConstants.STATUS.NOT_DELETED
+                },
+                selectColumn = ['id', 'first_name', 'last_name', 'email', 'user_role', 'signup_type', 'stripe_customer_id', 'created_at'];
 
             if (!user_type || user_type == '') {
                 delete where.user_role;
             };
-
-            const fetchUserList = await this.baseModel.fetchObj(where, this.tableConstants.C2C_USERS, 'desc', search);
+            const [fetchUserList, fetchUserListCount] = await Promise.all([  
+            this.baseModel.fetchBroadcastUsers(where, limit, offset, this.tableConstants.C2C_USERS, search, 0, selectColumn),
+            this.baseModel.fetchBroadcastUsers(where, limit, offset,this.tableConstants.C2C_USERS, search, 1)
+            ])
 
                     for (let index = 0; index < fetchUserList.length; index++) {
                         const element = fetchUserList[index];
                         element.id = await this.commonHelpers.encrypt(element.id);
+                        delete element.password;
+                    }
+                    if (totalData <= fetchUserListCount) {
+                        loadMore = true;
                     }
 
-
             // console.log("fetchUserList", fetchUserList);
-            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', fetchUserList);
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', {fetchUserList, loadMore, fetchUserListCount});
         } catch (error) {
             this.logger.error(error);
             return await this.commonHelpers.prepareResponse(StatusCodes.INTERNAL_SERVER_ERROR, 'INTERNAL_ERROR');

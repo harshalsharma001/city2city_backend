@@ -302,92 +302,42 @@
                                     },
                                     "data": {
                                         "type": "object",
-                                        "example": [
-                                            {
-                                                "id": "lejRej",
-                                                "first_name": "vinu",
-                                                "last_name": "chaturvedi",
-                                                "email": "vinmindiii@mailinator.com",
-                                                "password": "$2a$10$YwwnEHNbNhkZtciCMTzH8eO5WxwC/to0GZqUbKImoZO2cfS2Q531i",
-                                                "user_role": "customer",
-                                                "company_name": null,
-                                                "image": null,
-                                                "pass_code": null,
-                                                "dial_code": "91",
-                                                "phone_number": "78944444",
-                                                "country_code": "in",
-                                                "is_block": 0,
-                                                "block_reason": null,
-                                                "is_active": 1,
-                                                "signup_type": "normal",
-                                                "social_id": null,
-                                                "social_type": null,
-                                                "stripe_customer_id": "cus_PtlTXzytonyIE8",
-                                                "radius": null,
-                                                "notification_enable": 1,
-                                                "created_at": "2024-04-10T10:00:07.000Z",
-                                                "updated_at": null,
-                                                "is_deleted": 0,
-                                                "deleted_at": null,
-                                                "last_login": null
-                                            },
-                                            {
-                                                "id": "mbk5ez",
-                                                "first_name": "vineet kumar",
-                                                "last_name": "chaturvedi",
-                                                "email": "vinmindiii97@gmail.com",
-                                                "password": "$2a$10$nkbZTu9fQFjy8PScuRjnbOVLJuRqOw2v.ObjB1Ox316mN/sdXs2T.",
-                                                "user_role": "customer",
-                                                "company_name": null,
-                                                "image": null,
-                                                "pass_code": 5290,
-                                                "dial_code": "+91",
-                                                "phone_number": "8602851985",
-                                                "country_code": "IN",
-                                                "is_block": 0,
-                                                "block_reason": null,
-                                                "is_active": 1,
-                                                "signup_type": "normal",
-                                                "social_id": null,
-                                                "social_type": null,
-                                                "stripe_customer_id": "cus_PtlEFcMERBykL4",
-                                                "radius": null,
-                                                "notification_enable": 1,
-                                                "created_at": "2024-04-10T12:55:00.000Z",
-                                                "updated_at": null,
-                                                "is_deleted": 0,
-                                                "deleted_at": null,
-                                                "last_login": "2024-05-06T12:54:59.000Z"
-                                            },
-                                            {
-                                                "id": "nel5aK",
-                                                "first_name": "Anshul",
-                                                "last_name": "payasi",
-                                                "email": "anshul@gmail.com",
-                                                "password": "$2a$10$6Fq/NsH84zHXQbQDSNUCbuhXOicsLOQamiuhW7Qr6ytC9NWAP.Eg2",
-                                                "user_role": "driver",
-                                                "company_name": null,
-                                                "image": null,
-                                                "pass_code": null,
-                                                "dial_code": "+91",
-                                                "phone_number": "9876543210",
-                                                "country_code": "IN",
-                                                "is_block": 0,
-                                                "block_reason": null,
-                                                "is_active": 1,
-                                                "signup_type": "normal",
-                                                "social_id": null,
-                                                "social_type": null,
-                                                "stripe_customer_id": null,
-                                                "radius": null,
-                                                "notification_enable": 1,
-                                                "created_at": "2024-04-10T14:37:22.000Z",
-                                                "updated_at": null,
-                                                "is_deleted": 0,
-                                                "deleted_at": null,
-                                                "last_login": "2024-05-06T08:56:06.000Z"
-                                            }
-                                        ]
+                                        "example": {
+                                            "fetchUserList": [
+                                                {
+                                                    "id": "nel5aK",
+                                                    "first_name": "Anshul",
+                                                    "last_name": "payasi",
+                                                    "email": "anshul@gmail.com",
+                                                    "user_role": "driver",
+                                                    "signup_type": "normal",
+                                                    "stripe_customer_id": null,
+                                                    "created_at": "2024-04-10T14:37:22.000Z"
+                                                },
+                                                {
+                                                    "id": "mbk5ez",
+                                                    "first_name": "vineet kumar",
+                                                    "last_name": "chaturvedi",
+                                                    "email": "vinmindiii97@gmail.com",
+                                                    "user_role": "customer",
+                                                    "signup_type": "normal",
+                                                    "stripe_customer_id": "cus_PtlEFcMERBykL4",
+                                                    "created_at": "2024-04-10T12:55:00.000Z"
+                                                },
+                                                {
+                                                    "id": "lejRej",
+                                                    "first_name": "vinu",
+                                                    "last_name": "chaturvedi",
+                                                    "email": "vinmindiii@mailinator.com",
+                                                    "user_role": "customer",
+                                                    "signup_type": "normal",
+                                                    "stripe_customer_id": "cus_PtlTXzytonyIE8",
+                                                    "created_at": "2024-04-10T10:00:07.000Z"
+                                                }
+                                            ],
+                                            "loadMore": false,
+                                            "fetchUserListCount": 3
+                                        }
                                     }
                                 }
                             }

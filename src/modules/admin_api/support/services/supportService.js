@@ -24,23 +24,33 @@ class supportService {
     
     async supportList(req) {
         try {
+            let page_no = req.query.page_no;
+            if (page_no <= 0 || page_no == undefined) {
+                page_no = 1;
+            }
+
+            let limit = this.commonConstants.ADMIN.LIST_LIMIT,
+                offset = (page_no - 1) * limit;
+            let totalData = offset + limit,
+                loadMore = false;
+
             const listType = req.query.list_type,
-                where = { 'c2c_supports.user_role': (listType == "customer") ? this.commonConstants.USER_TYPE.CUSTOMER : this.commonConstants.USER_TYPE.DRIVER },
-                fetchSupport = await this.supportModel.fetchSupportList(where, this.tableConstants.C2C_SUPPORTS);
+                where = { 'c2c_supports.user_role': (listType == "customer") ? this.commonConstants.USER_TYPE.CUSTOMER : this.commonConstants.USER_TYPE.DRIVER };
+                const [fetchSupport, supportListCount] = await Promise.all([  
+                    this.supportModel.fetchSupportList(where, this.tableConstants.C2C_SUPPORTS, limit, offset),
+                    this.supportModel.fetchSupportList(where, this.tableConstants.C2C_SUPPORTS, limit, offset, 1)
+                ]);
             let tempStr = '', newArr = [];
-            
+
             return await new Promise(async(res, rej) => {
                 let query = {};
-                console.log("fetchSupport- ", fetchSupport);
+                // console.log("fetchSupport- ", fetchSupport);
                 for (let index = 0; index < fetchSupport.length; index++) {
                     let element = fetchSupport[index];
                     
                     query.id = element.support_category_id;
                     
-                    console.log("query", query);
                     const fetchCategory = await this.supportModel.fetchObjWithSelectedFields(query, ['name', 'parent_id'], this.tableConstants.C2C_SUPPORT_CATEGORIES);
-                    console.log("fetchCategory", fetchCategory);
-                    console.log("element", element);
                     
                     if (fetchCategory.length > 0) {
                         tempStr = '';
@@ -61,12 +71,12 @@ class supportService {
                         let parentId = fetchCategory[0].parent_id;
                         query.id = parentId;
                         async function recursiveFun(parentid, supportModal, tableConstants, commonHelpers) {
-                            console.log("recursiveFun parentid- ", parentid);
+                            
                             if (parentid == 0) {
                                 return false;
                             }else {
                                 const fetchCategoryAgain = await supportModal.fetchObjWithSelectedFields(query, ['name', 'parent_id'], tableConstants.C2C_SUPPORT_CATEGORIES);
-                                console.log("fetchCategoryAgain", fetchCategoryAgain);
+                                
                                 if (fetchCategoryAgain.length > 0) {
                                     tempStr = tempStr == "" ? fetchCategoryAgain[0].name : tempStr + '>' + fetchCategoryAgain[0].name;
                                     const encreptedId = await commonHelpers.encrypt(element.id);
@@ -94,17 +104,24 @@ class supportService {
                             }
                         }
                         const checkData = await recursiveFun(parentId, this.supportModel, this.tableConstants, this.commonHelpers);
+                        // supportListCount = await
+                        
                         if (!checkData && fetchSupport.length == newArr.length) {
                             break;
                         }
                     }
+
+                    if (totalData <= supportListCount) {
+                        loadMore = true;
+                    }
+                    
                 }
                 setTimeout(() => {
                     res(true);
                 },1000);
             }).then(async(values) => {
-                console.log("values- ", values);
-                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { supportList: newArr });
+                // console.log("values- ", values);
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { supportList: newArr, loadMore, supportListCount });
             }).catch((err) => {
                 console.log("enter in err- ", err);
                 rej(true);
