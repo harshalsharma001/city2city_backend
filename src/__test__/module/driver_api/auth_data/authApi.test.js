@@ -19,9 +19,9 @@ var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/local
 
 describe('driver auth test cases', () => {
 
-    // beforeAll(async () => {
-    //     await BaseModel.truncateTable(tableConstants.C2C_USERS);
-    // });
+    beforeAll(async () => {
+        await BaseModel.truncateTable(tableConstants.C2C_USERS);
+    });
 
 
     // Test cases for driver signup api 
