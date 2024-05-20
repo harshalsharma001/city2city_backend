@@ -84,7 +84,12 @@ class jobModel extends BaseModel {
 
             if (for_admin === 1) {
                 prepareQuery.select(this.db.raw('CASE WHEN job_assign.driver_id = users.id THEN 1 ELSE 0 END AS assigned_driver'))
-                prepareQuery.leftJoin(`${tableConstants.C2C_JOB_ASSIGNMENTS} AS job_assign`, 'job_assign.driver_id', 'users.id')
+                prepareQuery
+                    .leftJoin(`${tableConstants.C2C_JOB_ASSIGNMENTS} AS job_assign`, function () {
+                        this.on('job_assign.driver_id', '=', 'users.id')
+                            .andOn('job_assign.job_id', '=', requestData.id);
+                    });
+
             }
 
             // prepareQuery.andWhere('start_time', '<', req.query.availability_time);
@@ -113,7 +118,7 @@ class jobModel extends BaseModel {
 
             if (id == undefined || id == "") {
                 let resultData = await prepareQuery.then(async (res) => {
-                    console.log('res', res);
+
                     if (res != undefined) {
                         for (let index = 0; index < res.length; index++) {
 

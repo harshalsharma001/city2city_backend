@@ -127,6 +127,8 @@ class driverModel extends BaseModel {
             `${tableName}.country_code`,
             `${tableName}.phone_number`,
             'location',
+            'company_name',
+            'unique_id',
             'radius',
             `${tableName}.is_active`,
             this.db.raw(`(
