@@ -42,7 +42,7 @@ class customerService {
                 element.id = this.commonHelpers.encrypt(element.id)
             });
 
-            if (totalData <= customerCount) {
+            if (totalData < customerCount) {
                 loadMore = true;
             }
 

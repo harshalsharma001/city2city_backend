@@ -67,7 +67,7 @@ class jobService {
                 }
             });
 
-            if (totalData <= jobListCount) {
+            if (totalData < jobListCount) {
                 loadMore = true;
             }
 

@@ -53,7 +53,7 @@ class customerProfileService {
                 const adminData = await this.profileModel.fetchAll(this.tableConstants.C2C_ADMIN)
                 //Get user name
                 const userData = await this.profileModel.fetchObjWithSingleRecord({ id: userId }, ['first_name', 'last_name'], this.tableConstants.C2C_USERS)
-                console.log("userData", userData)
+               
                 /** Code for email  */
                 const mailOptions = {
                     from: process.env.SMTP_FROM_MAIL, // Sender address 

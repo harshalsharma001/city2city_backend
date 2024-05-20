@@ -42,7 +42,7 @@ class b2bEnquiryService {
                 element.id = this.commonHelpers.encrypt(element.id)
             });
 
-            if (totalData <= b2bEnquiryCount) {
+            if (totalData < b2bEnquiryCount) {
                 loadMore = true;
             }
 

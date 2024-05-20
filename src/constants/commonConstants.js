@@ -276,13 +276,16 @@ const commonConstants = {
     NOTIFICATION_USER_TYPE: {
         ADMIN: 0,
         DRIVER: 1,
-        CUSTOMER: 2
+        CUSTOMER: 2,
+        TYPE_ALL: 3,
+        BROADCAST: 3
     },
     NOTIFICATION_TYPE: {
         JOB: 1,
         PAYMENT: 2,
         BROADCAST: 3,
-        ACTION_BROADCAST: "broadcast_notification"
+        ACTION_BROADCAST: "broadcast_notification",
+        READ:1
     },
     COUPON_TYPE_FLAT: 1,
     COUPON_TYPE_PERCENT: 2,

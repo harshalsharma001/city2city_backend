@@ -276,8 +276,6 @@ class jobModel extends BaseModel {
             .orderBy("job.created_at", "DESC")
             .groupBy('job.id', 'u2.id')
 
-        // console.log("query", prepareQuery.toString())
-
         //For date filter
         if (date !== undefined && date !== "") {
             prepareQuery.whereRaw(`date(job.created_at) = '${date}'`)
@@ -302,7 +300,6 @@ class jobModel extends BaseModel {
             prepareQuery.andWhere(this.db.raw(search_query));
         }
 
-        // console.log("aaaaaaaaaaaaaaaaaaaaa",prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });

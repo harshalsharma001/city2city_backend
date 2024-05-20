@@ -24,7 +24,6 @@ class masterApiModel extends BaseModel {
                 .first()
         }
 
-        // console.log("result", result.toString());
         return result.then((res) => {
             return res;
         })

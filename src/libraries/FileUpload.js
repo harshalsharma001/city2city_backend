@@ -277,7 +277,7 @@ class FileUpload {
 
 				s3Obj.putObject(params, (err, data) => {
 					if (err) {
-						console.log("err to upload in s3--", err);
+						// console.log("err to upload in s3--", err);
 						reject(err);
 					} else {
 						resolve(fileName);
@@ -301,7 +301,7 @@ class FileUpload {
 
 				s3Obj.putObject(params, (err, data) => {
 					if (err) {
-						console.log("err to upload in s3--", err);
+						// console.log("err to upload in s3--", err);
 						reject(err);
 					} else {
 						resolve(fileName);
@@ -330,7 +330,7 @@ class FileUpload {
 
 						s3Obj.putObject(params, (err, data) => {
 							if (err) {
-								console.log("err to upload in s3--", err);
+								// console.log("err to upload in s3--", err);
 								reject(err);
 							} else {
 								resolve(fileName);
@@ -338,7 +338,7 @@ class FileUpload {
 						});
 					}).catch((error) => {
 						reject(error);
-						console.log("error in sharp", error);
+						// console.log("error in sharp", error);
 						logger.error(error);
 					});
 
@@ -410,7 +410,6 @@ class FileUpload {
 	//     // Example: List objects in an S3 bucket
 	//     const listObjectsParams = { Bucket: 'swiftvan' };
 	//     const objects = await s3.listObjectsV2(listObjectsParams).promise();
-	//     console.log("Objects in bucket:", objects.Contents);
 
 	//   } catch (error) {
 	//     console.error("Error:", error.message);

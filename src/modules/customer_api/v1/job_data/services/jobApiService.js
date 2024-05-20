@@ -272,7 +272,7 @@ class jobApiService {
 
                 const totalData = offset + limit;
                 loadMore = false;
-                if (totalData <= jobCount) {
+                if (totalData < jobCount) {
                     loadMore = true;
                 }
             }

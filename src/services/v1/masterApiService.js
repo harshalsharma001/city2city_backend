@@ -307,7 +307,7 @@ class masterApiService {
                     if (requestData.query.is_level == "true") {
 
                         let allSubCatList = await this.subCatList(obj.id, requestData.query.is_level, this.tableConstants.C2C_SUPPORT_CATEGORIES, "support category"); // function for get subcategory  level
-                        console.log("allSubCatList", allSubCatList);
+                        
                         obj.subcategory = allSubCatList;
                     }
 

@@ -80,5 +80,19 @@ describe('Initial test configuration', () => {
             }
         ));
 
+        localStorage.setItem('AdminData', JSON.stringify(
+            {
+                addCouponData: {
+                    'title': 'Flat discount',
+                    'coupon_code': 'FLAT30',
+                    'value': '65',
+                    'valid_date': '2024-08-23',
+                    'coupon_id': '',
+                    'action': 1
+
+                }
+            }
+        ));
+
     })
 });
