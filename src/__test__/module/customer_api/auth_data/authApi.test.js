@@ -12,8 +12,8 @@ const fs = require('fs'),
 
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
-    normalUserDetail = JSON.parse(localStorage.getItem('customerUserDetail')).normalUserDetail,
-    socialUserDetail = JSON.parse(localStorage.getItem('customerUserDetail')).socialUserDetail,
+    normalUserDetail = JSON.parse(localStorage.getItem('userDetails')).normalUserDetail,
+    socialUserDetail = JSON.parse(localStorage.getItem('userDetails')).socialUserDetail,
     passcode = ""
 
 describe('Customer auth test cases', () => {

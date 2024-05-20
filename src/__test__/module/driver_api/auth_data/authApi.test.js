@@ -13,16 +13,15 @@ const fs = require('fs'),
 
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
-    normalUserDetail = JSON.parse(localStorage.getItem('customerUserDetail')).normalUserDetail,
-    socialUserDetail = JSON.parse(localStorage.getItem('customerUserDetail')).socialUserDetail,
+    normalDriverDetail = JSON.parse(localStorage.getItem('userDetails')).normalDriverDetail,
+    socialUserDetail = JSON.parse(localStorage.getItem('userDetails')).socialUserDetail,
     passcode = ""
 
 describe('driver auth test cases', () => {
 
-    beforeAll(async () => {
-        await BaseModel.truncateTable(tableConstants.C2C_USERS);
-    });
-
+    // beforeAll(async () => {
+    //     await BaseModel.truncateTable(tableConstants.C2C_USERS);
+    // });
 
     // Test cases for driver signup api 
 
@@ -31,60 +30,67 @@ describe('driver auth test cases', () => {
         expect(response.body.code).toBe(100);
     });
 
-
     test('test endpoint /driver-api/v1/signup when any keys are missing in from body ', async () => {
         const response = await request(app).post('/driver-api/v1/signup').set(apiHeader).send();
         expect(response.body.code).toBe(105);
     });
 
-
     test('test endpoint /driver-api/v1/signup when one keys is missing in from body ', async () => {
-        var data = { ...normalUserDetail }
+        var data = { ...normalDriverDetail }
         delete data.email;
 
         const response = await request(app).post('/driver-api/v1/signup').set(apiHeader).send(data);
         expect(response.body.code).toBe(105);
     });
 
+    test('test endpoint /driver-api/v1/signup when driver signup sucessfully ', async () => {
+        var data = { ...normalDriverDetail }
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
+            imageBuffer2 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
+            imageBuffer3 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
+            imageBuffer4 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
+            imageBuffer5 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/signup').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png').attach('driving_lincence', imageBuffer2, 'test_image.png').attach('gt_insurance', imageBuffer3, 'test_image.png').attach('hr_insurance', imageBuffer4, 'test_image.png').attach('pl_insurance', imageBuffer5, 'test_image.png');
 
-    // test('test endpoint /driver-api/v1/signup when driver signup sucessfully ', async () => {
-    //     var data = { ...normalUserDetail }
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+        apiHeader['access-token'] = response.body.data.token;
+        localStorage.setItem('apiHeader', JSON.stringify(apiHeader));
 
-    //     console.log('dataCheck', data);
-
-    //     const response = await request(app).post('/driver-api/v1/signup').set(apiHeader).send(data);
-    //     console.log('checkResponse', response);
-    //     expect(response.body.code).toBe(200);
-    //     expect(response.body).toHaveProperty("data");
-    //     apiHeader['access-token'] = response.body.data.token;
-    //     localStorage.setItem('apiHeader', JSON.stringify(apiHeader));
-
-    // });
-
-
-    // test('test endpoint /driver-api/v1/signup when email is already ', async () => {
-    //     var data = { ...normalUserDetail }
-
-    //     const response = await request(app).post('/driver-api/v1/signup').set(apiHeader).send(data);
-    //     expect(response.body.code).toBe(117);
-
-    // });
-
-    // test('test endpoint /driver-api/v1/signup when phone number is already ', async () => {
-    //     var data = { ...normalUserDetail }
-    //     data.email = `a${data.email}`
-    //     const response = await request(app).post('/driver-api/v1/signup').set(apiHeader).send(data);
-    //     expect(response.body.code).toBe(118);
-
-    // });
-
-    test('test endpoint /driver-api/v1/signup when entered invalid email format', async () => {
-        let data = { email: 'username@gmail', password: 'Mindiii@123' };
-        const response = await request(app).post('/driver-api/v1/login').set(apiHeader).send(data),
-            resBody = response.body;
-        expect(response.body.code).toBe(105);
     });
 
+    test('test endpoint /driver-api/v1/signup when email is already used', async () => {
+        var data = { ...normalDriverDetail }
+
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
+            imageBuffer2 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
+            imageBuffer3 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
+            imageBuffer4 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
+            imageBuffer5 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/signup').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png').attach('driving_lincence', imageBuffer2, 'test_image.png').attach('gt_insurance', imageBuffer3, 'test_image.png').attach('hr_insurance', imageBuffer4, 'test_image.png').attach('pl_insurance', imageBuffer5, 'test_image.png');
+        expect(response.body.code).toBe(117);
+
+    });
+
+    test('test endpoint /driver-api/v1/signup when phone number is already used', async () => {
+        var data = { ...normalDriverDetail }
+        data.email = `a${data.email}`
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
+            imageBuffer2 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
+            imageBuffer3 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
+            imageBuffer4 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
+            imageBuffer5 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/signup').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png').attach('driving_lincence', imageBuffer2, 'test_image.png').attach('gt_insurance', imageBuffer3, 'test_image.png').attach('hr_insurance', imageBuffer4, 'test_image.png').attach('pl_insurance', imageBuffer5, 'test_image.png');
+        expect(response.body.code).toBe(118);
+
+    });
+
+    test('test endpoint /driver-api/v1/signup when vehicle image is required ', async () => {
+        var data = { ...normalDriverDetail }
+        const response = await request(app).post('/driver-api/v1/signup').set(apiHeader).send(data);
+        expect(response.body.code).toBe(124);
+
+    });
 
     // Test cases for driver normal login API
     test('test endpoint /driver-api/v1/login when any header missing or entered wrong', async () => {
@@ -106,31 +112,23 @@ describe('driver auth test cases', () => {
         expect(response.body.code).toBe(107);
     });
 
-    // test('test endpoint /driver-api/v1/login when enter correct email but wrong password', async () => {
-    //     var data = { ...normalUserDetail }
-    //     let sendData = { signup_type: data.signup_type, email: data.email, password: 'Wrong@123' };
+    test('test endpoint /driver-api/v1/login when enter correct email but wrong password', async () => {
+        var data = { ...normalDriverDetail }
+        let sendData = { signup_type: data.signup_type, email: data.email, password: 'Wrong@123' };
 
-    //     const response = await request(app).post('/driver-api/v1/login').set(apiHeader).send(sendData),
-    //         resBody = response.body;
-    //     expect(resBody.code).toBe(111);
-    // });
+        const response = await request(app).post('/driver-api/v1/login').set(apiHeader).send(sendData),
+            resBody = response.body;
+        expect(resBody.code).toBe(111);
+    });
 
+    test('test endpoint /driver-api/v1/login when enter correct email and login successfully', async () => {
+        var data = { ...normalDriverDetail }
+        let sendData = { signup_type: data.signup_type, email: data.email, password: data.password };
 
-
-    // test('test endpoint /driver-api/v1/login when enter correct email and login successfully', async () => {
-    //     var data = { ...normalUserDetail }
-
-    //     console.log('checkLoginData', data);
-
-    //     let sendData = { signup_type: data.signup_type, email: data.email, password: data.password };
-
-    //     const response = await request(app).post('/driver-api/v1/login').set(apiHeader).send(sendData),
-    //         resBody = response.body;
-    //     expect(resBody.code).toBe(200);
-    // });
-
-
-
+        const response = await request(app).post('/driver-api/v1/login').set(apiHeader).send(sendData),
+            resBody = response.body;
+        expect(resBody.code).toBe(200);
+    });
 
     // test cases for social login api 
 
@@ -138,7 +136,6 @@ describe('driver auth test cases', () => {
         const response = await request(app).post('/driver-api/v1/login').set({});
         expect(response.body.code).toBe(100);
     });
-
 
     test('test endpoint /driver-api/v1/login when entered invalid email format', async () => {
         let sendData = { signup_type: 'normal', email: 'username@gmail', password: 'Mindiii@123' };
@@ -155,8 +152,6 @@ describe('driver auth test cases', () => {
         expect(response.body.code).toBe(109);
     });
 
-
-
     // Test cases for forgot password API
     test('test endpoint /driver-api/v1/forgot-password when any header missing or entered wrong', async () => {
         const response = await request(app).patch('/driver-api/v1/forgot-password').set({});
@@ -171,20 +166,10 @@ describe('driver auth test cases', () => {
     });
 
     test('test endpoint /driver-api/v1/forgot-password when email is entered wrong or account doesnt exist', async () => {
-        let sendData = { email: `a${normalUserDetail.email}` };
+        let sendData = { email: `a${normalDriverDetail.email}` };
         const response = await request(app).patch('/driver-api/v1/forgot-password').set(apiHeader).send(sendData),
             resBody = response.body;
         expect(response.body.code).toBe(107);
     }, 6000);
-
-    // test('test endpoint /driver-api/v1/forgot-password when email exists ', async () => {
-    //     let sendData = { email: `${normalUserDetail.email}` };
-    //     console.log('emailcheck', sendData);
-    //     const response = await request(app).patch('/driver-api/v1/forgot-password').set(apiHeader).send(sendData),
-    //     resBody = response.body;
-    //     expect(response.body.code).toBe(200);
-    //     passcode = response.body.data
-    // });
-
 
 });
