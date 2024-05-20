@@ -9,7 +9,7 @@ const fs = require('fs'),
     BaseModel = container.resolve("BaseModel"),
     tableConstants = container.resolve("tableConstants"),
     commonConstants = container.resolve("commonConstants");
-    
+
 
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
@@ -42,7 +42,7 @@ describe('Admin auth test cases', () => {
             resBody = response.body;
         expect(response.body.code).toBe(105);
     });
-    
+
     test('test endpoint /admin/login when entered email not exists', async () => {
         let data = { email: "admins@swiftvan.com", password: 'Admin@123' };
 
@@ -50,7 +50,7 @@ describe('Admin auth test cases', () => {
             resBody = response.body;
         expect(response.body.code).toBe(107);
     });
-    
+
     test('test endpoint /admin/login when entered invalid login credentials', async () => {
         let data = { email: "admin@swiftvan.com", password: 'Admin@12345' };
 
@@ -58,11 +58,11 @@ describe('Admin auth test cases', () => {
             resBody = response.body;
         expect(response.body.code).toBe(111);
     });
-    
+
     // test('test endpoint /admin/login when entered status is inactive', async () => {
     //     let data = { email: "admin@swiftvan.com", password: 'Admin@12345'};
     //     await BaseModel.updateObj({'is_active':0}, {email: "admin@swiftvan.com"}, tableConstants.C2C_ADMIN);
-        
+
     //     const response = await request(app).post('/admin/login').set(apiHeader).send(data),
     //         resBody = response.body;
     //     expect(response.body.code).toBe(113);

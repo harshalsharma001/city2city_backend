@@ -149,9 +149,9 @@ const setNotification = async (notificationData, sendPushNotification = true, no
             whereUserId = {
                 "id": notificationData.sender_id
             };
-            var notificationId;
+        var notificationId;
         if (notificationType == false) {
-        
+
             // insert into users_notification insertData
             const insertData = {
                 "sender_id": notificationData.sender_id,
@@ -167,14 +167,14 @@ const setNotification = async (notificationData, sendPushNotification = true, no
             };
             
             let receiverId = insertData.receiver_id;
-            if (notifyId == true ) {
+            if (notifyId == true) {
                 // notifyId == true;
                 delete insertData.receiver_id;
                 const insertNotification = await baseModelObj.createObj(insertData, tableConstants.C2C_NOTIFICATIONS);
                 notificationId = insertNotification[0];
                 insertData.receiver_id = receiverId
             }
-            else{
+            else {
                 const insertNotification = await baseModelObj.createObj(insertData, tableConstants.C2C_NOTIFICATIONS);
                 notificationId = insertNotification[0];
             }
@@ -239,11 +239,9 @@ async function generateRandomNumericStringFromTime(length, prefix = "") {
     let uniqueId = prefix + timeString.slice(0, length - prefix.length);
 
     const uniqueIdCheck = await baseModelObj.fetchObjWithSingleRecord({ 'unique_id': uniqueId }, ['id'], tableConstants.C2C_USERS);
-    console.log(uniqueIdCheck);
     if (uniqueIdCheck) {
         await generateRandomNumericStringFromTime(length, prefix);
     } else {
-        console.log('uniqueId', uniqueId);
         return await uniqueId;
     }
 }

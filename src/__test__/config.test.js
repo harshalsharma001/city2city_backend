@@ -27,7 +27,7 @@ describe('Initial test configuration', () => {
             }
         ));
 
-        localStorage.setItem('customerUserDetail', JSON.stringify(
+        localStorage.setItem('userDetails', JSON.stringify(
             {
                 normalUserDetail: {
                     'first_name': 'neha',
@@ -53,6 +53,30 @@ describe('Initial test configuration', () => {
                     'social_id': 'abcxyz',
                     'social_type': 'facebook',
                 },
+                normalDriverDetail: {
+                    'first_name': 'Suraj',
+                    'last_name': 'patel',
+                    'email': 'suraj@mailinator.com',
+                    'password': 'Suraj@1',
+                    'cnf_password': 'Suraj@1',
+                    'dial_code': '91',
+                    'phone_country_code': 'in',
+                    'phone_num': '98785123',
+                    'signup_type': 'normal',
+                    'location': 'Indore',
+                    'latitude': '22.7554645',
+                    'longitude': '75.4454288',
+                    'company_name': 'Mindiii',
+                    'licence_plate_number': 'MP09HH1209',
+                    'vehicle_type_id': 'lejRej',
+                    'vehicle_colour_id': 'lejRej',
+                    'vehicle_description': 'My small van',
+                    'vehicle_year': '2020',
+                    'dl_expire_date': '2024-07-28',
+                    'gt_expire_date': '2024-07-29',
+                    'hr_expire_date': '2024-07-30',
+                    'pl_expire_date': '2024-07-30',
+                }
             }
         ));
 
