@@ -54,10 +54,10 @@ class authService {
                 // return response is password not match
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_LOGIN_CREDENTIALS')
             }
-console.log("adminData",adminData);
+
             //return response if admin account incavtive 
             if (adminData.is_active !== this.commonConstants.STATUS.ACTIVE) {
-                console.log("it is place");
+               
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INACTIVE_USER')
             }
 

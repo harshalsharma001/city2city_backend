@@ -942,7 +942,7 @@ class profileService {
             }
 
             if (user_role != this.commonConstants.USER_TYPE.DRIVER) {
-                console.log("user type error");
+                
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION");
             }
 

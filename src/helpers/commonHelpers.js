@@ -165,7 +165,7 @@ const setNotification = async (notificationData, sendPushNotification = true, no
                 "description": notificationData.description,
                 "created_at": currentTime
             };
-            // console.log("insertData", insertData);
+            
             let receiverId = insertData.receiver_id;
             if (notifyId == true ) {
                 // notifyId == true;
@@ -179,7 +179,7 @@ const setNotification = async (notificationData, sendPushNotification = true, no
                 notificationId = insertNotification[0];
             }
         }
-// console.log("notificationId", notificationId);
+
         //To send notification
         if (sendPushNotification) {
 

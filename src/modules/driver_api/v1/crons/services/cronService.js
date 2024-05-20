@@ -28,7 +28,7 @@ class cronService {
                 //Get diffrence b/w current time and job time
                 jobList.forEach(async job => {
                     const timeDifference = dateTimeUtilObj.getTimeDiffernce(job.availability_time, job.availability_date);
-                    console.log("timeDifference", timeDifference)
+                   
                     const where = { id: job.id },
                         updateData = { request_status: commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER }
                     //When diffrence is less than equal to 60 minutes 

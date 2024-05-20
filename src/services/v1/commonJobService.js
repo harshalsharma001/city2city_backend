@@ -400,7 +400,6 @@ class commonJobService {
             // Get the day name
             const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
             const dayName = dayNames[arrDate.getDay()];
-            console.log("dayName", dayName)
 
             //Fetch avaibilty data of driver
             const avaibiltyData = await this.commonJobModel.fetchObjWithSingleRecord({ driver_id: driver_id, days: dayName }, ["time_slots"], this.tableConstants.C2C_DRIVER_AVAILABILITY);

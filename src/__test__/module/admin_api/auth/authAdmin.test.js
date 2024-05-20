@@ -65,14 +65,13 @@ describe('Admin auth test cases', () => {
         
     //     const response = await request(app).post('/admin/login').set(apiHeader).send(data),
     //         resBody = response.body;
-    //         console.log("resBody", resBody);
     //     expect(response.body.code).toBe(113);
     //     await BaseModel.updateObj({'is_active':1}, {email: "admin@swiftvan.com"}, tableConstants.C2C_ADMIN);
 
     // });
 
-    test('test endpoint /admin/login when entered status is inactive', async () => {
-        let data = { email: "admin@swiftvan.com", password: 'Admin@123'};
+    test('test endpoint /admin/login when login successfully', async () => {
+        let data = { email: "admin@swiftvan.com", password: 'Admin@1234'};
 
         const response = await request(app).post('/admin/login').set(apiHeader).send(data),
             resBody = response.body;
@@ -108,7 +107,7 @@ describe('Admin auth test cases', () => {
         expect(response.body.code).toBe(107);
     });
 
-    test('test endpoint /admin/forgot-password when entered status is inactive', async () => {
+    test('test endpoint /admin/forgot-password when email code send successfully', async () => {
         let data = { email: "admin@swiftvan.com"};
 
         const response = await request(app).post('/admin/forgot-password').set(apiHeader).send(data);

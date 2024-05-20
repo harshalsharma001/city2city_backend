@@ -92,12 +92,8 @@ class couponService {
         try {
 
             // Decrypt the master_id from the request parameters
-            console.log("req.query.coupon_id", req.query.coupon_id);
             const coupon_id = await this.commonHelpers.decrypt(req.query.coupon_id),
                 couponIdCheck = await this.couponModel.fetchFirstObj({ 'id': coupon_id }, this.tableConstants.C2C_COUPONS);
-                console.log("coupon_id", coupon_id);
-                console.log("couponIdCheck", couponIdCheck);
-                // return false;
 
             if (couponIdCheck == undefined) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "COUPON_ID_NOT_FOUND");

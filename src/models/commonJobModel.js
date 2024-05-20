@@ -516,19 +516,9 @@ class jobModel extends BaseModel {
                 packingAmount = packing_price;
             }
 
-            console.log('Arrivalmiles', Arrivalmiles);
-            console.log('arrivalMilesAmount', arrivalMilesAmount);
-            console.log('totalmilleageAmount', totalmilleageAmount);
-            console.log('totalStoppageAmount', totalStoppageAmount);
-            console.log('totalOutOfHoursAmount.....................', totalOutOfHoursAmount);
-            console.log("getDriverHelpAmount", getDriverHelpAmount)
-            console.log("totalStairsAmount", totalStairsAmount)
-            console.log('packingAmount', packingAmount);
-
             totalAmount = Number(arrivalMilesAmount) + Number(totalmilleageAmount) + Number(totalOutOfHoursAmount) + Number(totalStoppageAmount) + Number(getDriverHelpAmount) + Number(totalStairsAmount) + Number(packingAmount);
 
         }
-        console.log('totalAmount', totalAmount);
         return totalAmount.toFixed(2);
 
     }

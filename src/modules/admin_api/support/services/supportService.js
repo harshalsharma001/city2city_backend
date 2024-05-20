@@ -44,7 +44,6 @@ class supportService {
 
             return await new Promise(async(res, rej) => {
                 let query = {};
-                // console.log("fetchSupport- ", fetchSupport);
                 for (let index = 0; index < fetchSupport.length; index++) {
                     let element = fetchSupport[index];
                     
@@ -120,10 +119,8 @@ class supportService {
                     res(true);
                 },1000);
             }).then(async(values) => {
-                // console.log("values- ", values);
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { supportList: newArr, loadMore, supportListCount });
             }).catch((err) => {
-                console.log("enter in err- ", err);
                 rej(true);
             });
         } catch (error) {
