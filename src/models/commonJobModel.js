@@ -260,7 +260,7 @@ class jobModel extends BaseModel {
                         const totalData = offset + limit;
 
                         let loadMore = false;
-                        if (totalData <= reviewData.review_count) {
+                        if (totalData < reviewData.review_count) {
                             loadMore = true;
                         }
                         row.loadMore = loadMore;

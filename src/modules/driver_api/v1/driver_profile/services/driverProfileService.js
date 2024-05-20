@@ -580,7 +580,7 @@ class profileService {
 
             const totalData = offset + limit;
             let loadMore = false;
-            if (totalData <= vehicleCount) {
+            if (totalData < vehicleCount) {
                 loadMore = true;
             }
             //Add vehicle data info

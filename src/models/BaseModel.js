@@ -1,5 +1,5 @@
 import knexConfig from "~/config/knexfile";
-
+import commonConstants from "../constants/commonConstants";
 const db = knexConfig;
 
 /**
@@ -294,13 +294,12 @@ class BaseModel {
      * @returns {Array} A collection of the updated models.
      */
     updateObj(properties, query = {}, tableName = this.table) {
-        let res = db(tableName)
+        return db(tableName)
             .update(properties)
             .where(query)
-            console.log("res", res.toString());
-            // .then((res) => {
+            .then((res) => {
                 return res;
-            // });
+            });
     }
 
     /**
@@ -460,20 +459,32 @@ class BaseModel {
      * @param {*} tableName 
      * @returns 
      */
-    fetchNotificationData(query = {}, count, limit, offset, tableName = this.table) {
+    fetchNotificationData(query = {}, orWhere, receiver_type1, count, limit, offset, tableName = this.table, typeAll) {
+
         var result = db(tableName)
         if (count === 1) {
             result.count("id as notification_count")
         } else {
             result.select("id", "type", "type_id", "action", "title", "description", "is_read", "created_at")
         }
-        result.where(query)
-            .orderBy("id", "Desc")
+        result.where(function () {
+            this.where(query)
+                .orWhere(function () {
+                    this.where(orWhere)
+                        .andWhere(function () {
+                            this.where(receiver_type1)
+                                .orWhere({ receiver_type: typeAll })
+                        });
+                });
+        });
+
+        result.orderBy("id", "Desc")
 
         if (count !== 1) {
-            result.limit(limit)
+            result.limit(40)
                 .offset(offset)
         }
+        
         return result.then((res) => {
             if (count === 1) {
                 return res[0].notification_count;

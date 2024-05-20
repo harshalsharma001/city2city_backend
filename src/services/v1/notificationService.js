@@ -85,6 +85,18 @@ class notificationService {
             const where = {
                 "receiver_id": userId,
                 "receiver_type": type
+            },
+            orWhere = {
+                "sender_type":this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                "type" : this.commonConstants.NOTIFICATION_USER_TYPE.BROADCAST
+            },
+            typeAll = this.commonConstants.NOTIFICATION_USER_TYPE.TYPE_ALL;
+
+            let receiver_type1 = {};
+            if (req.user.user_role == this.commonConstants.USER_TYPE.DRIVER) {
+                receiver_type1.receiver_type = this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER
+            } else if (req.user.user_role == this.commonConstants.USER_TYPE.CUSTOMER) {
+                receiver_type1.receiver_type = this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER
             }
 
             const whereUnread = {
@@ -96,10 +108,10 @@ class notificationService {
             const [fetchNotificationCount, fetchNotificationList, getUnreadCount] = await Promise.all([
 
                 // Fetch notification count.
-                this.baseModel.fetchNotificationData(where, this.commonConstants.FETCH_TYPE.COUNT, limit, offset, this.tableConstants.C2C_NOTIFICATIONS),
+                this.baseModel.fetchNotificationData(where, orWhere, receiver_type1, this.commonConstants.FETCH_TYPE.COUNT, limit, offset, this.tableConstants.C2C_NOTIFICATIONS, typeAll),
 
                 // Fetch notification list.
-                this.baseModel.fetchNotificationData(where, this.commonConstants.FETCH_TYPE.LIST, limit, offset, this.tableConstants.C2C_NOTIFICATIONS),
+                this.baseModel.fetchNotificationData(where, orWhere, receiver_type1, this.commonConstants.FETCH_TYPE.LIST, limit, offset, this.tableConstants.C2C_NOTIFICATIONS, typeAll),
 
                 this.baseModel.getCount(this.tableConstants.C2C_NOTIFICATIONS, whereUnread)
             ])
@@ -203,7 +215,7 @@ class notificationService {
                     'is_active': this.commonConstants.STATUS.ACTIVE,
                     "is_deleted": this.commonConstants.STATUS.NOT_DELETED
                 },
-                selectColumn = ['id', 'first_name', 'last_name', 'email', 'user_role', 'signup_type', 'stripe_customer_id', 'created_at'];
+                selectColumn = ['id', 'first_name', 'last_name', 'email', 'user_role', 'signup_type', 'unique_id', 'dial_code', 'phone_number', 'created_at'];
 
             if (!user_type || user_type == '') {
                 delete where.user_role;
@@ -212,17 +224,17 @@ class notificationService {
             this.baseModel.fetchBroadcastUsers(where, limit, offset, this.tableConstants.C2C_USERS, search, 0, selectColumn),
             this.baseModel.fetchBroadcastUsers(where, limit, offset,this.tableConstants.C2C_USERS, search, 1)
             ])
-
+            const folderPathDefault = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
+            const folderPath = this.commonConstants.ADMIN_CONSTANT.FILE_UPLOAD_PATH;
                     for (let index = 0; index < fetchUserList.length; index++) {
                         const element = fetchUserList[index];
                         element.id = await this.commonHelpers.encrypt(element.id);
-                        delete element.password;
+                        element.profile_img = element.profile_img == null ? `${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg` : `${process.env.S3_BASE_PATH}${folderPath}/${element.profile_img}`
                     }
-                    if (totalData <= fetchUserListCount) {
+                    if (totalData < fetchUserListCount) {
                         loadMore = true;
                     }
 
-            // console.log("fetchUserList", fetchUserList);
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', {fetchUserList, loadMore, fetchUserListCount});
         } catch (error) {
             this.logger.error(error);
@@ -266,21 +278,15 @@ class notificationService {
 
             if (user_id && user_id.length > 0 && user_id[0] != '') {
 
-                // if (user_id[0] == '') {
-                //     console.log("user id should have value");
-                //     return false;
-                // }
-
-                // console.log("user_id.length", user_id.length);
                 for (let index = 0; index < user_id.length; index++) {
                     let element = user_id[index];
 
                     element = await this.commonHelpers.decrypt(element)
 
                     const userDetail = await this.baseModel.fetchJoinObj({ 'c2c_users.id': element, 'is_block': this.commonConstants.STATUS.UNBLOCK, 'is_active': this.commonConstants.STATUS.ACTIVE, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
-                    // console.log("userDetail", userDetail);
+                    
                     notificationData.receiver_id = element;
-                    // console.log("userDetail", userDetail.user_role);
+                    
                     notificationData.receiver_type = userDetail.user_role == "driver" ? 1 : 2;
 
                     await this.commonHelpers.setNotification(notificationData);
@@ -300,7 +306,6 @@ class notificationService {
                     delete where.user_role;
                 }
 
-                // console.log("where", where);
                 const userDetail = await this.baseModel.fetchJoinObj(where, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS, false);
 
                 for (let index = 0; index < userDetail.length; index++) {
@@ -308,7 +313,7 @@ class notificationService {
 
                     notificationData.receiver_id = element.id;
                     notificationData.receiver_type = user_type == "driver" ? 1 : (user_type === "customer" ? 2 : 3);
-
+                    notificationData.is_read = this.commonConstants.NOTIFICATION_TYPE.READ
                     // notificationData.action = user_type == "driver" ? "broadcast_to_driver" : (user_type === "customer" ? "broadcast_to_customer" : "broadcast");
                     let notificationType = index == 0 ? false : true,
                         notifyId = notificationType == true ? false : true;

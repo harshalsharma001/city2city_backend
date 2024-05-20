@@ -47,7 +47,7 @@ class driverService {
                 element.rating = JSON.parse(element.rating)
             });
 
-            if (totalData <= driverCount) {
+            if (totalData < driverCount) {
                 loadMore = true;
             }
 
@@ -253,7 +253,7 @@ class driverService {
                 element.customer_id = this.commonHelpers.encrypt(element.customer_id);
             });
 
-            if (totalData <= reviewCount) {
+            if (totalData < reviewCount) {
                 loadMore = true;
             }
 

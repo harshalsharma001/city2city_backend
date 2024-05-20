@@ -111,7 +111,7 @@ class supportService {
                         }
                     }
 
-                    if (totalData <= supportListCount) {
+                    if (totalData < supportListCount) {
                         loadMore = true;
                     }
                     
