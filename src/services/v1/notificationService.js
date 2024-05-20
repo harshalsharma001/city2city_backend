@@ -229,7 +229,7 @@ class notificationService {
                     for (let index = 0; index < fetchUserList.length; index++) {
                         const element = fetchUserList[index];
                         element.id = await this.commonHelpers.encrypt(element.id);
-                        element.profile_img = element.profile_img == null ? `${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg` : `${process.env.S3_BASE_PATH}${folderPath}/${element.profile_img}`
+                        // element.profile_img = element.profile_img == null ? `${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg` : `${process.env.S3_BASE_PATH}${folderPath}/${element.profile_img}`
                     }
                     if (totalData < fetchUserListCount) {
                         loadMore = true;

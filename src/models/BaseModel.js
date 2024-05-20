@@ -481,7 +481,7 @@ class BaseModel {
         result.orderBy("id", "Desc")
 
         if (count !== 1) {
-            result.limit(40)
+            result.limit(limit)
                 .offset(offset)
         }
         
@@ -495,11 +495,14 @@ class BaseModel {
     }
 
     fetchBroadcastUsers(query = {}, limit, offset, tableName = this.table, search, count, selectColumn) {
+        const folderPathDefault = commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
+            const folderPath = commonConstants.ADMIN_CONSTANT.FILE_UPLOAD_PATH;
         var result = db(tableName)
         if (count === 1) {
             result.count("id as user_count")
         } else {
             result.select(selectColumn)
+            .select(db.raw(`CASE WHEN ${tableName}.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS profile_image`))
         }
         result.where(query)
             .orderBy("id", "Desc")
@@ -514,6 +517,7 @@ class BaseModel {
             result.limit(limit)
                 .offset(offset)
         }
+        
         return result.then((res) => {
             if (count === 1) {
                 return res[0].user_count;
