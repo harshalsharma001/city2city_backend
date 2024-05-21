@@ -47,7 +47,7 @@ class profileController {
 
     // change password controller
     async changePassword(req, res, next) {
-        const returnData = await this.profileService.changePassword(req.user);
+        const returnData = await this.profileService.changePassword(req.body, req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
