@@ -17,11 +17,6 @@ var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/local
 
 describe('Admin auth test cases', () => {
 
-    beforeAll(async () => {
-        await BaseModel.truncateTable(tableConstants.C2C_USERS);
-    });
-
-
     // Test cases for admin login api 
 
     test('test endpoint /admin/login when any header missing or entered wrong', async () => {
@@ -71,7 +66,7 @@ describe('Admin auth test cases', () => {
     // });
 
     test('test endpoint /admin/login when login successfully', async () => {
-        let data = { email: "admin@swiftvan.com", password: 'Admin@1234'};
+        let data = { email: "admin@swiftvan.com", password: 'Admin@1234' };
 
         const response = await request(app).post('/admin/login').set(apiHeader).send(data),
             resBody = response.body;
@@ -98,9 +93,9 @@ describe('Admin auth test cases', () => {
             resBody = response.body;
         expect(response.body.code).toBe(105);
     });
-    
+
     test('test endpoint /admin/forgot-password when entered email not exists', async () => {
-        let data = { email: "admins@swiftvan.com"};
+        let data = { email: "admins@swiftvan.com" };
 
         const response = await request(app).post('/admin/forgot-password').set(apiHeader).send(data),
             resBody = response.body;
@@ -108,7 +103,7 @@ describe('Admin auth test cases', () => {
     });
 
     test('test endpoint /admin/forgot-password when email code send successfully', async () => {
-        let data = { email: "admin@swiftvan.com"};
+        let data = { email: "admin@swiftvan.com" };
 
         const response = await request(app).post('/admin/forgot-password').set(apiHeader).send(data);
         expect(response.body.code).toBe(200);
@@ -122,7 +117,6 @@ describe('Admin auth test cases', () => {
         expect(response.body.code).toBe(100);
     });
 
-
     test('test endpoint /admin/reset-password when any keys are missing in from body ', async () => {
         const response = await request(app).put('/admin/reset-password').set(apiHeader).send();
         expect(response.body.code).toBe(105);
@@ -135,18 +129,18 @@ describe('Admin auth test cases', () => {
             resBody = response.body;
         expect(response.body.code).toBe(105);
     });
-    
-    test('test endpoint /admin/reset-password when entered code does not match', async () => {
-        let data = {  email: "admin@swiftvan.com", password:"Admin@1234", cnf_password:"Admin@1234", code: 1234};
 
-        const response = await request(app).put('/admin/reset-password').set(apiHeader).send(data);  
+    test('test endpoint /admin/reset-password when entered code does not match', async () => {
+        let data = { email: "admin@swiftvan.com", password: "Admin@1234", cnf_password: "Admin@1234", code: 1234 };
+
+        const response = await request(app).put('/admin/reset-password').set(apiHeader).send(data);
         expect(response.body.code).toBe(134);
     });
 
     test('test endpoint /admin/reset-password when password reset successfully', async () => {
-        passcode = await BaseModel.fetchObjWithSingleRecord({email: "admin@swiftvan.com"}, ['pass_code'], tableConstants.C2C_ADMIN);
-        let data = { email: "admin@swiftvan.com", password:"Admin@1234", cnf_password:"Admin@1234", code:passcode.pass_code};
-        
+        passcode = await BaseModel.fetchObjWithSingleRecord({ email: "admin@swiftvan.com" }, ['pass_code'], tableConstants.C2C_ADMIN);
+        let data = { email: "admin@swiftvan.com", password: "Admin@1234", cnf_password: "Admin@1234", code: passcode.pass_code };
+
         const response = await request(app).put('/admin/reset-password').set(apiHeader).send(data);
         expect(response.body.code).toBe(200);
 

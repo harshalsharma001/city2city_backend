@@ -244,7 +244,7 @@ class jobService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CANT_CANCEL_THIS_JOB')
             }
 
-            if (jobData.is_admin_created = this.commonConstants.STATUS.YES) {
+            if (jobData.is_admin_created != this.commonConstants.STATUS.YES) {
 
                 const refund = await this.StripeLib.refundAmount(jobData.payment_intent, jobData.amount);
 
