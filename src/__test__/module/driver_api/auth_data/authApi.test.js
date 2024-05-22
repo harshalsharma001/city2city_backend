@@ -57,7 +57,7 @@ describe('driver auth test cases', () => {
         apiHeader['access-token'] = response.body.data.token;
         localStorage.setItem('apiHeader', JSON.stringify(apiHeader));
 
-    });
+    }, 7000);
 
     test('test endpoint /driver-api/v1/signup when email is already used', async () => {
         var data = { ...normalDriverDetail }

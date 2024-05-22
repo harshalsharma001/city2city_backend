@@ -118,7 +118,7 @@ class authApiService {
             'last_name': last_name,
             'email': email,
             'dial_code': dial_code,
-            "unique_id": await this.commonHelpers.generateRandomNumericStringFromTime(8, 'D'),
+            "unique_id": await this.commonHelpers.generateRandomNumericStringFromTime(8, 'C'),
             'phone_number': phone_num,
             'country_code': phone_country_code,
             'signup_type': signup_type,
@@ -153,7 +153,6 @@ class authApiService {
                 };
 
                 this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-                    console.log('welcome mail sent', emailReturn);
                     if (emailReturn.emailReturn == true) {
                     }
 
@@ -192,7 +191,8 @@ class authApiService {
                     const updateData = {
                         stripe_customer_id: customer.id,
                     };
-                    await this.authApiModel.updateObj(updateData, { 'id': userID[0] }, this.tableConstants.C2C_USERS);
+                  const updatedData =  await this.authApiModel.updateObj(updateData, { 'id': userId[0] }, this.tableConstants.C2C_USERS);
+
                 }
             }
         );
@@ -200,7 +200,6 @@ class authApiService {
         var userData = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userId[0] }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
         var response = await this.commonHelpers.getLoginResponse(userData);
 
-        console.log('is_guest_user', is_guest_user);
         if (!is_guest_user) {
             const mailOptions = {
                 from: process.env.SMTP_FROM_MAIL, // sender address 
@@ -216,7 +215,6 @@ class authApiService {
             };
 
             this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-                console.log('emailReturn', emailReturn);
 
                 if (emailReturn.emailReturn == true) {
                     console.log('welcome mail sent', emailReturn);
