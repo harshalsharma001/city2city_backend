@@ -272,7 +272,7 @@ class masterApiService {
 
                 for (let index = 0; index < element.videos.length; index++) {
                     const elemnt = element.videos[index];
-                    elemnt.name = `${process.env.S3_BASE_PATH}${this.tableConstants.C2C_TUTORIAL}/${elemnt.name}`;
+                    elemnt.name = `${process.env.S3_BASE_PATH}${this.commonConstants.TUTORIAL_PATH}/${elemnt.name}`;
                 }
             });
 

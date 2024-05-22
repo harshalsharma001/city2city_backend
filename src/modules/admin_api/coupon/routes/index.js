@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { couponValidator } from "../validators/couponValidator";
+import { couponStatusValidator } from "../validators/couponStatusValidator";
 
 // create object for coupon controller routes
 const coupon = new Router();
@@ -18,9 +19,9 @@ coupon.get("/coupon-list", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, 
 coupon.post("/add-coupon", checkApiHeaders, jwtVerifyToken, verifyAccess, couponValidator, (req, res, next) => { couponController.addCoupon(req, res, next); });
 
 // Create routes for delete coupon service method in couponController
-coupon.delete("/delete-coupon", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { couponController.deleteCoupon(req, res, next); });
+coupon.delete("/delete-coupon", checkApiHeaders, jwtVerifyToken, verifyAccess, couponStatusValidator, (req, res, next) => { couponController.deleteCoupon(req, res, next); });
 
 // Create routes for delete coupon service method in couponController
-coupon.patch("/change-coupon-status", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { couponController.changeCouponStatus(req, res, next); });
+coupon.patch("/change-coupon-status", checkApiHeaders, jwtVerifyToken, verifyAccess, couponStatusValidator, (req, res, next) => { couponController.changeCouponStatus(req, res, next); });
 
 export { coupon };
