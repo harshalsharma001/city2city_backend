@@ -10,7 +10,8 @@ const fs = require('fs'),
 
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
-    userDetails = JSON.parse(localStorage.getItem('userDetails')).normalUserDetail;
+    userDetails = JSON.parse(localStorage.getItem('userDetails')).normalUserDetail,
+    socialUserDetail = JSON.parse(localStorage.getItem('userDetails')).socialUserDetail;
 
 describe('Customer setting api test cases', () => {
 
@@ -76,7 +77,8 @@ describe('Customer setting api test cases', () => {
     });
 
     test('test endpoint /customer-api/v1/change-notifiaction-status for test success response', async () => {
-        const response = await request(app).put(`/customer-api/v1/change-notifiaction-status`).set(apiHeader).send({ 'status': 1 });
+        const response = await request(app).put(`/customer-api/v1/change-notifiaction-status`).set(apiHeader).send({ 'status': '0' });
+        console.log(response.body);
         expect(response.body.code).toBe(200);
     });
 
@@ -148,6 +150,56 @@ describe('Customer setting api test cases', () => {
     test('test endpoint /customer-api/v1/location for test success response', async () => {
         const response = await request(app).post(`/customer-api/v1/location`).set(apiHeader).send({ 'location': "Pipliyahana,indore", 'latitude': "22.79844521", 'longitude': "75.25644521" });
         expect(response.body.code).toBe(200);
+    });
+
+    // Test cases for delete account API
+    test('test endpoint /customer-api/v1/delete-account when any header missing or entered wrong', async () => {
+        const response = await request(app).delete('/customer-api/v1/delete-account').set({}); // set header send body data 
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /customer-api/v1/delete-account when any header missing or entered wrong', async () => {
+        var header = { ...apiHeader };
+        header['access-token'] = '';
+        const response = await request(app).delete('/customer-api/v1/delete-account').set(header); // set header send body data 
+        expect(response.body.code).toBe(103);
+    });
+
+    test('test endpoint /customer-api/v1/delete-account for test success response', async () => {
+        const response = await request(app).delete(`/customer-api/v1/delete-account`).set(apiHeader)
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+
+
+    // Login new user as we have deleted old user
+    test('test endpoint /customer-api/v1/login when login with social id', async () => {
+        var data = { ...socialUserDetail }
+        let sendData = { signup_type: data.signup_type, social_id: data.social_id };
+        const response = await request(app).post('/customer-api/v1/login').set(apiHeader).send(sendData),
+            resBody = response.body;
+        expect(response.body.code).toBe(200);
+        apiHeader['access-token'] = response.body.data.token;
+        localStorage.setItem('apiHeader', JSON.stringify(apiHeader));
+    });
+
+    // Test cases for logout account API
+    test('test endpoint /customer-api/v1/logout-account when any header missing or entered wrong', async () => {
+        const response = await request(app).put('/customer-api/v1/logout-account').set({}); // set header send body data 
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /customer-api/v1/logout-account when any header missing or entered wrong', async () => {
+        var header = { ...apiHeader };
+        header['access-token'] = '';
+        const response = await request(app).put('/customer-api/v1/logout-account').set(header); // set header send body data 
+        expect(response.body.code).toBe(103);
+    });
+
+    test('test endpoint /customer-api/v1/logout-account for test success response', async () => {
+        const response = await request(app).put(`/customer-api/v1/logout-account`).set(apiHeader)
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
     });
 
 });
