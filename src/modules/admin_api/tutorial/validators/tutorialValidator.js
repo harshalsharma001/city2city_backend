@@ -122,15 +122,17 @@ const deleteSchema = {
 // Update password field validation 
 export const tutorialValidator = function (req, res, next) {
     if (req.body.type == "update" && (!req.body.vid_id || req.body.vid_id == '')) {
-       
+       console.log("if section only");
         const isValid = validateSchema(req, updateSchema);
         /** Check if isvalid status false return validation response */
-
+console.log("updateSchema", updateSchema);
         if (!isValid.status) {
             /**  Return response */
             return res.status(isValid.status_code).json(isValid.error);
         }
+        next();
     } else if (req.body.type == "update") {
+        console.log("else if section also");
         updateSchema.properties.vid_id = {
             type: "string",
             minLength: 1,
@@ -149,6 +151,7 @@ export const tutorialValidator = function (req, res, next) {
             /**  Return response */
             return res.status(isValid.status_code).json(isValid.error);
         }
+        next();
     } else if (req.body.type == "delete") {
        
         const isValid = validateSchema(req, deleteSchema);
@@ -158,7 +161,9 @@ export const tutorialValidator = function (req, res, next) {
             /**  Return response */
             return res.status(isValid.status_code).json(isValid.error);
         }
+        next();
     }else{
+        console.log("schema's value", schema);
         const isValid = validateSchema(req, schema);
         /** Check if isvalid status false return validation response */
 
@@ -166,7 +171,8 @@ export const tutorialValidator = function (req, res, next) {
             /**  Return response */
             return res.status(isValid.status_code).json(isValid.error);
         }
+        next();
     }
 
-    next();
+    
 }

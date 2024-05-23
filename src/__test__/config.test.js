@@ -90,6 +90,15 @@ describe('Initial test configuration', () => {
                     'coupon_id': '',
                     'action': 1
 
+                },
+                tutorialData: {
+                    'category_id': '',
+                    'videos': '',
+                    'description': 'Test tutorial description',
+                    'type': 'add',
+                    'tutorial_id': '',
+                    'vid_id': 1
+
                 }
             }
         ));
