@@ -252,8 +252,8 @@ class masterApiService {
 
                 if (category_type.length > 0) {
                     for (let index = 0; index < category_type.length; index++) {
-                        const element = category_type[index];
-
+                        let element = category_type[index];
+                        element = await this.commonHelpers.decrypt(element)
                         var tutorial = await this.masterApiModel.fetchtutorialList(element, this.tableConstants.C2C_TUTORIAL);
                         if (tutorial != null) {
 

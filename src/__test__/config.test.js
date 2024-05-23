@@ -99,6 +99,12 @@ describe('Initial test configuration', () => {
                     'tutorial_id': '',
                     'vid_id': 1
 
+                },
+                categoryData: {
+                    'category_id': '',
+                    'parent_id': 'vbmOeY',
+                    'category_name': 'Ten seater sofa set',
+                    'time': 10
                 }
             }
         ));
