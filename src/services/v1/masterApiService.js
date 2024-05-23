@@ -245,16 +245,21 @@ class masterApiService {
     async tutorialList(req) {
         try {
 
-            let category_type = req.query.category_type ? req.query.category_type.trim().replace(", ", ",").split(',') : '',
+            let category_id = req.query.category_id ? req.query.category_id.trim().replace(", ", ",").split(',') : '',
                 tutorialList = [];
 
-            if (category_type && category_type != '') {
+            if (category_id && category_id != '') {
 
-                if (category_type.length > 0) {
-                    for (let index = 0; index < category_type.length; index++) {
-                        const element = category_type[index];
-
+                if (category_id.length > 0) {
+                    for (let index = 0; index < category_id.length; index++) {
+                        let element = category_id[index];
+                        element = await this.commonHelpers.decrypt(element)
+                        console.log("element", element);
                         var tutorial = await this.masterApiModel.fetchtutorialList(element, this.tableConstants.C2C_TUTORIAL);
+                        if (tutorial!= undefined ) {
+                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CATEGORY_ID_NOT_FOUND')
+                        }
+                      
                         if (tutorial != null) {
 
                             tutorialList.push(tutorial)
@@ -272,7 +277,7 @@ class masterApiService {
 
                 for (let index = 0; index < element.videos.length; index++) {
                     const elemnt = element.videos[index];
-                    elemnt.name = `${process.env.S3_BASE_PATH}${this.tableConstants.C2C_TUTORIAL}/${elemnt.name}`;
+                    elemnt.name = `${process.env.S3_BASE_PATH}${this.commonConstants.TUTORIAL_PATH}/${elemnt.name}`;
                 }
             });
 

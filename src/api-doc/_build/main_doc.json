@@ -415,16 +415,12 @@
         "parameters": [
           {
             "in": "query",
-            "name": "category_type",
+            "name": "category_id",
             "required": false,
-            "description": "select one category",
+            "description": "Give here category id in comma seperator",
             "schema": {
               "type": "string",
-              "enum": [
-                "Furniture & Other Items",
-                "Home Removal",
-                "Business to Business"
-              ]
+              "example": "lejRej"
             }
           }
         ],
@@ -6339,16 +6335,12 @@
         "parameters": [
           {
             "in": "query",
-            "name": "category_type",
+            "name": "category_id",
             "required": false,
-            "description": "select one category",
+            "description": "Give here category id in comma seperator",
             "schema": {
               "type": "string",
-              "enum": [
-                "Furniture & Other Items",
-                "Home Removal",
-                "Business to Business"
-              ]
+              "example": "lejRej"
             }
           }
         ],
@@ -18829,12 +18821,12 @@
         "parameters": [
           {
             "in": "query",
-            "name": "category_type",
+            "name": "category_id",
             "required": false,
-            "description": "<b>category_type</b>: Furniture & Other Items, Home Removal,Business to Business",
+            "description": "Give here category id in comma seperator",
             "schema": {
               "type": "string",
-              "example": "Furniture & Other Items"
+              "example": "lejRej"
             }
           }
         ],

@@ -11,12 +11,15 @@ class TestSequencer extends Sequencer {
   sort(tests) {
     const orderPath = [
       path.join(process.cwd(), 'src/__test__/config.test.js'),
-      path.join(process.cwd(), 'src/__test__/module/admin_api/authApi.test.js'),
-      path.join(process.cwd(), 'src/__test__/module/customer_api/masterApi.test.js'),
-      path.join(process.cwd(), 'src/__test__/module/customer_api/authApi.test.js'),
-      path.join(process.cwd(), 'src/__test__/module/customer_api/settingApi.test.js'),
-      path.join(process.cwd(), 'src/__test__/module/driver_api/masterApi.test.js'),
-      path.join(process.cwd(), 'src/__test__/module/driver_api/authApi.test.js'),
+      path.join(process.cwd(), 'src/__test__/module/admin_api/auth/authAdmin.test.js'),
+      path.join(process.cwd(), 'src/__test__/module/admin_api/coupon/couponAdmin.test.js'),
+      path.join(process.cwd(), 'src/__test__/module/admin_api/tutorial/tutorialAdmin.test.js'),
+      path.join(process.cwd(), 'src/__test__/module/admin_api/category/categoryAdmin.test.js'),
+      path.join(process.cwd(), 'src/__test__/module/customer_api/master/masterApi.test.js'),
+      path.join(process.cwd(), 'src/__test__/module/customer_api/auth_data/authApi.test.js'),
+      path.join(process.cwd(), 'src/__test__/module/customer_api/setting/settingApi.test.js'),
+      path.join(process.cwd(), 'src/__test__/module/driver_api/master_data/masterApi.test.js'),
+      path.join(process.cwd(), 'src/__test__/module/driver_api/auth_data/authApi.test.js'),
 
     ];
 
