@@ -101,6 +101,7 @@ describe('Admin category test cases', () => {
         expect(response.body).toHaveProperty("data");
 
     });
+    
     // test('test endpoint /admin/add-category when driver signup sucessfully ', async () => {
     //     var data = { ...normalDriverDetail }
     //     const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
