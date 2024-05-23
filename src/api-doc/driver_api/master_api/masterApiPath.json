@@ -644,7 +644,7 @@
             "parameters": [
                 {
                     "in": "query",
-                    "name": "category_type",
+                    "name": "category_id",
                     "required": false,
                     "description": "Give here category id in comma seperator",
                     "schema": {
