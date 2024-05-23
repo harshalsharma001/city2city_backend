@@ -15,12 +15,14 @@ var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/local
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
     categoryData = JSON.parse(localStorage.getItem('AdminData')).categoryData,
     parent_id,
-    parent_id1;
+    parent_id1,
+    category_id;
 
 describe('Admin category test cases', () => {
 
     beforeAll(async () => {
-        // await BaseModel.truncateTable(tableConstants.C2C_USERS);
+        // await BaseModel.truncateTable(tableConstants.C2C_CATEGORIES);
+        await BaseModel.deleteObjWhereNot({'parent_id':0},tableConstants.C2C_CATEGORIES);
     });
     // Test cases for category list API
     test('test endpoint /admin/category-list when any header missing or entered wrong', async () => {
@@ -91,6 +93,7 @@ describe('Admin category test cases', () => {
         const fetchCategory = await BaseModel.fetchAll(tableConstants.C2C_CATEGORIES);
         
         parent_id1 = await commonHelpers.encrypt(fetchCategory[3].id);
+        category_id = await commonHelpers.encrypt(fetchCategory[0].id);
         var data = { ...categoryData };
         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
         data.parent_id = parent_id1;
@@ -101,97 +104,50 @@ describe('Admin category test cases', () => {
         expect(response.body).toHaveProperty("data");
 
     });
+
+    // test('test endpoint /admin/add-category when update category', async () => {
+    //     // const fetchCategory = await BaseModel.fetchAll(tableConstants.C2C_CATEGORIES);
+        
+    //     // parent_id1 = await commonHelpers.encrypt(fetchCategory[0].id);
+    //     var data = { ...categoryData };
+    //     const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+    //     data.category_id = parent_id1;
+    //     delete data.parent_id;
+    //     // delete data.time;
+    //     console.log("data value to update", data);
+    //     const response = await request(app).post('/admin/add-category').set(apiHeader).field(data).attach('category_icon', imageBuffer1, 'test_image.png');
+    //     console.log("response at last", response.body);
+    //     expect(response.body.code).toBe(210);
+    //     expect(response.body).toHaveProperty("data");
+
+    // });
+
+    // Test cases for delete category API
+    test('test endpoint /admin/delete-category/:category_id when any header missing or entered wrong', async () => {
+        const response = await request(app).delete('/admin/delete-category/:category_id').set({}); // set header send body data 
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /admin/delete-category/:category_id when any header missing or entered wrong', async () => {
+        var header = { ...apiHeader };
+        header['access-token'] = '';
+        const response = await request(app).delete('/admin/delete-category/:category_id').set(header); // set header send body data 
+        expect(response.body.code).toBe(103);
+    });
+
+    test('test endpoint /admin/delete-category/:category_id when trying to delete masterData', async () => {
+        const response = await request(app).delete(`/admin/delete-category/${category_id}`).set(apiHeader);
+        console.log("delete category response.body", response.body);
+        expect(response.body.code).toBe(185);
+        expect(response.body).toHaveProperty('data');
+    });
     
-    // test('test endpoint /admin/add-category when driver signup sucessfully ', async () => {
-    //     var data = { ...normalDriverDetail }
-    //     const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
-    //         imageBuffer2 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
-    //         imageBuffer3 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
-    //         imageBuffer4 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
-    //         imageBuffer5 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
-    //     const response = await request(app).post('/admin/add-category').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png').attach('driving_lincence', imageBuffer2, 'test_image.png').attach('gt_insurance', imageBuffer3, 'test_image.png').attach('hr_insurance', imageBuffer4, 'test_image.png').attach('pl_insurance', imageBuffer5, 'test_image.png');
-
-    //     expect(response.body.code).toBe(200);
-    //     expect(response.body).toHaveProperty("data");
-    //     apiHeader['access-token'] = response.body.data.token;
-    //     localStorage.setItem('apiHeader', JSON.stringify(apiHeader));
-
-    // },8000);
-    // test('test endpoint /admin/add-category when driver signup sucessfully ', async () => {
-    //     var data = { ...normalDriverDetail }
-    //     const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
-    //         imageBuffer2 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
-    //         imageBuffer3 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
-    //         imageBuffer4 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
-    //         imageBuffer5 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
-    //     const response = await request(app).post('/admin/add-category').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png').attach('driving_lincence', imageBuffer2, 'test_image.png').attach('gt_insurance', imageBuffer3, 'test_image.png').attach('hr_insurance', imageBuffer4, 'test_image.png').attach('pl_insurance', imageBuffer5, 'test_image.png');
-
-    //     expect(response.body.code).toBe(200);
-    //     expect(response.body).toHaveProperty("data");
-    //     apiHeader['access-token'] = response.body.data.token;
-    //     localStorage.setItem('apiHeader', JSON.stringify(apiHeader));
-
-    // },8000);
-    // test('test endpoint /admin/add-category when driver signup sucessfully ', async () => {
-    //     var data = { ...normalDriverDetail }
-    //     const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
-    //         imageBuffer2 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
-    //         imageBuffer3 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
-    //         imageBuffer4 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
-    //         imageBuffer5 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
-    //     const response = await request(app).post('/admin/add-category').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png').attach('driving_lincence', imageBuffer2, 'test_image.png').attach('gt_insurance', imageBuffer3, 'test_image.png').attach('hr_insurance', imageBuffer4, 'test_image.png').attach('pl_insurance', imageBuffer5, 'test_image.png');
-
-    //     expect(response.body.code).toBe(200);
-    //     expect(response.body).toHaveProperty("data");
-    //     apiHeader['access-token'] = response.body.data.token;
-    //     localStorage.setItem('apiHeader', JSON.stringify(apiHeader));
-
-    // },8000);
-
-    // test('test endpoint /admin/add-category when successfully', async () => {
-    //     let data = { ...addCouponData };
-    //     data.coupon_code = 'FLAT60'
-    //     const response = await request(app).post('/admin/add-category').set(apiHeader).send(data),
-    //         resBody = response.body;
-    //     expect(response.body.code).toBe(225);
-    // });
-
-    // test('test endpoint /admin/add-category when coupon already exists', async () => {
-    //     let data = { ...addCouponData }
-    //     const response = await request(app).post('/admin/add-category').set(apiHeader).send(data),
-    //         resBody = response.body;
-    //     expect(response.body.code).toBe(194);
-    // });
-
-    // test('test endpoint /admin/add-category when coupon is being edited but entered coupon already exists', async () => {
-    //     const fetchCoupon = await BaseModel.fetchAll(tableConstants.C2C_COUPONS);
-
-    //     let data = { ...addCouponData };
-    //     data.action = 2;
-    //     data.coupon_id = await commonHelpers.encrypt(fetchCoupon[1].id);
-    //     const response = await request(app).post('/admin/add-category').set(apiHeader).send(data);
-    //     expect(response.body.code).toBe(194);
-    // });
-
-    // test('test endpoint /admin/add-category when coupon is being edited but given wrong coupon id', async () => {
-    //     let data = { ...addCouponData };
-    //     data.action = 2
-    //     data.coupon_code = 'FLAT70';
-    //     data.coupon_id = await commonHelpers.encrypt(2000)
-    //     console.log("data val", data);
-    //     const response = await request(app).post('/admin/add-category').set(apiHeader).send(data);
-    //     expect(response.body.code).toBe(193);
-    // });
-
-    // test('test endpoint /admin/add-category when coupon is edited successfully', async () => {
-    //     const fetchCoupon = await BaseModel.fetchAll(tableConstants.C2C_COUPONS);
-    //     let data = { ...addCouponData };
-    //     data.action = 2
-    //     data.coupon_id = await commonHelpers.encrypt(fetchCoupon[0].id)
-
-    //     const response = await request(app).post('/admin/add-category').set(apiHeader).send(data);
-    //     expect(response.body.code).toBe(226);
-    // });
+    test('test endpoint /admin/delete-category/:category_id to delete category', async () => {
+        const response = await request(app).delete(`/admin/delete-category/${parent_id1}`).set(apiHeader);
+        console.log("delete category response.body", response.body);
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
     /*******************************************************************************/
 
 

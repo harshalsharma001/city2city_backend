@@ -318,6 +318,23 @@ class BaseModel {
                 return res;
             });
     }
+    
+    /**
+     * Delete the records against query on the model.
+     *
+     * @param {Object} query Where clause for delete data.
+     * @param {String} tableName The Table name to match against.
+     * @returns {Array} A collection of the updated models.
+     */
+    deleteObjWhereNot(query = {}, tableName = this.table) {
+
+        return db(tableName)
+            .whereNot(query)
+            .del()
+            .then((res) => {
+                return res;
+            });
+    }
 
     /**
      * Asynchronous function to delete records from a specified database table.

@@ -105,6 +105,15 @@ describe('Initial test configuration', () => {
                     'parent_id': 'vbmOeY',
                     'category_name': 'Ten seater sofa set',
                     'time': 10
+                },
+                customerData: {
+                    'customer_id': ''
+                },
+                vehicleData: {
+                    'vehicle_name': 'truck',
+                    'vehicle_description': 'This is truck',
+                    'vehicle_id': '',
+                    'time':10
                 }
             }
         ));
