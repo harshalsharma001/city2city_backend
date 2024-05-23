@@ -274,7 +274,7 @@ class jobService {
                 const categoryName = await this.jobModel.fetchObjWithSingleRecord({ id: jobDetail.category_id }, ["name as category_name"], this.tableConstants.C2C_CATEGORIES);
 
                 //Get customer info
-                const customer = await this.jobModel.fetchObjWithSingleRecord({ id: jobDetail.user_id }, ["first_name", "last_name", "email", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/', image), image) AS profile_image`)], this.tableConstants.C2C_USERS);
+                const customer = await this.jobModel.fetchObjWithSingleRecord({ id: jobDetail.user_id }, ["first_name", "last_name", "email", "dial_code", "phone_number", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/', image), image) AS profile_image`)], this.tableConstants.C2C_USERS);
 
                 //Get vehicel Type info
                 const selectedColoumm = [
