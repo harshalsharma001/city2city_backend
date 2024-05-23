@@ -441,7 +441,7 @@ class jobApiService {
                 //Get category_name
                 const categoryName = await this.jobApiModel.fetchObjWithSingleRecord({ id: jobDetail.category_id }, ["name as category_name"], this.tableConstants.C2C_CATEGORIES);
                 //Get driver info
-                const driver = await this.jobApiModel.fetchObjWithSingleRecord({ id: jobDetail.driver_id }, ["first_name", "last_name", "email", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/', image), image) AS profile_image`)], this.tableConstants.C2C_USERS);
+                const driver = await this.jobApiModel.fetchObjWithSingleRecord({ id: jobDetail.driver_id }, ["first_name", "last_name", "email", "dial_code", "phone_number", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/', image), image) AS profile_image`)], this.tableConstants.C2C_USERS);
                 //Get vehicel Type info
                 const selectedColoumm = [
                     "vehicle_name",

@@ -360,7 +360,6 @@ class jobService {
                 if (!jobData) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
                 }
-                console.log(jobData);
                 if (jobData.payment_release == this.commonConstants.JOB.PAYMENT_STATUS.RELEASE_PAYMENT) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_ALREADY_RELEASED')
                 }
