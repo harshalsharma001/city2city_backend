@@ -20,7 +20,7 @@ class masterApiModel extends BaseModel {
             .leftJoin(`${this.tableConstants.C2C_CATEGORIES} as category`, `${tableName}.category_id`, `category.id`)
             .where('is_active', this.commonConstants.STATUS.ACTIVE)
         if (where && where != '') {
-            result.where('name', where)
+            result.where('category.id', where)
                 .first()
         }
 

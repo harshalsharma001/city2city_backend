@@ -646,14 +646,10 @@
                     "in": "query",
                     "name": "category_type",
                     "required": false,
-                    "description": "select one category",
+                    "description": "Give here category id in comma seperator",
                     "schema": {
                         "type": "string",
-                        "enum": [
-                            "Furniture & Other Items", 
-                            "Home Removal",
-                            "Business to Business"
-                        ]
+                        "example": "lejRej"
                     }
                 }
             ],
