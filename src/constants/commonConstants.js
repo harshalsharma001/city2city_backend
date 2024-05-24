@@ -285,7 +285,8 @@ const commonConstants = {
         PAYMENT: 2,
         BROADCAST: 3,
         ACTION_BROADCAST: "broadcast_notification",
-        READ:1
+        READ:1,
+        UNREAD:0
     },
     COUPON_TYPE_FLAT: 1,
     COUPON_TYPE_PERCENT: 2,

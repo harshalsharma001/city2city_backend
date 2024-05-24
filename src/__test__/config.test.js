@@ -113,7 +113,14 @@ describe('Initial test configuration', () => {
                     'vehicle_name': 'truck',
                     'vehicle_description': 'This is truck',
                     'vehicle_id': '',
-                    'time':10
+                    'time': 10
+                },
+                metaData: {
+                    'master_id': '',
+                    'keyName': 'colours',
+                    'name': 'Red',
+                    'value_code': 'F##1213',
+                    'time': 10
                 }
             }
         ));

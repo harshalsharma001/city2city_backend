@@ -32,7 +32,6 @@ describe('Admin category test cases', () => {
 
     test('test endpoint /admin/category-list for test success response', async () => {
         const response = await request(app).get(`/admin/category-list`).set(apiHeader);
-        console.log("response.body data", response.body.data[0].id);
         parent_id = response.body.data[0].id;
         
         expect(response.body.code).toBe(200);
@@ -49,7 +48,6 @@ describe('Admin category test cases', () => {
 
     test('test endpoint /admin/add-category when any keys are missing in from body ', async () => {
         const response = await request(app).post('/admin/add-category').set(apiHeader).send();
-        console.log("response.body", response.body);
         expect(response.body.code).toBe(105);
     });
 
@@ -114,9 +112,8 @@ describe('Admin category test cases', () => {
     //     data.category_id = parent_id1;
     //     delete data.parent_id;
     //     // delete data.time;
-    //     console.log("data value to update", data);
     //     const response = await request(app).post('/admin/add-category').set(apiHeader).field(data).attach('category_icon', imageBuffer1, 'test_image.png');
-    //     console.log("response at last", response.body);
+    
     //     expect(response.body.code).toBe(210);
     //     expect(response.body).toHaveProperty("data");
 
@@ -137,14 +134,12 @@ describe('Admin category test cases', () => {
 
     test('test endpoint /admin/delete-category/:category_id when trying to delete masterData', async () => {
         const response = await request(app).delete(`/admin/delete-category/${category_id}`).set(apiHeader);
-        console.log("delete category response.body", response.body);
         expect(response.body.code).toBe(185);
         expect(response.body).toHaveProperty('data');
     });
     
     test('test endpoint /admin/delete-category/:category_id to delete category', async () => {
         const response = await request(app).delete(`/admin/delete-category/${parent_id1}`).set(apiHeader);
-        console.log("delete category response.body", response.body);
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty('data');
     });

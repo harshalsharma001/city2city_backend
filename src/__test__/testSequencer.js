@@ -16,6 +16,8 @@ class TestSequencer extends Sequencer {
       path.join(process.cwd(), 'src/__test__/module/admin_api/tutorial/tutorialAdmin.test.js'),
       path.join(process.cwd(), 'src/__test__/module/admin_api/category/categoryAdmin.test.js'),
       path.join(process.cwd(), 'src/__test__/module/admin_api/master/masterAdmin.test.js'),
+      path.join(process.cwd(), 'src/__test__/module/admin_api/b2benquiry/b2benquiryAdmin.test.js'),
+      path.join(process.cwd(), 'src/__test__/module/admin_api/setting/settingAdmin.test.js'),
       path.join(process.cwd(), 'src/__test__/module/customer_api/master/masterApi.test.js'),
       path.join(process.cwd(), 'src/__test__/module/customer_api/auth_data/authApi.test.js'),
       path.join(process.cwd(), 'src/__test__/module/admin_api/customer/customerAdmin.test.js'),

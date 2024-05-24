@@ -28,22 +28,20 @@ class tutorialService {
             if (type == "delete") {
                 const oldData = await this.tutorialModel.fetchVideo({ 'id': tutorial_id }, `'{"id":${vid_id}}'`, this.tableConstants.C2C_TUTORIAL);
                 let vidData = JSON.parse(oldData.videos);
-                console.log("oldData values check", oldData);
                 // return false;
                 if (vidData.length < this.commonConstants.MINIMUM_VIDEO_LIMIT) {
-                    console.log("are we in");
+                   
                     // set response
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "MINIMUM_VIDEO_REQUIRED");
                 }
 
                 const objToUpdate = vidData.find(obj => obj.id == vid_id);
                 vidData = vidData.filter(obj => obj.id != vid_id)
-                console.log("objToUpdate", objToUpdate);
-                console.log("vidData", vidData);
+               
                 // return false;
                 if (objToUpdate) {
                     let oldVidName = objToUpdate.name;
-                    console.log("objToUpdate", objToUpdate);
+                    
                     let deleteVideo = `${this.commonConstants.UPLOAD_PATH}${this.commonConstants.TUTORIAL_PATH}/${oldVidName}`;
 
                     await this.FileUpload.deleteFile(deleteVideo);
@@ -136,7 +134,7 @@ class tutorialService {
                         vid_id = null;
                     }
                     const oldData = await this.tutorialModel.fetchVideo({ 'id': tutorial_id }, `'{"id":${vid_id}}'`, this.tableConstants.C2C_TUTORIAL);
-console.log("oldData while update", oldData);
+
                     if (!oldData && tutorial_id) {
                         const fetchVideo = await this.tutorialModel.fetchFirstObj({ 'id': tutorial_id }, this.tableConstants.C2C_TUTORIAL);
                         let vidData = JSON.parse(fetchVideo.videos);

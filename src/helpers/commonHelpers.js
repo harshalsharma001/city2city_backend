@@ -145,6 +145,7 @@ async function isValidJson(jsonData) {
 const setNotification = async (notificationData, sendPushNotification = true, notificationType = false, notifyId) => {
 
     try {
+        
         const currentTime = await DateTimeUtilObj.getCurrentTimeObjForDB(),
             whereUserId = {
                 "id": notificationData.sender_id
@@ -163,6 +164,7 @@ const setNotification = async (notificationData, sendPushNotification = true, no
                 "title": notificationData.title,
                 "action": notificationData.action,
                 "description": notificationData.description,
+                "is_read":notificationData.is_read ? notificationData.is_read : commonConstants.NOTIFICATION_TYPE.UNREAD,
                 "created_at": currentTime
             };
             
@@ -171,6 +173,7 @@ const setNotification = async (notificationData, sendPushNotification = true, no
                 // notifyId == true;
                 delete insertData.receiver_id;
                 const insertNotification = await baseModelObj.createObj(insertData, tableConstants.C2C_NOTIFICATIONS);
+                
                 notificationId = insertNotification[0];
                 insertData.receiver_id = receiverId
             }
@@ -178,6 +181,7 @@ const setNotification = async (notificationData, sendPushNotification = true, no
                 const insertNotification = await baseModelObj.createObj(insertData, tableConstants.C2C_NOTIFICATIONS);
                 notificationId = insertNotification[0];
             }
+
         }
 
         //To send notification

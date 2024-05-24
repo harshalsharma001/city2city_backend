@@ -56,7 +56,6 @@ describe('Admin customer test cases', () => {
 
     test('test endpoint /admin/customer-details when any keys are missing in from body ', async () => {
         const response = await request(app).post('/admin/customer-details').set(apiHeader).send();
-        console.log("response.body", response.body);
         expect(response.body.code).toBe(105);
     });
 

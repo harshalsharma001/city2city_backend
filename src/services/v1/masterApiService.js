@@ -254,7 +254,7 @@ class masterApiService {
                     for (let index = 0; index < category_id.length; index++) {
                         let element = category_id[index];
                         element = await this.commonHelpers.decrypt(element)
-                        console.log("element", element);
+                        
                         var tutorial = await this.masterApiModel.fetchtutorialList(element, this.tableConstants.C2C_TUTORIAL),
                         fetchCategory = await this.baseModel.fetchFirstObj({'id':element}, this.tableConstants.C2C_CATEGORIES);
                         if (fetchCategory == undefined ) {
