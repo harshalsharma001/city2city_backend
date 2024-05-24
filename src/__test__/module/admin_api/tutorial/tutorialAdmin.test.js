@@ -33,7 +33,7 @@ describe('Admin tutorial test cases', () => {
 
     test('test endpoint /admin/update-tutorial when any keys are missing in from body ', async () => {
         const response = await request(app).post('/admin/update-tutorial').set(apiHeader).send();
-        console.log("response.body", response.body);
+        
         expect(response.body.code).toBe(105);
     });
 
@@ -161,27 +161,25 @@ describe('Admin tutorial test cases', () => {
 //         data.tutorial_id = await commonHelpers.encrypt(fetchTutorial[0].id);
 //         data.vid_id = '';
 
-//         console.log("datadata>>>>>", data);
+
 //         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_video.mp4'));
 //         const response = await request(app).post('/admin/update-tutorial').set(apiHeader).field(data).attach('videos', imageBuffer1, 'test_video.mp4').attach('videos', imageBuffer1, 'test_video.mp4');
-// console.log("response value to update ", response.body);
+
 //         expect(response.body.code).toBe(200);
 //     }, 6000);
 
     test('test endpoint /admin/update-tutorial when user is trying to add tutorial for same category', async () => {
         const fetchTutorial = await BaseModel.fetchAll(tableConstants.C2C_TUTORIAL),
             fetchCategory = await BaseModel.fetchAll(tableConstants.C2C_CATEGORIES);
-console.log("where are we");
+
         var data = { ...tutorialData };
-        console.log("data check", data);
+        
         data.type = "add"
         data.category_id = await commonHelpers.encrypt(fetchCategory[0].id);
         // data.tutorial_id = await commonHelpers.encrypt(fetchTutorial[0].id);
-console.log("data adding again", data);
+
         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_video.mp4'));
         const response = await request(app).post('/admin/update-tutorial').set(apiHeader).field(data).attach('videos', imageBuffer1, 'test_video.mp4');
-
-        console.log("response.body result", response.body);
 
         expect(response.body.code).toBe(243);
     });
