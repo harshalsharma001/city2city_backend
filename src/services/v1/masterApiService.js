@@ -254,8 +254,10 @@ class masterApiService {
                     for (let index = 0; index < category_id.length; index++) {
                         let element = category_id[index];
                         element = await this.commonHelpers.decrypt(element)
-                        var tutorial = await this.masterApiModel.fetchtutorialList(element, this.tableConstants.C2C_TUTORIAL);
-                        if (tutorial != undefined) {
+
+                        var tutorial = await this.masterApiModel.fetchtutorialList(element, this.tableConstants.C2C_TUTORIAL),
+                            fetchCategory = await this.baseModel.fetchFirstObj({ 'id': element }, this.tableConstants.C2C_CATEGORIES);
+                        if (fetchCategory == undefined) {
                             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CATEGORY_ID_NOT_FOUND')
                         }
 
@@ -272,7 +274,10 @@ class masterApiService {
             tutorialList.forEach(element => {
                 element.id = this.commonHelpers.encrypt(element.id)
                 element.category_id = this.commonHelpers.encrypt(element.category_id)
+
                 element.videos = JSON.parse(element.videos);
+
+                if (element.videos == undefined) { delete element.videos };
 
                 for (let index = 0; index < element.videos.length; index++) {
                     const elemnt = element.videos[index];
