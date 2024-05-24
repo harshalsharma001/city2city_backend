@@ -1,4 +1,10 @@
 import { StatusCodes } from "http-status-codes";
+import i18n from "~/config/i18n.config";
+import {
+    LocaleService
+} from "~/utils/localeService";
+
+var localeService = new LocaleService(i18n);
 
 //Driver service
 class driverService {
@@ -112,7 +118,9 @@ class driverService {
 
             let doc_id = this.commonHelpers.decrypt(req.body.doc_id),
                 status = req.body.status,
-                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
+                currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear();
 
             let docData = await this.driverModel.fetchFirstObj({ 'id': doc_id }, this.tableConstants.C2C_USER_DOCUMENTS);
 
@@ -123,6 +131,42 @@ class driverService {
                 }
 
                 await this.driverModel.updateObj({ 'status': status, 'updated_at': currentTime }, { 'id': doc_id }, this.tableConstants.C2C_USER_DOCUMENTS);
+
+                let driverData = await this.driverModel.fetchFirstObj({ 'id': docData.user_id }, this.tableConstants.C2C_USERS);
+
+                /** Code for email to driver */
+                const mailOptions = {
+                    from: process.env.SMTP_FROM_MAIL, // Sender address 
+                    to: driverData.email, // Receiver email
+                    subject: 'Document verfication ' + process.env.APP_NAME,
+                    template: 'driverDocumentVerfication', // The name of the template file i.e support.handlebars
+                    context: {
+                        first_name: driverData.first_name,
+                        last_name: driverData.last_name,
+                        document_type: docData.document_type,
+                        status: status,
+                        appName: process.env.APP_NAME,
+                        logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                        currentYear: currentYear,
+                        nextYear: nextYear
+                    }
+                };
+
+                await this.Email.sendEmail(mailOptions);
+
+                var notificationData = {
+                    "sender_id": req.user.user_id,
+                    "receiver_id": docData.user_id,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                    "type_id": doc_id,
+                    "title": "Document verification",
+                    "action": "document_verification",
+                    "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_DOCUMENT_VERIFICATION")}`,
+                }
+
+                await this.commonHelpers.setNotification(notificationData);
 
                 return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 
@@ -170,7 +214,9 @@ class driverService {
 
             let id = this.commonHelpers.decrypt(req.body.id),
                 status = req.body.status,
-                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
+                currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear();
 
             let driverService = await this.driverModel.fetchFirstObj({ 'id': id }, this.tableConstants.C2C_DRIVER_SERVICES);
 
@@ -181,6 +227,43 @@ class driverService {
                 }
 
                 await this.driverModel.updateObj({ 'status': status, 'updated_at': currentTime }, { 'id': id }, this.tableConstants.C2C_DRIVER_SERVICES);
+
+                let driverData = await this.driverModel.fetchFirstObj({ 'id': driverService.driver_id }, this.tableConstants.C2C_USERS);
+                let categoryName = await this.driverModel.fetchFirstObj({ 'id': driverService.category_id }, this.tableConstants.C2C_CATEGORIES);
+
+                /** Code for email to driver */
+                const mailOptions = {
+                    from: process.env.SMTP_FROM_MAIL, // Sender address 
+                    to: driverData.email, // Receiver email
+                    subject: 'Service verfication ' + process.env.APP_NAME,
+                    template: 'driverServiceVerfication', // The name of the template file i.e support.handlebars
+                    context: {
+                        first_name: driverData.first_name,
+                        last_name: driverData.last_name,
+                        categoryName: categoryName.name,
+                        status: driverService.status,
+                        appName: process.env.APP_NAME,
+                        logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                        currentYear: currentYear,
+                        nextYear: nextYear
+                    }
+                };
+
+                await this.Email.sendEmail(mailOptions);
+
+                var notificationData = {
+                    "sender_id": req.user.user_id,
+                    "receiver_id": driverService.driver_id,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                    "type_id": id,
+                    "title": "Service verification",
+                    "action": "service_verification",
+                    "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_SERVICE_VERIFICATION")}`,
+                }
+
+                await this.commonHelpers.setNotification(notificationData);
 
                 return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 
@@ -199,7 +282,9 @@ class driverService {
 
             let id = this.commonHelpers.decrypt(req.body.id),
                 status = req.body.status,
-                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
+                currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear();
 
             let userVehicle = await this.driverModel.fetchFirstObj({ 'id': id }, this.tableConstants.C2C_USER_VEHICLES);
 
@@ -210,6 +295,42 @@ class driverService {
                 }
 
                 await this.driverModel.updateObj({ 'status': status, 'updated_at': currentTime }, { 'id': id }, this.tableConstants.C2C_USER_VEHICLES);
+
+                let driverData = await this.driverModel.fetchFirstObj({ 'id': userVehicle.user_id }, this.tableConstants.C2C_USERS);
+
+                /** Code for email to driver */
+                const mailOptions = {
+                    from: process.env.SMTP_FROM_MAIL, // Sender address 
+                    to: driverData.email, // Receiver email
+                    subject: 'Vehicle verfication ' + process.env.APP_NAME,
+                    template: 'driverVehicleVerfication', // The name of the template file i.e support.handlebars
+                    context: {
+                        first_name: driverData.first_name,
+                        last_name: driverData.last_name,
+                        licence_plate_number: userVehicle.licence_plate_number,
+                        status: status,
+                        appName: process.env.APP_NAME,
+                        logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                        currentYear: currentYear,
+                        nextYear: nextYear
+                    }
+                };
+
+                await this.Email.sendEmail(mailOptions);
+
+                var notificationData = {
+                    "sender_id": req.user.user_id,
+                    "receiver_id": userVehicle.user_id,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                    "type_id": id,
+                    "title": "Vehicle verification",
+                    "action": "vehicle_verification",
+                    "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_VEHICLE_VERIFICATION")}`,
+                }
+
+                await this.commonHelpers.setNotification(notificationData);
 
                 return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 
