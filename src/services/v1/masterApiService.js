@@ -117,7 +117,7 @@ class masterApiService {
 
     // function for get subcategory 
     async subCatList(id, is_level, table = this.tableConstants.C2C_CATEGORIES, type) {
-        
+
         const folderPath = this.commonConstants.CATEGORY.ICONS.FILE_UPLOAD_PATH;
 
         try {
@@ -254,12 +254,11 @@ class masterApiService {
                     for (let index = 0; index < category_id.length; index++) {
                         let element = category_id[index];
                         element = await this.commonHelpers.decrypt(element)
-                        console.log("element", element);
                         var tutorial = await this.masterApiModel.fetchtutorialList(element, this.tableConstants.C2C_TUTORIAL);
-                        if (tutorial!= undefined ) {
+                        if (tutorial != undefined) {
                             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CATEGORY_ID_NOT_FOUND')
                         }
-                      
+
                         if (tutorial != null) {
 
                             tutorialList.push(tutorial)
@@ -312,7 +311,7 @@ class masterApiService {
                     if (requestData.query.is_level == "true") {
 
                         let allSubCatList = await this.subCatList(obj.id, requestData.query.is_level, this.tableConstants.C2C_SUPPORT_CATEGORIES, "support category"); // function for get subcategory  level
-                        
+
                         obj.subcategory = allSubCatList;
                     }
 

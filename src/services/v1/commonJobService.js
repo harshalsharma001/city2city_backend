@@ -365,7 +365,6 @@ class commonJobService {
 
             for (let index = 0; index < JSON.parse(category_json).length; index++) {
                 const element = JSON.parse(category_json)[index];
-                console.log(element);
                 if (element.is_custom_item == this.commonConstants.STATUS.YES) {
 
                     let checkJobItem = await this.baseModel.fetchFirstObj({ 'name': element.item_name, 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_CATEGORIES);
@@ -447,7 +446,6 @@ class commonJobService {
                 insertJobData.source_property_type_id = source_property_type_id,
                     insertJobData.destination_property_type_id = destination_property_type_id
             }
-            console.log('userRole', userRole);
             if (userRole == this.commonConstants.USER_TYPE.CUSTOMER) { // For customer
 
                 //Get processing fee 
@@ -504,7 +502,7 @@ class commonJobService {
                     //Delete all existsing entry
                     await this.commonJobModel.deleteData(this.tableConstants.C2C_TEMP_JOBS, tempIds, "id");
                 }
-                console.log('insertJobData', insertJobData);
+
                 const jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_TEMP_JOBS);
 
                 if (jobData) {
@@ -537,7 +535,7 @@ class commonJobService {
                         currency_code: this.commonConstants.CURRENCY.CODE,
                         currency_symbol: this.commonConstants.CURRENCY.SYMBOL
                     };
-                    console.log(response);
+
                     /**Sucess response */
                     return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', response)
 
@@ -615,7 +613,7 @@ class commonJobService {
                         await this.baseModel.createObj(InsertcategoriesJson, this.tableConstants.C2C_JOB_ITEMS);
 
                         let userData = await this.baseModel.fetchFirstObj({ id: userId }, this.tableConstants.C2C_ADMIN);
-                        console.log(userId);
+
                         var notificationData = {
                             "sender_id": userId,
                             "receiver_id": driver_id,
@@ -637,7 +635,6 @@ class commonJobService {
             }
         } catch (error) {
             this.logger.error(error);
-            console.log(error)
             return error;
         }
     }
