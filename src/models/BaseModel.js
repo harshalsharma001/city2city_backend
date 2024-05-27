@@ -476,7 +476,7 @@ class BaseModel {
      * @param {*} tableName 
      * @returns 
      */
-    fetchNotificationData(query = {}, orWhere, receiver_type1, count, limit, offset, tableName = this.table, typeAll) {
+    fetchNotificationData(created_at, query = {}, orWhere, receiver_type1, count, limit, offset, tableName = this.table, typeAll) {
 
         var result = db(tableName)
         if (count === 1) {
@@ -494,7 +494,9 @@ class BaseModel {
                         });
                 });
         });
-
+        result.andWhere(function (q) {
+            q.andWhere(`${tableName}.created_at`, '>', created_at)
+        })
         result.orderBy("id", "Desc")
 
         if (count !== 1) {

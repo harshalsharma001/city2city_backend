@@ -314,7 +314,8 @@ class jobApiService {
                     items: items.map(item => ({
                         sub_category: item.subcategory,
                         item: item.item,
-                        is_custom_item: item.is_custom_item
+                        is_custom_item: item.is_custom_item,
+                        quantity: item.quantity
                     }))
                 };
             }));
