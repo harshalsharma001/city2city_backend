@@ -155,7 +155,8 @@ class jobService {
                     items: items.map(item => ({
                         sub_category: item.subcategory,
                         item: item.item,
-                        is_custom_item: item.is_custom_item
+                        is_custom_item: item.is_custom_item,
+                        quantity: item.quantity
                     }))
                 };
             }));
@@ -309,9 +310,9 @@ class jobService {
                     delete jobDetail.user_id
 
                 const itemsData = await this.jobModel.getItemData([jobId], "job_id");
-
+console.log("itemsData", itemsData);
                 const items = itemsData.map((item) => {
-                    const { unit, estimated_weight, ...rest } = item; // Destructure the unit key and spread the rest of the properties into a new object
+                    const { unit, ...rest } = item; // Destructure the unit key and spread the rest of the properties into a new object
                     return {
                         ...rest,
                         dimension_units: response.dimension_units.find(
