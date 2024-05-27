@@ -8,5 +8,11 @@
 	"NOTIFY_JOB_PICKUP": "has picked up your job.",
 	"NOTIFY_JOB_ONTHEWAY": "is on the way to your job.",
 	"NOTIFY_JOB_REACHED": "has reached your job.",
-	"NOTIFY_JOB_REQUEST_PAYOUT": "has request payment for job"
+	"NOTIFY_JOB_REQUEST_PAYOUT": "has request payment for job.",
+	"NOTIFY_DOCUMENT_VERIFICATION": "your document status has been updated.",
+	"NOTIFY_SERVICE_VERIFICATION": "your service status has been updated.",
+	"NOTIFY_VEHICLE_VERIFICATION": "your vehicle status has been updated.",
+	"NOTIFY_DOCUMENT_UPDATION": "has updated documents.",
+	"NOTIFY_SERVICE_UPDATION": "has updated services.",
+	"NOTIFY_VEHICLE_UPDATION": "has updated vehicle."
 }

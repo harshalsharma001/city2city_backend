@@ -167,7 +167,7 @@ const setNotification = async (notificationData, sendPushNotification = true, no
                 "is_read":notificationData.is_read ? notificationData.is_read : commonConstants.NOTIFICATION_TYPE.UNREAD,
                 "created_at": currentTime
             };
-            
+
             let receiverId = insertData.receiver_id;
             if (notifyId == true) {
                 // notifyId == true;
@@ -218,7 +218,6 @@ const setNotification = async (notificationData, sendPushNotification = true, no
             return notificationId;
         }
     } catch (error) {
-        console.log(error);
         return error;
     }
 }

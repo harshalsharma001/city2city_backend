@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{app_name}} - Driver document updated</title>
+    <link rel="stylesheet" href="{{css_file_path}}css2.css">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f4f6ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 100px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .header img {
+            width: 15%;
+            max-width: 125px;
+            max-height: 100px;
+            object-fit: cover;
+            float: right;
+            margin: -6px;
+        }
+
+        .content p {
+            font-size: 15px;
+            margin: 15px 0;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+            margin-top: 20px;
+        }
+
+        .footer a {
+            text-decoration: none;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+    <table width="100%" cellpadding="0" cellspacing="0">
+        <tr>
+            <td>
+                <table class="container" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td>
+                            <table width="100%" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td class="header">
+                                        <img src="{{admin_base_url}}/image/logo.png" alt="Logo">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="content">
+                                        <p>Hello,</p>
+                                        <p>{{first_name}} {{last_name}} has updated their document {{document_type}}.
+                                            Please check on City to City for further information.</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="content">
+                                        <p>Thank you,</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="content">
+                                        <p>Team {{app_name}}</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="footer">
+                                        {{app_name}} © {{currentYear}}-{{nextYear}} | <a href="#">#{{app_name}}</a> |
+                                        All rights reserved.
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

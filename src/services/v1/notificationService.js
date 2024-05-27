@@ -90,7 +90,7 @@ class notificationService {
                 "type" : this.commonConstants.NOTIFICATION_USER_TYPE.BROADCAST
             },
             typeAll = this.commonConstants.NOTIFICATION_USER_TYPE.TYPE_ALL;
-            
+
             let receiver_type1 = {};
             if (req.user.user_role == this.commonConstants.USER_TYPE.DRIVER) {
                 receiver_type1.receiver_type = this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER
@@ -220,22 +220,22 @@ class notificationService {
             if (!user_type || user_type == '') {
                 delete where.user_role;
             };
-            const [fetchUserList, fetchUserListCount] = await Promise.all([  
-            this.baseModel.fetchBroadcastUsers(where, limit, offset, this.tableConstants.C2C_USERS, search, 0, selectColumn),
-            this.baseModel.fetchBroadcastUsers(where, limit, offset,this.tableConstants.C2C_USERS, search, 1)
+            const [fetchUserList, fetchUserListCount] = await Promise.all([
+                this.baseModel.fetchBroadcastUsers(where, limit, offset, this.tableConstants.C2C_USERS, search, 0, selectColumn),
+                this.baseModel.fetchBroadcastUsers(where, limit, offset, this.tableConstants.C2C_USERS, search, 1)
             ])
             const folderPathDefault = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
             const folderPath = this.commonConstants.ADMIN_CONSTANT.FILE_UPLOAD_PATH;
-                    for (let index = 0; index < fetchUserList.length; index++) {
-                        const element = fetchUserList[index];
-                        element.id = await this.commonHelpers.encrypt(element.id);
-                        // element.profile_img = element.profile_img == null ? `${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg` : `${process.env.S3_BASE_PATH}${folderPath}/${element.profile_img}`
-                    }
-                    if (totalData < fetchUserListCount) {
-                        loadMore = true;
-                    }
+            for (let index = 0; index < fetchUserList.length; index++) {
+                const element = fetchUserList[index];
+                element.id = await this.commonHelpers.encrypt(element.id);
+                // element.profile_img = element.profile_img == null ? `${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg` : `${process.env.S3_BASE_PATH}${folderPath}/${element.profile_img}`
+            }
+            if (totalData < fetchUserListCount) {
+                loadMore = true;
+            }
 
-            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', {fetchUserList, loadMore, fetchUserListCount});
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { fetchUserList, loadMore, fetchUserListCount });
         } catch (error) {
             this.logger.error(error);
             return await this.commonHelpers.prepareResponse(StatusCodes.INTERNAL_SERVER_ERROR, 'INTERNAL_ERROR');
@@ -284,9 +284,9 @@ class notificationService {
                     element = await this.commonHelpers.decrypt(element)
 
                     const userDetail = await this.baseModel.fetchJoinObj({ 'c2c_users.id': element, 'is_block': this.commonConstants.STATUS.UNBLOCK, 'is_active': this.commonConstants.STATUS.ACTIVE, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
-                    
+
                     notificationData.receiver_id = element;
-                    
+
                     notificationData.receiver_type = userDetail.user_role == "driver" ? 1 : 2;
 
                     await this.commonHelpers.setNotification(notificationData);
@@ -324,8 +324,9 @@ class notificationService {
 
             return true;
         } catch (error) {
-            console.log(error);
+            return error;
         }
+
     }
 
 }
