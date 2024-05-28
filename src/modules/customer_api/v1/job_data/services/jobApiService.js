@@ -268,7 +268,7 @@ class jobApiService {
 
                 // Fetch total count of job 
                 // const jobCount = await this.jobApiModel.getCount(this.tableConstants.C2C_JOBS, where);
-                const jobCount = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, search_query, andWhere, orWhere);
+                const jobCount = await this.jobApiModel.jobListCount(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, search_query, andWhere, orWhere);
 
                 const totalData = offset + limit;
                 loadMore = false;
