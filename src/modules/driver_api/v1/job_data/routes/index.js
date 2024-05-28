@@ -2,6 +2,7 @@ import { Router } from "express";
 import { jobListValidator } from "../validators/jobListValidator";
 import { changeJobReqStatusValidator } from "../validators/changeJobReqStatusValidator";
 import { trackJobValidator } from "../validators/trackJobValidator";
+import { monthlyJobsDateValidator } from "../validators/monthlyJobsDateValidator";
 
 // create object for job controller routes
 const job = new Router();
@@ -40,5 +41,9 @@ job.patch("/track-job-status", checkApiHeaders, jwtVerifyToken, verifyAccess, tr
 */
 job.patch("/request-for-payout/:job_id", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { jobController.requestForPayout(req, res, next); });
 
+/*
+* Create routes for monthly jobs date method in jobController
+*/
+job.get('/monthly-jobs-date', checkApiHeaders, jwtVerifyToken, verifyAccess, monthlyJobsDateValidator, (req, res, next) => { jobController.monthlyJobsDate(req, res, next); });
 
 export { job };

@@ -633,6 +633,38 @@ class jobService {
         }
     }
 
+    /*
+        Function to get jobs date according to month
+        @requestData request req body
+   */
+    async monthlyJobsDate(reqQuery, userData) {
+        try {
+
+            // Check user type
+            if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
+            }
+
+            // Define conditions for fetching job data details
+            const where = {
+                driver_id: userData.user_id,
+                request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT
+            }
+            // Fetch job details from the database
+            const jobData = await this.jobModel.monthlyJobsDate(where, reqQuery );
+        
+            // return success response
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobData)
+            
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
 }
 
 module.exports = jobService;

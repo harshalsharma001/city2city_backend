@@ -366,6 +366,11 @@
                 "$ref": "././driver_api/notification/notificationPath.json#/components/read-notification"
             }
         },
+        "/driver-api/v1/monthly-jobs-date": {
+            "get": {
+                "$ref": "././driver_api/job_api/jobApiPath.json#/components/get-monthly-jobs-date"
+            }
+        },
         "/admin/login": {
             "post": {
                 "$ref": "././admin_api/auth_api/authApiPath.json#/components/login"
