@@ -241,7 +241,7 @@ class driverService {
                         first_name: driverData.first_name,
                         last_name: driverData.last_name,
                         categoryName: categoryName.name,
-                        status: driverService.status,
+                        status: status,
                         appName: process.env.APP_NAME,
                         logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
                         currentYear: currentYear,
