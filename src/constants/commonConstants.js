@@ -13,6 +13,7 @@ const commonConstants = {
     DB_DATE_FORMAT: "YYYY-MM-DD HH:mm:ss", // Used in dateTime library
     EMAIL_TEMPLATE_URL: process.env.EMAIL_TEMPLATES || "./src/emails/", // Dynamic email templates path
     PASSWORD_SALT_ROUNDS: 10, // Ensure secure handling
+    LIST_LIMIT:10,
     SIGNUP_TYPE: {
         NORMAL: 'normal',
         SOCIAL: 'social',

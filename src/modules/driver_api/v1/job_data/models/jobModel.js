@@ -15,8 +15,8 @@ class jobModel extends BaseModel {
       function to fetch job list
       @query  where condition
     */
-    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere) {
-
+    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere, listType, limit) {
+        
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
             "job.job_status", "job.request_status", "job.category_id", "md.value_name as helper", "c.name as category_name",
@@ -64,8 +64,8 @@ class jobModel extends BaseModel {
         }
 
         //If offset not empty
-        if (offset) {
-            let limit = 10
+        if (listType == "all") {
+            
             prepareQuery.offset(offset).limit(limit);
         }
 
@@ -73,7 +73,7 @@ class jobModel extends BaseModel {
             prepareQuery.andWhere(this.db.raw(search));
         }
 
-        // console.log(prepareQuery.toString());
+        // console.log("prepareQuery>>", prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
@@ -114,8 +114,8 @@ class jobModel extends BaseModel {
             prepareQuery.andWhere(this.db.raw(search));
         }
 
+        // console.log("countResult", prepareQuery.toString());
         const countResult = await prepareQuery.first();
-
         return countResult.total;
     }
 
@@ -200,7 +200,7 @@ class jobModel extends BaseModel {
       @query  where condition
     */
     async cancelJobList(query = {}, wherNot = {}, categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search = "", driverId) {
-
+        
         const currentDate = new Date(),
             formattedDate = this.DateTimeUtil.changeFormat(currentDate, 'YYYY-MM-DD');
 

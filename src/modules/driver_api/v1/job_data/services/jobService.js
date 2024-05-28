@@ -32,7 +32,7 @@ class jobService {
                 listType = requestData.type,
                 filter_by_start_date = requestData.filter_by_start_date,
                 filter_by_end_date = requestData.filter_by_end_date;
-
+let limit = this.commonConstants.LIST_LIMIT;
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
                 return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
@@ -110,21 +110,21 @@ class jobService {
                     page_no = 1;
                 }
 
-                let limit = 10;
+                // let limit = 10;
                 offset = (page_no - 1) * limit;
 
                 // Fetch total count of job 
                 const jobCount = await this.jobModel.countJobs(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query, orWhere);
-
+                
                 const totalData = offset + limit;
                 loadMore = false;
                 if (totalData < jobCount) {
                     loadMore = true;
                 }
             }
-
+           
             // Fetch job list based on the query conditions
-            const list = await this.jobModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query, orWhere);
+            const list = await this.jobModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query, orWhere, listType, limit);
             const updatedJobList = list.map(job => ({ ...job, is_direct_job: job.is_admin_assign == this.commonConstants.STATUS.YES ? this.commonConstants.JOB_DIRECT_STATUS.INDIRECT : this.commonConstants.JOB_DIRECT_STATUS.DIRECT }));
 
             let mergedJobList = [...cancelJobList, ...updatedJobList];

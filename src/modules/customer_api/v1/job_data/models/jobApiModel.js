@@ -15,7 +15,7 @@ class jobApiModel extends BaseModel {
       function to fetch job list
       @query  where condition
     */
-    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", search, andWhere = {}, orWhere = {}) {
+    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", search, andWhere = {}, orWhere = {}, listType, limit) {
 
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
@@ -68,8 +68,7 @@ class jobApiModel extends BaseModel {
         }
 
         //If offset not empty
-        if (offset) {
-            let limit = 10
+        if (listType == "all") {
             prepareQuery.offset(offset).limit(limit);
         }
 
