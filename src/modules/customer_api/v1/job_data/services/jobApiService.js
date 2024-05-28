@@ -593,61 +593,85 @@ class jobApiService {
     }
 
     /*
-       Function for payment summary
-       @request
-   */
+   Function for payment summary
+   @request
+*/
     async paymentSummary(requestData, userData) {
 
         try {
             const temp_id = this.commonHelpers.decrypt(requestData.temp_id),
                 payment_type = requestData.payment_type;
 
-            //Fetch job data
-            const jobData = await this.jobApiModel.fetchObjWithSingleRecord({ 'user_id': userData.user_id, 'id': temp_id }, ['amount', 'id', 'payment_summary'], this.tableConstants.C2C_TEMP_JOBS);
+            // Fetch job data
+            const jobData = await this.jobApiModel.fetchObjWithSingleRecord(
+                { 'user_id': userData.user_id, 'id': temp_id },
+                ['amount', 'id', 'payment_summary'],
+                this.tableConstants.C2C_TEMP_JOBS
+            );
 
             if (!jobData) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_TEMP_ID_NOT_FOUND')
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_TEMP_ID_NOT_FOUND');
             }
 
-            //Fetch processing fee
-            const processingFee = await this.jobApiModel.fetchObjWithSingleRecord({ 'pay_mode': payment_type, 'is_active': this.commonConstants.STATUS.ACTIVE }, ['flat_value', 'percent_value'], this.tableConstants.C2C_SERVICE_CHARGES);
+            // Fetch processing fee
+            const processingFee = await this.jobApiModel.fetchObjWithSingleRecord(
+                { 'pay_mode': payment_type, 'is_active': this.commonConstants.STATUS.ACTIVE },
+                ['flat_value', 'percent_value'],
+                this.tableConstants.C2C_SERVICE_CHARGES
+            );
 
             var flatValue = Number(processingFee.flat_value),
                 percentValue = Number(processingFee.percent_value),
-                amount = Number(jobData.amount),
-                discount = !jobData.payment_summary[0].discount ? 0 : Number(jobData.payment_summary[0].discount),
-                coupon_value = Number(jobData.payment_summary[0].value),
-                coupon_code = Number(jobData.payment_summary[0].coupon_code);
+                amount = Number(jobData.amount);
 
-            //calculate processing fee
-            const applyProcessingFee = (amount * (percentValue / 100)) + Number(flatValue),
-                total_amount = Number(Number(amount) + Number(applyProcessingFee)) - Number(discount),
-                admin_commission = await this.jobApiModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
+            jobData.payment_summary = JSON.parse(jobData.payment_summary);
+
+            var discount = !jobData.payment_summary[0].discount ? 0 : Number(jobData.payment_summary[0].discount),
+                coupon_value = jobData.payment_summary[0].coupon_code_value,
+                coupon_code = jobData.payment_summary[0].coupon_code;
+
+            // Calculate discounted amount
+            let discountedAmount = amount - discount;
+
+            // Calculate processing fee on the discounted amount
+            const applyProcessingFee = (discountedAmount * (percentValue / 100)) + flatValue;
+
+            // Calculate total amount
+            const total_amount = discountedAmount + applyProcessingFee;
+
+            // Fetch admin commission
+            const admin_commission = await this.jobApiModel.fetchObjWithSingleRecord(
+                { 'option_name': 'commission', 'option_type': 'commission' },
+                ['option_value'],
+                this.tableConstants.C2C_OPTIONS
+            );
 
             // Create a JSON object
             const jsonObject = [{
                 amount: amount.toFixed(2),
                 processing_fee: applyProcessingFee.toFixed(2),
-                discount: Number(jobData.payment_summary[0].discount),
+                discount: discount.toFixed(2),
                 total_amount: total_amount.toFixed(2),
                 payment_mode: payment_type,
                 currency_code: this.commonConstants.CURRENCY.CODE,
                 currency_symbol: this.commonConstants.CURRENCY.SYMBOL,
-                admin_commission: admin_commission
+                coupon_code: coupon_code,
+                coupon_code_value: coupon_value,
+                admin_commission: admin_commission.option_value
             }];
 
-            const updateData = { "payment_summary": JSON.stringify(jsonObject) }
+            const updateData = { "payment_summary": JSON.stringify(jsonObject) };
 
             await this.jobApiModel.updateObj(updateData, { 'id': jobData.id }, this.tableConstants.C2C_TEMP_JOBS);
 
-            //Create response
+            // Create response
             const response = {
                 amount: amount.toFixed(2),
                 processing_fee: applyProcessingFee.toFixed(2),
-                discount: Number(jobData.payment_summary[0].discount),
+                discount: discount.toFixed(2),
                 total_amount: total_amount.toFixed(2),
-                coupon_value: coupon_value,
                 coupon_code: coupon_code,
+                coupon_code_value: coupon_value,
                 payment_mode: payment_type,
                 currency_code: this.commonConstants.CURRENCY.CODE,
                 currency_symbol: this.commonConstants.CURRENCY.SYMBOL
@@ -662,6 +686,7 @@ class jobApiService {
             return error;
         }
     }
+
 
     async trackJob(req) {
         try {
