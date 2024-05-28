@@ -315,6 +315,39 @@ class jobModel extends BaseModel {
         });
         return prepareQuery;
     }
+
+    /** 
+      function to fetch monthly jobs date list
+      @query  where condition
+    */
+    async monthlyJobsDate(where, reqQuery) {
+        try {
+            //Define job status
+            const jobStatus = this.commonConstants.JOB.JOB_STATUS
+
+            const res = this.db(`${tableConstants.C2C_JOBS} as job`)
+                .select(this.db.raw("DATE_FORMAT(availability_date, '%Y-%m-%d') as date"))
+                .where(where)
+                .andWhere(function () {
+                    this.where('job_status', jobStatus.PENDING)
+                        .orWhere('job_status', jobStatus.INPROGRESS)
+                })
+                .andWhereRaw(`EXTRACT(MONTH FROM availability_date) = ?`, [reqQuery.month])
+                .andWhereRaw(`EXTRACT(YEAR FROM availability_date) = ?`, [reqQuery.year])
+                .groupBy('availability_date');
+
+            const result = await res;
+
+            const jobDates = result.map(row => row.date);
+
+        return { jobDates };
+           
+        } catch (error) {
+            return error;
+        }
+    }
+
+    
 }
 
 module.exports = jobModel
