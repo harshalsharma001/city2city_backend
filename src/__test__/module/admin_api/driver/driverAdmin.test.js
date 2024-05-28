@@ -1,136 +1,116 @@
-// import app from "~/index";
-// import request from 'supertest';
-// import path from "path";
-// import { LocalStorage } from "node-localstorage";
+import app from "~/index";
+import request from 'supertest';
+import path from "path";
+import { LocalStorage } from "node-localstorage";
 
-// const fs = require('fs'),
-//     container = require('~/dependency'),
-//     commonHelpers = container.resolve("commonHelpers"),
-//     BaseModel = container.resolve("BaseModel"),
-//     tableConstants = container.resolve("tableConstants"),
-//     commonConstants = container.resolve("commonConstants");
-
-
-// var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
-//     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
-//     vehicleData = JSON.parse(localStorage.getItem('AdminData')).vehicleData,
-//     vehicle_id,
-//     master_id;
-// let metaData = JSON.parse(localStorage.getItem('AdminData')).metaData;
-
-// describe('Admin master test cases', () => {
-
-//     beforeAll(async () => {
-//         // await BaseModel.truncateTable(tableConstants.C2C_USERS);
-//         await BaseModel.truncateTable(tableConstants.C2C_VEHICLE_INFOS);
-
-//     });
+const fs = require('fs'),
+    container = require('~/dependency'),
+    commonHelpers = container.resolve("commonHelpers"),
+    BaseModel = container.resolve("BaseModel"),
+    tableConstants = container.resolve("tableConstants"),
+    commonConstants = container.resolve("commonConstants");
 
 
-//     test('test endpoint /admin/vehicle-type when success', async () => {
+var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
+    apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
+    vehicleData = JSON.parse(localStorage.getItem('AdminData')).vehicleData,
+    vehicle_id;
 
-//         var data = { ...vehicleData };
+describe('Admin driver test cases', () => {
 
-//         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+    beforeAll(async () => {
+        // await BaseModel.truncateTable(tableConstants.C2C_USERS);
+        await BaseModel.truncateTable(tableConstants.C2C_VEHICLE_INFOS);
 
-//         const response = await request(app).post('/admin/vehicle-type').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
+    });
 
-//         expect(response.body.code).toBe(200);
-//         expect(response.body).toHaveProperty("data");
+     // Driver list
 
-//     });
+     test('test endpoint /admin/driver-list when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/admin/driver-list').set({});
+        expect(response.body.code).toBe(100);
+    });
 
-//     // vehicle list
+    test('test endpoint /admin/driver-list when vehicle list displayed successfully', async () => {
 
-//     test('test endpoint /admin/vehicle-type when any header missing or entered wrong', async () => {
-//         const response = await request(app).get('/admin/vehicle-type').set({});
-//         expect(response.body.code).toBe(100);
-//     });
+        const response = await request(app).get('/admin/driver-list').set(apiHeader);
+        vehicle_id = response.body.data.vehicleList[0].id;
+        expect(response.body.code).toBe(200);
+    });
 
-//     test('test endpoint /admin/vehicle-type when vehicle list displayed successfully', async () => {
+    // Driver test cases
 
-//         const response = await request(app).get('/admin/vehicle-type').set(apiHeader);
-//         vehicle_id = response.body.data.vehicleList[0].id;
-//         expect(response.body.code).toBe(200);
-//     });
+    test('test endpoint /admin/driver-details when any header missing or entered wrong', async () => {
+        const response = await request(app).post('/admin/driver-details').set({});
+        expect(response.body.code).toBe(100);
+    });
 
-//     // add vehicle type test cases
+    test('test endpoint /admin/driver-details when any keys are missing in from body ', async () => {
+        const response = await request(app).post('/admin/driver-details').set(apiHeader).send();
+        expect(response.body.code).toBe(105);
+    });
 
-//     test('test endpoint /admin/vehicle-type when any header missing or entered wrong', async () => {
-//         const response = await request(app).post('/admin/vehicle-type').set({});
-//         expect(response.body.code).toBe(100);
-//     });
+    test('test endpoint /admin/driver-details when invalid vehicle is given', async () => {
 
-//     test('test endpoint /admin/vehicle-type when any keys are missing in from body ', async () => {
-//         const response = await request(app).post('/admin/vehicle-type').set(apiHeader).send();
-//         expect(response.body.code).toBe(105);
-//     });
+        var data = { ...vehicleData };
+        data.vehicle_id = '123456';
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
 
-//     test('test endpoint /admin/vehicle-type when invalid vehicle is given', async () => {
+        const response = await request(app).post('/admin/driver-details').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
 
-//         var data = { ...vehicleData };
-//         data.vehicle_id = '123456';
-//         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        expect(response.body.code).toBe(131);
+        expect(response.body).toHaveProperty("data");
 
-//         const response = await request(app).post('/admin/vehicle-type').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
+    });
 
-//         expect(response.body.code).toBe(131);
-//         expect(response.body).toHaveProperty("data");
+    test('test endpoint /admin/driver-details when vehicle image not given', async () => {
 
-//     });
+        var data = { ...vehicleData };
+        const response = await request(app).post('/admin/driver-details').set(apiHeader).field(data);
 
-//     test('test endpoint /admin/vehicle-type when vehicle image not given', async () => {
+        expect(response.body.code).toBe(124);
+        expect(response.body).toHaveProperty("data");
 
-//         // const fetchCategory = await BaseModel.fetchAll(tableConstants.C2C_CATEGORIES);
+    });
 
-//         var data = { ...vehicleData };
+    test('test endpoint /admin/driver-details when invalid image extension is given', async () => {
 
-//         // data.category_id = await commonHelpers.encrypt(fetchCategory[0].id);
-//         const response = await request(app).post('/admin/vehicle-type').set(apiHeader).field(data);
+        var data = { ...vehicleData };
+        data.vehicle_id = vehicle_id;
 
-//         expect(response.body.code).toBe(124);
-//         expect(response.body).toHaveProperty("data");
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_video.mp4'));
+        const response = await request(app).post('/admin/driver-details').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_video.mp4');
 
-//     });
+        expect(response.body.code).toBe(130);
+        expect(response.body).toHaveProperty("data");
 
-//     test('test endpoint /admin/vehicle-type when invalid image extension is given', async () => {
+    });
 
-//         var data = { ...vehicleData };
-//         data.vehicle_id = vehicle_id;
+    test('test endpoint /admin/driver-details when updated successfully', async () => {
 
-//         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_video.mp4'));
-//         const response = await request(app).post('/admin/vehicle-type').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_video.mp4');
+        var data = { ...vehicleData };
+        data.vehicle_id = vehicle_id;
 
-//         expect(response.body.code).toBe(130);
-//         expect(response.body).toHaveProperty("data");
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
 
-//     });
+        const response = await request(app).post('/admin/driver-details').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
 
-//     test('test endpoint /admin/vehicle-type when updated successfully', async () => {
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
 
-//         var data = { ...vehicleData };
-//         data.vehicle_id = vehicle_id;
+    });
 
-//         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+    test('test endpoint /admin/driver-details when vehicle name already exists', async () => {
 
-//         const response = await request(app).post('/admin/vehicle-type').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
+        var data = { ...vehicleData };
 
-//         expect(response.body.code).toBe(200);
-//         expect(response.body).toHaveProperty("data");
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
 
-//     });
+        const response = await request(app).post('/admin/driver-details').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
+        expect(response.body.code).toBe(178);
+        expect(response.body).toHaveProperty("data");
 
-//     test('test endpoint /admin/vehicle-type when vehicle name already exists', async () => {
-
-//         var data = { ...vehicleData };
-
-//         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
-
-//         const response = await request(app).post('/admin/vehicle-type').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
-//         expect(response.body.code).toBe(178);
-//         expect(response.body).toHaveProperty("data");
-
-//     });
+    });
 //     /********************************************************************************************/
 //     // Test cases for delete vehicle
 //     test('test endpoint /admin/vehicle-type/:vehicle_id when any header missing or entered wrong', async () => {
@@ -289,4 +269,4 @@
 //     });
 //     /*******************************************************************************/
 
-// });
+});
