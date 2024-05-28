@@ -337,13 +337,11 @@ class jobModel extends BaseModel {
                 .groupBy('availability_date');
 
             const result = await res;
-            
+
             const jobDates = result.map(row => row.date);
 
         return { jobDates };
            
-            return result ;
-        
         } catch (error) {
             return error;
         }
