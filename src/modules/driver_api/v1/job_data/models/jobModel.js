@@ -15,7 +15,7 @@ class jobModel extends BaseModel {
       function to fetch job list
       @query  where condition
     */
-    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere) {
+    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere, andWhere) {
 
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
@@ -36,9 +36,14 @@ class jobModel extends BaseModel {
             // .leftJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "job.driver_id")
 
             .where(query)
-            .orWhere(orWhere)
             .orderBy("job.created_at", "DESC")
         // .groupBy("job_item.id");
+
+        if (orWhere && andWhere) {
+            prepareQuery.where(function (q) {
+                q.orWhere(andWhere).orWhere(orWhere);
+            });
+        }
 
         if (wherein.length > 0) {
             prepareQuery = prepareQuery.whereIn(whereinkey, wherein);
@@ -73,18 +78,23 @@ class jobModel extends BaseModel {
             prepareQuery.andWhere(this.db.raw(search));
         }
 
-        // console.log(prepareQuery.toString());
+        console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
         return prepareQuery;
     }
 
-    async countJobs(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere) {
+    async countJobs(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere, andWhere) {
         let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
             .count('* as total')
             .where(query)
-            .orWhere(orWhere);
+
+        if (orWhere && andWhere) {
+            prepareQuery.where(function (q) {
+                q.orWhere(andWhere).orWhere(orWhere);
+            });
+        }
 
         if (wherein.length > 0) {
             prepareQuery = prepareQuery.whereIn(whereinkey, wherein);

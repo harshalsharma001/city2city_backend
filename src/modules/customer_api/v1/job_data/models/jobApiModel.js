@@ -83,6 +83,63 @@ class jobApiModel extends BaseModel {
         return prepareQuery;
     }
 
+    async jobListCount(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, search, andWhere = {}, orWhere = {}) {
+
+        // Remove the columns to be selected, replace with count
+        const column = this.db.raw('COUNT(*) as count');
+    
+        let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
+            .select(column)
+    
+            .innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as v`, "v.id", "job.vehicle_type_id")
+    
+            .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md1`, function () {
+                this.on("md1.id", "job.helper_id"); // Helper join
+            })
+            .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md2`, function () {
+                this.on("md2.id", "job.source_floor_id"); // Source floor join
+            })
+            .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md3`, function () {
+                this.on("md3.id", "job.destination_floor_id"); // Destination floor join
+            })
+    
+            .innerJoin(`${tableConstants.C2C_CATEGORIES} as c`, "c.id", "job.category_id")
+    
+            .where(query);
+    
+        if (orWhere && andWhere) {
+            prepareQuery.where(function (q) {
+                q.orWhere(andWhere).orWhere(orWhere);
+            });
+        }
+        if (wherein.length > 0) {
+            prepareQuery = prepareQuery.whereIn(whereinkey, wherein);
+        }
+        // For date filter
+        if (date !== undefined && date !== "") {
+            prepareQuery.whereRaw(`date(job.availability_date) = '${date}'`);
+        }
+    
+        if (filter_by_start_date && filter_by_end_date) {
+            prepareQuery.whereBetween(`job.availability_date`, [filter_by_start_date, filter_by_end_date]);
+        }
+    
+        // For category filter
+        if (categoryArray.length > 0) {
+            prepareQuery.whereIn('job.category_id', categoryArray);
+        }
+    
+        if (search && search != "") {
+            prepareQuery.andWhere(this.db.raw(search));
+        }
+    
+        prepareQuery = prepareQuery.then((res) => {
+            return res[0].count; // Return the count
+        });
+    
+        return prepareQuery;
+    }
+    
     /** 
       Function to fetch job count
       @query where condition
