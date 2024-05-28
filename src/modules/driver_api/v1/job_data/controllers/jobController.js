@@ -36,6 +36,12 @@ class jobController {
         const returnData = await this.jobService.requestForPayout(req.params, req.user, req.body);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
+
+    // Get monthly jobs date list controller
+    async monthlyJobsDate(req, res, next) {
+        const returnData = await this.jobService.monthlyJobsDate(req.query, req.user);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 }
 
 module.exports = jobController; // export module 

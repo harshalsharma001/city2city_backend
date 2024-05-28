@@ -15,8 +15,8 @@ class jobModel extends BaseModel {
       function to fetch job list
       @query  where condition
     */
-    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere, listType, limit) {
-        
+    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere, andWhere, listType, limit) {
+
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
             "job.job_status", "job.request_status", "job.category_id", "md.value_name as helper", "c.name as category_name",
@@ -36,9 +36,14 @@ class jobModel extends BaseModel {
             // .leftJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "job.driver_id")
 
             .where(query)
-            .orWhere(orWhere)
             .orderBy("job.created_at", "DESC")
         // .groupBy("job_item.id");
+
+        if (orWhere && andWhere) {
+            prepareQuery.where(function (q) {
+                q.orWhere(andWhere).orWhere(orWhere);
+            });
+        }
 
         if (wherein.length > 0) {
             prepareQuery = prepareQuery.whereIn(whereinkey, wherein);
@@ -80,11 +85,16 @@ class jobModel extends BaseModel {
         return prepareQuery;
     }
 
-    async countJobs(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere) {
+    async countJobs(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere, andWhere) {
         let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
             .count('* as total')
             .where(query)
-            .orWhere(orWhere);
+
+        if (orWhere && andWhere) {
+            prepareQuery.where(function (q) {
+                q.orWhere(andWhere).orWhere(orWhere);
+            });
+        }
 
         if (wherein.length > 0) {
             prepareQuery = prepareQuery.whereIn(whereinkey, wherein);
@@ -305,6 +315,39 @@ class jobModel extends BaseModel {
         });
         return prepareQuery;
     }
+
+    /** 
+      function to fetch monthly jobs date list
+      @query  where condition
+    */
+    async monthlyJobsDate(where, reqQuery) {
+        try {
+            //Define job status
+            const jobStatus = this.commonConstants.JOB.JOB_STATUS
+
+            const res = this.db(`${tableConstants.C2C_JOBS} as job`)
+                .select(this.db.raw("DATE_FORMAT(availability_date, '%Y-%m-%d') as date"))
+                .where(where)
+                .andWhere(function () {
+                    this.where('job_status', jobStatus.PENDING)
+                        .orWhere('job_status', jobStatus.INPROGRESS)
+                })
+                .andWhereRaw(`EXTRACT(MONTH FROM availability_date) = ?`, [reqQuery.month])
+                .andWhereRaw(`EXTRACT(YEAR FROM availability_date) = ?`, [reqQuery.year])
+                .groupBy('availability_date');
+
+            const result = await res;
+
+            const jobDates = result.map(row => row.date);
+
+        return { jobDates };
+           
+        } catch (error) {
+            return error;
+        }
+    }
+
+    
 }
 
 module.exports = jobModel

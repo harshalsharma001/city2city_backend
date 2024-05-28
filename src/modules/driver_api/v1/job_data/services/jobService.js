@@ -32,7 +32,8 @@ class jobService {
                 listType = requestData.type,
                 filter_by_start_date = requestData.filter_by_start_date,
                 filter_by_end_date = requestData.filter_by_end_date;
-let limit = this.commonConstants.LIST_LIMIT;
+            let limit = this.commonConstants.LIST_LIMIT;
+            
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
                 return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
@@ -61,11 +62,13 @@ let limit = this.commonConstants.LIST_LIMIT;
             }
 
             // Define query conditions when list type is pending 
-            let where, whereInKey, whereInReq, orWhere = {}, offset, loadMore;
+            let where, whereInKey, whereInReq, orWhere = {}, offset, loadMore, andWhere = {};
             if (listType == this.commonConstants.JOB_LIST_TYPE.PENDING) { // For pending job list
                 where = {
                     'job.driver_id': userData.user_id,
                     job_status: this.commonConstants.JOB.JOB_STATUS.PENDING,
+                }
+                andWhere = {
                     request_status: this.commonConstants.JOB.REQUEST_STATUS.PENDING
                 }
                 orWhere = {
@@ -114,17 +117,18 @@ let limit = this.commonConstants.LIST_LIMIT;
                 offset = (page_no - 1) * limit;
 
                 // Fetch total count of job 
-                const jobCount = await this.jobModel.countJobs(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query, orWhere);
-                
+                const jobCount = await this.jobModel.countJobs(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query, orWhere, andWhere);
+
                 const totalData = offset + limit;
                 loadMore = false;
                 if (totalData < jobCount) {
                     loadMore = true;
                 }
             }
-           
+
             // Fetch job list based on the query conditions
-            const list = await this.jobModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query, orWhere, listType, limit);
+            const list = await this.jobModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query, orWhere, andWhere, listType, limit);
+
             const updatedJobList = list.map(job => ({ ...job, is_direct_job: job.is_admin_assign == this.commonConstants.STATUS.YES ? this.commonConstants.JOB_DIRECT_STATUS.INDIRECT : this.commonConstants.JOB_DIRECT_STATUS.DIRECT }));
 
             let mergedJobList = [...cancelJobList, ...updatedJobList];
@@ -624,6 +628,38 @@ let limit = this.commonConstants.LIST_LIMIT;
                 // return login success response
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
             }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /*
+        Function to get jobs date according to month
+        @requestData request req body
+   */
+    async monthlyJobsDate(reqQuery, userData) {
+        try {
+
+            // Check user type
+            if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
+            }
+
+            // Define conditions for fetching job data details
+            const where = {
+                driver_id: userData.user_id,
+                request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT
+            }
+            // Fetch job details from the database
+            const jobData = await this.jobModel.monthlyJobsDate(where, reqQuery);
+
+            // return success response
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobData)
+
 
         } catch (error) {
             // Log any errors that occur
