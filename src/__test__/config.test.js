@@ -123,9 +123,9 @@ describe('Initial test configuration', () => {
                     'time': 10
                 },
                 profileData:{
-                    'old_password':'Mindiii@123',
-                    'password':'Mindiii@123',
-                    'confirm_password':'Mindiii@123'
+                    'old_password':'Admin@1234',
+                    'password':'Admin@1234',
+                    'confirm_password':'Admin@1234'
                 }
             }
         ));
