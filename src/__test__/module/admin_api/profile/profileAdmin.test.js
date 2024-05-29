@@ -52,46 +52,30 @@ describe('Admin profile test cases', () => {
         expect(response.body.code).toBe(105);
     });
 
-  test('test endpoint /admin/update-profile when update category', async () => {
+    test('test endpoint /admin/update-profile when update profile', async () => {
+      
+        var data = {'full_name':"New admin"}
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_video.mp4'));
+       
+        // delete data.time;
+        const response = await request(app).post('/admin/update-profile').set(apiHeader).field(data).attach('profile_img', imageBuffer1, 'test_video.mp4');
+    
+        expect(response.body.code).toBe(198);
+        expect(response.body).toHaveProperty("data");
+  });
+
+    test('test endpoint /admin/update-profile when update profile', async () => {
         
         // var data = { ...categoryData };
         var data = {'full_name':"New admin"}
         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
-        data.category_id = parent_id1;
-        delete data.parent_id;
+       
         // delete data.time;
-        const response = await request(app).post('/admin/update-profile').set(apiHeader).field(data).attach('category_icon', imageBuffer1, 'test_image.png');
+        const response = await request(app).post('/admin/update-profile').set(apiHeader).field(data).attach('profile_img', imageBuffer1, 'test_image.png');
     
-        expect(response.body.code).toBe(210);
-        expect(response.body).toHaveProperty("data");
-  });
-
-
-
-
-    test('test endpoint /admin/update-profile when invalid rating id is given', async () => {
-
-        var data = {full_name};
-
-        const response = await request(app).post('/admin/update-profile').set(apiHeader).send(data);
-        expect(response.body.code).toBe(195);
-
-    });
-
-    test('test endpoint /admin/update-profile when service charge updated successfully', async () => {
-
-        var data = {
-            review_title:"Dummy title",
-            review_desc:"Dummy rating description",
-            rating:"4",
-            rating_id:rating_id
-        };
-
-        const response = await request(app).post('/admin/update-profile').set(apiHeader).send(data);
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
-
-    });
+  });
     /************************************************************************************/
 
     test('test endpoint /admin/change-password when any header missing or entered wrong', async () => {

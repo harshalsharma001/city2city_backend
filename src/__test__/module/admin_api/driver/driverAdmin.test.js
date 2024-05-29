@@ -31,10 +31,11 @@ describe('Admin driver test cases', () => {
         expect(response.body.code).toBe(100);
     });
 
-    test('test endpoint /admin/driver-list when vehicle list displayed successfully', async () => {
+    test('test endpoint /admin/driver-list when driver list displayed successfully', async () => {
 
         const response = await request(app).get('/admin/driver-list').set(apiHeader);
-        vehicle_id = response.body.data.vehicleList[0].id;
+        console.log("response.body.data of driver", response.body.data);
+        // vehicle_id = response.body.data.driverList[0].id;
         expect(response.body.code).toBe(200);
     });
 
