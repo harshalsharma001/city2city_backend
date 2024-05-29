@@ -121,6 +121,11 @@ describe('Initial test configuration', () => {
                     'name': 'Red',
                     'value_code': 'F##1213',
                     'time': 10
+                },
+                profileData:{
+                    'old_password':'Mindiii@123',
+                    'password':'Mindiii@123',
+                    'confirm_password':'Mindiii@123'
                 }
             }
         ));
