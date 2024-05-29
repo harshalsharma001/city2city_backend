@@ -122,17 +122,20 @@ const deleteSchema = {
 // Update password field validation 
 export const tutorialValidator = function (req, res, next) {
     if (req.body.type == "update" && (!req.body.vid_id || req.body.vid_id == '')) {
-      
+        
         const isValid = validateSchema(req, updateSchema);
         /** Check if isvalid status false return validation response */
-
+        
         if (!isValid.status) {
             /**  Return response */
             return res.status(isValid.status_code).json(isValid.error);
         }
         next();
     } else if (req.body.type == "update") {
-     
+       
+        if (req.body.description == '') {
+                delete updateSchema.properties.description;
+          }
         updateSchema.properties.vid_id = {
             type: "string",
             minLength: 1,

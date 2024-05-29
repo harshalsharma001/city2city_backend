@@ -223,6 +223,7 @@ class jobApiService {
                 listType = requestData.type,
                 filter_by_start_date = requestData.filter_by_start_date,
                 filter_by_end_date = requestData.filter_by_end_date;
+                let limit = this.commonConstants.LIST_LIMIT;
 
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.CUSTOMER) {
@@ -263,7 +264,6 @@ class jobApiService {
                     page_no = 1;
                 }
 
-                let limit = 10;
                 offset = (page_no - 1) * limit;
 
                 // Fetch total count of job 
@@ -300,7 +300,7 @@ class jobApiService {
             }
 
             // Fetch job list based on the query conditions
-            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, search_query, andWhere, orWhere);
+            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, search_query, andWhere, orWhere, listType, limit);
 
             // Process job list data
             const jobListData = await Promise.all(jobList.map(async job => {
