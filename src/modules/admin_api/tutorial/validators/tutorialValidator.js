@@ -87,16 +87,6 @@ const updateVideoSchema = {
     type: "object",
 
     properties: {
-        description: {
-            type: "string",
-            minLength: 2,
-            maxLength: 500,
-            errorMessage: {
-                type: "The description field must be a string",
-                minLength: "Description should have minimum 2 characters.",
-                maxLength: "Description may have maximum 500 characters."
-            }
-        },
         type: {
             enum: ["add", "update", "delete"],
             errorMessage: {
@@ -179,9 +169,9 @@ export const tutorialValidator = function (req, res, next) {
         next();
     } else if (req.body.type == "update") {
        
-        if (req.body.description == '') {
-                delete updateSchema.properties.description;
-          }
+        // if (req.body.description == '') {
+        //         delete updateSchema.properties.description;
+        //   }
         
         const isValid = validateSchema(req, updateVideoSchema);
         /** Check if isvalid status false return validation response */
