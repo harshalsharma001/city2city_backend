@@ -103,10 +103,11 @@ describe('Admin master test cases', () => {
 
     });
 
-    test('test endpoint /admin/vehicle-type when updated successfully', async () => {
+    test('test endpoint /admin/vehicle-type when success', async () => {
 
         var data = { ...vehicleData };
-        data.vehicle_id = vehicle_id;
+        // data.vehicle_id = vehicle_id;
+        data.vehicle_name = "bus";
 
         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
 
@@ -322,6 +323,12 @@ describe('Admin master test cases', () => {
 
     test('test endpoint /admin/master-data/:master_id/changeStatus for test success response', async () => {
         const response = await request(app).put(`/admin/master-data/${master_id}/changeStatus`).set(apiHeader).send({ 'status': '0' });
+        console.log(response.body);
+        expect(response.body.code).toBe(200);
+    });
+
+    test('test endpoint /admin/master-data/:master_id/changeStatus for test success response', async () => {
+        const response = await request(app).put(`/admin/master-data/${master_id}/changeStatus`).set(apiHeader).send({ 'status': '1' });
         console.log(response.body);
         expect(response.body.code).toBe(200);
     });
