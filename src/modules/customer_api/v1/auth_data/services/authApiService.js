@@ -66,17 +66,17 @@ class authApiService {
 
         if (email) {
 
-            var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.C2C_USERS);
+            var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email, "is_deleted": this.commonConstants.STATUS.NO }, this.tableConstants.C2C_USERS);
 
 
-            if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == signup_type && fetchExistingUserByEmail.user_role == this.commonConstants.USER_TYPE.DRIVER) {
+            if (fetchExistingUserByEmail && fetchExistingUserByEmail.signup_type == signup_type && fetchExistingUserByEmail.user_role == this.commonConstants.USER_TYPE.DRIVER) {
 
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USERS_ALREADY_ASSOSIATED_WITH_DRIVER')
 
             }
 
 
-            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == signup_type && fetchExistingUserByEmail.user_role == this.commonConstants.USER_TYPE.CUSTOMER) {
+            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.signup_type == signup_type && fetchExistingUserByEmail.user_role == this.commonConstants.USER_TYPE.CUSTOMER) {
 
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_EXIST')
 
@@ -84,7 +84,7 @@ class authApiService {
             }
 
 
-            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL) {
+            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL) {
                 return {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('EMAIL_LINKED_WITH_SOCIAL'),
@@ -92,7 +92,7 @@ class authApiService {
             }
 
 
-            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == this.commonConstants.SIGNUP_TYPE.NORMAL) {
+            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.signup_type == this.commonConstants.SIGNUP_TYPE.NORMAL) {
                 return {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('EMAIL_LINKED_WITH_NORMAL'),
@@ -102,7 +102,7 @@ class authApiService {
 
         // if phone _number not empty then check phone number 
         if (phone_num && dial_code) {
-            var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_num }, this.tableConstants.C2C_USERS);
+            var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_num, "is_deleted": this.commonConstants.STATUS.NO }, this.tableConstants.C2C_USERS);
 
             if (fetchExistingUserByPhoneNum && (fetchExistingUserByPhoneNum.phone_number == phone_num && fetchExistingUserByPhoneNum.dial_code == dial_code)) {
                 return {
@@ -191,7 +191,7 @@ class authApiService {
                     const updateData = {
                         stripe_customer_id: customer.id,
                     };
-                  const updatedData =  await this.authApiModel.updateObj(updateData, { 'id': userId[0] }, this.tableConstants.C2C_USERS);
+                    const updatedData = await this.authApiModel.updateObj(updateData, { 'id': userId[0] }, this.tableConstants.C2C_USERS);
 
                 }
             }

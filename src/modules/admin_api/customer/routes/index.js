@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { customerIdValidator } from "../validators/customerIdValidator";
+import { guestCustomerValidator } from "../validators/guestCustomerValidator";
 
 // create object for customer controller routes
 const customer = new Router();
@@ -16,5 +17,8 @@ customer.get("/customer-list", checkApiHeaders, jwtVerifyToken, verifyAccess, (r
 
 // Create routes for customer details service method in customerController
 customer.post("/customer-details", checkApiHeaders, jwtVerifyToken, verifyAccess, customerIdValidator, (req, res, next) => { customerController.customerDetails(req, res, next); });
+
+// Create routes for creating guest customer service method in customerController
+customer.post("/create-guest-customer", checkApiHeaders, jwtVerifyToken, verifyAccess, guestCustomerValidator, (req, res, next) => { customerController.createGuestCustomer(req, res, next); });
 
 export { customer };

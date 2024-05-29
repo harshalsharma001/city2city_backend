@@ -267,6 +267,14 @@ const schema = {
 
         },
 
+        customer_id: {
+            type: "string",
+            errorMessage: {
+                type: 'The customer id field must be a string',
+            },
+
+        },
+
         amount: {
             type: "number",
             // maximum: 1000000, // Maximum value allowed for the amount (adjust as needed)
@@ -367,6 +375,10 @@ export const createJobValidator = async function (req, res, next) {
     if (req.body.category_json && (await commonHelpers.isValidJson(req.body.category_json) != false)) {
         /** Parse the category json data */
         req.body.category_json = JSON.parse(req.body.category_json)
+    }
+
+    if (req.body.customer_id !== undefined && req.body.customer_id.trim() == '') {
+        delete req.body.customer_id;
     }
 
     const isValid = validateSchema(req, schema);
