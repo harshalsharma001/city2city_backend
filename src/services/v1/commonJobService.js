@@ -219,6 +219,7 @@ class commonJobService {
                 category_json = req.body.category_json,
                 helper_id = this.commonHelpers.decrypt(req.body.helper_id),
                 add_stop = req.body.add_stop,
+                customer_id = this.commonHelpers.decrypt(req.body.customer_id),
                 // amount = req.body.amount,
                 source_property_type_id = this.commonHelpers.decrypt(req.body.source_property_type_id),
                 destination_property_type_id = this.commonHelpers.decrypt(req.body.destination_property_type_id),
@@ -560,6 +561,19 @@ class commonJobService {
 
             } else if (userRole == this.commonConstants.USER_TYPE.ADMIN) { // For admin
 
+                if (!customer_id) {
+                    /** Error response */
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CUSTOMER_ID_REQUIRED')
+                }
+                console.log(customer_id);
+                const customerData = await this.baseModel.fetchFirstObj({ 'id': customer_id }, this.tableConstants.C2C_USERS);
+                console.log(customerData);
+
+                if (!customerData) {
+                    /** Error response */
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CUSTOMER_ID_INVALID')
+                }
+
                 const applyProcessingFee = 0;
                 let total_amount = Number(amount) + Number(applyProcessingFee);
 
@@ -595,7 +609,7 @@ class commonJobService {
 
                 insertJobData.payment_summary = JSON.stringify(jsonObjectForAdmin)
                 insertJobData.is_admin_created = this.commonConstants.STATUS.YES;
-                insertJobData.user_id = null;
+                insertJobData.user_id = customer_id;
                 const jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_JOBS);
 
                 if (jobData) {

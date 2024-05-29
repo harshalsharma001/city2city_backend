@@ -17,6 +17,11 @@ class customerController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    //Create guest customer controller
+    async createGuestCustomer(req, res, next) {
+        const returnData = await this.customerService.createGuestCustomer(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 
 }
 
