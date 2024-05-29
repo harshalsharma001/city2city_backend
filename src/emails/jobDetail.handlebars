@@ -1,238 +1,197 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{appName}}</title>
-    <link href="https://fonts.google.com/">
+    <link href="https://fonts.googleapis.com/css2?family=Asap:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Asap', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            background-color: #fff;
+            box-shadow: 0px 3px 12px 0px #ccc;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .header,
+        .footer {
+            background-color: #0F7DFF;
+            color: #fff;
+            text-align: left;
+            padding: 20px 30px;
+        }
+
+        .header img {
+            width: 80px;
+        }
+
+        .body {
+            padding: 20px 30px;
+        }
+
+        .section {
+            background-color: #fff;
+            margin-bottom: 20px;
+            padding: 20px;
+            box-shadow: 0px 0px 6px 0 #e4e4e4;
+            border-radius: 8px;
+        }
+
+        .section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 0 12px 0;
+        }
+
+        .section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .section ul li {
+            font-size: 14px;
+        }
+
+        .section ul li img {
+            width: 25px;
+            height: 25px;
+            margin-right: 15px;
+        }
+
+        .section ul li p {
+            margin: 0;
+        }
+
+        .section ul li b {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .summary-table td {
+            padding: 10px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .summary-table td:last-child {
+            text-align: right;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+            color: rgba(158, 158, 158, 1);
+        }
+    </style>
 </head>
 
 <body>
-    <table
-        style="width:100%;text-align: center;width:100%; max-width:650px;margin: 50px auto; background-color: #fff;box-shadow: 0px 3px 12px 0px #ccc;font-family: 'Asap', sans-serif;">
-        <tr style=" text-align: center;">
-            <th>
-                <ul
-                    style="width: 100%;display: block;list-style-type: none;margin-bottom: 7px;margin-top: 7px;margin-left: -40px;">
-                    <li style="text-align: left;"><img
-                            style="width: 100%;max-width: 80px;text-align: left;margin-left: 30px;" src="{{logo_img}}">
+    <div class="container">
+        <div class="header">
+            <img src="{{logo_img}}" alt="Logo">
+            <p>Hi, <b>{{driverDetail.first_name}} {{driverDetail.last_name}}</b></p>
+            <p style="font-size: 15px; color: #e4e4e4;">Here is your job detail</p>
+        </div>
+
+        <div class="body">
+            <div class="section">
+                <h3>Job Summary</h3>
+                <ul>
+                    <li><img src="{{admin_base_url}}/image/location.png" alt="Location"></li>
+                    <li>
+                        <b>Source Location</b>
+                        <p>{{jobData.source_location}}</p>
                     </li>
                 </ul>
-            </th>
-        </tr>
-        <tr style="background-color: #0F7DFF;">
-            <td style="color: #fff;font-weight: 400;text-align: left;padding: 20px 30px 0px 30px;font-size: 18px;">Hii,
-                <b style="color: #fff;">{{driverDetail.first_name}}{{driverDetail.last_name}}</b>
-                <p style="font-size: 15px;color: #e4e4e4;margin-top: 9px;">Here is your job detail</p>
-            </td>
-        </tr>
+                <ul>
+                    <li><img src="{{admin_base_url}}/image/location.png" alt="Location"></li>
+                    <li>
+                        <b>Destination Location</b>
+                        <p>{{jobData.destination_location}}</p>
+                    </li>
+                </ul>
+                <ul>
+                    <li><img src="{{admin_base_url}}/image/timetable.png" alt="Date"></li>
+                    <li>
+                        <b>Date</b>
+                        <p>{{jobData.availability_date}}</p>
+                    </li>
+                </ul>
+                <ul>
+                    <li><img src="{{admin_base_url}}/image/timetable.png" alt="Time"></li>
+                    <li>
+                        <b>Time</b>
+                        <p>{{jobData.availability_time}}</p>
+                    </li>
+                </ul>
+            </div>
 
-        <td style="background-color: #f5f5f5;text-align: center; padding: 22px 22px 22px 22px;">
-            <table
-                style="text-align: center;background-color: #fff;box-shadow: 0px 0px 6px 0 #e4e4e4;border-radius: 5px;max-width: 600px;width: 100%;padding-bottom: 0px;">
-                <tr>
-                    <h3 style="font-size: 16px;font-weight: 600;text-align: left;margin-top: -6px;margin-bottom: 12px;">
-                        Job Summary</h3>
-                </tr>
-                <tbody>
-                    <tr style="text-align: left;">
-                        <td style="color: #333;border-bottom: 1px solid #e9e9e9;">
-                            <ul
-                                style="display: flex;margin: 0px 15px 0px 9px;padding: 0px 0px;padding-top: 5px;padding-bottom: 5px;">
-                                <img src="img/location.png" style="width: 25px;height: 100%;">
-                                <li style="list-style-type: none;margin-left: 15px;font-size: 14px;"><b
-                                        style="font-size: 15px;font-weight: 600;">Source Location</b>
-                                    <br>
-                                    <p style="margin: 7px 0px 3px 0px;">{{jobData.source_location}}</p>
-                                </li>
-                            </ul>
-                            {{!-- <div style="display: inline-flex;margin-left: 49px; margin-bottom: 3px;">
-                                <p style="margin: 0px;font-size: 15px;font-weight: 500;">Lift :<span
-                                        style="color: #828282;font-weight: 400;margin-left: 6px;font-size: 14px;">{{jobData.is_source_lift}}</span>
-                                </p>
-                            </div> --}}
-                            {{!-- <div style="margin-left: 34px;padding-top: 5px;">
-                                <p
-                                    style="margin: 0px;font-size: 15px;font-weight: 500;text-align: left;margin-left: 15px;margin-bottom: 10px;">
-                                    Stop1 :<span
-                                        style="color: #828282;font-weight: 400;margin-left: 6px;font-size:14px;">2885
-                                        Coburn Hollow Road North Pekin 61554 Illinois USA</span></p>
-                            </div> --}}
-                        </td>
-                    </tr>
-                    <tr style="text-align: left;">
-                        <td style="color: #333;">
-                            <ul
-                                style="display: flex;margin: 0px 15px 0px 9px;padding: 0px 0px;padding-top: 5px;padding-bottom: 5px;">
-                                <img src="{{admin_base_url}}/image/location.png" style="width: 25px;height: 100%;">
-                                <li style="list-style-type: none;margin-left: 15px;font-size: 14px;"><b
-                                        style="font-size: 15px;font-weight: 600;">Destination Location</b>
-                                    <br>
-                                    <p style="margin: 7px 0px 3px 0px;">{{jobData.destination_location}}</p>
-                                </li>
-                            </ul>
-                            {{!-- <div style="display: inline-flex;
-                               margin-left: 49px; margin-bottom: 3px;">
-                                <p style="margin: 0px;font-size: 15px;font-weight: 500;">Lift :<span
-                                        style="color: #828282;font-weight: 400;margin-left: 6px;font-size: 14px;">{{jobData.is_destination_lift}}</span>
-                                </p>
-                            </div> --}}
-                        </td>
-                    </tr>
-                </tbody>
-                <tbody style="display: inline-flex;width: 100%;border-top: 1px solid #e9e9e9;">
-                    <tr style="text-align: left;width: 50%;">
-                        <td style="color: #333;">
-                            <ul
-                                style="display: flex;display: flex;margin: 0px 30px 0px 9px;padding: 0px 0px;padding-top: 5px;padding-bottom: 5px;">
-                                <img src="{{admin_base_url}}/image/timetable.png" style="width: 25px;height: 100%;">
-                                <li style="list-style-type: none;margin-left: 15px;font-size: 14px;"><b
-                                        style="font-size: 15px; font-weight: 600;">Date</b>
-                                    <br>
-                                    <p style="margin: 3px 0px 0px 0px;">{{jobData.availability_date}}</p>
-                                </li>
-                            </ul>
-                        </td>
-                    </tr>
-                    <tr style="text-align: left;">
-                        <td style="color: #333;">
-                            <ul
-                                style="display: flex;display: flex;margin: 0px 30px 0px 9px;padding: 0px 0px;padding-top: 5px;padding-bottom: 5px;">
-                                <img src="{{admin_base_url}}/image/timetable.png" style="width: 25px;height: 100%;">
-                                <li style="list-style-type: none;margin-left: 15px;font-size: 14px;"><b
-                                        style="font-size: 15px;font-weight: 600;">Time</b>
-                                    <br>
-                                    <p style="margin: 3px 0px 0px 0px;">{{jobData.availability_time}}</p>
-                                </li>
-                            </ul>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-            <table
-                style="box-shadow: 0px 0px 6px 0px #E4E4E4;background-color:#fff;width:100%;max-width:600px;margin-top: 10px;border-radius: 5px;">
-                <td>
-                    <tr>
-                        <td style=" padding: 0px 15px 10px;text-align: left;">
-                            <h3
-                                style="margin-bottom: 10px;text-align: left;margin-top: 5px;font-size: 16px;font-weight: 600;">
-                                Driver Info</h3>
-                            <ul style="display: inline-flex;text-align: left;margin: 0px;padding: 0px;">
-                                <span style="border: 2px solid #ddd;border-radius: 50%; width: 44px;height: 44px;">
-                                    <img style="width: 100%;border-radius: 50%;width: 100%;border-radius: 50%;height: 100%;object-fit: cover;"
-                                        src="{{driverDetail.profile_image}}"
-                                        style="width: 100%;max-width: 42px;"></span>
-                                <li style="list-style-type: none;margin-left: 15px;line-height: 30px;">
-                                    <b style="padding-bottom: 10px;margin: 0px;">
-                                        <p style="margin: 0px;font-size: 15px;font-weight: 600;">
-                                            {{driverDetail.first_name}}{{driverDetail.last_name}}</p>
-                                        <p
-                                            style="margin: 0px;font-size: 14px;color: #828282;font-weight: 400;margin-top: -10px;">
-                                            {{driverDetail.email}}</p>
-                                </li>
-                            </ul>
-                        </td>
-                    </tr>
-                </td>
-            </table>
-            <table
-                style="box-shadow: 0px 0px 6px 0px #E4E4E4;background-color:#fff;width:100%;max-width:600px;margin-top: 10px;border-radius: 5px;">
-                <td>
-                    <tr>
-                        <td style=" padding: 0px 15px 10px;text-align: left;">
-                            <h3
-                                style="margin-bottom: 10px;text-align: left;margin-top: 5px;font-size: 16px;font-weight: 600;">
-                                Vehicle Info</h3>
-                            <ul style="display: inline-flex;text-align: left;margin: 0px;padding: 0px;">
-                                <span style="border: 2px solid #ddd;border-radius: 50%; width: 44px;height: 44px;">
-                                    <img style="width: 100%;border-radius: 50%;width: 100%;border-radius: 50%;height: 100%;object-fit: cover;"
-                                        src="{{vehicelType.vehicle_image}}" style="width: 100%;max-width: 42px;"></span>
-                                <li style="list-style-type: none;margin-left: 15px;line-height: 30px;">
-                                    <b style="padding-bottom: 10px;margin: 0px;">
-                                        <p style="margin: 0px;font-size: 15px;font-weight: 600;">
-                                            {{vehicelType.vehicle_name}}</p>
-                                        <p
-                                            style="margin: 0px;font-size: 14px;color: #828282;font-weight: 400;margin-top: -10px;">
-                                            {{vehicelType.vehicle_description}}</p>
-                                </li>
-                            </ul>
-                        </td>
-                    </tr>
-                </td>
-            </table>
-            <table
-                style="box-shadow: 0px 0px 6px 0px #E4E4E4;background-color:#fff;width:100%;max-width:600px;margin-top: 10px;border-radius: 5px;">
-                <td>
-                    <tr>
-                        <td style=" padding: 0px 15px 10px;text-align: left;">
-                            <h3
-                                style="text-align: left;margin-bottom: 5px;margin-top: 10px;font-size: 16px;font-weight: 600;">
-                                Payment Summary</h3>
-                            <ul
-                                style="display: inline-flex;text-align: left;margin: 0px;width: 100%;padding-left: 0px;align-items: center;border-bottom: 1px solid #eaeaea;padding: 5px 0px;">
-                                <li style="list-style-type: none;line-height: 30px;font-weight: 300;color: rgba(27, 27, 27, 1);width: 100%;
-            ">
-                                    <p style="color:#202020;font-weight:500;margin: 0px;font-size: 15px;">Amount</p>
-                                </li>
-                                <li
-                                    style="list-style-type: none;width: 100%;color: #828282;text-decoration: none;font-weight: 600;font-size: 15px; text-align: right;">
+            <div class="section">
+                <h3>Driver Info</h3>
+                <ul>
+                    <li><img src="{{driverDetail.profile_image}}" alt="Driver Image"
+                            style="border-radius: 50%; width: 44px; height: 44px;"></li>
+                    <li>
+                        <b>{{driverDetail.first_name}} {{driverDetail.last_name}}</b>
+                        <p style="color: #828282;">{{driverDetail.email}}</p>
+                    </li>
+                </ul>
+            </div>
 
-                                    {{payment_summary.amount}}
-                                </li>
-                                </b>
-                            </ul>
-                            {{!-- <ul
-                                style="display: inline-flex;text-align: left;margin: 0px;width: 100%;padding-left: 0px;align-items: center;border-bottom: 1px solid #eaeaea;padding: 5px 0px;">
-                                {{!-- <li
-                                    style="list-style-type: none;line-height: 30px;font-weight: 300;color: rgba(27, 27, 27, 1);width: 100%;">
-                                    <p style="color:#202020;font-weight:500;margin: 0px;font-size: 15px;">Admin
-                                        Commission</p>
-                                </li>
-                                <li
-                                    style="list-style-type: none;width: 100%;color: #828282;text-decoration: none;font-weight: 600;font-size: 15px; text-align: right;">
+            <div class="section">
+                <h3>Vehicle Info</h3>
+                <ul>
+                    <li><img src="{{vehicelType.vehicle_image}}" alt="Vehicle Image"
+                            style="border-radius: 50%; width: 44px; height: 44px;"></li>
+                    <li>
+                        <b>{{vehicelType.vehicle_name}}</b>
+                        <p style="color: #828282;">{{vehicelType.vehicle_description}}</p>
+                    </li>
+                </ul>
+            </div>
 
-                                    $5.00
-                                </li> --}}
-                                </b>
-                            </ul> --}}
-                            <ul
-                                style="display: inline-flex;text-align: left;margin: 0px;width: 100%;padding-left: 0px;align-items: center;border-bottom: 1px solid #eaeaea;padding: 5px 0px;">
-                                <li
-                                    style="list-style-type: none;line-height: 30px;font-weight: 300;color: rgba(27, 27, 27, 1);width: 100%;">
-                                    <p style="color:#202020;font-weight:500;margin: 0px;font-size: 15px;">Applied Coupon
-                                        ({{payment_summary.coupon_code_value}})</p>
-                                </li>
-                                <li
-                                    style="list-style-type: none;   width: 100%;color: #D32027;text-decoration: none;font-weight: 600;font-size: 15px;text-align: right;">
-                                    {{payment_summary.discount}}
-                                </li>
-                                </b>
-                            </ul>
-                            <ul
-                                style="display: inline-flex;text-align: left;margin: 0px;width: 100%;padding-left: 0px;align-items: center;padding: 5px 0px;">
-                                <li
-                                    style="list-style-type: none;line-height: 30px;font-weight: 300;color: rgba(27, 27, 27, 1);width: 100%;">
-                                    <p style="color:#202020;font-weight:500;margin: 0px;font-size: 15px;">Total Amount
-                                    </p>
-                                </li>
-                                <li
-                                    style="list-style-type: none;   width: 100%;color: #828282;text-decoration: none;font-weight: 600;font-size: 15px;text-align: right;">
-                                    {{payment_summary.total_amount}}
-                                </li>
-                                </b>
-                            </ul>
-                        </td>
+            <div class="section">
+                <h3>Payment Summary</h3>
+                <table class="summary-table">
+                    <tr>
+                        <td>Amount</td>
+                        <td>{{payment_summary.amount}}</td>
                     </tr>
-                </td>
-            </table>
-            <tr style="background-color: #f5f5f5;">
-                <td style="padding: 15px 0 15px;font-size: 16px;color: rgba(158, 158, 158, 1);">Copyright ©
-                    {{currentYear}} - {{nextYear}}
-                    {{appName}}.
-                    All Rights Reserved.
-                </td>
-            </tr>
-        </td>
-    </table>
+                    <tr>
+                        <td>Applied Coupon ({{payment_summary.coupon_code_value}})</td>
+                        <td style="color: #D32027;">{{payment_summary.discount}}</td>
+                    </tr>
+                    <tr>
+                        <td>Total Amount</td>
+                        <td>{{payment_summary.total_amount}}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Copyright © {{currentYear}} - {{nextYear}} {{appName}}. All Rights Reserved.</p>
+        </div>
+    </div>
 </body>
 
 </html>

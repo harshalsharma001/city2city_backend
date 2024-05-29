@@ -448,45 +448,59 @@ class commonJobService {
             }
             if (userRole == this.commonConstants.USER_TYPE.CUSTOMER) { // For customer
 
-                //Get processing fee 
-                const processingFee = await this.baseModel.fetchObjWithSingleRecord({ pay_mode: this.commonConstants.PAYMENT_MODE.STRIPE }, ['flat_value', 'percent_value', 'id'], this.tableConstants.C2C_SERVICE_CHARGES);
+                // Get processing fee 
+                const processingFee = await this.baseModel.fetchObjWithSingleRecord(
+                    { pay_mode: this.commonConstants.PAYMENT_MODE.STRIPE },
+                    ['flat_value', 'percent_value', 'id'],
+                    this.tableConstants.C2C_SERVICE_CHARGES
+                );
 
                 const flatValue = processingFee.flat_value,
-                    percentValue = processingFee.percent_value
-
-                //calculate processing fee
-                const applyProcessingFee = (amount * (percentValue / 100)) + Number(flatValue);
-                let total_amount = Number(amount) + Number(applyProcessingFee);
+                    percentValue = processingFee.percent_value;
 
                 // Create a JSON object
                 var jsonObject = [{
                     amount: amount.toFixed(2),
-                    processing_fee: applyProcessingFee.toFixed(2),
+                    processing_fee: 0.0,
                     payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
                     currency_code: this.commonConstants.CURRENCY.CODE,
-                    currency_symbol: this.commonConstants.CURRENCY.SYMBOL
+                    currency_symbol: this.commonConstants.CURRENCY.SYMBOL,
+                    discount: 0.0,
+                    coupon_code: "",
+                    coupon_code_value: ""
                 }];
 
-                jsonObject[0].discount = 0.0
-                jsonObject[0].coupon_code = ""
-                jsonObject[0].coupon_code_value = ""
+                // Apply discount if coupon code is valid
                 if (coupon_code) {
-                    const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_COUPONS),
+                    const checkCouponCode = await this.baseModel.fetchFirstObj(
+                        { "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE },
+                        this.tableConstants.C2C_COUPONS
+                    ),
                         currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
+
                     if (checkCouponCode && (currentDate < await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
                         if (checkCouponCode.type == this.commonConstants.COUPON_TYPE_FLAT) {
-                            jsonObject[0].discount = parseFloat(checkCouponCode.value)
-                            jsonObject[0].coupon_code = checkCouponCode.coupon_code
-                            jsonObject[0].coupon_code_value = checkCouponCode.value
+                            jsonObject[0].discount = parseFloat(checkCouponCode.value).toFixed(2);
+                            jsonObject[0].coupon_code = checkCouponCode.coupon_code;
+                            jsonObject[0].coupon_code_value = checkCouponCode.value;
                         } else {
-                            jsonObject[0].discount = parseFloat((amount * checkCouponCode.value) / 100);
-                            jsonObject[0].coupon_code = checkCouponCode.coupon_code
-                            jsonObject[0].coupon_code_value = checkCouponCode.value
+                            jsonObject[0].discount = parseFloat((amount * checkCouponCode.value) / 100).toFixed(2);
+                            jsonObject[0].coupon_code = checkCouponCode.coupon_code;
+                            jsonObject[0].coupon_code_value = checkCouponCode.value;
                         }
                     }
                 }
 
-                jsonObject[0].total_amount = (parseFloat(total_amount - jsonObject[0].discount)).toFixed(2);
+                // Calculate discounted amount
+                let discountedAmount = amount - jsonObject[0].discount;
+
+                // Calculate processing fee on the discounted amount
+                const applyProcessingFee = (discountedAmount * (percentValue / 100)) + Number(flatValue);
+                jsonObject[0].processing_fee = applyProcessingFee.toFixed(2);
+
+                // Calculate total amount
+                let total_amount = Number(discountedAmount) + Number(applyProcessingFee);
+                jsonObject[0].total_amount = total_amount.toFixed(2);
                 insertJobData.payment_summary = JSON.stringify(jsonObject)
                 insertJobData.items_json = JSON.stringify(categoryData);
 
