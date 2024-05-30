@@ -223,7 +223,7 @@ class jobApiService {
                 listType = requestData.type,
                 filter_by_start_date = requestData.filter_by_start_date,
                 filter_by_end_date = requestData.filter_by_end_date;
-                let limit = this.commonConstants.LIST_LIMIT;
+            let limit = this.commonConstants.LIST_LIMIT;
 
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.CUSTOMER) {
@@ -433,7 +433,7 @@ class jobApiService {
                 //Parse the rating data
                 jobDetail.rating = JSON.parse(jobDetail.rating);
 
-                jobDetail.rating_review = ratingData != undefined ? ratingData.review : "";
+                jobDetail.rating_review = ratingData != undefined ? ratingData : {};
 
                 //pickup and delivered image
                 jobDetail.pickup_image = pickupImage;

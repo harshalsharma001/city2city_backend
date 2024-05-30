@@ -32,4 +32,3 @@ export const customerIdValidator = function (req, res, next) {
     }
     next();
 }
-
