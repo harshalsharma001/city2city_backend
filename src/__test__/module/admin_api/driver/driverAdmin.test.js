@@ -14,14 +14,26 @@ const fs = require('fs'),
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
     vehicleData = JSON.parse(localStorage.getItem('AdminData')).vehicleData,
-    vehicle_id;
+    vehicle_id,
+    driver_id;
 
 describe('Admin driver test cases', () => {
 
     beforeAll(async () => {
         // await BaseModel.truncateTable(tableConstants.C2C_USERS);
-        await BaseModel.truncateTable(tableConstants.C2C_VEHICLE_INFOS);
+        // await BaseModel.truncateTable(tableConstants.C2C_VEHICLE_INFOS);
 
+    });
+
+     // admin login
+     test('test endpoint /admin/login when login successfully', async () => {
+        let data = { email: "admin@swiftvan.com", password: 'Admin@1234' };
+
+        const response = await request(app).post('/admin/login').set(apiHeader).send(data),
+            resBody = response.body;
+        expect(response.body.code).toBe(200);
+        apiHeader['access-token'] = response.body.data.token;
+        localStorage.setItem('apiHeader', JSON.stringify(apiHeader));
     });
 
      // Driver list
@@ -34,8 +46,8 @@ describe('Admin driver test cases', () => {
     test('test endpoint /admin/driver-list when driver list displayed successfully', async () => {
 
         const response = await request(app).get('/admin/driver-list').set(apiHeader);
-        console.log("response.body.data of driver", response.body.data);
-        // vehicle_id = response.body.data.driverList[0].id;
+        console.log("response.body.data of driver", response.body.data.driverList[0].id);
+        driver_id = response.body.data.driverList[0].id;
         expect(response.body.code).toBe(200);
     });
 
@@ -55,10 +67,12 @@ describe('Admin driver test cases', () => {
 
         var data = { ...vehicleData };
         data.vehicle_id = '123456';
+        data.driver_id = driver_id;
+        console.log("data value in admin driver", data);
         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
 
         const response = await request(app).post('/admin/driver-details').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
-
+console.log("response.body 131 case", response.body);
         expect(response.body.code).toBe(131);
         expect(response.body).toHaveProperty("data");
 

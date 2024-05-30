@@ -161,7 +161,7 @@ class tutorialService {
 
                         await this.tutorialModel.updateObj({
                             'videos': JSON.stringify(vidData), 'updated_at': this.DateTimeUtil.getCurrentTimeObjForDB()
-                            // , 'description': description && description != '' ? description : oldData.description 
+                            , 'description': description != undefined ? description : oldData.description 
                         }, { 'id': tutorial_id }, this.tableConstants.C2C_TUTORIAL);
 
                         return await this.commonHelpers.prepareResponse(StatusCodes.OK, "SUCCESS");

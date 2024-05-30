@@ -68,7 +68,7 @@ describe('Initial test configuration', () => {
                     'longitude': '75.4454288',
                     'company_name': 'Mindiii',
                     'licence_plate_number': 'MP09HH1209',
-                    'vehicle_type_id': 'lejRej',
+                    'vehicle_type_id': 'mbk5ez',
                     'vehicle_colour_id': 'lejRej',
                     'vehicle_description': 'My small van',
                     'vehicle_year': '2020',
