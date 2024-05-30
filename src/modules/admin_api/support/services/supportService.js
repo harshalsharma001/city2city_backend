@@ -41,7 +41,13 @@ class supportService {
                     this.supportModel.fetchSupportList(where, this.tableConstants.C2C_SUPPORTS, limit, offset, 1)
                 ]);
             let tempStr = '', newArr = [];
-
+if (listType == "customer") {
+    for (let index = 0; index < fetchSupport.length; index++) {
+        const element = fetchSupport[index];
+        element.id = await this.commonHelpers.encrypt(element.id);
+        element.user_id = await this.commonHelpers.encrypt(element.user_id);
+    }
+}
             return await new Promise(async(res, rej) => {
                 let query = {};
                 for (let index = 0; index < fetchSupport.length; index++) {
@@ -119,7 +125,12 @@ class supportService {
                     res(true);
                 },1000);
             }).then(async(values) => {
+                if (listType == "customer") {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { supportList: fetchSupport, loadMore, supportListCount });
+
+                }else{
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { supportList: newArr, loadMore, supportListCount });
+            }
             }).catch((err) => {
                 rej(true);
             });

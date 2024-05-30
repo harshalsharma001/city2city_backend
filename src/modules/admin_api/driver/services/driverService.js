@@ -67,6 +67,7 @@ class driverService {
 
     async driverDetails(req) {
         try {
+            
             let driver_id = this.commonHelpers.decrypt(req.body.driver_id),
                 folderPathDoc = this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH,
                 folderPathVeh = this.commonConstants.VEHICLE.FILE_UPLOAD_PATH,
