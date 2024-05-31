@@ -167,9 +167,18 @@ class profileService {
                     'notification_enable'
                 ]
 
+            if(userData.user_role=='driver'){
+                selectColumn.push('CalculateUserRating(id) AS rating');
+            }
+
             // Get user data 
             const userDetail = await this.baseModel.fetchObjWithSingleRecord(where, selectColumn, this.tableConstants.C2C_USERS);
 
+            if(userData.user_role=='driver'){
+                //Parse the rating data
+                userDetail.rating = JSON.parse(userDetail.rating);
+            }
+            
             // user not found response
             if (!userDetail) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_NOT_FOUND")
