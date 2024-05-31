@@ -565,9 +565,8 @@ class commonJobService {
                     /** Error response */
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CUSTOMER_ID_REQUIRED')
                 }
-                console.log(customer_id);
+
                 const customerData = await this.baseModel.fetchFirstObj({ 'id': customer_id }, this.tableConstants.C2C_USERS);
-                console.log(customerData);
 
                 if (!customerData) {
                     /** Error response */
@@ -589,6 +588,7 @@ class commonJobService {
                 jsonObjectForAdmin[0].discount = 0.0
                 jsonObjectForAdmin[0].coupon_code = ""
                 jsonObjectForAdmin[0].coupon_code_value = ""
+
                 if (coupon_code) {
                     const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_COUPONS),
                         currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
@@ -604,7 +604,9 @@ class commonJobService {
                         }
                     }
                 }
+                const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
 
+                jsonObjectForAdmin[0].admin_commission = admin_commission.option_value;
                 jsonObjectForAdmin[0].total_amount = (parseFloat(total_amount - jsonObjectForAdmin[0].discount)).toFixed(2);
 
                 insertJobData.payment_summary = JSON.stringify(jsonObjectForAdmin)
