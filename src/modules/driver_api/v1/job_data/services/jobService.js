@@ -87,7 +87,7 @@ class jobService {
                 // Fetch cancel job list based on the query conditions
                 const cancelList = await this.jobModel.cancelJobList(whereCancel, whereNot, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, requestData.search, userData.user_id);
                 var cancelJobList = cancelList.map(job => {
-                    job.is_direct_job = this.commonConstants.JOB_DIRECT_STATUS.INDIRECT
+                    job.is_direct_job = this.commonConstants.JOB_DIRECT_STATUS.INDIRECT;
                     const { radius, distance, time_slots, ...rest } = job;
                     return rest;
                 });
@@ -150,6 +150,9 @@ class jobService {
                 } else {
                     job.time_frame = ""
                 }
+
+                //Parse the payment summary data
+                job.payment_summary = JSON.parse(job.payment_summary);
 
                 return {
                     ...job,
