@@ -1,0 +1,916 @@
+import app from "~/index";
+import request from 'supertest';
+import path from "path";
+import { LocalStorage } from "node-localstorage";
+// import tableConstants from "../../../../constants/tableConstants";
+jest.useFakeTimers()
+
+const fs = require('fs'),
+BaseModel = container.resolve("BaseModel"),
+tableConstants = container.resolve("tableConstants"),
+    container = require('~/dependency'),
+    commonHelpers = container.resolve("commonHelpers");
+
+var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
+    apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
+    normalDriverDetail = JSON.parse(localStorage.getItem('userDetails')).normalDriverDetail,
+    scheduleData = JSON.parse(localStorage.getItem('driverData')).scheduleData,
+    support_category_id;
+
+
+describe('Driver setting api test cases', () => {
+
+    beforeAll(async () => {
+        await BaseModel.truncateTable(tableConstants.C2C_USER_VEHICLES);
+    });
+    /*******************************************************************************************/
+    // Driver login
+    test('test endpoint /driver-api/v1/login when enter correct email and login successfully', async () => {
+        var data = { ...normalDriverDetail }
+        let sendData = { signup_type: data.signup_type, email: data.email, password: data.password };
+
+        const response = await request(app).post('/driver-api/v1/login').set(apiHeader).send(sendData),
+            resBody = response.body;
+        expect(resBody.code).toBe(200);
+        apiHeader['access-token'] = response.body.data.token;
+        localStorage.setItem('apiHeader', JSON.stringify(apiHeader));
+    });
+    /*******************************************************************************************/
+    // location test cases
+    test('test endpoint /driver-api/v1/location when any header missing or entered wrong', async () => {
+        const response = await request(app).post('/driver-api/v1/location').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/location when try without any field values', async () => {
+        let sendData = {};
+        const response = await request(app).post('/driver-api/v1/location').set(apiHeader).send(sendData),
+            resBody = response.body;
+        expect(response.body.code).toBe(105);
+    });
+
+
+    test('test endpoint /driver-api/v1/location when location added successfully', async () => {
+        var data = {
+            location: 'Vijay Nagar',
+            latitude: '22.7196',
+            longitude: '75.8577'
+        }
+        const response = await request(app).post('/driver-api/v1/location').set(apiHeader).send(data),
+            resBody = response.body;
+        expect(resBody.code).toBe(200);
+    });
+    /*******************************************************************************************/
+    // Document test cases
+    test('test endpoint /driver-api/v1/document when document added successfully', async () => {
+        var data = {
+            document_type: 'driving_lincence',
+            expiry_date: '2024-05-06'
+        };
+
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/document').set(apiHeader).field(data).attach('document_file', imageBuffer1, 'test_image.png');
+
+        expect(response.body.code).toBe(200);
+    }, 10000);
+
+    test('test endpoint /driver-api/v1/document when any header missing or entered wrong', async () => {
+        const response = await request(app).post('/driver-api/v1/document').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/document when try without any field values', async () => {
+        let sendData = {};
+        const response = await request(app).post('/driver-api/v1/document').set(apiHeader).send(sendData);
+        expect(response.body.code).toBe(105);
+    });
+
+
+    test('test endpoint /driver-api/v1/document when image not given', async () => {
+        var data = {
+            document_type: 'driving_lincence',
+            expiry_date: '2030-05-06'
+        };
+
+        const response = await request(app).post('/driver-api/v1/document').set(apiHeader).field(data);
+        expect(response.body.code).toBe(171);
+    });
+
+    test('test endpoint /driver-api/v1/document when invalid extension', async () => {
+        var data = {
+            document_type: 'driving_lincence',
+            expiry_date: '2024-05-06'
+        };
+
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_video.mp4'));
+        const response = await request(app).post('/driver-api/v1/document').set(apiHeader).field(data).attach('document_file', imageBuffer1, 'test_video.mp4');
+
+        expect(response.body.code).toBe(173);
+    });
+
+    test('test endpoint /driver-api/v1/document when document type is invalid', async () => {
+        var data = {
+            document_type: 'driving_lincence_invalid',
+            expiry_date: '2024-05-06'
+        };
+
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/document').set(apiHeader).field(data).attach('document_file', imageBuffer1, 'test_image.png');
+
+        expect(response.body.code).toBe(174);
+    });
+
+    test('test endpoint /driver-api/v1/document when document updated successfully', async () => {
+        var data = {
+            document_type: 'driving_lincence',
+            expiry_date: '2024-05-06'
+        };
+
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/document').set(apiHeader).field(data).attach('document_file', imageBuffer1, 'test_image.png');
+
+        expect(response.body.code).toBe(200);
+    }, 9000);
+    /*******************************************************************************************/
+    // Document list
+    test('test endpoint /driver-api/v1/document when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/driver-api/v1/document').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/document for test success response', async () => {
+
+        const response = await request(app).get(`/driver-api/v1/document`).set(apiHeader);
+
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+    /*******************************************************************************************/
+    // Support category list
+    test('test endpoint /driver-api/v1/support-category-list when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/driver-api/v1/support-category-list').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/support-category-list for test success response', async () => {
+
+        const response = await request(app).get(`/driver-api/v1/support-category-list`).set(apiHeader).query({ 'parent_id': 'lejRej', is_level: 'false' });
+        console.log("support_category_id value", response.body);
+        support_category_id = response.body.data[0].id
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+
+    /*******************************************************************************************/
+    // Save contact support test cases
+    test('test endpoint /driver-api/v1/save-contact-support when any header missing or entered wrong', async () => {
+        const response = await request(app).post('/driver-api/v1/save-contact-support').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/save-contact-support when try without any field values', async () => {
+        let sendData = {};
+        const response = await request(app).post('/driver-api/v1/save-contact-support').set(apiHeader).send(sendData);
+        expect(response.body.code).toBe(105);
+    });
+
+
+    test('test endpoint /driver-api/v1/save-contact-support when category id given', async () => {
+        var data = {
+            support_category_id: '123456',
+            description: 'Test description'
+        };
+
+        const response = await request(app).post('/driver-api/v1/save-contact-support').set(apiHeader).field(data);
+        expect(response.body.code).toBe(148);
+    });
+
+    test('test endpoint /driver-api/v1/save-contact-support when document updated successfully', async () => {
+        var data = {
+            support_category_id: support_category_id,
+            description: 'Test description'
+        };
+
+        const response = await request(app).post('/driver-api/v1/save-contact-support').set(apiHeader).send(data);
+
+        expect(response.body.code).toBe(200);
+    }, 9000);
+    /*******************************************************************************************/
+    // Save schedule test cases
+    test('test endpoint /driver-api/v1/save-schedule when any header missing or entered wrong', async () => {
+        const response = await request(app).post('/driver-api/v1/save-schedule').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/save-schedule when try without any field values', async () => {
+        let sendData = {};
+        const response = await request(app).post('/driver-api/v1/save-schedule').set(apiHeader).send(sendData);
+        expect(response.body.code).toBe(105);
+    });
+
+
+    // test('test endpoint /driver-api/v1/save-schedule when json format is wrong given', async () => {
+    //     var data = {
+    //         availability_json: [
+    //             {
+    //                 "days": "monday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "10:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "13:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "tuesday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "14:00:00",
+    //                         "end_time": "15:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "wednesday",
+    //                 "is_available": "0",
+    //                 "time_slots": []
+    //             },
+    //             {
+    //                 "days": "thursday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "12:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "friday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "12:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "saturday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "12:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": 'sunday',
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "12:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ],
+    //                 "is_available": "1"
+    //             }
+    //         ]
+    //     };
+    //     console.log("data check ??>>", data);
+    //     const response = await request(app).post('/driver-api/v1/save-schedule').set(apiHeader).field(data);
+    //     console.log("response.body json format", response.body);
+    //     expect(response.body.code).toBe(160);
+    // });
+
+    // test('test endpoint /driver-api/v1/save-schedule when same day entry repeat', async () => {
+
+    //     var data = {
+    //         availability_json: [
+    //             {
+    //                 "days": "tuesday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "10:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "13:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "tuesday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "14:00:00",
+    //                         "end_time": "15:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "wednesday",
+    //                 "is_available": "0",
+    //                 "time_slots": []
+    //             },
+    //             {
+    //                 "days": "thursday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "12:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "friday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "12:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "saturday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "12:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "sunday",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "12:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ],
+    //                 "is_available": "1"
+    //             }
+    //         ]
+    //     };
+
+    //     const response = await request(app).post('/driver-api/v1/save-schedule').set(apiHeader).field(data);
+    //     expect(response.body.code).toBe(164);
+    // });
+
+    // test('test endpoint /driver-api/v1/save-schedule when start time is greater than end time', async () => {
+    //     var data = {
+    //         availability_json: [
+    //             {
+    //                 "days": "monday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "11:00:00",
+    //                         "end_time": "10:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "13:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "tuesday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "14:00:00",
+    //                         "end_time": "15:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "wednesday",
+    //                 "is_available": "0",
+    //                 "time_slots": []
+    //             },
+    //             {
+    //                 "days": "thursday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "12:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "friday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "12:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "saturday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "12:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "sunday",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "12:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ],
+    //                 "is_available": "1"
+    //             }
+    //         ]
+    //     };
+    //     const response = await request(app).post('/driver-api/v1/save-schedule').set(apiHeader).field(data);
+    //     expect(response.body.code).toBe(190);
+    // });
+
+    // test('test endpoint /driver-api/v1/save-schedule when next slot start time is greater than current slot end time (for same day)', async () => {
+
+    //     var data = {
+    //         availability_json: [
+    //             {
+    //                 "days": "monday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "10:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "10:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "tuesday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "14:00:00",
+    //                         "end_time": "15:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "wednesday",
+    //                 "is_available": "0",
+    //                 "time_slots": []
+    //             },
+    //             {
+    //                 "days": "thursday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "12:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "friday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "12:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "saturday",
+    //                 "is_available": "1",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "12:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ]
+    //             },
+    //             {
+    //                 "days": "sunday",
+    //                 "time_slots": [
+    //                     {
+    //                         "start_time": "09:00:00",
+    //                         "end_time": "11:30:00"
+    //                     },
+    //                     {
+    //                         "start_time": "12:00:00",
+    //                         "end_time": "14:30:00"
+    //                     }
+    //                 ],
+    //                 "is_available": "1"
+    //             }
+    //         ]
+    //     };
+    //     const response = await request(app).post('/driver-api/v1/save-schedule').set(apiHeader).field(data);
+    //     expect(response.body.code).toBe(161);
+    // });
+
+    test('test endpoint /driver-api/v1/save-schedule when document updated successfully', async () => {
+        var data = {
+            availability_json: [
+                {
+                    "days": "monday",
+                    "is_available": "1",
+                    "time_slots": [
+                        {
+                            "start_time": "09:00:00",
+                            "end_time": "10:30:00"
+                        },
+                        {
+                            "start_time": "13:00:00",
+                            "end_time": "14:30:00"
+                        }
+                    ]
+                },
+                {
+                    "days": "tuesday",
+                    "is_available": "1",
+                    "time_slots": [
+                        {
+                            "start_time": "09:00:00",
+                            "end_time": "11:30:00"
+                        },
+                        {
+                            "start_time": "14:00:00",
+                            "end_time": "15:30:00"
+                        }
+                    ]
+                },
+                {
+                    "days": "wednesday",
+                    "is_available": "0",
+                    "time_slots": []
+                },
+                {
+                    "days": "thursday",
+                    "is_available": "1",
+                    "time_slots": [
+                        {
+                            "start_time": "09:00:00",
+                            "end_time": "11:30:00"
+                        },
+                        {
+                            "start_time": "12:00:00",
+                            "end_time": "14:30:00"
+                        }
+                    ]
+                },
+                {
+                    "days": "friday",
+                    "is_available": "1",
+                    "time_slots": [
+                        {
+                            "start_time": "09:00:00",
+                            "end_time": "11:30:00"
+                        },
+                        {
+                            "start_time": "12:00:00",
+                            "end_time": "14:30:00"
+                        }
+                    ]
+                },
+                {
+                    "days": "saturday",
+                    "is_available": "1",
+                    "time_slots": [
+                        {
+                            "start_time": "09:00:00",
+                            "end_time": "11:30:00"
+                        },
+                        {
+                            "start_time": "12:00:00",
+                            "end_time": "14:30:00"
+                        }
+                    ]
+                },
+                {
+                    "days": "sunday",
+                    "time_slots": [
+                        {
+                            "start_time": "09:00:00",
+                            "end_time": "11:30:00"
+                        },
+                        {
+                            "start_time": "12:00:00",
+                            "end_time": "14:30:00"
+                        }
+                    ],
+                    "is_available": "1"
+                }
+            ]
+        };
+
+        const response = await request(app).post('/driver-api/v1/save-schedule').set(apiHeader).send(data);
+
+        expect(response.body.code).toBe(200);
+    }, 9000);
+    /*******************************************************************************************/
+    // Schedule list
+    test('test endpoint /driver-api/v1/schedule-list when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/driver-api/v1/schedule-list').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/schedule-list for test success response', async () => {
+
+        const response = await request(app).get(`/driver-api/v1/schedule-list`).set(apiHeader);
+
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+    /*******************************************************************************************/
+    // Save price test cases
+    test('test endpoint /driver-api/v1/save-price when any header missing or entered wrong', async () => {
+        const response = await request(app).post('/driver-api/v1/save-price').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/save-price when try without any field values', async () => {
+        let sendData = {};
+        const response = await request(app).post('/driver-api/v1/save-price').set(apiHeader).send(sendData);
+        expect(response.body.code).toBe(105);
+    });
+
+
+    test('test endpoint /driver-api/v1/save-price when success', async () => {
+        var data = {
+            price_setting: [
+                {
+                    "price_type": "miles_before_running_mileage",
+                    "price_value": "5"
+                },
+                {
+                    "price_type": "arrvival_running_milleage",
+                    "price_value": "6.5"
+                },
+                {
+                    "price_type": "milleage",
+                    "price_value": "5.5"
+                },
+                {
+                    "price_type": "out_of_hours_charge",
+                    "price_value": "2.5"
+                },
+                {
+                    "price_type": "stoppage",
+                    "price_value": "3"
+                },
+                {
+                    "price_type": "no_help_required",
+                    "price_value": "5.5"
+                },
+                {
+                    "price_type": "driver_assistance",
+                    "price_value": "4.5"
+                },
+                {
+                    "price_type": "driver_helper",
+                    "price_value": "4.5"
+                },
+                {
+                    "price_type": "driver_2_helper",
+                    "price_value": "0"
+                },
+                {
+                    "price_type": "stair_charge",
+                    "price_value": "5"
+                },
+                {
+                    "price_type": "packing_price",
+                    "price_value": "4"
+                }
+            ],
+            vehicle_type_id: "mbk5ez"
+        };
+
+        const response = await request(app).post('/driver-api/v1/save-price').set(apiHeader).send(data);
+        console.log("response.body json format", response.body);
+        expect(response.body.code).toBe(200);
+    });
+    /*******************************************************************************************/
+    // Service test cases
+    test('test endpoint /driver-api/v1/service when any header missing or entered wrong', async () => {
+        const response = await request(app).post('/driver-api/v1/service').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/service when try without any field values', async () => {
+        let sendData = {};
+        const response = await request(app).post('/driver-api/v1/service').set(apiHeader).send(sendData);
+        expect(response.body.code).toBe(105);
+    });
+
+
+    test('test endpoint /driver-api/v1/service when success', async () => {
+        var data = { category_ids: "lejRej" };
+
+        const response = await request(app).post('/driver-api/v1/service').set(apiHeader).send(data);
+        console.log("response.body json format", response.body);
+        expect(response.body.code).toBe(200);
+    }, 8000);
+    /*******************************************************************************************/
+    // Schedule list
+    test('test endpoint /driver-api/v1/service when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/driver-api/v1/service').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/service for test success response', async () => {
+
+        const response = await request(app).get(`/driver-api/v1/service`).set(apiHeader);
+
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+    /*******************************************************************************************/
+    // Service test cases
+    test('test endpoint /driver-api/v1/vehicle when any header missing or entered wrong', async () => {
+        const response = await request(app).post('/driver-api/v1/vehicle').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/vehicle when try without any field values', async () => {
+        let sendData = {};
+        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).send(sendData);
+        expect(response.body.code).toBe(105);
+    });
+
+
+    test('test endpoint /driver-api/v1/vehicle when success', async () => {
+        var data = {
+            driver_vehicle_id: "",
+            licence_plate_number: "MP09HH12",
+            vehicle_type_id: "mbk5ez",
+            vehicle_colour_id: "lejRej",
+            vehicle_description: "test vehicle description",
+            vehicle_year: "2004",
+        };
+
+        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).send(data);
+        console.log("response.body json format", response.body);
+        expect(response.body.code).toBe(124);
+    });
+
+    test('test endpoint /driver-api/v1/vehicle when invalid vehicle id', async () => {
+        var data = {
+            driver_vehicle_id: "",
+            licence_plate_number: "MP09HH12",
+            vehicle_type_id: "mbkj5ez",
+            vehicle_colour_id: "lejRej",
+            vehicle_description: "test vehicle description",
+            vehicle_year: "2004",
+        };
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
+        console.log("response.body json format", response.body);
+        expect(response.body.code).toBe(131);
+    });
+
+    test('test endpoint /driver-api/v1/vehicle when invalid color id', async () => {
+        var data = {
+            driver_vehicle_id: "",
+            licence_plate_number: "MP09HH12",
+            vehicle_type_id: "mbk5ez",
+            vehicle_colour_id: "lejkjRej",
+            vehicle_description: "test vehicle description",
+            vehicle_year: "2004",
+        };
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
+        console.log("response.body json format", response.body);
+        expect(response.body.code).toBe(132);
+    });
+
+    test('test endpoint /driver-api/v1/vehicle when success', async () => {
+        var data = {
+            driver_vehicle_id: "",
+            licence_plate_number: "MP09HH12",
+            vehicle_type_id: "mbk5ez",
+            vehicle_colour_id: "lejRej",
+            vehicle_description: "test vehicle description",
+            vehicle_year: "2004",
+        };
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
+        console.log("response.body json format", response.body);
+        expect(response.body.code).toBe(200);
+    }, 8000);
+
+    test('test endpoint /driver-api/v1/vehicle when licence number already used', async () => {
+        var data = {
+            driver_vehicle_id: "",
+            licence_plate_number: "MP09HH12",
+            vehicle_type_id: "mbk5ez",
+            vehicle_colour_id: "lejRej",
+            vehicle_description: "test vehicle description",
+            vehicle_year: "2004",
+        };
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
+        console.log("response.body json format", response.body);
+        expect(response.body.code).toBe(167);
+    }, 8000);
+    /*******************************************************************************************/
+
+});

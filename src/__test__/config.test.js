@@ -26,7 +26,102 @@ describe('Initial test configuration', () => {
                 "refKeys": "colours,helpers,floors,B2B,property_types"
             }
         ));
-
+        localStorage.setItem('driverData', JSON.stringify(
+            {
+                scheduleData:{
+                    availability_json:[
+                        {
+                          "days": "monday",
+                          "is_available": "1",
+                          "time_slots": [
+                            {
+                              "start_time": "09:00:00",
+                              "end_time": "10:30:00"
+                            },
+                            {
+                              "start_time": "13:00:00",
+                              "end_time": "14:30:00"
+                            }
+                          ]
+                        },
+                        {
+                          "days": "tuesday",
+                          "is_available": "1",
+                          "time_slots": [
+                            {
+                              "start_time": "09:00:00",
+                              "end_time": "11:30:00"
+                            },
+                            {
+                              "start_time": "14:00:00",
+                              "end_time": "15:30:00"
+                            }
+                          ]
+                        },
+                        {
+                          "days": "wednesday",
+                          "is_available": "0",
+                          "time_slots": []
+                        },
+                        {
+                          "days": "thursday",
+                          "is_available": "1",
+                          "time_slots": [
+                            {
+                              "start_time": "09:00:00",
+                              "end_time": "11:30:00"
+                            },
+                            {
+                              "start_time": "12:00:00",
+                              "end_time": "14:30:00"
+                            }
+                          ]
+                        },
+                        {
+                          "days": "friday",
+                          "is_available": "1",
+                          "time_slots": [
+                            {
+                              "start_time": "09:00:00",
+                              "end_time": "11:30:00"
+                            },
+                            {
+                              "start_time": "12:00:00",
+                              "end_time": "14:30:00"
+                            }
+                          ]
+                        },
+                        {
+                          "days": "saturday",
+                          "is_available": "1",
+                          "time_slots": [
+                            {
+                              "start_time": "09:00:00",
+                              "end_time": "11:30:00"
+                            },
+                            {
+                              "start_time": "12:00:00",
+                              "end_time": "14:30:00"
+                            }
+                          ]
+                        },
+                        {
+                          "days": "sunday",
+                          "time_slots": [
+                            {
+                              "start_time": "09:00:00",
+                              "end_time": "11:30:00"
+                            },
+                            {
+                              "start_time": "12:00:00",
+                              "end_time": "14:30:00"
+                            }
+                          ],
+                          "is_available": "1"
+                        }
+                      ]
+                }
+            }));
         localStorage.setItem('userDetails', JSON.stringify(
             {
                 normalUserDetail: {
