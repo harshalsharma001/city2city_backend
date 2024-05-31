@@ -3,7 +3,7 @@ import request from 'supertest';
 import path from "path";
 import { LocalStorage } from "node-localstorage";
 // import tableConstants from "../../../../constants/tableConstants";
-jest.useFakeTimers()
+// jest.useFakeTimers()
 
 const fs = require('fs'),
 BaseModel = container.resolve("BaseModel"),
