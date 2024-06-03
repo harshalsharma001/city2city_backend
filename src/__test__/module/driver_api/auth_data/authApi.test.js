@@ -14,6 +14,7 @@ const fs = require('fs'),
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
     normalDriverDetail = JSON.parse(localStorage.getItem('userDetails')).normalDriverDetail,
+    normalDriverDetail2 = JSON.parse(localStorage.getItem('userDetails')).normalDriverDetail2,
     socialUserDetail = JSON.parse(localStorage.getItem('userDetails')).socialUserDetail,
     passcode = ""
 
@@ -45,6 +46,22 @@ describe('driver auth test cases', () => {
 
     test('test endpoint /driver-api/v1/signup when driver signup sucessfully ', async () => {
         var data = { ...normalDriverDetail }
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
+            imageBuffer2 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
+            imageBuffer3 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
+            imageBuffer4 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
+            imageBuffer5 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/signup').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png').attach('driving_lincence', imageBuffer2, 'test_image.png').attach('gt_insurance', imageBuffer3, 'test_image.png').attach('hr_insurance', imageBuffer4, 'test_image.png').attach('pl_insurance', imageBuffer5, 'test_image.png');
+
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+        apiHeader['access-token'] = response.body.data.token;
+        localStorage.setItem('apiHeader', JSON.stringify(apiHeader));
+
+    }, 7000);
+
+    test('test endpoint /driver-api/v1/signup when driver signup sucessfully for second driver', async () => {
+        var data = { ...normalDriverDetail2 }
         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
             imageBuffer2 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
             imageBuffer3 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),

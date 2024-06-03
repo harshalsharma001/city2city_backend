@@ -2,20 +2,20 @@ import app from "~/index";
 import request from 'supertest';
 import path from "path";
 import { LocalStorage } from "node-localstorage";
-// import tableConstants from "../../../../constants/tableConstants";
-// jest.useFakeTimers()
 
 const fs = require('fs'),
-BaseModel = container.resolve("BaseModel"),
-tableConstants = container.resolve("tableConstants"),
     container = require('~/dependency'),
+    BaseModel = container.resolve("BaseModel"),
+    tableConstants = container.resolve("tableConstants"),
     commonHelpers = container.resolve("commonHelpers");
 
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
     normalDriverDetail = JSON.parse(localStorage.getItem('userDetails')).normalDriverDetail,
+    normalDriverDetail1 = JSON.parse(localStorage.getItem('userDetails')).normalDriverDetail1,
     scheduleData = JSON.parse(localStorage.getItem('driverData')).scheduleData,
-    support_category_id;
+    support_category_id,
+    driver_vehicle_id;
 
 
 describe('Driver setting api test cases', () => {
@@ -130,7 +130,7 @@ describe('Driver setting api test cases', () => {
         const response = await request(app).post('/driver-api/v1/document').set(apiHeader).field(data).attach('document_file', imageBuffer1, 'test_image.png');
 
         expect(response.body.code).toBe(200);
-    }, 9000);
+    }, 10000);
     /*******************************************************************************************/
     // Document list
     test('test endpoint /driver-api/v1/document when any header missing or entered wrong', async () => {
@@ -719,6 +719,95 @@ describe('Driver setting api test cases', () => {
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty('data');
     });
+
+    /*******************************************************************************************/
+    // Service test cases
+    test('test endpoint /driver-api/v1/vehicle when any header missing or entered wrong', async () => {
+        const response = await request(app).post('/driver-api/v1/vehicle').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/vehicle when try without any field values', async () => {
+        let sendData = {};
+        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).send(sendData);
+        expect(response.body.code).toBe(105);
+    });
+
+
+    test('test endpoint /driver-api/v1/vehicle when success', async () => {
+        var data = {
+            driver_vehicle_id: "",
+            licence_plate_number: "MP09HH12",
+            vehicle_type_id: "mbk5ez",
+            vehicle_colour_id: "lejRej",
+            vehicle_description: "test vehicle description",
+            vehicle_year: "2004",
+        };
+
+        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).send(data);
+        console.log("response.body json format", response.body);
+        expect(response.body.code).toBe(124);
+    });
+
+    test('test endpoint /driver-api/v1/vehicle when invalid vehicle id', async () => {
+        var data = {
+            driver_vehicle_id: "",
+            licence_plate_number: "MP09HH12",
+            vehicle_type_id: "mbkj5ez",
+            vehicle_colour_id: "lejRej",
+            vehicle_description: "test vehicle description",
+            vehicle_year: "2004",
+        };
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
+        console.log("response.body json format", response.body);
+        expect(response.body.code).toBe(131);
+    });
+
+    test('test endpoint /driver-api/v1/vehicle when invalid color id', async () => {
+        var data = {
+            driver_vehicle_id: "",
+            licence_plate_number: "MP09HH12",
+            vehicle_type_id: "mbk5ez",
+            vehicle_colour_id: "lejkjRej",
+            vehicle_description: "test vehicle description",
+            vehicle_year: "2004",
+        };
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
+        console.log("response.body json format", response.body);
+        expect(response.body.code).toBe(132);
+    });
+
+    test('test endpoint /driver-api/v1/vehicle when success', async () => {
+        var data = {
+            driver_vehicle_id: "",
+            licence_plate_number: "MP09HH12",
+            vehicle_type_id: "mbk5ez",
+            vehicle_colour_id: "lejRej",
+            vehicle_description: "test vehicle description",
+            vehicle_year: "2004",
+        };
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
+        console.log("response.body json format", response.body);
+        expect(response.body.code).toBe(200);
+    }, 8000);
+
+    test('test endpoint /driver-api/v1/vehicle when licence number already used', async () => {
+        var data = {
+            driver_vehicle_id: "",
+            licence_plate_number: "MP09HH12",
+            vehicle_type_id: "mbk5ez",
+            vehicle_colour_id: "lejRej",
+            vehicle_description: "test vehicle description",
+            vehicle_year: "2004",
+        };
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
+        console.log("response.body json format", response.body);
+        expect(response.body.code).toBe(167);
+    }, 8000);
     /*******************************************************************************************/
     // Save price test cases
     test('test endpoint /driver-api/v1/save-price when any header missing or entered wrong', async () => {
@@ -824,93 +913,274 @@ describe('Driver setting api test cases', () => {
         expect(response.body).toHaveProperty('data');
     });
     /*******************************************************************************************/
-    // Service test cases
+    // Vehicle list
     test('test endpoint /driver-api/v1/vehicle when any header missing or entered wrong', async () => {
-        const response = await request(app).post('/driver-api/v1/vehicle').set({});
+        const response = await request(app).get('/driver-api/v1/vehicle').set({});
         expect(response.body.code).toBe(100);
     });
 
-    test('test endpoint /driver-api/v1/vehicle when try without any field values', async () => {
+    test('test endpoint /driver-api/v1/vehicle for test success response', async () => {
+
+        const response = await request(app).get(`/driver-api/v1/vehicle`).set(apiHeader);
+        console.log("response vehicle id data", response.body.data.vehicleList[0].id);
+        driver_vehicle_id = response.body.data.vehicleList[0].id;
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+    /*******************************************************************************************/
+    // Price setting list
+    test('test endpoint /driver-api/v1/price-setting-list when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/driver-api/v1/price-setting-list').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/price-setting-list for test success response', async () => {
+
+        const response = await request(app).get(`/driver-api/v1/price-setting-list`).set(apiHeader);
+
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+    /*******************************************************************************************/
+    // Radius test cases
+    test('test endpoint /driver-api/v1/radius when any header missing or entered wrong', async () => {
+        const response = await request(app).put('/driver-api/v1/radius').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/radius when try without any field values', async () => {
         let sendData = {};
-        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).send(sendData);
+        const response = await request(app).put('/driver-api/v1/radius').set(apiHeader).send(sendData);
         expect(response.body.code).toBe(105);
     });
 
 
-    test('test endpoint /driver-api/v1/vehicle when success', async () => {
-        var data = {
-            driver_vehicle_id: "",
-            licence_plate_number: "MP09HH12",
-            vehicle_type_id: "mbk5ez",
-            vehicle_colour_id: "lejRej",
-            vehicle_description: "test vehicle description",
-            vehicle_year: "2004",
-        };
+    test('test endpoint /driver-api/v1/radius when success', async () => {
+        var data = { radius: "80.35" };
 
-        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).send(data);
+        const response = await request(app).put('/driver-api/v1/radius').set(apiHeader).send(data);
         console.log("response.body json format", response.body);
-        expect(response.body.code).toBe(124);
+        expect(response.body.code).toBe(200);
+    });
+    /*******************************************************************************************/
+    // Get radius
+    test('test endpoint /driver-api/v1/radius when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/driver-api/v1/radius').set({});
+        expect(response.body.code).toBe(100);
     });
 
-    test('test endpoint /driver-api/v1/vehicle when invalid vehicle id', async () => {
+    test('test endpoint /driver-api/v1/radius for test success response', async () => {
+
+        const response = await request(app).get(`/driver-api/v1/radius`).set(apiHeader);
+
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+    /*******************************************************************************************/
+    // Profile test cases
+    test('test endpoint /driver-api/v1/profile when any header missing or entered wrong', async () => {
+        const response = await request(app).put('/driver-api/v1/profile').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/profile when try without any field values', async () => {
+        let sendData = {};
+        const response = await request(app).put('/driver-api/v1/profile').set(apiHeader).send(sendData);
+        expect(response.body.code).toBe(105);
+    });
+
+    test('test endpoint /driver-api/v1/profile email already exists', async () => {
         var data = {
-            driver_vehicle_id: "",
-            licence_plate_number: "MP09HH12",
-            vehicle_type_id: "mbkj5ez",
-            vehicle_colour_id: "lejRej",
-            vehicle_description: "test vehicle description",
-            vehicle_year: "2004",
+            first_name: "Anurag",
+            last_name: "dwivedi",
+            dial_code: "+91",
+            company_name: "Mindiii",
+            email: "mindiii@malinatoe.com",
+            phone_number: "9876543210",
+            country_code: "IN",
+            location: "Pipliyahana indore",
+            latitude: "22.7196",
+            longitude: "75.8577"
         };
-        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
-        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
-        console.log("response.body json format", response.body);
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_video.mp4'));
+        const response = await request(app).put('/driver-api/v1/profile').set(apiHeader).field(data).attach('profile_image', imageBuffer1, 'test_video.mp4');
+
+        expect(response.body.code).toBe(170);
+    });
+
+    test('test endpoint /driver-api/v1/profile when success', async () => {
+        var data = {
+            first_name: "Anurag",
+            last_name: "dwivedi",
+            dial_code: "+91",
+            company_name: "Mindiii",
+            email: "mindiii@malinatoe.com",
+            phone_number: "9876543210",
+            country_code: "IN",
+            location: "Pipliyahana indore",
+            latitude: "22.7196",
+            longitude: "75.8577"
+        };
+
+        const response = await request(app).put('/driver-api/v1/profile').set(apiHeader).send(data);
+
+        expect(response.body.code).toBe(200);
+    });
+    /*******************************************************************************************/
+    // Get profile
+    test('test endpoint /driver-api/v1/profile when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/driver-api/v1/profile').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/profile for test success response', async () => {
+
+        const response = await request(app).get(`/driver-api/v1/profile`).set(apiHeader);
+
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+    /*******************************************************************************************/
+    // Change notification test cases
+    test('test endpoint /driver-api/v1/change-notifiaction-status when any header missing or entered wrong', async () => {
+        const response = await request(app).put('/driver-api/v1/change-notifiaction-status').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/change-notifiaction-status when try without any field values', async () => {
+        let sendData = {};
+        const response = await request(app).put('/driver-api/v1/change-notifiaction-status').set(apiHeader).send(sendData);
+        expect(response.body.code).toBe(105);
+    });
+
+    test('test endpoint /driver-api/v1/change-notifiaction-status when success', async () => {
+        var data = {
+            status: "0"
+        };
+
+        const response = await request(app).put('/driver-api/v1/change-notifiaction-status').set(apiHeader).send(data);
+
+        expect(response.body.code).toBe(200);
+    });
+
+    test('test endpoint /driver-api/v1/change-notifiaction-status when success', async () => {
+        var data = {
+            status: "1"
+        };
+
+        const response = await request(app).put('/driver-api/v1/change-notifiaction-status').set(apiHeader).send(data);
+
+        expect(response.body.code).toBe(200);
+    });
+    /*******************************************************************************************/
+    // Delete vehicle test cases
+    test('test endpoint /driver-api/v1/vehicle/:driver_vehicle_id when any header missing or entered wrong', async () => {
+        const response = await request(app).delete('/driver-api/v1/vehicle/:driver_vehicle_id').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/vehicle/:driver_vehicle_id when wrong id given', async () => {
+        let wrongId = "123456"
+        const response = await request(app).delete(`/driver-api/v1/vehicle/${wrongId}`).set(apiHeader);
+
         expect(response.body.code).toBe(131);
     });
 
-    test('test endpoint /driver-api/v1/vehicle when invalid color id', async () => {
-        var data = {
-            driver_vehicle_id: "",
-            licence_plate_number: "MP09HH12",
-            vehicle_type_id: "mbk5ez",
-            vehicle_colour_id: "lejkjRej",
-            vehicle_description: "test vehicle description",
-            vehicle_year: "2004",
-        };
-        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
-        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
-        console.log("response.body json format", response.body);
-        expect(response.body.code).toBe(132);
+    test('test endpoint /driver-api/v1/vehicle/:driver_vehicle_id when vehicle deleted successfully', async () => {
+
+        const response = await request(app).delete(`/driver-api/v1/vehicle/${driver_vehicle_id}`).set(apiHeader);
+        expect(response.body.code).toBe(200);
+    });
+    /*******************************************************************************************/
+    // Change password test cases
+    test('test endpoint /driver-api/v1/change-password when any header missing or entered wrong', async () => {
+        const response = await request(app).put('/driver-api/v1/change-password').set({});
+        expect(response.body.code).toBe(100);
     });
 
-    test('test endpoint /driver-api/v1/vehicle when success', async () => {
-        var data = {
-            driver_vehicle_id: "",
-            licence_plate_number: "MP09HH12",
-            vehicle_type_id: "mbk5ez",
-            vehicle_colour_id: "lejRej",
-            vehicle_description: "test vehicle description",
-            vehicle_year: "2004",
+    test('test endpoint /driver-api/v1/change-password when try without any field values', async () => {
+        let sendData = {};
+        const response = await request(app).put('/driver-api/v1/change-password').set(apiHeader).send(sendData);
+        expect(response.body.code).toBe(105);
+    });
+
+    test('test endpoint /driver-api/v1/change-password when old password not match', async () => {
+        var data = { ...normalDriverDetail }
+
+        var sendData = {
+            old_password:"jhghA@#123",
+            new_password:data.password ,
+            conf_password:data.password 
         };
-        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
-        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
-        console.log("response.body json format", response.body);
+
+        const response = await request(app).put('/driver-api/v1/change-password').set(apiHeader).send(sendData);
+
+        expect(response.body.code).toBe(115);
+    });
+
+    test('test endpoint /driver-api/v1/change-password when new and confirm password not match', async () => {
+        var data = { ...normalDriverDetail }
+
+        var sendData = {
+            old_password:data.password ,
+            new_password:`${data.password} + 1` ,
+            conf_password:data.password 
+        };
+
+        const response = await request(app).put('/driver-api/v1/change-password').set(apiHeader).send(sendData);
+
+        expect(response.body.code).toBe(175);
+    });
+    
+    test('test endpoint /driver-api/v1/change-password when success', async () => {
+        var data = { ...normalDriverDetail }
+
+        var sendData = {
+            old_password:data.password ,
+            new_password:data.password ,
+            conf_password:data.password 
+        };
+
+        const response = await request(app).put('/driver-api/v1/change-password').set(apiHeader).send(sendData);
+
         expect(response.body.code).toBe(200);
-    }, 8000);
-
-    test('test endpoint /driver-api/v1/vehicle when licence number already used', async () => {
-        var data = {
-            driver_vehicle_id: "",
-            licence_plate_number: "MP09HH12",
-            vehicle_type_id: "mbk5ez",
-            vehicle_colour_id: "lejRej",
-            vehicle_description: "test vehicle description",
-            vehicle_year: "2004",
-        };
-        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
-        const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
-        console.log("response.body json format", response.body);
-        expect(response.body.code).toBe(167);
-    }, 8000);
+    });
     /*******************************************************************************************/
+    // Logout test cases
+    test('test endpoint /driver-api/v1/logout-account when any header missing or entered wrong', async () => {
+        const response = await request(app).put('/driver-api/v1/logout-account').set({});
+        expect(response.body.code).toBe(100);
+    });
+    
+    test('test endpoint /driver-api/v1/logout-account when success', async () => {
 
+        const response = await request(app).put('/driver-api/v1/logout-account').set(apiHeader);
+
+        expect(response.body.code).toBe(200);
+    });
+    /*******************************************************************************************/
+    // Driver login
+    test('test endpoint /driver-api/v1/login when enter correct email and login successfully', async () => {
+        var data = { ...normalDriverDetail1 }
+        let sendData = { signup_type: data.signup_type, email: data.email, password: data.password };
+
+        const response = await request(app).post('/driver-api/v1/login').set(apiHeader).send(sendData),
+            resBody = response.body;
+        expect(resBody.code).toBe(200);
+        apiHeader['access-token'] = response.body.data.token;
+        localStorage.setItem('apiHeader', JSON.stringify(apiHeader));
+    });
+    /*******************************************************************************************/
+    // Delete driver test cases
+    test('test endpoint /driver-api/v1/delete-account when any header missing or entered wrong', async () => {
+        const response = await request(app).delete('/driver-api/v1/delete-account').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/delete-account when vehicle deleted successfully', async () => {
+
+        const response = await request(app).delete(`/driver-api/v1/delete-account`).set(apiHeader);
+        expect(response.body.code).toBe(200);
+    });
+    /*******************************************************************************************/
 });
