@@ -746,6 +746,47 @@ class authApiService {
             return error;
         }
     }
+
+    /**
+         * Checking valid email & phone number while sign up new driver
+         * @param {*} req 
+         * @returns 
+         */
+    async validPhoneNumberAndEmail(req) {
+        try {
+
+            let check_type = req.body.check_type,
+                email = req.body.email,
+                dial_code = req.body.dial_code,
+                phone_number = req.body.phone_number;
+
+            if (check_type == "email" && email) {
+
+                var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email, "is_deleted": this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
+
+                if (fetchExistingUserByEmail) {
+
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_EXIST');
+                }
+                else {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
+                }
+
+            } else if (check_type == "phone_number" && phone_number && dial_code) {
+                var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_number, "is_deleted": this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
+
+                if (fetchExistingUserByPhoneNum) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PHONE_NUMBER_EXIST');
+                } else {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
+                }
+            }
+
+        } catch (error) {
+            return error;
+        }
+    }
+
 }
 
 module.exports = authApiService; // Export module 

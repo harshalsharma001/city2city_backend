@@ -1,7 +1,7 @@
 class driverAuthApiController {
 
 
-    constructor({ driverAuthApiService, responseHandler}) {
+    constructor({ driverAuthApiService, responseHandler }) {
 
         this.driverAuthApiService = driverAuthApiService;
         this.responseHandler = responseHandler;
@@ -30,6 +30,12 @@ class driverAuthApiController {
     /** Update password controller */
     async driverUpdatePassword(req, res, next) {
         const returnData = await this.driverAuthApiService.driverUpdatePassword(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    /** Valid phone number & email check controller */
+    async validPhoneNumberAndEmail(req, res, next) {
+        const returnData = await this.driverAuthApiService.validPhoneNumberAndEmail(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 

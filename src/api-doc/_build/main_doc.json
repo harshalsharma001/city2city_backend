@@ -6796,6 +6796,189 @@
         }
       }
     },
+    "/driver-api/v1/phone-number-email-existance": {
+      "post": {
+        "summary": "App phone number and email existance",
+        "description": "By using this API phone number and email existance.",
+        "tags": [
+          "Driver- Auth"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "check_type"
+                ],
+                "properties": {
+                  "check_type": {
+                    "type": "string",
+                    "enum": [
+                      "email",
+                      "phone_number"
+                    ],
+                    "description": "Select check type (email, phone_number)",
+                    "errorMessage": {
+                      "type": "The check type field must be an string",
+                      "enum": "Check type must be email or phone_number"
+                    }
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Enter email (Min- 5, Max- 100)",
+                    "example": "rahul01@mailinator.com",
+                    "minLength": 5,
+                    "maxLength": 100,
+                    "format": "email",
+                    "errorMessage": {
+                      "type": "The email field must be a string",
+                      "minLength": "Email should have minimum 5 characters.",
+                      "maxLength": "Email may have maximum 100 characters.",
+                      "format": "Invalid email format."
+                    }
+                  },
+                  "phone_number": {
+                    "type": "string",
+                    "description": "Enter phone number (Min- 5, Max- 15)",
+                    "example": "997702134",
+                    "minLength": 5,
+                    "maxLength": 15,
+                    "errorMessage": {
+                      "type": "The phone number field must be a string",
+                      "minLength": "Phone number should have minimum 5 digit.",
+                      "maxLength": "Phone number may have maximum 15 digit."
+                    }
+                  },
+                  "dial_code": {
+                    "type": "string",
+                    "description": "Enter dial code (Min- 2, Max- 5)",
+                    "example": "+91",
+                    "minLength": 2,
+                    "maxLength": 5,
+                    "errorMessage": {
+                      "type": "The dial code field must be a string",
+                      "minLength": "dial code should have minimum 2 character",
+                      "maxLength": "dial code may have maximum 5 characters."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When email or phone number is unique.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Header is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        }
+                      }
+                    },
+                    {
+                      "description": "Access token is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 103
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    },
+                    {
+                      "description": "User access denied.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 106
+                        }
+                      }
+                    },
+                    {
+                      "description": "When email already used",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 117
+                        }
+                      }
+                    },
+                    {
+                      "description": "When phone number already used.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 118
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/driver-api/v1/signup": {
       "post": {
         "summary": "Signup API.",

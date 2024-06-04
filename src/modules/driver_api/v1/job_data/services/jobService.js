@@ -33,7 +33,7 @@ class jobService {
                 filter_by_start_date = requestData.filter_by_start_date,
                 filter_by_end_date = requestData.filter_by_end_date;
             let limit = this.commonConstants.LIST_LIMIT;
-            
+
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
                 return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
@@ -168,6 +168,8 @@ class jobService {
                 };
             }));
 
+            // Sort jobListData by availability_date in ascending order
+            jobListData.sort((a, b) => new Date(a.availability_date) - new Date(b.availability_date));
 
             //For job list manage response
             if (listType == this.commonConstants.JOB_LIST_TYPE.ALL) {

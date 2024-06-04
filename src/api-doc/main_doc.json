@@ -211,6 +211,11 @@
                 "$ref": "././driver_api/master_api/masterApiPath.json#/components/master-data-list"
             }
         },
+        "/driver-api/v1/phone-number-email-existance": {
+            "post": {
+                "$ref": "././driver_api/auth_api/authApiPath.json#/components/phone-number-email-existance"
+            }
+        },
         "/driver-api/v1/signup": {
             "post": {
                 "$ref": "././driver_api/auth_api/authApiPath.json#/components/signup"

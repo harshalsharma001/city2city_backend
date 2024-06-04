@@ -4,6 +4,7 @@ import { driverLoginValidator } from "../validators/driverLoginValidator";
 import { driverForgotPasswordValidator } from "../validators/driverForgotPasswordValidator";
 import { driverUpdatePasswordValidator } from "../validators/driverUpdatePasswordValidator";
 import { userLocationValidator } from "~/validators/v1/userLocationValidator";
+import { validEmailPhoneValidator } from "../validators/validEmailPhoneValidator";
 
 /** Create object for auth controller routes */
 const driverAuth = new Router();
@@ -41,5 +42,10 @@ driverAuth.patch('/forgot-password', checkApiHeaders, driverForgotPasswordValida
 driverAuth.patch('/update-password', checkApiHeaders, driverUpdatePasswordValidator, (req, res, next) => {
     driverAuthApiController.driverUpdatePassword(req, res, next);
 })
+
+/*
+ * create routes for valid email & phone number method in authController
+ */
+driverAuth.post('/phone-number-email-existance', checkApiHeaders, validEmailPhoneValidator, (req, res, next) => { driverAuthApiController.validPhoneNumberAndEmail(req, res, next); })
 
 export { driverAuth };
