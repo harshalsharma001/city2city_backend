@@ -1144,7 +1144,7 @@ class profileService {
                 await this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
 
                     if (!emailReturn.status) {
-                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL', code)
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
                     }
                 })
 

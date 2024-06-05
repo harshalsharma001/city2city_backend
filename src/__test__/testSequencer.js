@@ -27,6 +27,7 @@ class TestSequencer extends Sequencer {
       path.join(process.cwd(), 'src/__test__/module/driver_api/driver_setting/driverSettingApi.test.js'),
       path.join(process.cwd(), 'src/__test__/module/admin_api/driver/driverAdmin.test.js'),
       path.join(process.cwd(), 'src/__test__/module/admin_api/profile/profileAdmin.test.js'),
+      path.join(process.cwd(), 'src/__test__/module/admin_api/notification/notificationAdmin.test.js'),
 
     ];
 

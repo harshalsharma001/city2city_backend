@@ -10,12 +10,17 @@ const fs = require('fs'),
     tableConstants = container.resolve("tableConstants"),
     commonConstants = container.resolve("commonConstants");
 
-
+    
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
     passcode = ""
 
 describe('Admin auth test cases', () => {
+    beforeAll(async () => {
+        await BaseModel.truncateTable(tableConstants.C2C_DRIVER_SERVICES);
+        // await BaseModel.truncateTable(tableConstants.C2C_VEHICLE_INFOS);
+
+    });
 
     // Test cases for admin login api 
 
