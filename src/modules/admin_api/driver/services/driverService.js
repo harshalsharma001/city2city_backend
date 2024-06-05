@@ -67,7 +67,7 @@ class driverService {
 
     async driverDetails(req) {
         try {
-            
+
             let driver_id = this.commonHelpers.decrypt(req.body.driver_id),
                 folderPathDoc = this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH,
                 folderPathVeh = this.commonConstants.VEHICLE.FILE_UPLOAD_PATH,
@@ -160,8 +160,8 @@ class driverService {
                     "receiver_id": docData.user_id,
                     "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
                     "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
-                    "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
-                    "type_id": doc_id,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.USER,
+                    "type_id": docData.user_id,
                     "title": "Document verification",
                     "action": "document_verification",
                     "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_DOCUMENT_VERIFICATION")}`,
@@ -257,8 +257,8 @@ class driverService {
                     "receiver_id": driverService.driver_id,
                     "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
                     "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
-                    "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
-                    "type_id": id,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.USER,
+                    "type_id": driverService.driver_id,
                     "title": "Service verification",
                     "action": "service_verification",
                     "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_SERVICE_VERIFICATION")}`,
@@ -324,8 +324,8 @@ class driverService {
                     "receiver_id": userVehicle.user_id,
                     "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
                     "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
-                    "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
-                    "type_id": id,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.USER,
+                    "type_id": userVehicle.user_id,
                     "title": "Vehicle verification",
                     "action": "vehicle_verification",
                     "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_VEHICLE_VERIFICATION")}`,
