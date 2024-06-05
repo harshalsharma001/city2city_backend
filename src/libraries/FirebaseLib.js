@@ -1,40 +1,56 @@
-import FCM from "fcm-node";
-var fcmObj = new FCM(process.env.NOTIFICATION_KEY);
-export default class FirebaseLib {
+import admin from 'firebase-admin';
+// import serviceAccount from 'firebase_service_account.json';
+const serviceAccount = require('*/firebase_service_account.json');
+
+// Initialize Firebase Admin SDK
+admin.initializeApp({
+    credential: admin.credential.cert(serviceAccount)
+});
+
+class FirebaseLib {
 
     /**
-     * Send notification using Firebase.
+     * Send notification using Firebase Admin SDK.
      *
-     * @param  {string} deviceToken
-     * @param  {string} notificationPayload
-     * @returns {Object}
+     * @param {string} deviceToken - The device token to which the notification should be sent.
+     * @param {Object} notificationPayload - The payload of the notification.
+     * @returns {Promise<Object>} - A promise that resolves with the response or error.
     */
-    sendNotification(deviceToken, notificationPayload, redirectUrl = '') {
+    sendNotification(deviceToken, notificationPayload) {
+        try {
+            return new Promise(async (resolve, reject) => {
+                // Validate notificationPayload fields for notification
+                const validNotificationPayload = {};
+                if (notificationPayload.title) validNotificationPayload.title = notificationPayload.title;
+                if (notificationPayload.body) validNotificationPayload.body = notificationPayload.body;
 
-        return new Promise((resolve, reject) => {
-            var message = { //this may vary according to the message type (single recipient, multicast, topic, et cetera)
-                to: deviceToken,
-                collapse_key: 'your_collapse_key',
-                delay_while_idle: false,
-                priority: "high",
-                content_available: true,
-                click_action: redirectUrl,
-                notification: notificationPayload,
-                //{ title: 'Title of your push notification',body: 'Body of your push notification' }
-                data: notificationPayload, //you can send only notification or only data(or include both)
-                mutable_content: true,
-                category: ''
-            };
+                // Construct the message object
+                const message = {
+                    notification: validNotificationPayload,
+                    data: {
+                        description: notificationPayload.description.toString(),
+                        action: notificationPayload.action.toString(),
+                        type_id: notificationPayload.type_id.toString(),
+                        type: notificationPayload.type.toString(),
+                        notification_id: notificationPayload.notification_id.toString()
+                    },
+                    token: deviceToken
+                };
 
-            fcmObj.send(message, function (err, response) {
-                if (err) {
-
-                    resolve(err);
-                } else {
-
-                    resolve(response);
-                }
+                await admin.messaging().send(message)
+                    .then((response) => {
+                        console.log('Successfully sent message:', response);
+                        resolve(response);
+                    })
+                    .catch((error) => {
+                        console.log('Error sending message:', error);
+                        reject(error);
+                    });
             });
-        });
+        } catch (error) {
+            console.log(error);
+        }
     }
 }
+
+module.exports = FirebaseLib;
