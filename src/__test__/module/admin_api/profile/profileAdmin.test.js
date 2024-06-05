@@ -36,7 +36,7 @@ describe('Admin profile test cases', () => {
     test('test endpoint /admin/fetch-admin-profile when dashboard data displayed successfully', async () => {
 
         const response = await request(app).get('/admin/fetch-admin-profile').set(apiHeader);
-        console.log("response.body of setting", response.body);
+        
         // master_id = response.body.data.colours[0].id;
         expect(response.body.code).toBe(200);
     });

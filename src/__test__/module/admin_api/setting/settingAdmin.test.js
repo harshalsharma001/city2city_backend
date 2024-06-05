@@ -35,7 +35,7 @@ describe('Admin setting test cases', () => {
     test('test endpoint /admin/dashboard-data when dashboard data displayed successfully', async () => {
 
         const response = await request(app).get('/admin/dashboard-data').set(apiHeader);
-        console.log("response.body of setting", response.body);
+        
         // master_id = response.body.data.colours[0].id;
         expect(response.body.code).toBe(200);
     });
@@ -51,7 +51,7 @@ describe('Admin setting test cases', () => {
     test('test endpoint /admin/setting-options when setting displayed successfully', async () => {
 
         const response = await request(app).get('/admin/setting-options').set(apiHeader);
-        console.log("response.body of setting", response.body);
+       
         // master_id = response.body.data.colours[0].id;
         expect(response.body.code).toBe(200);
     });

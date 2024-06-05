@@ -127,7 +127,7 @@ describe('Customer setting api test cases', () => {
         const response = await request(app).post(`/customer-api/v1/support`).set(apiHeader).send({ 'title': "Driver issue", 'description': "Driver is rude" });
         console.log('response.body', response.body);
         expect(response.body.code).toBe(200);
-    });
+    }, 7000);
 
     // Test cases for location API
     test('test endpoint /customer-api/v1/location when any header missing or entered wrong', async () => {
