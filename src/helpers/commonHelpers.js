@@ -145,7 +145,7 @@ async function isValidJson(jsonData) {
 const setNotification = async (notificationData, sendPushNotification = true, notificationType = false, notifyId) => {
 
     try {
-        
+
         const currentTime = await DateTimeUtilObj.getCurrentTimeObjForDB(),
             whereUserId = {
                 "id": notificationData.sender_id
@@ -164,7 +164,7 @@ const setNotification = async (notificationData, sendPushNotification = true, no
                 "title": notificationData.title,
                 "action": notificationData.action,
                 "description": notificationData.description,
-                "is_read":notificationData.is_read ? notificationData.is_read : commonConstants.NOTIFICATION_TYPE.UNREAD,
+                "is_read": notificationData.is_read ? notificationData.is_read : commonConstants.NOTIFICATION_TYPE.UNREAD,
                 "created_at": currentTime
             };
 
@@ -173,7 +173,7 @@ const setNotification = async (notificationData, sendPushNotification = true, no
                 // notifyId == true;
                 delete insertData.receiver_id;
                 const insertNotification = await baseModelObj.createObj(insertData, tableConstants.C2C_NOTIFICATIONS);
-                
+
                 notificationId = insertNotification[0];
                 insertData.receiver_id = receiverId
             }
@@ -208,8 +208,11 @@ const setNotification = async (notificationData, sendPushNotification = true, no
             const device_token = receiver_device_info[0].device_token,
                 notification_enabled = receiver_info[0].notification_enable;
 
-            if (notification_enabled == commonConstants.NOTIFICATION_ENABLED && device_token != null && device_token != "" && notificationData.receiver_type != commonConstants.NOTIFICATION_USER_TYPE_ADMIN) {
+            if (notification_enabled == commonConstants.NOTIFICATION_ENABLED && device_token != null && device_token != "") {
+                console.log("notify");
                 let responseData = await FirebaseLibObj.sendNotification(device_token, notificationPayload);
+                console.log("responseData", responseData);
+
             } else {
                 return notificationId;
             }

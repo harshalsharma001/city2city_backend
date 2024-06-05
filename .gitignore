@@ -121,5 +121,7 @@ src/__test__/reports/
 # test cases snapshot files
 _snapshots_
 
+#firebase 
+c2c_firebase.json
 
 pull_request_template.md
