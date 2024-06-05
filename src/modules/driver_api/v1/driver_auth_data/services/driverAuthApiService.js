@@ -485,10 +485,9 @@ class authApiService {
 
             var userData = "";
             var signup_type = req.body.signup_type;
-            console.log("userData while test",req.body);
+            
             /** Check signup type */
             if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
-                console.log("else section");
 
                 /**  Check user data */
                 userData = await this.baseModel.fetchFirstObj({ 'social_id': req.body.social_id }, this.tableConstants.C2C_USERS);
@@ -504,7 +503,7 @@ class authApiService {
 
 
             } else { /** Normal login */
-console.log("else section");
+
                 userData = await this.baseModel.fetchFirstObj({ 'email': req.body.email }, this.tableConstants.C2C_USERS);
 
                 if (!userData) {

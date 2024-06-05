@@ -46,7 +46,7 @@ describe('Admin driver test cases', () => {
     test('test endpoint /admin/driver-list when driver list displayed successfully', async () => {
 
         const response = await request(app).get('/admin/driver-list').set(apiHeader);
-        console.log("response.body.data of driver", response.body.data.driverList[0].id);
+        
         driver_id = response.body.data.driverList[0].id;
         expect(response.body.code).toBe(200);
     });
@@ -72,7 +72,7 @@ describe('Admin driver test cases', () => {
         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
 
         const response = await request(app).post('/admin/driver-details').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
-console.log("response value of body", response.body);
+
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
 

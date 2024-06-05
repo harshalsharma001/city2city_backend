@@ -776,7 +776,7 @@ class profileService {
 
             // Decrypt the driver_vehicle_id from the request parameters
             const driverVehicleId = this.commonHelpers.decrypt(reqParam.driver_vehicle_id);
-console.log("driverVehicleId", driverVehicleId);
+
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
