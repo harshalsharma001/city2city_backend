@@ -122,6 +122,6 @@ src/__test__/reports/
 _snapshots_
 
 #firebase 
-c2c_firebase.json
+firebase_service_account.json
 
 pull_request_template.md

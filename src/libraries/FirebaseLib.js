@@ -1,5 +1,6 @@
-const admin = require('firebase-admin');
-const serviceAccount = require('/home/mspc-17/Documents/project/workshop/city2city/c2c_firebase.json');
+import admin from 'firebase-admin';
+// import serviceAccount from 'firebase_service_account.json';
+const serviceAccount = require('*/firebase_service_account.json');
 
 // Initialize Firebase Admin SDK
 admin.initializeApp({

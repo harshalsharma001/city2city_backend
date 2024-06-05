@@ -20,7 +20,6 @@
     "ajv-formats": "^2.1.1",
     "awilix": "^9.0.0",
     "aws-sdk": "^2.1556.0",
-    "axios": "^1.7.2",
     "babel-plugin-root-import": "^6.6.0",
     "bcrypt": "^5.1.1",
     "bcryptjs": "^2.4.3",
