@@ -485,7 +485,7 @@ class authApiService {
 
             var userData = "";
             var signup_type = req.body.signup_type;
-
+            
             /** Check signup type */
             if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
