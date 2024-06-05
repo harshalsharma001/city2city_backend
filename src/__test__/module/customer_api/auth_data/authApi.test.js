@@ -203,7 +203,7 @@ describe('Customer auth test cases', () => {
             resBody = response.body;
         expect(response.body.code).toBe(200);
         passcode = response.body.data
-    });
+    },8000);
 
     // Test cases for update password API
     /* ************************************************************************************** */

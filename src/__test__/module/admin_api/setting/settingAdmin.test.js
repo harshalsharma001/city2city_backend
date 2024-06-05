@@ -65,7 +65,7 @@ describe('Admin setting test cases', () => {
     test('test endpoint /admin/service-charge-data when dashboard data displayed successfully', async () => {
 
         const response = await request(app).get('/admin/service-charge-data').set(apiHeader);
-
+console.log("response.body.data>>", response.body.data);
         serviceChargeId = response.body.data[0].id;
         expect(response.body.code).toBe(200);
     });

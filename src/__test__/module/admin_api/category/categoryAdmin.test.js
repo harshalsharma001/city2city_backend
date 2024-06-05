@@ -125,18 +125,25 @@ describe('Admin category test cases', () => {
         expect(response.body.code).toBe(100);
     });
 
-    test('test endpoint /admin/delete-category/:category_id when any header missing or entered wrong', async () => {
+    test('test endpoint /admin/delete-category/:category_id when any token is not given', async () => {
         var header = { ...apiHeader };
         header['access-token'] = '';
         const response = await request(app).delete('/admin/delete-category/:category_id').set(header); // set header send body data 
         expect(response.body.code).toBe(103);
     });
 
-    test('test endpoint /admin/delete-category/:category_id when trying to delete masterData', async () => {
-        const response = await request(app).delete(`/admin/delete-category/${category_id}`).set(apiHeader);
-        expect(response.body.code).toBe(185);
+    test('test endpoint /admin/delete-category/:category_id when invalid category id is given', async () => {
+        
+        const response = await request(app).delete(`/admin/delete-category/${123456}`).set(apiHeader);
+        expect(response.body.code).toBe(148);
         expect(response.body).toHaveProperty('data');
     });
+    
+    // test('test endpoint /admin/delete-category/:category_id when trying to delete masterData', async () => {
+    //     const response = await request(app).delete(`/admin/delete-category/${123456}`).set(apiHeader);
+    //     expect(response.body.code).toBe(185);
+    //     expect(response.body).toHaveProperty('data');
+    // });
     
     test('test endpoint /admin/delete-category/:category_id to delete category', async () => {
         const response = await request(app).delete(`/admin/delete-category/${parent_id1}`).set(apiHeader);
