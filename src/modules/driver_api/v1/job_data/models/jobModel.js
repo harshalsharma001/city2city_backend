@@ -35,9 +35,7 @@ class jobModel extends BaseModel {
 
             // .leftJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "job.driver_id")
 
-            .where(query)
-            .orderBy("job.created_at", "DESC")
-        // .groupBy("job_item.id");
+            .where(query);
 
         if (orWhere && andWhere) {
             prepareQuery.where(function (q) {
@@ -70,8 +68,10 @@ class jobModel extends BaseModel {
 
         //If offset not empty
         if (listType == "all") {
-            
-            prepareQuery.offset(offset).limit(limit);
+
+            prepareQuery.offset(offset).limit(limit).orderBy("job.availability_date", "asc");
+        } else {
+            prepareQuery.orderBy("job.availability_date", "DESC")
         }
 
         if (search && search != "") {
@@ -210,7 +210,7 @@ class jobModel extends BaseModel {
       @query  where condition
     */
     async cancelJobList(query = {}, wherNot = {}, categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search = "", driverId) {
-        
+
         const currentDate = new Date(),
             formattedDate = this.DateTimeUtil.changeFormat(currentDate, 'YYYY-MM-DD');
 
@@ -283,12 +283,12 @@ class jobModel extends BaseModel {
                 .whereRaw('jc.job_id = job.id')
                 .andWhere('jc.driver_id', driverId);
         })
-            .orderBy("job.created_at", "DESC")
+            .orderBy("job.availability_date", "DESC")
             .groupBy('job.id', 'u2.id')
 
         //For date filter
         if (date !== undefined && date !== "") {
-            prepareQuery.whereRaw(`date(job.created_at) = '${date}'`)
+            prepareQuery.whereRaw(`date(job.availability_date) = '${date}'`)
         }
         // For category filter
         if (categoryArray.length > 0) {
@@ -340,14 +340,14 @@ class jobModel extends BaseModel {
 
             const jobDates = result.map(row => row.date);
 
-        return { jobDates };
-           
+            return { jobDates };
+
         } catch (error) {
             return error;
         }
     }
 
-    
+
 }
 
 module.exports = jobModel

@@ -40,9 +40,7 @@ class jobApiModel extends BaseModel {
 
             .innerJoin(`${tableConstants.C2C_CATEGORIES} as c`, "c.id", "job.category_id")
 
-            .where(query)
-            .orderBy("job.created_at", "DESC")
-        // .groupBy("job_item.id");
+            .where(query);
 
         if (orWhere && andWhere) {
             prepareQuery.where(function (q) {
@@ -69,7 +67,9 @@ class jobApiModel extends BaseModel {
 
         //If offset not empty
         if (listType == "all") {
-            prepareQuery.offset(offset).limit(limit);
+            prepareQuery.offset(offset).limit(limit).orderBy("job.availability_date", "asc");
+        } else {
+            prepareQuery.orderBy("job.availability_date", "DESC")
         }
 
         if (search && search != "") {
