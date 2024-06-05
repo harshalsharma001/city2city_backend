@@ -249,13 +249,13 @@ class jobApiService {
                 where = {
                     user_id: userData.user_id
                 },
-                    andWhere = {
-                        request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT
-                    },
-                    orWhere = {
-                        request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_CUSTOMER
-                    }
-                whereInKey = "job_status"
+                    // andWhere = {
+                    //     request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT
+                    // },
+                    // orWhere = {
+                    //     request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_CUSTOMER
+                    // }
+                    whereInKey = "job_status"
                 whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER, this.commonConstants.JOB.JOB_STATUS.CANCLE_BY_ADMIN]
 
                 //manage pagination for job history
