@@ -212,6 +212,7 @@ class jobService {
 
             // Fetch job details based on the query conditions
             const jobData = await this.jobModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);
+            const ratingData = await this.jobModel.fetchObjWithSingleRecord({ driver_id: userData.user_id, job_id: jobId }, ['rating', 'review'], this.tableConstants.C2C_REVIEWS_RATINGS);
             //Get track data
             const Itemimages = await this.jobModel.fetchObjWithSelectedFieldsRow({ job_id: jobId }, ["action", "image"], this.tableConstants.C2C_JOB_TRACKS);
 
@@ -279,6 +280,8 @@ class jobService {
 
                 //Parse the payment data
                 jobDetail.payment_summary = JSON.parse(jobDetail.payment_summary);
+
+                jobDetail.rating_review = ratingData != undefined ? ratingData : {};
 
                 //Get category_name
                 const categoryName = await this.jobModel.fetchObjWithSingleRecord({ id: jobDetail.category_id }, ["name as category_name"], this.tableConstants.C2C_CATEGORIES);
