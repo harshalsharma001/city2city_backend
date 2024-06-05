@@ -25,38 +25,38 @@ describe('Admin b2b enquiry test cases', () => {
     });
 
 
-   /********************************************************************************************/
-   test('test endpoint /admin/b2bEnquiry-list when any header missing or entered wrong', async () => {
-    const response = await request(app).get('/admin/b2bEnquiry-list').set({});
-    expect(response.body.code).toBe(100);
-});
+    /********************************************************************************************/
+    test('test endpoint /admin/b2bEnquiry-list when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/admin/b2bEnquiry-list').set({});
+        expect(response.body.code).toBe(100);
+    });
 
-test('test endpoint /admin/b2bEnquiry-list when vehicle list displayed successfully', async () => {
+    test('test endpoint /admin/b2bEnquiry-list when vehicle list displayed successfully', async () => {
 
-    const response = await request(app).get('/admin/b2bEnquiry-list').set(apiHeader).query({ 'ref_key': 'colours' });
-    // master_id = response.body.data.vehicleList[0].id;
-    expect(response.body.code).toBe(200);
-});
-/********************************************************************************************/
-// Test cases for delete vehicle
-test('test endpoint /admin/vehicle-type/:vehicle_id when any header missing or entered wrong', async () => {
-    const response = await request(app).delete('/admin/vehicle-type/:vehicle_id').set({}); // set header send body data 
-    expect(response.body.code).toBe(100);
-});
+        const response = await request(app).get('/admin/b2bEnquiry-list').set(apiHeader).query({ 'ref_key': 'colours' });
+        // master_id = response.body.data.vehicleList[0].id;
+        expect(response.body.code).toBe(200);
+    });
+    /********************************************************************************************/
+    // Test cases for delete vehicle
+    test('test endpoint /admin/vehicle-type/:vehicle_id when any header missing or entered wrong', async () => {
+        const response = await request(app).delete('/admin/vehicle-type/:vehicle_id').set({}); // set header send body data 
+        expect(response.body.code).toBe(100);
+    });
 
-test('test endpoint /admin/vehicle-type/:vehicle_id when any header missing or entered wrong', async () => {
-    var header = { ...apiHeader };
-    header['access-token'] = '';
-    const response = await request(app).delete('/admin/vehicle-type/:vehicle_id').set(header); // set header send body data 
-    expect(response.body.code).toBe(103);
-});
+    test('test endpoint /admin/vehicle-type/:vehicle_id when any header missing or entered wrong', async () => {
+        var header = { ...apiHeader };
+        header['access-token'] = '';
+        const response = await request(app).delete('/admin/vehicle-type/:vehicle_id').set(header); // set header send body data 
+        expect(response.body.code).toBe(103);
+    });
 
-// test('test endpoint /admin/vehicle-type/:vehicle_id when delete vehicle', async () => {
-//     const response = await request(app).delete(`/admin/vehicle-type/${vehicle_id}`).set(apiHeader);
+    // test('test endpoint /admin/vehicle-type/:vehicle_id when delete vehicle', async () => {
+    //     const response = await request(app).delete(`/admin/vehicle-type/${vehicle_id}`).set(apiHeader);
 
-//     expect(response.body.code).toBe(200);
-//     expect(response.body).toHaveProperty('data');
-// });
-/********************************************************************************************/
+    //     expect(response.body.code).toBe(200);
+    //     expect(response.body).toHaveProperty('data');
+    // });
+    /********************************************************************************************/
 
 });
