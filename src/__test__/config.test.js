@@ -172,7 +172,7 @@ describe('Initial test configuration', () => {
           'hr_expire_date': '2024-07-30',
           'pl_expire_date': '2024-07-30',
         },
-        normalDriverDetail2: {
+        normalDriverDetail1: {
           'first_name': 'satyam',
           'last_name': 'patel',
           'email': 'satyam@mailinator.com',

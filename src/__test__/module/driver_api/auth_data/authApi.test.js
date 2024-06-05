@@ -14,7 +14,7 @@ const fs = require('fs'),
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
     normalDriverDetail = JSON.parse(localStorage.getItem('userDetails')).normalDriverDetail,
-    normalDriverDetail2 = JSON.parse(localStorage.getItem('userDetails')).normalDriverDetail2,
+    normalDriverDetail1 = JSON.parse(localStorage.getItem('userDetails')).normalDriverDetail1,
     socialUserDetail = JSON.parse(localStorage.getItem('userDetails')).socialUserDetail,
     passcode = ""
 
@@ -61,7 +61,7 @@ describe('driver auth test cases', () => {
     }, 7000);
 
     test('test endpoint /driver-api/v1/signup when driver signup sucessfully for second driver', async () => {
-        var data = { ...normalDriverDetail2 }
+        var data = { ...normalDriverDetail1 }
         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
             imageBuffer2 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),
             imageBuffer3 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png')),

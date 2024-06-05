@@ -29,9 +29,8 @@ describe('Driver setting api test cases', () => {
         var data = { ...normalDriverDetail }
         let sendData = { signup_type: data.signup_type, email: data.email, password: data.password };
 
-        const response = await request(app).post('/driver-api/v1/login').set(apiHeader).send(sendData),
-            resBody = response.body;
-        expect(resBody.code).toBe(200);
+        const response = await request(app).post('/driver-api/v1/login').set(apiHeader).send(sendData);
+        expect(response.body.code).toBe(200);
         apiHeader['access-token'] = response.body.data.token;
         localStorage.setItem('apiHeader', JSON.stringify(apiHeader));
     });
@@ -44,8 +43,7 @@ describe('Driver setting api test cases', () => {
 
     test('test endpoint /driver-api/v1/location when try without any field values', async () => {
         let sendData = {};
-        const response = await request(app).post('/driver-api/v1/location').set(apiHeader).send(sendData),
-            resBody = response.body;
+        const response = await request(app).post('/driver-api/v1/location').set(apiHeader).send(sendData);
         expect(response.body.code).toBe(105);
     });
 
@@ -56,9 +54,8 @@ describe('Driver setting api test cases', () => {
             latitude: '22.7196',
             longitude: '75.8577'
         }
-        const response = await request(app).post('/driver-api/v1/location').set(apiHeader).send(data),
-            resBody = response.body;
-        expect(resBody.code).toBe(200);
+        const response = await request(app).post('/driver-api/v1/location').set(apiHeader).send(data);
+        expect(response.body.code).toBe(200);
     });
     /*******************************************************************************************/
     // Document test cases
@@ -155,7 +152,6 @@ describe('Driver setting api test cases', () => {
     test('test endpoint /driver-api/v1/support-category-list for test success response', async () => {
 
         const response = await request(app).get(`/driver-api/v1/support-category-list`).set(apiHeader).query({ 'parent_id': 'lejRej', is_level: 'false' });
-        console.log("support_category_id value", response.body);
         support_category_id = response.body.data[0].id
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty('data');
@@ -303,9 +299,7 @@ describe('Driver setting api test cases', () => {
     //             }
     //         ]
     //     };
-    //     console.log("data check ??>>", data);
     //     const response = await request(app).post('/driver-api/v1/save-schedule').set(apiHeader).field(data);
-    //     console.log("response.body json format", response.body);
     //     expect(response.body.code).toBe(160);
     // });
 
@@ -745,7 +739,6 @@ describe('Driver setting api test cases', () => {
         };
 
         const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).send(data);
-        console.log("response.body json format", response.body);
         expect(response.body.code).toBe(124);
     });
 
@@ -760,7 +753,6 @@ describe('Driver setting api test cases', () => {
         };
         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
         const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
-        console.log("response.body json format", response.body);
         expect(response.body.code).toBe(131);
     });
 
@@ -775,7 +767,6 @@ describe('Driver setting api test cases', () => {
         };
         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
         const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
-        console.log("response.body json format", response.body);
         expect(response.body.code).toBe(132);
     });
 
@@ -790,7 +781,6 @@ describe('Driver setting api test cases', () => {
         };
         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
         const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
-        console.log("response.body json format", response.body);
         expect(response.body.code).toBe(200);
     }, 8000);
 
@@ -805,7 +795,6 @@ describe('Driver setting api test cases', () => {
         };
         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
         const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).field(data).attach('vehicle_image', imageBuffer1, 'test_image.png');
-        console.log("response.body json format", response.body);
         expect(response.body.code).toBe(167);
     }, 8000);
     /*******************************************************************************************/
@@ -874,7 +863,6 @@ describe('Driver setting api test cases', () => {
         };
 
         const response = await request(app).post('/driver-api/v1/save-price').set(apiHeader).send(data);
-        console.log("response.body json format", response.body);
         expect(response.body.code).toBe(200);
     });
     /*******************************************************************************************/
@@ -895,7 +883,6 @@ describe('Driver setting api test cases', () => {
         var data = { category_ids: "lejRej" };
 
         const response = await request(app).post('/driver-api/v1/service').set(apiHeader).send(data);
-        console.log("response.body json format", response.body);
         expect(response.body.code).toBe(200);
     }, 8000);
     /*******************************************************************************************/
@@ -922,7 +909,6 @@ describe('Driver setting api test cases', () => {
     test('test endpoint /driver-api/v1/vehicle for test success response', async () => {
 
         const response = await request(app).get(`/driver-api/v1/vehicle`).set(apiHeader);
-        console.log("response vehicle id data", response.body.data.vehicleList[0].id);
         driver_vehicle_id = response.body.data.vehicleList[0].id;
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty('data');
@@ -959,7 +945,6 @@ describe('Driver setting api test cases', () => {
         var data = { radius: "80.35" };
 
         const response = await request(app).put('/driver-api/v1/radius').set(apiHeader).send(data);
-        console.log("response.body json format", response.body);
         expect(response.body.code).toBe(200);
     });
     /*******************************************************************************************/
@@ -1161,12 +1146,11 @@ describe('Driver setting api test cases', () => {
     /*******************************************************************************************/
     // Driver login
     test('test endpoint /driver-api/v1/login when enter correct email and login successfully', async () => {
-        var data = { ...normalDriverDetail1 }
+        var data = { ...normalDriverDetail1 };
         let sendData = { signup_type: data.signup_type, email: data.email, password: data.password };
 
-        const response = await request(app).post('/driver-api/v1/login').set(apiHeader).send(sendData),
-            resBody = response.body;
-        expect(resBody.code).toBe(200);
+        const response = await request(app).post('/driver-api/v1/login').set(apiHeader).send(sendData);
+        expect(response.body.code).toBe(200);
         apiHeader['access-token'] = response.body.data.token;
         localStorage.setItem('apiHeader', JSON.stringify(apiHeader));
     });
