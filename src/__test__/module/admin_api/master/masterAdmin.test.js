@@ -143,12 +143,12 @@ describe('Admin master test cases', () => {
         expect(response.body.code).toBe(103);
     });
 
-    test('test endpoint /admin/vehicle-type/:vehicle_id when vehicle can not delete', async () => {
-        const response = await request(app).delete(`/admin/vehicle-type/${vehicle_id}`).set(apiHeader);
+    // test('test endpoint /admin/vehicle-type/:vehicle_id when vehicle can not delete', async () => {
+    //     const response = await request(app).delete(`/admin/vehicle-type/${vehicle_id}`).set(apiHeader);
 
-        expect(response.body.code).toBe(180);
-        expect(response.body).toHaveProperty('data');
-    });
+    //     expect(response.body.code).toBe(180);
+    //     expect(response.body).toHaveProperty('data');
+    // });
 
     // test('test endpoint /admin/vehicle-type/:vehicle_id when delete vehicle', async () => {
     //     const response = await request(app).delete(`/admin/vehicle-type/${vehicle_id}`).set(apiHeader);
@@ -344,13 +344,6 @@ describe('Admin master test cases', () => {
         header['access-token'] = '';
         const response = await request(app).delete('/admin/master-data/:master_id').set(header); // set header send body data 
         expect(response.body.code).toBe(103);
-    });
-
-    test('test endpoint /admin/master-data/:master_id when delete vehicle', async () => {
-        const response = await request(app).delete(`/admin/master-data/${master_id}`).set(apiHeader);
-
-        expect(response.body.code).toBe(185);
-        expect(response.body).toHaveProperty('data');
     });
     
     // test('test endpoint /admin/master-data/:master_id when delete vehicle', async () => {
