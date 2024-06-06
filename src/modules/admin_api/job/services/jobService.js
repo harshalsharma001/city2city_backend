@@ -179,36 +179,42 @@ class jobService {
 
             // Decrypt the job_id from the request parameters
             const jobId = this.commonHelpers.decrypt(reqParam.job_id),
-                driverId = this.commonHelpers.decrypt(requestData.driver_id);
+                driverIds = requestData.driver_id.split(',');
 
             // Define conditions for fetching job data details
-            const where = { id: jobId, request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER };
+            //const where = { id: jobId, request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER };
+            const where = { id: jobId};
+            const whereNot = { request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT};
 
             // Fetch job details from the database
-            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["request_status"], this.tableConstants.C2C_JOBS);
+            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["request_status"], this.tableConstants.C2C_JOBS, whereNot);
 
             if (!jobData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
 
-            const insertData = { job_id: jobId, driver_id: driverId, created_at: this.DateTimeUtil.getCurrentTimeObjForDB() }
+            driverIds.forEach(async(driver) => {
+               let driverId = this.commonHelpers.decrypt(driver);
 
-            await this.jobAdminModel.createObj(insertData, this.tableConstants.C2C_JOB_ASSIGNMENTS);
+                const insertData = { job_id: jobId, driver_id: driverId, created_at: this.DateTimeUtil.getCurrentTimeObjForDB() }
 
-            let userData = await this.jobAdminModel.fetchFirstObj({ id: req.user.user_id }, this.tableConstants.C2C_ADMIN);
+                await this.jobAdminModel.createObj(insertData, this.tableConstants.C2C_JOB_ASSIGNMENTS);
 
-            var notificationData = {
-                "sender_id": userData.id,
-                "receiver_id": driverId,
-                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
-                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
-                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
-                "type_id": jobId,
-                "title": "Job offer",
-                "action": "job_offer",
-                "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
-            }
-            await this.commonHelpers.setNotification(notificationData);
+                let userData = await this.jobAdminModel.fetchFirstObj({ id: req.user.user_id }, this.tableConstants.C2C_ADMIN);
+
+                var notificationData = {
+                    "sender_id": userData.id,
+                    "receiver_id": driverId,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                    "type_id": jobId,
+                    "title": "Job offer",
+                    "action": "job_offer",
+                    "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
+                }
+                await this.commonHelpers.setNotification(notificationData);
+            });
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 
