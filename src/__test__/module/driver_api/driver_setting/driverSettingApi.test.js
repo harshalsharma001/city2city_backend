@@ -1077,6 +1077,31 @@ describe('Driver setting api test cases', () => {
         expect(response.body.code).toBe(200);
     });
     /*******************************************************************************************/
+
+    // Test cases notification list API
+    test('test endpoint /driver-api/v1/notification-list when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/driver-api/v1/notification-list').set({}); // set header send body data 
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/notification-list for test success response', async () => {
+        const response = await request(app).get(`/driver-api/v1/notification-list`).set(apiHeader).query({ 'page_no': 1 })
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+
+
+    test('test endpoint /driver-api/v1/read-notification when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/driver-api/v1/read-notification').set({}); // set header send body data 
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/read-notification for test success response', async () => {
+        const response = await request(app).get(`/driver-api/v1/read-notification`).set(apiHeader).query({ 'notification_id': 'vbmOeY' })
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+    /*******************************************************************************************/
     // Change password test cases
     test('test endpoint /driver-api/v1/change-password when any header missing or entered wrong', async () => {
         const response = await request(app).put('/driver-api/v1/change-password').set({});
@@ -1093,9 +1118,9 @@ describe('Driver setting api test cases', () => {
         var data = { ...normalDriverDetail }
 
         var sendData = {
-            old_password:"jhghA@#123",
-            new_password:data.password ,
-            conf_password:data.password 
+            old_password: "jhghA@#123",
+            new_password: data.password,
+            conf_password: data.password
         };
 
         const response = await request(app).put('/driver-api/v1/change-password').set(apiHeader).send(sendData);
@@ -1107,23 +1132,23 @@ describe('Driver setting api test cases', () => {
         var data = { ...normalDriverDetail }
 
         var sendData = {
-            old_password:data.password ,
-            new_password:`${data.password} + 1` ,
-            conf_password:data.password 
+            old_password: data.password,
+            new_password: `${data.password} + 1`,
+            conf_password: data.password
         };
 
         const response = await request(app).put('/driver-api/v1/change-password').set(apiHeader).send(sendData);
 
         expect(response.body.code).toBe(175);
     });
-    
+
     test('test endpoint /driver-api/v1/change-password when success', async () => {
         var data = { ...normalDriverDetail }
 
         var sendData = {
-            old_password:data.password ,
-            new_password:data.password ,
-            conf_password:data.password 
+            old_password: data.password,
+            new_password: data.password,
+            conf_password: data.password
         };
 
         const response = await request(app).put('/driver-api/v1/change-password').set(apiHeader).send(sendData);
@@ -1136,7 +1161,7 @@ describe('Driver setting api test cases', () => {
         const response = await request(app).put('/driver-api/v1/logout-account').set({});
         expect(response.body.code).toBe(100);
     });
-    
+
     test('test endpoint /driver-api/v1/logout-account when success', async () => {
 
         const response = await request(app).put('/driver-api/v1/logout-account').set(apiHeader);

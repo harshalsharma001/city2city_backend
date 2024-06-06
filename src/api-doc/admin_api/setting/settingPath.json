@@ -671,6 +671,20 @@
                             "lift_time"
                         ]
                     }
+                },
+                {
+                    "in": "query",
+                    "name": "option_name",
+                    "required": false,
+                    "description": "only required when type is 'page'",
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "about_us",
+                            "term_and_condition",
+                            "privacy_policy"
+                        ]
+                    }
                 }
             ],
             "responses": {
