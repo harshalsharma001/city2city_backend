@@ -50,7 +50,7 @@ describe('Admin setting test cases', () => {
 
     test('test endpoint /admin/setting-options when setting displayed successfully', async () => {
 
-        const response = await request(app).get('/admin/setting-options').set(apiHeader);
+        const response = await request(app).get('/admin/setting-options').set(apiHeader).query({'type':lift_time});
        
         // master_id = response.body.data.colours[0].id;
         expect(response.body.code).toBe(200);

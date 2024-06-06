@@ -4,32 +4,31 @@ import validateSchema from '~/utils/validate'
 const schema = {
     type: 'object',
     properties: {
-        "title": {
-            "type": "string",
-            "minLength": 2,
-            "maxLength": 150,
-            "errorMessage": {
-                "type": "The title field must be a string",
-                "minLength": "Title should have minimum 2 characters.",
-                "maxLength": "Title may have maximum 150 characters."
+        title: {
+            type: "string",
+            minLength: 2,
+            maxLength: 150,
+            errorMessage: {
+                type: 'The title field must be a string',
+                minLength: 'Title should have minimum 2 characters',
+                maxLength: 'Title may have maximum 150 characters.'
             },
-            "description": "Minimum: 2, maximum: 150"
         },
-        "description": {
-            "type": "string",
-            "description": "Enter description (minLength : 2)",
-            "example": "Testing description ",
-            "minLength": 2,
-            "errorMessage": {
-                "type": "The description field must be a string",
-                "minLength": "Description should have minimum 2 characters"
+        description: {
+            type: "string",
+            minLength: 2,
+            maxLength: 300,
+            errorMessage: {
+                type: 'The description field must be a string',
+                minLength: 'Description should have minimum 2 characters.',
+                maxLength: 'Description may have maximum 300 characters.'
             }
         }
     },
 
-    required: [ "description", "title"], /** Set required paramenter */
-    additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true **/
-}
+    required: ['title', 'description'], // Set required parameters
+    additionalProperties: true // Allow additional properties in request body
+};
 
 
 // Add/update category data field validation

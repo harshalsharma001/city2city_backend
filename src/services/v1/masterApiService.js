@@ -227,7 +227,16 @@ class masterApiService {
     async fetchCommission(req) {
         try {
             const type = req.query.type == undefined || req.query.type == '' ? this.commonConstants.PAGE : req.query.type,
-                fetchCommission = await this.baseModel.fetchObj({ 'option_type': type }, this.tableConstants.C2C_OPTIONS);
+                where = { 'option_type': type };
+
+            if (type == this.commonConstants.PAGE) {
+                if (!req.query.option_name) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'OPTION_NAME_REQUIRED')
+                }
+                where.option_name = req.query.option_name
+            }
+            
+            const fetchCommission = await this.baseModel.fetchObj(where, this.tableConstants.C2C_OPTIONS);
 
             for (let index = 0; index < fetchCommission.length; index++) {
                 const element = fetchCommission[index];

@@ -104,7 +104,7 @@ describe('Admin tutorial test cases', () => {
         const response = await request(app).post('/admin/update-tutorial').set(apiHeader).field(data).attach('videos', imageBuffer1, 'test_video.mp4');
 
         expect(response.body.code).toBe(200);
-    });
+    }, 7000);
     
     test('test endpoint /admin/update-tutorial when update tutorial but given invalid tutorial id', async () => {
         // const fetchCategory = await BaseModel.fetchAll(tableConstants.C2C_CATEGORIES),

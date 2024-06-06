@@ -1,4 +1,5 @@
 import { Router } from "express"
+import { broadcastNotificationValidator } from "../validators/broadcastNotificationValidator";
 
 // create object for notification controller routes
 const notification = new Router();
@@ -18,6 +19,6 @@ notification.get("/read-notification", checkApiHeaders, jwtVerifyToken, verifyAc
 
 notification.get("/broadcast-user-list", checkApiHeaders, jwtVerifyToken, (req, res, next) => {adminNotificationController.broadcastUserList(req, res, next); });
 
-notification.post("/send-broadcast-notification", checkApiHeaders, jwtVerifyToken, (req, res, next) => {adminNotificationController.broadcastNotification(req, res, next); });
+notification.post("/send-broadcast-notification", checkApiHeaders, jwtVerifyToken, broadcastNotificationValidator, (req, res, next) => {adminNotificationController.broadcastNotification(req, res, next); });
 
 export { notification };
