@@ -114,8 +114,6 @@ class jobModel extends BaseModel {
             prepareQuery.havingRaw('distance <= radius');
             prepareQuery.havingRaw(`user_doc_status = '${this.commonConstants.DOCUMENTS.STATUS.APPROVED}'`);
 
-            // console.log(prepareQuery.toString());
-
             if (id == undefined || id == "") {
                 let resultData = await prepareQuery.then(async (res) => {
 

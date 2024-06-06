@@ -390,7 +390,6 @@ export const createJobValidator = async function (req, res, next) {
     }
 
     // if(req.body.add_stop != undefined){
-    //     console.log('checkValidJson', req.body.add_stop)
 
     //     const isValidAddStop = validateSchema(req, addStopSchema);
     //     if (!isValidAddStop.status) {

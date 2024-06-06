@@ -78,7 +78,6 @@ class jobModel extends BaseModel {
             prepareQuery.andWhere(this.db.raw(search));
         }
 
-        // console.log("prepareQuery>>", prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
@@ -124,7 +123,6 @@ class jobModel extends BaseModel {
             prepareQuery.andWhere(this.db.raw(search));
         }
 
-        // console.log("countResult", prepareQuery.toString());
         const countResult = await prepareQuery.first();
         return countResult.total;
     }

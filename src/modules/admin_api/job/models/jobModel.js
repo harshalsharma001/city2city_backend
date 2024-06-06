@@ -119,7 +119,6 @@ class jobModel extends BaseModel {
             result.where(`${tableName}.job_status`, filter_by_job_status);
         }
 
-        console.log(result.toString());
         return result.then((res) => {
             if (count === 1) {
                 return res.length == 0 ? 0 : res[0].job_count

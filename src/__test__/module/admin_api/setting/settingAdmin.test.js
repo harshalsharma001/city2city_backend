@@ -48,9 +48,16 @@ describe('Admin setting test cases', () => {
         expect(response.body.code).toBe(100);
     });
 
+    test('test endpoint /admin/setting-options when type page but page name is not given', async () => {
+
+        const response = await request(app).get('/admin/setting-options').set(apiHeader).query({'type':'page'});
+       
+        expect(response.body.code).toBe(252);
+    });
+    
     test('test endpoint /admin/setting-options when setting displayed successfully', async () => {
 
-        const response = await request(app).get('/admin/setting-options').set(apiHeader).query({'type':lift_time});
+        const response = await request(app).get('/admin/setting-options').set(apiHeader).query({'type':'lift_time'});
        
         // master_id = response.body.data.colours[0].id;
         expect(response.body.code).toBe(200);
@@ -65,7 +72,6 @@ describe('Admin setting test cases', () => {
     test('test endpoint /admin/service-charge-data when dashboard data displayed successfully', async () => {
 
         const response = await request(app).get('/admin/service-charge-data').set(apiHeader);
-console.log("response.body.data>>", response.body.data);
         serviceChargeId = response.body.data[0].id;
         expect(response.body.code).toBe(200);
     });

@@ -209,9 +209,7 @@ const setNotification = async (notificationData, sendPushNotification = true, no
                 notification_enabled = receiver_info[0].notification_enable;
 
             if (notification_enabled == commonConstants.NOTIFICATION_ENABLED && device_token != null && device_token != "") {
-                console.log("notify");
                 let responseData = await FirebaseLibObj.sendNotification(device_token, notificationPayload);
-                console.log("responseData", responseData);
 
             } else {
                 return notificationId;

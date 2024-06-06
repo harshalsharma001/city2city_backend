@@ -50,7 +50,6 @@ describe('Customer setting api test cases', () => {
     test('test endpoint /customer-api/v1/profile when update profile with image', async () => {
 
         var data = { ...userDetails }
-        console.log('data', data);
         const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'))
 
         const response = await request(app).put(`/customer-api/v1/profile`).set(apiHeader).field({ 'first_name': data.first_name, 'last_name': data.last_name, 'dial_code': data.dial_code, 'phone_number': data.phone_num, 'email': data.email, 'country_code': data.phone_country_code }).attach('profile_image', imageBuffer1, 'test_image.png')
@@ -78,7 +77,6 @@ describe('Customer setting api test cases', () => {
 
     test('test endpoint /customer-api/v1/change-notifiaction-status for test success response', async () => {
         const response = await request(app).put(`/customer-api/v1/change-notifiaction-status`).set(apiHeader).send({ 'status': '0' });
-        console.log(response.body);
         expect(response.body.code).toBe(200);
     });
 
@@ -125,7 +123,6 @@ describe('Customer setting api test cases', () => {
 
     test('test endpoint /customer-api/v1/support for test success response', async () => {
         const response = await request(app).post(`/customer-api/v1/support`).set(apiHeader).send({ 'title': "Driver issue", 'description': "Driver is rude" });
-        console.log('response.body', response.body);
         expect(response.body.code).toBe(200);
     }, 7000);
 

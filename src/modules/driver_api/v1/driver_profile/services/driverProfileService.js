@@ -636,7 +636,7 @@ class profileService {
                 var vehicleData = await this.profileModel.createObj(vehicleDataObj, this.tableConstants.C2C_USER_VEHICLES);
 
                 if (vehicleData) {
-                    console.log(vehicleData);
+                    
                     let driverData = await this.profileModel.fetchFirstObj({ 'id': userId }, this.tableConstants.C2C_USERS),
                         vehicleDetail = await this.profileModel.fetchFirstObj({ 'id': vehicleData[0] }, this.tableConstants.C2C_USER_VEHICLES),
                         adminData = await this.profileModel.fetchFirstObj({ 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
