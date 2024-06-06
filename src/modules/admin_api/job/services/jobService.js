@@ -178,8 +178,10 @@ class jobService {
         try {
 
             // Decrypt the job_id from the request parameters
-            const jobId = this.commonHelpers.decrypt(reqParam.job_id),
-                driverIds = requestData.driver_id.split(',');
+            const jobId = this.commonHelpers.decrypt(reqParam.job_id);
+
+            // Split and trim driver IDs
+            const driverIds = requestData.driver_id.split(',').map(id => id.trim());
 
             // Define conditions for fetching job data details
             //const where = { id: jobId, request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER };
@@ -193,16 +195,26 @@ class jobService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
 
-            driverIds.forEach(async(driver) => {
-               let driverId = this.commonHelpers.decrypt(driver);
+            for (const driver of driverIds) {
+                let driverId = this.commonHelpers.decrypt(driver);
 
-                const insertData = { job_id: jobId, driver_id: driverId, created_at: this.DateTimeUtil.getCurrentTimeObjForDB() }
+                const driverData = await this.jobAdminModel.fetchObjWithSingleRecord({ id: driverId, user_role: 'driver'}, ["first_name"], this.tableConstants.C2C_USERS);
 
+                if (!driverData) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVER_ID_NOT_FOUND')
+                }
+            }
+
+            for (const driver of driverIds) {
+                let driverId = this.commonHelpers.decrypt(driver);
+    
+                const insertData = { job_id: jobId, driver_id: driverId, created_at: this.DateTimeUtil.getCurrentTimeObjForDB() };
+    
                 await this.jobAdminModel.createObj(insertData, this.tableConstants.C2C_JOB_ASSIGNMENTS);
-
+    
                 let userData = await this.jobAdminModel.fetchFirstObj({ id: req.user.user_id }, this.tableConstants.C2C_ADMIN);
-
-                var notificationData = {
+    
+                const notificationData = {
                     "sender_id": userData.id,
                     "receiver_id": driverId,
                     "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
@@ -212,9 +224,10 @@ class jobService {
                     "title": "Job offer",
                     "action": "job_offer",
                     "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
-                }
+                };
+    
                 await this.commonHelpers.setNotification(notificationData);
-            });
+            }
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 
