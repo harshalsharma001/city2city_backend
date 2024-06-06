@@ -178,7 +178,7 @@ describe('Admin master test cases', () => {
 
     test('test endpoint /admin/vehicle-type/:vehicle_id/changeStatus for test success response', async () => {
         const response = await request(app).put(`/admin/vehicle-type/${vehicle_id}/changeStatus`).set(apiHeader).send({ 'status': '0' });
-        console.log(response.body);
+        
         expect(response.body.code).toBe(200);
     });
 
@@ -323,13 +323,11 @@ describe('Admin master test cases', () => {
 
     test('test endpoint /admin/master-data/:master_id/changeStatus for test success response', async () => {
         const response = await request(app).put(`/admin/master-data/${master_id}/changeStatus`).set(apiHeader).send({ 'status': '0' });
-        console.log(response.body);
         expect(response.body.code).toBe(200);
     });
 
     test('test endpoint /admin/master-data/:master_id/changeStatus for test success response', async () => {
         const response = await request(app).put(`/admin/master-data/${master_id}/changeStatus`).set(apiHeader).send({ 'status': '1' });
-        console.log(response.body);
         expect(response.body.code).toBe(200);
     });
     /*******************************************************************************/

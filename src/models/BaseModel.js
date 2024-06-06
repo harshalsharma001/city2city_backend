@@ -99,7 +99,6 @@ class BaseModel {
     //         prepareQuery.where(query)
     //         prepareQuery.whereNot(queryNot)
     //         prepareQuery.first()
-    //          // console.log(prepareQuery.toString());
     //          prepareQuery.then((res) => {
     //         return res;
     //     });
@@ -124,11 +123,7 @@ class BaseModel {
         prepareQuery.orWhere(orQuery)
         prepareQuery.whereNot(queryNot)
         prepareQuery.first();
-        // console.log(prepareQuery.toString());
 
-        // prepareQuery.then((res) => {
-        //     return res;
-        // });
         return prepareQuery;
     }
 
@@ -138,11 +133,7 @@ class BaseModel {
         prepareQuery.where(query)
         prepareQuery.orderBy('id', 'desc')
         prepareQuery.first();
-        // console.log(prepareQuery.toString());
-
-        // prepareQuery.then((res) => {
-        //     return res;
-        // });
+        
         return prepareQuery;
     }
 
@@ -187,7 +178,6 @@ class BaseModel {
             prepareQuery = prepareQuery.orderBy(orderby, order);
         }
 
-        // console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
@@ -216,7 +206,6 @@ class BaseModel {
             prepareQuery = prepareQuery.orderBy(orderby, order);
         }
 
-        // console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
@@ -261,7 +250,7 @@ class BaseModel {
             prepareQuery = prepareQuery.whereIn(whereinkey, wherein);
 
         }
-        // console.log(prepareQuery.toString());
+       
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });

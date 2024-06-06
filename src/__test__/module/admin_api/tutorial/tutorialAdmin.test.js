@@ -187,15 +187,12 @@ describe('Admin tutorial test cases', () => {
     // test('test endpoint /admin/update-tutorial when delete tutorial success', async () => {
     //     const fetchTutorial = await BaseModel.fetchAll(tableConstants.C2C_TUTORIAL);
 
-    //     console.log("fetchTutorial value", fetchTutorial);
     //     var data = { ...tutorialData };
     //     data.type = "delete"
     //     // data.category_id = await commonHelpers.encrypt(fetchCategory[0].id);
     //     data.tutorial_id = await commonHelpers.encrypt(fetchTutorial[0].id);
-    //     console.log("datadatadatadatadatadatadata", data);
       
     //     const response = await request(app).post('/admin/update-tutorial').set(apiHeader).field(data)
-    //     console.log("get response response", response.body);
     //     expect(response.body.code).toBe(200);
     // });
     
@@ -203,15 +200,12 @@ describe('Admin tutorial test cases', () => {
     //     const fetchTutorial = await BaseModel.fetchAll(tableConstants.C2C_TUTORIAL);
     //     // fetchCategory = await BaseModel.fetchAll(tableConstants.C2C_CATEGORIES);
 
-    //     console.log("fetchTutorial value", fetchTutorial);
     //     var data = { ...tutorialData };
     //     data.type = "delete"
     //     // data.category_id = await commonHelpers.encrypt(fetchCategory[0].id);
     //     data.tutorial_id = await commonHelpers.encrypt(fetchTutorial[0].id);
-    //     console.log("datadatadatadatadatadatadata", data);
       
     //     const response = await request(app).post('/admin/update-tutorial').set(apiHeader).field(data)
-    //     console.log("get response response", response.body);
     //     expect(response.body.code).toBe(242);
     // });
 
