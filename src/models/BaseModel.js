@@ -155,11 +155,12 @@ class BaseModel {
      * @param {String} tableName The query to match against.
      * @returns {Array} An array holding resultant models.
      */
-    fetchObjWithSingleRecord(query = {}, opts = {}, tableName = this.table) {
+    fetchObjWithSingleRecord(query = {}, opts = {}, tableName = this.table, queryNot = {}) {
 
         return db(tableName)
             .select(db.raw(opts))
             .where(query)
+            .whereNot(queryNot)
             .first()
             .then((row) => {
 
