@@ -397,6 +397,8 @@ class jobService {
             if (requestData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT) {
                 updateCondition = { request_status: requestData.request_status, driver_id: userData.user_id, is_admin_assign: this.commonConstants.STATUS.YES }
 
+                await this.jobModel.deleteObj({ 'type_id': jobId, 'receiver_type': this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER, 'type': this.commonConstants.NOTIFICATION_TYPE.JOB }, this.tableConstants.C2C_NOTIFICATIONS);
+
                 notificationData.title = "Job accepted"
                 notificationData.action = "job_accepted"
                 notificationData.description = `<strong>${userDetail.first_name} ${userDetail.last_name}</strong> ${localeService.translate("NOTIFY_JOB_ACCEPTED")}`
@@ -411,6 +413,8 @@ class jobService {
                 notificationData.title = "Job declined"
                 notificationData.action = "job_declined"
                 notificationData.description = `<strong>${userDetail.first_name} ${userDetail.last_name}</strong> ${localeService.translate("NOTIFY_JOB_DECLINED")}`
+
+                await this.jobModel.deleteObj({ 'type_id': jobId, 'receiver_type': this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER, 'type': this.commonConstants.NOTIFICATION_TYPE.JOB, 'receiver_id': userData.user_id }, this.tableConstants.C2C_NOTIFICATIONS);
 
                 await this.jobModel.deleteObj({ 'job_id': jobId, 'driver_id': userData.user_id }, this.tableConstants.C2C_JOB_ASSIGNMENTS);
             }
