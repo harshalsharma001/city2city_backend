@@ -38,31 +38,30 @@ describe('Admin notification test cases', () => {
 
     test('test endpoint /admin/send-broadcast-notification when invalid vehicle is given', async () => {
 
-        var data = { 
-            title:"Test notification",
-            description:"Test description",
-            user_id:"",
-            user_type:"customer"
-         };
+        var data = {
+            title: "Test notification",
+            description: "Test description",
+            user_id: "",
+            user_type: "customer"
+        };
 
         const response = await request(app).post('/admin/send-broadcast-notification').set(apiHeader).send(data);
-        console.log("response for notification", response.body);
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
 
     });
     /*****************************************************************************************/
-         test('test endpoint /admin/broadcast-user-list when any header missing or entered wrong', async () => {
-            const response = await request(app).get('/admin/broadcast-user-list').set({});
-            expect(response.body.code).toBe(100);
-        });
+    test('test endpoint /admin/broadcast-user-list when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/admin/broadcast-user-list').set({});
+        expect(response.body.code).toBe(100);
+    });
 
-        test('test endpoint /admin/broadcast-user-list when vehicle list displayed successfully', async () => {
+    test('test endpoint /admin/broadcast-user-list when vehicle list displayed successfully', async () => {
 
-            const response = await request(app).get('/admin/broadcast-user-list').set(apiHeader).query({ 'user_type': '','search':'','page_no':1 });
-            
-            expect(response.body.code).toBe(200);
-        });
+        const response = await request(app).get('/admin/broadcast-user-list').set(apiHeader).query({ 'user_type': '', 'search': '', 'page_no': 1 });
+
+        expect(response.body.code).toBe(200);
+    });
     /*****************************************************************************************/
     test('test endpoint /admin/notification-list when any header missing or entered wrong', async () => {
         const response = await request(app).get('/admin/notification-list').set({});
@@ -71,8 +70,8 @@ describe('Admin notification test cases', () => {
 
     test('test endpoint /admin/notification-list when vehicle list displayed successfully', async () => {
 
-        const response = await request(app).get('/admin/notification-list').set(apiHeader).query({ 'page_no':1 });
-        
+        const response = await request(app).get('/admin/notification-list').set(apiHeader).query({ 'page_no': 1 });
+
         expect(response.body.code).toBe(200);
     });
     /*****************************************************************************************/
@@ -83,15 +82,15 @@ describe('Admin notification test cases', () => {
 
     test('test endpoint /admin/read-notification when id is invalid', async () => {
 
-        const response = await request(app).get('/admin/read-notification').set(apiHeader).query({ 'notification_id':"" });
-        
+        const response = await request(app).get('/admin/read-notification').set(apiHeader).query({ 'notification_id': "" });
+
         expect(response.body.code).toBe(244);
     });
-    
+
     test('test endpoint /admin/read-notification when vehicle list displayed successfully', async () => {
 
-        const response = await request(app).get('/admin/read-notification').set(apiHeader).query({ 'notification_id':"lejRej" });
-        
+        const response = await request(app).get('/admin/read-notification').set(apiHeader).query({ 'notification_id': "lejRej" });
+
         expect(response.body.code).toBe(200);
     });
     /*****************************************************************************************/
