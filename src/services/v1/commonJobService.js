@@ -496,8 +496,8 @@ class commonJobService {
                 let discountedAmount = (amount - jsonObject[0].discount).toFixed(2);
 
                 // Calculate processing fee on the discounted amount
-                const applyProcessingFee = (discountedAmount * (percentValue / 100)) + Number(flatValue);
-                jsonObject[0].processing_fee = applyProcessingFee.toFixed(2);
+                const applyProcessingFee = ((discountedAmount * (percentValue / 100)) + Number(flatValue)).toFixed(2);
+                jsonObject[0].processing_fee = applyProcessingFee;
 
                 // Calculate total amount
                 let total_amount = Number(discountedAmount) + Number(applyProcessingFee);
@@ -574,12 +574,12 @@ class commonJobService {
                 }
 
                 const applyProcessingFee = 0;
-                let total_amount = Number(amount) + Number(applyProcessingFee);
+                let total_amount = (Number(amount) + Number(applyProcessingFee)).toFixed(2);
 
                 // Create a JSON object
                 var jsonObjectForAdmin = [{
                     amount: amount.toFixed(2),
-                    processing_fee: applyProcessingFee.toFixed(2),
+                    processing_fee: applyProcessingFee,
                     payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
                     currency_code: this.commonConstants.CURRENCY.CODE,
                     currency_symbol: this.commonConstants.CURRENCY.SYMBOL
