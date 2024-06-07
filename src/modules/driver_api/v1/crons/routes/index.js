@@ -12,5 +12,8 @@ const container = require('~/dependency'),
 // Create routes for can job request status
 cron.put("/cron-cancle-status", (req, res, next) => { cronController.automaticCancelJobRequest(req, res, next); });
 
+// Create routes for can job request status
+cron.put("/cron-send-job-reminder", jwtVerifyToken, (req, res, next) => { cronController.sendJobStartReminder(req, res, next); });
+
 
 export { cron };

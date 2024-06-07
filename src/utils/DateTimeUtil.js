@@ -79,6 +79,36 @@ class DateTimeUtil {
     }
 
     /**
+     * Helper method to get current date.
+     *
+     * @returns {Object} 
+     */
+    getCurrentDate() {
+        const date = new Date(),
+            format = "YYYY-MM-DD";
+
+
+        return moment( date, format )
+            .utc()
+            .format( format );
+    }
+
+    /**
+     * Helper method to get current date.
+     *
+     * @returns {Object} 
+     */
+    getCurrentTime() {
+        const date = new Date(),
+            format = "HH:mm:ss";
+
+
+        return moment( date, format )
+            .utc()
+            .format( format );
+    }
+
+    /**
      * Get a formatted date.
      *
      * @param  {String}  inputDate
@@ -135,6 +165,21 @@ class DateTimeUtil {
         const differenceInMinutes = moment.duration(differenceInMilliseconds).asMinutes();
         
         return Math.round(differenceInMinutes);
+    }
+
+    getTimeRangeAfterOneHour() {
+        const format = "HH:mm:ss"; // Include seconds in the format
+
+        // Current time
+        const currentTime = moment().utc();
+
+        // Time after 1 hour, setting seconds to 00
+        const startTime = currentTime.clone().add(1, 'hours').startOf('minute').format(format);
+
+        // Time after 2 hours, setting seconds to 59
+        const endTime = currentTime.clone().add(2, 'hours').startOf('minute').subtract(1, 'second').format(format);
+
+        return { startTime, endTime };
     }
 }
 
