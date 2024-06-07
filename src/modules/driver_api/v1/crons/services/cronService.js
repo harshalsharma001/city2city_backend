@@ -4,9 +4,17 @@ import DateTimeUtil from '~/utils/DateTimeUtil';
 import logger from '~/utils/logger';
 import commonConstants from '~/constants/commonConstants';
 import commonHelpers from '~/helpers/commonHelpers';
-import BaseModel from '~/models/BaseModel'
+import BaseModel from '~/models/BaseModel';
+import cronModel from '../models/cronModel';
+import i18n from "~/config/i18n.config";
+import {
+    LocaleService
+} from "~/utils/localeService";
+
+var localeService = new LocaleService(i18n);
 
 const baseModelObj = new BaseModel();
+const cronModelObj = new cronModel();
 const dateTimeUtilObj = new DateTimeUtil();
 class cronService {
 
@@ -39,6 +47,71 @@ class cronService {
 
                 });
             }
+            // return success response
+            return await commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+        } catch (error) {
+            // Log any errors that occur
+            logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /*
+     * send job start reminder to driver
+    */
+    async sendJobStartReminder() {
+        try {
+
+
+            const whereUser = {
+                user_role: commonConstants.USER_TYPE.DRIVER,
+                is_deleted: commonConstants.STATUS.NOT_DELETED,
+                is_active: commonConstants.STATUS.ACTIVE,
+                is_block: commonConstants.STATUS.UNBLOCK,
+            }
+
+             // Fetch driver list
+            const driverList = await baseModelObj.fetchObjWithSelectedFields(whereUser, ['id', 'first_name'], tableConstants.C2C_USERS);
+         
+            for (const driver of driverList) {
+
+                const where = {
+                    driver_id: driver.id,
+                    job_status: commonConstants.JOB.JOB_STATUS.PENDING,
+                    request_status: commonConstants.JOB.REQUEST_STATUS.ACCEPT
+                }
+    
+                let date = dateTimeUtilObj.getCurrentDate();
+    
+                let timeRange = dateTimeUtilObj.getTimeRangeAfterOneHour();
+    
+                let whereRaw = `date(availability_date) = '${date}' AND availability_time BETWEEN '${timeRange.startTime}' AND '${timeRange.endTime}'`;
+    
+                // Fetch job list
+                const jobList = await cronModelObj.jobList(where, ['id', 'user_id', 'driver_id', 'availability_date', 'availability_time'], tableConstants.C2C_JOBS, whereRaw);
+    
+                for (const job of jobList) {
+    
+                    let notificationData = {
+                        "sender_id":  job.user_id,
+                        "receiver_id": job.driver_id,
+                        "sender_type": commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                        "receiver_type": commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                        "type": commonConstants.NOTIFICATION_TYPE.JOB,
+                        "type_id": job.id,
+                        "title": "Today's Job",
+                        "action": "today_job",
+                        "description": `${localeService.translate("NOTIFY_JOB_TODAY")}`,
+                    };
+        
+                    await commonHelpers.setNotification(notificationData);
+    
+                }
+
+            }
+
             // return success response
             return await commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 
