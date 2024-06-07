@@ -308,7 +308,7 @@ class FileUpload {
 		} else {
 			const fileName = `${commonHelpers.getRandomString(10)}.webp`,
 				fileNameWithPath = `${storageDirectory}/${directory}/${fileName}`;
-			
+
 			return new Promise((resolve, reject) => {
 				//Convert img to webp 
 				sharp(file.data)
@@ -333,7 +333,6 @@ class FileUpload {
 						});
 					}).catch((error) => {
 						reject(error);
-						logger.error(error);
 					});
 
 			});
@@ -347,13 +346,13 @@ class FileUpload {
 						* @returns {Object}
 						*/
 	deleteFile(file) {
-		
+
 		return new Promise((resolve, reject) => {
 			const params = {
 				"Bucket": process.env.AWS_S3_BUCKET_NAME,//process.env.BUCKET_NAME,
 				"Key": file
 			};
-			
+
 			s3Obj.deleteObject(params, (err, data) => {
 
 				if (err) {
