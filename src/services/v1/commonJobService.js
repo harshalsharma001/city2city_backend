@@ -493,7 +493,7 @@ class commonJobService {
                 }
 
                 // Calculate discounted amount
-                let discountedAmount = amount - jsonObject[0].discount;
+                let discountedAmount = (amount - jsonObject[0].discount).toFixed(2);
 
                 // Calculate processing fee on the discounted amount
                 const applyProcessingFee = (discountedAmount * (percentValue / 100)) + Number(flatValue);
@@ -541,7 +541,7 @@ class commonJobService {
                     let response = {
                         temp_id: this.commonHelpers.encrypt(jobData[0]),
                         amount: amount.toFixed(2),
-                        processing_fee: applyProcessingFee.toFixed(2),
+                        processing_fee: applyProcessingFee,
                         discount: jsonObject[0].discount,
                         total_amount: jsonObject[0].total_amount,
                         coupon_code: jsonObject[0].coupon_code,
