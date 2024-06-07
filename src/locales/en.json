@@ -15,5 +15,5 @@
 	"NOTIFY_DOCUMENT_UPDATION": "has updated documents.",
 	"NOTIFY_SERVICE_UPDATION": "has updated services.",
 	"NOTIFY_VEHICLE_UPDATION": "has updated vehicle.",
-	"NOTIFY_JOB_CANCELLED_BY_ADMIN": "Admin has cancelled you job"
+	"NOTIFY_JOB_CANCELLED_BY_ADMIN": "Admin has cancelled your job."
 }

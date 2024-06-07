@@ -44,7 +44,7 @@ class jobController {
 
     /** Create cancel job api  */
     async cancelJob(req, res, next) {
-        const returnData = await this.jobAdminService.cancelJob(req.params, req.body, req);
+        const returnData = await this.jobAdminService.cancelJob(req.params, req.body, req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 

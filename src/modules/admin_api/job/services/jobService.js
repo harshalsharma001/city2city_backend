@@ -243,18 +243,18 @@ class jobService {
     Function to cancel job
     @requestData request req body
    */
-    async cancelJob(reqParam, requestData, req) {
+    async cancelJob(reqParam, requestData, reqUser) {
         try {
 
             // Decrypt the job_id from the request parameters
             const jobId = this.commonHelpers.decrypt(reqParam.job_id),
-                userId = req.user.user_id;
+                userId = reqUser.user_id;
 
             // Define conditions for fetching job data details
             const where = { 'id': jobId };
 
             // Fetch job details from the database
-            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["job_status", "amount", "user_id", "driver_id", "payment_intent"], this.tableConstants.C2C_JOBS);
+            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["job_status", "amount", "user_id", "driver_id", "payment_intent", "request_status"], this.tableConstants.C2C_JOBS);
 
             if (!jobData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
@@ -293,7 +293,7 @@ class jobService {
 
             await this.commonHelpers.setNotification(notificationData);
 
-            if (jobData.driver_id) {
+            if (jobData.driver_id && jobData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT) {
                 const notificationData = {
                     "sender_id": userId,
                     "receiver_id": jobData.driver_id,
