@@ -185,8 +185,8 @@ class jobService {
 
             // Define conditions for fetching job data details
             //const where = { id: jobId, request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER };
-            const where = { id: jobId};
-            const whereNot = { request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT};
+            const where = { id: jobId };
+            const whereNot = { request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT };
 
             // Fetch job details from the database
             const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["request_status"], this.tableConstants.C2C_JOBS, whereNot);
@@ -198,7 +198,7 @@ class jobService {
             for (const driver of driverIds) {
                 let driverId = this.commonHelpers.decrypt(driver);
 
-                const driverData = await this.jobAdminModel.fetchObjWithSingleRecord({ id: driverId, user_role: 'driver'}, ["first_name"], this.tableConstants.C2C_USERS);
+                const driverData = await this.jobAdminModel.fetchObjWithSingleRecord({ id: driverId, user_role: 'driver' }, ["first_name"], this.tableConstants.C2C_USERS);
 
                 if (!driverData) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVER_ID_NOT_FOUND')
@@ -207,17 +207,17 @@ class jobService {
 
             for (const driver of driverIds) {
                 let driverId = this.commonHelpers.decrypt(driver);
-    
+
                 const insertData = { job_id: jobId, driver_id: driverId, created_at: this.DateTimeUtil.getCurrentTimeObjForDB() };
-    
+
                 await this.jobAdminModel.createObj(insertData, this.tableConstants.C2C_JOB_ASSIGNMENTS);
-    
+
                 let userData = await this.jobAdminModel.fetchFirstObj({ id: req.user.user_id }, this.tableConstants.C2C_ADMIN);
-    
+
                 const notificationData = {
                     "sender_id": userData.id,
                     "receiver_id": driverId,
-                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
                     "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
                     "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
                     "type_id": jobId,
@@ -225,7 +225,7 @@ class jobService {
                     "action": "job_offer",
                     "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
                 };
-    
+
                 await this.commonHelpers.setNotification(notificationData);
             }
 
@@ -243,17 +243,18 @@ class jobService {
     Function to cancel job
     @requestData request req body
    */
-    async cancelJob(reqParam, requestData) {
+    async cancelJob(reqParam, requestData, req) {
         try {
 
             // Decrypt the job_id from the request parameters
-            const jobId = this.commonHelpers.decrypt(reqParam.job_id);
+            const jobId = this.commonHelpers.decrypt(reqParam.job_id),
+                userId = req.user.user_id;
 
             // Define conditions for fetching job data details
             const where = { 'id': jobId };
 
             // Fetch job details from the database
-            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["job_status", "amount", "payment_intent"], this.tableConstants.C2C_JOBS);
+            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["job_status", "amount", "user_id", "driver_id", "payment_intent"], this.tableConstants.C2C_JOBS);
 
             if (!jobData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
@@ -275,6 +276,38 @@ class jobService {
             const updateCondition = { "job_status": this.commonConstants.JOB.JOB_STATUS.CANCLE_BY_ADMIN, "payment_status": this.commonConstants.JOB.PAYMENT_STATUS.REFUNDED }
 
             let updateResult = await this.jobAdminModel.updateObj(updateCondition, { id: jobId }, this.tableConstants.C2C_JOBS);
+
+            await this.jobAdminModel.deleteObj({ 'type_id': jobId, 'receiver_type': this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER, 'type': this.commonConstants.NOTIFICATION_TYPE.JOB }, this.tableConstants.C2C_NOTIFICATIONS);
+
+            const notificationData = {
+                "sender_id": userId,
+                "receiver_id": jobData.user_id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                "type_id": jobId,
+                "title": "Job cancel",
+                "action": "job_cancel",
+                "description": `${localeService.translate("NOTIFY_JOB_CANCELLED_BY_ADMIN")}`,
+            };
+
+            await this.commonHelpers.setNotification(notificationData);
+
+            if (jobData.driver_id) {
+                const notificationData = {
+                    "sender_id": userId,
+                    "receiver_id": jobData.driver_id,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                    "type_id": jobId,
+                    "title": "Job cancel",
+                    "action": "job_cancel",
+                    "description": `${localeService.translate("NOTIFY_JOB_CANCELLED_BY_ADMIN")}`,
+                };
+
+                await this.commonHelpers.setNotification(notificationData);
+            }
 
             if (updateResult) {
                 // return login success response

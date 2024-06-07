@@ -20,11 +20,11 @@ describe('Customer notification api test cases', () => {
       let sendData = { signup_type: data.signup_type, email: data.email, password: data.password };
 
       const response = await request(app).post('/customer-api/v1/login').set(apiHeader).send(sendData),
-          resBody = response.body;
+         resBody = response.body;
       expect(resBody.code).toBe(200);
       apiHeader['access-token'] = response.body.data.token;
-        localStorage.setItem('apiHeader', JSON.stringify(apiHeader));
-  });
+      localStorage.setItem('apiHeader', JSON.stringify(apiHeader));
+   });
 
    // Test cases for notification list API
    test('test endpoint /customer-api/v1/notification-list when any header missing or entered wrong', async () => {
@@ -33,12 +33,11 @@ describe('Customer notification api test cases', () => {
    });
 
    test('test endpoint /customer-api/v1/notification-list for test success response', async () => {
-      const response = await request(app).get(`/customer-api/v1/notification-list`).set(apiHeader).query({'page_no':1});
-      console.log("customer notification response.body", response.body);
+      const response = await request(app).get(`/customer-api/v1/notification-list`).set(apiHeader).query({ 'page_no': 1 });
       expect(response.body.code).toBe(200);
       expect(response.body).toHaveProperty('data');
    });
-   
+
    // Test cases for read notification API
    test('test endpoint /customer-api/v1/read-notification when any header missing or entered wrong', async () => {
       const response = await request(app).get('/customer-api/v1/read-notification'); // set header send body data 
@@ -46,11 +45,11 @@ describe('Customer notification api test cases', () => {
    });
 
    test('test endpoint /customer-api/v1/read-notification when invalid notification id given', async () => {
-      const response = await request(app).get(`/customer-api/v1/read-notification`).set(apiHeader).query({'notification_id':"mbk5ez"});
+      const response = await request(app).get(`/customer-api/v1/read-notification`).set(apiHeader).query({ 'notification_id': "mbk5ez" });
       expect(response.body.code).toBe(244);
       expect(response.body).toHaveProperty('data');
    });
-   
+
    // need to check
    // test('test endpoint /customer-api/v1/read-notification for test success response', async () => {
    //    const response = await request(app).get(`/customer-api/v1/read-notification`).set(apiHeader).query({'notification_id':"nel5aK"});

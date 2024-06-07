@@ -284,7 +284,7 @@ class jobModel extends BaseModel {
             }
 
         } catch (error) {
-            console.log(error);
+            this.logger(error);
             return error;
         }
 
