@@ -305,6 +305,11 @@
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-vehicle-list"
             }
         },
+        "/driver-api/v1/vehicle-detail": {
+            "get": {
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/vehicle-detail"
+            }
+        },
         "/driver-api/v1/vehicle/{driver_vehicle_id}": {
             "delete": {
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/delete-vehicle"

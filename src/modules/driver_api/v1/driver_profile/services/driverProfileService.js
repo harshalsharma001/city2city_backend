@@ -1160,6 +1160,33 @@ class profileService {
             return error;
         }
     }
+
+    async getVehicleDetail(req){
+        try {
+            const vehicle_id = await this.commonHelpers.decrypt(req.query.vehicle_id),
+            fetchVehicle = await this.profileModel.fetchFirstObj({'id':vehicle_id, 'is_deleted':this.commonConstants.STATUS.NOT_DELETED, 'is_active':this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_USER_VEHICLES);
+
+            if (!fetchVehicle) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "INVALID_VEHICLE_ID")
+            }
+            const where = {
+                "uv.id": vehicle_id,
+            };
+            const getVehicleDetail = await this.profileModel.getVehicleList(where, '','',1);
+
+                getVehicleDetail.id = await this.commonHelpers.encrypt(getVehicleDetail.id);
+                getVehicleDetail.vehicle_type_id = await this.commonHelpers.encrypt(getVehicleDetail.vehicle_type_id);
+                getVehicleDetail.colour_id = await this.commonHelpers.encrypt(getVehicleDetail.colour_id);
+          
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', getVehicleDetail)
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
 }
 
 module.exports = profileService; // export module 

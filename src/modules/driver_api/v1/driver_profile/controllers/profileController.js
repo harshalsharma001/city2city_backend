@@ -144,6 +144,11 @@ class profileController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
     
+    // Vehicle detail controller
+     async getVehicleDetail(req, res, next) {
+        const returnData = await this.driverProfileService.getVehicleDetail(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 }
 
 module.exports = profileController;

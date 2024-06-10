@@ -47,6 +47,9 @@ profile.post("/vehicle", checkApiHeaders, jwtVerifyToken, verifyAccess, vehicleV
 // Create routes for get driver vehicle method in profileController
 profile.get("/vehicle", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.getVehicleList(req, res, next); });
 
+// Create routes to get driver vehicle detail in profileController
+profile.get("/vehicle-detail", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.getVehicleDetail(req, res, next); });
+
 // Create routes for delete driver vehicle method in profileController
 profile.delete("/vehicle/:driver_vehicle_id", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.deleteVehicle(req, res, next); });
 
