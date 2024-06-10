@@ -105,7 +105,7 @@ class jobService {
                     'job.driver_id': userData.user_id
                 }
                 whereInKey = "job_status"
-                whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER]
+                whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER, this.commonConstants.JOB.JOB_STATUS.CANCLE_BY_ADMIN]
                 var cancelJobList = [];
                 //manage pagination for job history
                 let page_no = requestData.page_no;
