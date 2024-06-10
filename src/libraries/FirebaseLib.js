@@ -28,11 +28,11 @@ class FirebaseLib {
                 const message = {
                     notification: validNotificationPayload,
                     data: {
-                        description: notificationPayload.description.toString(),
-                        action: notificationPayload.action.toString(),
-                        type_id: notificationPayload.type_id.toString(),
-                        type: notificationPayload.type.toString(),
-                        notification_id: notificationPayload.notification_id.toString()
+                        description: notificationPayload.description ? notificationPayload.description.toString() : notificationPayload.description,
+                        action: notificationPayload.action ? notificationPayload.action.toString() : notificationPayload.action,
+                        type_id: notificationPayload.type_id ? notificationPayload.type_id.toString() : notificationPayload.type_id,
+                        type: notificationPayload.type ? notificationPayload.type.toString() : notificationPayload.type,
+                        notification_id: notificationPayload.notification_id ? notificationPayload.notification_id.toString() : notificationPayload.notification_id
                     },
                     token: deviceToken
                 };
