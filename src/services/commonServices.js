@@ -29,7 +29,7 @@ export class commonServices {
                     'device_id': deviceId
                 }
                 let isExistInDevice = await baseModelObj.fetchObjWithSingleRecord(query, 'id', tableConstants.C2C_USER_DEVICES);
-                
+
                 if (isExistInDevice) {
                     isExist = await baseModelObj.fetchObjWithSingleRecord({ 'id': userId }, 'id', tableConstants.C2C_ADMIN);
                 }

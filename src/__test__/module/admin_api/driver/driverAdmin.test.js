@@ -28,7 +28,7 @@ describe('Admin driver test cases', () => {
 
     // admin login
     test('test endpoint /admin/login when login successfully', async () => {
-        let data = { email: "admin@swiftvan.com", password: 'Admin@1234' };
+        let data = { email: "admin@city2city.com", password: 'Admin@1234' };
 
         const response = await request(app).post('/admin/login').set(apiHeader).send(data),
             resBody = response.body;
