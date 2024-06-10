@@ -10,7 +10,6 @@ const fs = require('fs'),
     tableConstants = container.resolve("tableConstants"),
     commonConstants = container.resolve("commonConstants");
 
-    
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
     passcode = ""
@@ -54,7 +53,7 @@ describe('Admin auth test cases', () => {
     });
 
     test('test endpoint /admin/login when entered invalid login credentials', async () => {
-        let data = { email: "admin@swiftvan.com", password: 'Admin@12345' };
+        let data = { email: "admin@city2city.com", password: 'Admin@12345' };
 
         const response = await request(app).post('/admin/login').set(apiHeader).send(data),
             resBody = response.body;
@@ -62,18 +61,18 @@ describe('Admin auth test cases', () => {
     });
 
     // test('test endpoint /admin/login when entered status is inactive', async () => {
-    //     let data = { email: "admin@swiftvan.com", password: 'Admin@12345'};
-    //     await BaseModel.updateObj({'is_active':0}, {email: "admin@swiftvan.com"}, tableConstants.C2C_ADMIN);
+    //     let data = { email: "admin@city2city.com", password: 'Admin@12345'};
+    //     await BaseModel.updateObj({'is_active':0}, {email: "admin@city2city.com"}, tableConstants.C2C_ADMIN);
 
     //     const response = await request(app).post('/admin/login').set(apiHeader).send(data),
     //         resBody = response.body;
     //     expect(response.body.code).toBe(113);
-    //     await BaseModel.updateObj({'is_active':1}, {email: "admin@swiftvan.com"}, tableConstants.C2C_ADMIN);
+    //     await BaseModel.updateObj({'is_active':1}, {email: "admin@city2city.com"}, tableConstants.C2C_ADMIN);
 
     // });
 
     test('test endpoint /admin/login when login successfully', async () => {
-        let data = { email: "admin@swiftvan.com", password: 'Admin@1234' };
+        let data = { email: "admin@city2city.com", password: 'Admin@1234' };
 
         const response = await request(app).post('/admin/login').set(apiHeader).send(data),
             resBody = response.body;
@@ -110,7 +109,7 @@ describe('Admin auth test cases', () => {
     });
 
     test('test endpoint /admin/forgot-password when email code send successfully', async () => {
-        let data = { email: "admin@swiftvan.com" };
+        let data = { email: "admin@city2city.com" };
 
         const response = await request(app).post('/admin/forgot-password').set(apiHeader).send(data);
         expect(response.body.code).toBe(200);
@@ -138,15 +137,15 @@ describe('Admin auth test cases', () => {
     });
 
     test('test endpoint /admin/reset-password when entered code does not match', async () => {
-        let data = { email: "admin@swiftvan.com", password: "Admin@1234", cnf_password: "Admin@1234", code: 1234 };
+        let data = { email: "admin@city2city.com", password: "Admin@1234", cnf_password: "Admin@1234", code: 1234 };
 
         const response = await request(app).put('/admin/reset-password').set(apiHeader).send(data);
         expect(response.body.code).toBe(134);
     });
 
     test('test endpoint /admin/reset-password when password reset successfully', async () => {
-        passcode = await BaseModel.fetchObjWithSingleRecord({ email: "admin@swiftvan.com" }, ['pass_code'], tableConstants.C2C_ADMIN);
-        let data = { email: "admin@swiftvan.com", password: "Admin@1234", cnf_password: "Admin@1234", code: passcode.pass_code };
+        passcode = await BaseModel.fetchObjWithSingleRecord({ email: "admin@city2city.com" }, ['pass_code'], tableConstants.C2C_ADMIN);
+        let data = { email: "admin@city2city.com", password: "Admin@1234", cnf_password: "Admin@1234", code: passcode.pass_code };
 
         const response = await request(app).put('/admin/reset-password').set(apiHeader).send(data);
         expect(response.body.code).toBe(200);

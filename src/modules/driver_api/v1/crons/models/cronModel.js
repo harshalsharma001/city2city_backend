@@ -1,7 +1,7 @@
 import knexConfig from "~/config/knexfile";
 const db = knexConfig;
 
-class cronModel  {
+class cronModel {
 
     jobList(query = {}, opts = {}, tableName = this.table, rawQuery) {
         let prepareQuery = db(tableName)
@@ -11,8 +11,6 @@ class cronModel  {
         if (rawQuery !== undefined) {
             prepareQuery = prepareQuery.whereRaw(rawQuery);
         }
-
-        //console.log(prepareQuery.toString())
 
         prepareQuery = prepareQuery.then((res) => {
             return res;

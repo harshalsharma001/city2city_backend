@@ -13345,7 +13345,7 @@
                   "email": {
                     "type": "string",
                     "description": "Enter unique email of user.",
-                    "example": "admin@swiftvan.com"
+                    "example": "admin@city2city.com"
                   },
                   "password": {
                     "type": "string",
@@ -13377,7 +13377,7 @@
                         "data": {
                           "id": "lejRej",
                           "fullname": "admin",
-                          "email": "admin@swiftvan.com",
+                          "email": "admin@city2city.com",
                           "is_active": 1,
                           "profile_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/profile/fnQfSDBbim.webp",
                           "device_token": "ADMINASNJNSNJNJANJANA",
@@ -13510,7 +13510,7 @@
                   "email": {
                     "type": "string",
                     "description": "Enter unique email of user.",
-                    "example": "admin@swiftvan.com"
+                    "example": "admin@city2city.com"
                   }
                 }
               }
@@ -13646,7 +13646,7 @@
                   "email": {
                     "type": "string",
                     "description": "Enter unique email of user.",
-                    "example": "admin@swiftvan.com"
+                    "example": "admin@city2city.com"
                   },
                   "password": {
                     "type": "string",
@@ -19029,7 +19029,7 @@
                             {
                               "id": "7ax9by",
                               "fullname": "Admin owner",
-                              "email": "admin@swiftvan.com",
+                              "email": "admin@city2city.com",
                               "password": "$2a$10$AyHPZm.ajtfx9oqyZfAZYeA4l56SzvwHW55gkg8OCQBmeSrfuLkq.",
                               "profile_img": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/admin/HoC3Z0VNH9.webp",
                               "is_active": 1,

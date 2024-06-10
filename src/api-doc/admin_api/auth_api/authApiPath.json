@@ -25,7 +25,7 @@
                                 "email": {
                                     "type": "string",
                                     "description": "Enter unique email of user.",
-                                    "example": "admin@swiftvan.com"
+                                    "example": "admin@city2city.com"
                                 },
                                 "password": {
                                     "type": "string",
@@ -57,7 +57,7 @@
                                             "data": {
                                                 "id": "lejRej",
                                                 "fullname": "admin",
-                                                "email": "admin@swiftvan.com",
+                                                "email": "admin@city2city.com",
                                                 "is_active": 1,
                                                 "profile_image": "https://swiftvan-bucket.s3.us-east-2.amazonaws.com/profile/fnQfSDBbim.webp",
                                                 "device_token": "ADMINASNJNSNJNJANJANA",
@@ -188,7 +188,7 @@
                                 "email": {
                                     "type": "string",
                                     "description": "Enter unique email of user.",
-                                    "example": "admin@swiftvan.com"
+                                    "example": "admin@city2city.com"
                                 }
                             }
                         }
@@ -322,7 +322,7 @@
                                 "email": {
                                     "type": "string",
                                     "description": "Enter unique email of user.",
-                                    "example": "admin@swiftvan.com"
+                                    "example": "admin@city2city.com"
                                 },
                                 "password": {
                                     "type": "string",

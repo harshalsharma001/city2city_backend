@@ -8,7 +8,7 @@ exports.up = function (knex) {
             table.specificType('id', 'int(11) NOT NULL AUTO_INCREMENT').primary().comment("primary key");
             table.string('option_name', 50).notNullable();
             table.text('option_value');
-            table.enum('option_type', ["page","commission"]).notNullable().comment('page,commission');
+            table.enum('option_type', ["page", "commission", "lift_time"]).notNullable().comment('page,commission');
             table.datetime('created_at').defaultTo(knex.fn.now());
             table.datetime('updated_at').defaultTo(null);
         })
