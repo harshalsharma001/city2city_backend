@@ -19,7 +19,7 @@ exports.seed = async function (knex) {
     { data_ref_key: 'property_types', value_name: '2 bed home', value_code: "static", time: null },
     { data_ref_key: 'property_types', value_name: '3 bed home', value_code: "static", time: null },
     { data_ref_key: 'property_types', value_name: '4+ bed home', value_code: "static", time: null },
-    { data_ref_key: 'property_types', value_name: 'storage unit', value_code: "static", time: null },
+    { data_ref_key: 'property_types', value_name: 'Storage unit', value_code: "static", time: null },
     { data_ref_key: 'helpers', value_name: 'No helper', value_code: 'no_help_required', time: null },
     { data_ref_key: 'helpers', value_name: 'With drivers porter', value_code: 'driver_helper', time: null },
     { data_ref_key: 'helpers', value_name: 'Driver + 1 porter', value_code: 'driver_assistance', time: null },

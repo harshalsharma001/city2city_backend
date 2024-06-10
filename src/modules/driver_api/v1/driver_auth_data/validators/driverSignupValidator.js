@@ -249,11 +249,11 @@ const signupDriverVehicle = {
 export const driverSignupValidator = function (req, res, next) {
 
 
-    const isValid = validateSchema(req, signupCommon);
-
     if (req.body.company_name !== undefined && req.body.company_name.trim() == '') {
         delete req.body.company_name;
     }
+
+    const isValid = validateSchema(req, signupCommon);
 
     /** Check if isvalid status false return validation response */
     if (!isValid.status) {
