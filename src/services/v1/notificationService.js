@@ -108,10 +108,10 @@ class notificationService {
             const [fetchNotificationCount, fetchNotificationList, getUnreadCount] = await Promise.all([
 
                 // Fetch notification count.
-                this.baseModel.fetchNotificationData(fetchUser.created_at, where, orWhere, receiver_type1, this.commonConstants.FETCH_TYPE.COUNT, limit, offset, this.tableConstants.C2C_NOTIFICATIONS, typeAll),
+                this.baseModel.fetchNotificationData(fetchUser != undefined ? fetchUser.created_at: 0, where, orWhere, receiver_type1, this.commonConstants.FETCH_TYPE.COUNT, limit, offset, this.tableConstants.C2C_NOTIFICATIONS, typeAll),
 
                 // Fetch notification list.
-                this.baseModel.fetchNotificationData(fetchUser.created_at, where, orWhere, receiver_type1, this.commonConstants.FETCH_TYPE.LIST, limit, offset, this.tableConstants.C2C_NOTIFICATIONS, typeAll),
+                this.baseModel.fetchNotificationData(fetchUser != undefined ? fetchUser.created_at: 0, where, orWhere, receiver_type1, this.commonConstants.FETCH_TYPE.LIST, limit, offset, this.tableConstants.C2C_NOTIFICATIONS, typeAll),
 
                 this.baseModel.getCount(this.tableConstants.C2C_NOTIFICATIONS, whereUnread)
             ])

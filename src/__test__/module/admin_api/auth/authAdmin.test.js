@@ -17,7 +17,7 @@ var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/local
 describe('Admin auth test cases', () => {
     beforeAll(async () => {
         await BaseModel.truncateTable(tableConstants.C2C_DRIVER_SERVICES);
-        await BaseModel.truncateTable(tableConstants.C2C_NOTIFICATIONS);
+        // await BaseModel.truncateTable(tableConstants.C2C_NOTIFICATIONS);
         await BaseModel.truncateTable(tableConstants.C2C_USERS);
         // await BaseModel.truncateTable(tableConstants.C2C_VEHICLE_INFOS);
 
