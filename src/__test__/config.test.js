@@ -120,6 +120,36 @@ describe('Initial test configuration', () => {
               "is_available": "1"
             }
           ]
+        },
+        job_data: {
+          "category_type_id": "lejRej",
+          "source_location": "indore",
+          "source_latitude": "22.7789123",
+          "source_longitude": "75.9014342",
+          "source_floor_id": "wdLwbj",
+          "is_source_lift": "true",
+          "destination_location": "Satna",
+          "destination_latitude": "29.4561212",
+          "destination_longitude": "73.5354645",
+          "destination_floor_id": "wdLwbj",
+          "is_destination_lift": "true",
+          "category_json": [{ "is_custom_item": "0", "category_id": "oeEPKd", "item_id": "rb29Pa", "item_name": "sofa", "quantity": "1", "width": null, "height": null, "depth": null, "unit_id": null, "estimated_weight": null, "estimated_weight_unit_id": null }, { "is_custom_item": "1", "category_id": null, "item_id": null, "item_name": "lamp", "quantity": "3", "width": "10", "height": "20", "depth": "10", "unit_id": "PdRqbG", "estimated_weight": "30", "estimated_weight_unit_id": "ZdPwbK" }],
+          "vehicle_type_id": "lejRej",
+          "availability_date": "2024-06-23",
+          "availability_time": "15:00:00",
+          "estimated_time": "322",
+          "is_packing": "true",
+          "driver_id": "penRe7",
+          "helper_id": "9aAOdv",
+          "source_property_type_id": "",
+          "destination_property_type_id": "",
+          "add_stop": [{ "location": "vijay nagar indore", "latitude": "22.7196", "longitide": "48.7196" }, { "location": "bhopal bypass", "latitude": "22.7196", "longitide": "43.7196" }],
+          "amount": "",
+          "total_distance": "987.97",
+          "id": "",
+          "arrival_distance": "15",
+          "page_no": "",
+          "coupon_code": "CITYNEW015"
         }
       }));
     localStorage.setItem('userDetails', JSON.stringify(

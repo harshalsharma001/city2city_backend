@@ -46,4 +46,9 @@ job.patch("/request-for-payout/:job_id", checkApiHeaders, jwtVerifyToken, verify
 */
 job.get('/monthly-jobs-date', checkApiHeaders, jwtVerifyToken, verifyAccess, monthlyJobsDateValidator, (req, res, next) => { jobController.monthlyJobsDate(req, res, next); });
 
+/*
+* Create routes for cancel job method in jobController
+*/
+job.patch('/cancel-job', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { jobController.cancelJob(req, res, next); });
+
 export { job };
