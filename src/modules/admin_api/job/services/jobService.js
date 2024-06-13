@@ -394,7 +394,7 @@ class jobService {
   Function to release payment
   @requestData request req body
  */
-    async paymentRelease(requestData) {
+    async paymentRelease(requestData, requestUser) {
         try {
 
             // Decrypt the job_id from the request parameters
@@ -407,7 +407,7 @@ class jobService {
                 const where = { 'id': element };
 
                 // Fetch job details from the database
-                const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["id", "payment_release", "job_status"], this.tableConstants.C2C_JOBS);
+                const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["id", "payment_release", "driver_id", "job_status"], this.tableConstants.C2C_JOBS);
 
                 if (!jobData) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
@@ -422,6 +422,19 @@ class jobService {
 
                 await this.jobAdminModel.updateObj({ 'payment_release': this.commonConstants.JOB.PAYMENT_STATUS.RELEASE_PAYMENT }, where, this.tableConstants.C2C_JOBS);
             }
+
+            var notificationData = {
+                "sender_id": requestUser.user_id,
+                "receiver_id": jobData.driver_id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                "type_id": jobId,
+                "title": "Payment released",
+                "action": "payment_released",
+                "description": `${localeService.translate("NOTIFY_PAYMENT_RELEASED")}`,
+            }
+            await this.commonHelpers.setNotification(notificationData);
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 

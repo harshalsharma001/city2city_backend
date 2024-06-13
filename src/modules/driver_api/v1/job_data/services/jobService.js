@@ -79,13 +79,22 @@ class jobService {
                     job_status: this.commonConstants.JOB.JOB_STATUS.PENDING,
                     request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER,
                     is_admin_assign: this.commonConstants.STATUS.NO
+                }
+                const orWhereCancel = {
+                    request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT,
+                    job_status: this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER
                 },
                     whereNot = {
                         'job.driver_id': userData.user_id
                     }
 
                 // Fetch cancel job list based on the query conditions
-                const cancelList = await this.jobModel.cancelJobList(whereCancel, whereNot, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, requestData.search, userData.user_id);
+                const cancelList = await this.jobModel.cancelJobList(whereCancel, orWhereCancel, whereNot, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, requestData.search, userData.user_id);
+
+                cancelList.forEach(element => {
+                    delete element.user_doc_status;
+                });
+
                 var cancelJobList = cancelList.map(job => {
                     job.is_direct_job = this.commonConstants.JOB_DIRECT_STATUS.INDIRECT;
                     const { radius, distance, time_slots, ...rest } = job;
@@ -672,6 +681,53 @@ class jobService {
             // return success response
             return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobData)
 
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    async cancelJob(req) {
+        try {
+
+            let jobId = this.commonHelpers.decrypt(req.params.job_id),
+                driverId = req.user.user_id,
+                // Fetch job details from the database
+                jobData = await this.jobModel.fetchObjWithSingleRecord({ id: jobId, driver_id: driverId }, ["id", "request_status", "job_status", "driver_id", "user_id"], this.tableConstants.C2C_JOBS);
+
+            if (jobData) {
+
+                if (jobData.job_status == this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_ALREADY_CANCELLED')
+                }
+
+                await this.jobModel.updateObj({ job_status: this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER }, { id: jobId }, this.tableConstants.C2C_JOBS);
+
+                let userDetail = await this.jobModel.fetchFirstObj({ id: jobData.driver_id }, this.tableConstants.C2C_USERS);
+
+                var notificationData = {
+                    "sender_id": jobData.driver_id,
+                    "receiver_id": jobData.user_id,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                    "type_id": jobId,
+                    "title": "Cancel job",
+                    "action": "driver_cancel_job",
+                    "description": `<strong>${userDetail.first_name} ${userDetail.last_name}</strong> ${localeService.translate("NOTIFY_DRIVER_CANCELLED_JOB")}`,
+                }
+
+                this.commonHelpers.setNotification(notificationData);
+
+                // return success response
+                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+            } else {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
 
         } catch (error) {
             // Log any errors that occur

@@ -62,7 +62,7 @@ class jobController {
 
     /** Create payment release api  */
     async paymentRelease(req, res, next) {
-        const returnData = await this.jobAdminService.paymentRelease(req.body);
+        const returnData = await this.jobAdminService.paymentRelease(req.body, req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 

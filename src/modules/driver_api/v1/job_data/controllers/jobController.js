@@ -42,6 +42,12 @@ class jobController {
         const returnData = await this.jobService.monthlyJobsDate(req.query, req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
+
+    // Cancel job controller
+    async cancelJob(req, res, next) {
+        const returnData = await this.jobService.cancelJob(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 }
 
 module.exports = jobController; // export module 

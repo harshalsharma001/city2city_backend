@@ -207,17 +207,50 @@ class jobModel extends BaseModel {
       function to fetch cancel job list
       @query  where condition
     */
-    async cancelJobList(query = {}, wherNot = {}, categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search = "", driverId) {
+    async cancelJobList(query = {}, orQuery = {}, wherNot = {}, categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search = "", driverId) {
 
         const currentDate = new Date(),
             formattedDate = this.DateTimeUtil.changeFormat(currentDate, 'YYYY-MM-DD');
 
         const distanceColumn = `HaversineDistance(job.source_latitude, job.source_longitude, u2.latitude, u2.longitude) AS distance`;
 
-        // Define the columns to be selected
-        const column = `job.id, job.source_location, job.source_latitude, job.source_longitude, job.destination_location, job.destination_latitude, job.destination_longitude, job.availability_date, job.availability_time,
-            job.job_status, job.request_status, job.category_id, job.is_admin_assign, md.value_name as helper, c1.name as category_name,
-            JSON_LENGTH(add_stop) as stopCount, amount, payment_release, u1.first_name as customer_first_name, u1.last_name as customer_last_name, u2.radius, ${distanceColumn}, driver_avail.time_slots, job.is_admin_assign, job.is_admin_created, job.payment_summary`;
+        const column = `
+        job.id, 
+        job.source_location, 
+        job.source_latitude, 
+        job.source_longitude, 
+        job.destination_location, 
+        job.destination_latitude, 
+        job.destination_longitude, 
+        job.availability_date, 
+        job.availability_time, 
+        job.job_status, 
+        job.request_status, 
+        job.category_id, 
+        job.is_admin_assign, 
+        md.value_name as helper, 
+        c1.name as category_name, 
+        JSON_LENGTH(add_stop) as stopCount, 
+        amount, 
+        payment_release, 
+        u1.first_name as customer_first_name, 
+        u1.last_name as customer_last_name, 
+        u2.radius, 
+        ${distanceColumn}, 
+        driver_avail.time_slots, 
+        job.is_admin_assign, 
+        job.is_admin_created, 
+        job.payment_summary, 
+        ${this.db.raw(`
+          (
+            CASE
+              WHEN COUNT(DISTINCT ud.status) = 1 AND MAX(ud.status) = 'approved' THEN 'approved'
+              WHEN 'rejected' IN (SELECT DISTINCT status FROM ${tableConstants.C2C_USER_DOCUMENTS} WHERE user_id = u2.id) THEN 'rejected'
+              ELSE 'pending' 
+            END
+          ) AS user_doc_status
+        `)}
+      `;
 
         let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
             .select(this.db.raw(column))
@@ -247,11 +280,15 @@ class jobModel extends BaseModel {
             .innerJoin(`${tableConstants.C2C_DRIVER_AVAILABILITY} as driver_avail`, "driver_avail.driver_id", "u2.id")
 
             .innerJoin(`${tableConstants.C2C_USER_VEHICLES} as uv`, "uv.user_id", "u2.id")
+            .innerJoin(`${tableConstants.C2C_USER_DOCUMENTS} AS ud`, 'ud.user_id', "u2.id")
 
             .where(query)
+            .orWhere(orQuery)
+            .andWhere("ds.status", 'approved')
+            .andWhere("uv.status", 'approved')
             .whereNot(wherNot)
             .whereRaw(`days = DAYNAME(availability_date) AND availability_date >= '${formattedDate}' AND c2.id = job.category_id AND dps.vehicle_type_id = job.vehicle_type_id`)
-            .havingRaw(`distance <= u2.radius AND distance <= ${this.commonConstants.DEFAULT_REDIUS}`)
+            .havingRaw(`distance <= u2.radius AND distance <= ${this.commonConstants.DEFAULT_REDIUS} AND user_doc_status = 'approved'`)
 
         if (source_latitude !== undefined && source_latitude !== "" && source_longitude !== undefined && source_longitude !== "" && redius != undefined && redius != "") {
             const distance = source_latitude && source_longitude ?
