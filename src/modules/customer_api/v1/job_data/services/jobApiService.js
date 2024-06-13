@@ -760,7 +760,7 @@ class jobApiService {
 
             var notificationData = {
                 "sender_id": user_id,
-                "receiver_id": jobDriverId.driver_iddriver_id,
+                "receiver_id": jobDriverId.driver_id,
                 "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
                 "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
                 "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
