@@ -207,7 +207,7 @@ class jobModel extends BaseModel {
       function to fetch cancel job list
       @query  where condition
     */
-    async cancelJobList(query = {}, wherNot = {}, categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search = "", driverId) {
+    async cancelJobList(query = {}, orQuery = {}, wherNot = {}, categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search = "", driverId) {
 
         const currentDate = new Date(),
             formattedDate = this.DateTimeUtil.changeFormat(currentDate, 'YYYY-MM-DD');
@@ -283,6 +283,7 @@ class jobModel extends BaseModel {
             .innerJoin(`${tableConstants.C2C_USER_DOCUMENTS} AS ud`, 'ud.user_id', "u2.id")
 
             .where(query)
+            .orWhere(orQuery)
             .andWhere("ds.status", 'approved')
             .andWhere("uv.status", 'approved')
             .whereNot(wherNot)

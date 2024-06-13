@@ -79,13 +79,17 @@ class jobService {
                     job_status: this.commonConstants.JOB.JOB_STATUS.PENDING,
                     request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER,
                     is_admin_assign: this.commonConstants.STATUS.NO
+                }
+                const orWhereCancel = {
+                    request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT,
+                    job_status: this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER
                 },
                     whereNot = {
                         'job.driver_id': userData.user_id
                     }
 
                 // Fetch cancel job list based on the query conditions
-                const cancelList = await this.jobModel.cancelJobList(whereCancel, whereNot, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, requestData.search, userData.user_id);
+                const cancelList = await this.jobModel.cancelJobList(whereCancel, orWhereCancel, whereNot, categoryArray, requestData.date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, requestData.search, userData.user_id);
 
                 cancelList.forEach(element => {
                     delete element.user_doc_status;
@@ -690,7 +694,7 @@ class jobService {
         try {
 
             let jobId = this.commonHelpers.decrypt(req.params.job_id),
-                driverId = this.commonHelpers.decrypt(req.user.user_id),
+                driverId = req.user.user_id,
                 // Fetch job details from the database
                 jobData = await this.jobModel.fetchObjWithSingleRecord({ id: jobId, driver_id: driverId }, ["id", "request_status", "job_status", "driver_id", "user_id"], this.tableConstants.C2C_JOBS);
 
