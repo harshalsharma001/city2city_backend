@@ -38,6 +38,11 @@
                 "$ref": "././customer_api/home_api/homeApiPath.json#/components/rating-list"
             }
         },
+        "/customer-api/v1/support-category-list": {
+            "get": {
+                "$ref": "././customer_api/master_api/masterApiPath.json#/components/support-category-list"
+            }
+        },
         "/customer-api/v1/vehicle-info-list": {
             "get": {
                 "$ref": "././customer_api/master_api/masterApiPath.json#/components/vehicle-info-list"

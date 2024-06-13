@@ -1,5 +1,5 @@
 class profileController {
-    constructor({ customerProfileService, responseHandler, notificationService, deleteUserService, logoutUserService, profileService, userLocationService }) {
+    constructor({ customerProfileService, responseHandler, notificationService, deleteUserService, logoutUserService, profileService, userLocationService, masterApiCommonService }) {
         this.customerProfileService = customerProfileService;
         this.responseHandler = responseHandler;
         this.notificationService = notificationService;
@@ -7,6 +7,7 @@ class profileController {
         this.logoutUserService = logoutUserService;
         this.profileService = profileService;
         this.userLocationService = userLocationService;
+        this.masterApiCommonService = masterApiCommonService;
     }
 
     //Save support info controller
@@ -54,6 +55,13 @@ class profileController {
     // save location data controller
     async saveLocationData(req, res, next) {
         const returnData = await this.userLocationService.saveLocationData(req.body, req.user);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+     // category support list data controller
+    
+     async supportCategoryList(req, res, next) {
+        const returnData = await this.masterApiCommonService.supportCategoryList(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 

@@ -914,6 +914,26 @@ describe('Driver setting api test cases', () => {
         expect(response.body).toHaveProperty('data');
     });
     /*******************************************************************************************/
+     // Vehicle detail
+     test('test endpoint /driver-api/v1/vehicle-detail when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/driver-api/v1/vehicle-detail').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/vehicle-detail when wrong vehicle id is given', async () => {
+
+        const response = await request(app).get(`/driver-api/v1/vehicle-detail`).set(apiHeader).query({vehicle_id:"123456"});
+        expect(response.body.code).toBe(131);
+        expect(response.body).toHaveProperty('data');
+    });
+    
+    test('test endpoint /driver-api/v1/vehicle-detail for test success response', async () => {
+
+        const response = await request(app).get(`/driver-api/v1/vehicle-detail`).set(apiHeader).query({vehicle_id:driver_vehicle_id});
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+    /*******************************************************************************************/
     // Price setting list
     test('test endpoint /driver-api/v1/price-setting-list when any header missing or entered wrong', async () => {
         const response = await request(app).get('/driver-api/v1/price-setting-list').set({});

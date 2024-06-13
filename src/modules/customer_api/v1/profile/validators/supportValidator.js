@@ -22,9 +22,19 @@ const schema = {
                 minLength: 'First name should have minimum 2 characters.',
             }
         },
+        support_category_id: {
+            type: "string",
+            minLength: 5,
+            maxLength: 10,
+            errorMessage: {
+                type: 'The category id field must be a string',
+                minLength: "Category id should have minimum 5 characters.",
+                maxLength: "Category id may have maximum 10 characters."
+            }
+        }
     },
 
-    required: ["title","description"], /** Set required paramenter */
+    required: ["title","description","support_category_id"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true **/
 }
 
