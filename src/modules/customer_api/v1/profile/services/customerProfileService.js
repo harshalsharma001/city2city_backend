@@ -30,7 +30,13 @@ class customerProfileService {
             const userId = userData.user_id,
                 currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
                 currentYear = this.DateTimeUtil.getCurrentYear(),
-                nextYear = this.DateTimeUtil.getNextYear();
+                nextYear = this.DateTimeUtil.getNextYear(),
+                support_category_id = await this.commonHelpers.decrypt(requestData.support_category_id),
+                fetchCategory = await this.profileModel.fetchObjWithSingleRecord({ 'id': support_category_id, 'is_active': this.commonConstants.STATUS.ACTIVE }, ['name'], this.tableConstants.C2C_SUPPORT_CATEGORIES);
+
+            if (!fetchCategory) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CATEGORY_ID_NOT_FOUND");
+            }
 
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.CUSTOMER) {
@@ -42,6 +48,7 @@ class customerProfileService {
                 "title": requestData.title,
                 "description": requestData.description,
                 "user_role": this.commonConstants.USER_TYPE.CUSTOMER,
+                "support_category_id":support_category_id, 
                 "created_at": currentTime
             };
 

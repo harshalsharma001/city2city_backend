@@ -880,7 +880,9 @@ describe('Driver setting api test cases', () => {
 
 
     test('test endpoint /driver-api/v1/service when success', async () => {
-        var data = { category_ids: "lejRej" };
+        let cat_id = await BaseModel.fetchAll(tableConstants.C2C_CATEGORIES);
+        
+        var data = { category_ids: await commonHelpers.encrypt(cat_id[0].id) };
 
         const response = await request(app).post('/driver-api/v1/service').set(apiHeader).send(data);
         expect(response.body.code).toBe(200);
@@ -910,6 +912,26 @@ describe('Driver setting api test cases', () => {
 
         const response = await request(app).get(`/driver-api/v1/vehicle`).set(apiHeader);
         driver_vehicle_id = response.body.data.vehicleList[0].id;
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+    /*******************************************************************************************/
+     // Vehicle detail
+     test('test endpoint /driver-api/v1/vehicle-detail when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/driver-api/v1/vehicle-detail').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/vehicle-detail when wrong vehicle id is given', async () => {
+
+        const response = await request(app).get(`/driver-api/v1/vehicle-detail`).set(apiHeader).query({vehicle_id:"123456"});
+        expect(response.body.code).toBe(131);
+        expect(response.body).toHaveProperty('data');
+    });
+    
+    test('test endpoint /driver-api/v1/vehicle-detail for test success response', async () => {
+
+        const response = await request(app).get(`/driver-api/v1/vehicle-detail`).set(apiHeader).query({vehicle_id:driver_vehicle_id});
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty('data');
     });

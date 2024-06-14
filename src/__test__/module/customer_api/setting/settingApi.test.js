@@ -11,7 +11,8 @@ const fs = require('fs'),
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
     userDetails = JSON.parse(localStorage.getItem('userDetails')).normalUserDetail,
-    socialUserDetail = JSON.parse(localStorage.getItem('userDetails')).socialUserDetail;
+    socialUserDetail = JSON.parse(localStorage.getItem('userDetails')).socialUserDetail,
+    support_category_id;
 
 describe('Customer setting api test cases', () => {
 
@@ -103,6 +104,20 @@ describe('Customer setting api test cases', () => {
         expect(response.body.code).toBe(200);
     });
 
+    // Support category list
+    test('test endpoint /customer-api/v1/support-category-list when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/customer-api/v1/support-category-list').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /customer-api/v1/support-category-list for test success response', async () => {
+
+        const response = await request(app).get(`/customer-api/v1/support-category-list`).set(apiHeader).query({ 'parent_id': 'lejRej', is_level: 'false' });
+        support_category_id = response.body.data[0].id
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+
     // Test cases for support API
     test('test endpoint /customer-api/v1/support when any header missing or entered wrong', async () => {
         const response = await request(app).post('/customer-api/v1/support').set({}); // set header send body data 
@@ -121,8 +136,13 @@ describe('Customer setting api test cases', () => {
         expect(response.body.code).toBe(105);
     });
 
+    test('test endpoint /customer-api/v1/support when category id invalid/inactive', async () => {
+        const response = await request(app).post(`/customer-api/v1/support`).set(apiHeader).send({ 'title': "Driver issue", 'description': "Driver is rude", "support_category_id":"123456" });
+        expect(response.body.code).toBe(148);
+    }, 7000);
+    
     test('test endpoint /customer-api/v1/support for test success response', async () => {
-        const response = await request(app).post(`/customer-api/v1/support`).set(apiHeader).send({ 'title': "Driver issue", 'description': "Driver is rude" });
+        const response = await request(app).post(`/customer-api/v1/support`).set(apiHeader).send({ 'title': "Driver issue", 'description': "Driver is rude", "support_category_id":support_category_id });
         expect(response.body.code).toBe(200);
     }, 7000);
 

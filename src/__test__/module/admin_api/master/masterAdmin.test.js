@@ -21,9 +21,13 @@ let metaData = JSON.parse(localStorage.getItem('AdminData')).metaData;
 describe('Admin master test cases', () => {
 
     beforeAll(async () => {
-        // await BaseModel.truncateTable(tableConstants.C2C_USERS);
-        await BaseModel.truncateTable(tableConstants.C2C_VEHICLE_INFOS);
-        await BaseModel.truncateTable(tableConstants.C2C_MASTER_DATA);
+         // await BaseModel.truncateTable(tableConstants.C2C_USERS);
+         await BaseModel.truncateTable(tableConstants.C2C_VEHICLE_INFOS);
+         // await BaseModel.truncateTable(tableConstants.C2C_MASTER_DATA);
+         await BaseModel.deleteObj({ "data_ref_key": "colours", 'value_name': "Green" }, tableConstants.C2C_MASTER_DATA);
+        var abcd = await BaseModel.deleteObj({ "data_ref_key": "property_types", "value_name": "blue" }, tableConstants.C2C_MASTER_DATA);
+        console.log("abcd", abcd);
+         await BaseModel.deleteObj({ "data_ref_key": "property_types", "value_name": "Orange" }, tableConstants.C2C_MASTER_DATA);
 
     });
 
@@ -178,7 +182,7 @@ describe('Admin master test cases', () => {
 
     test('test endpoint /admin/vehicle-type/:vehicle_id/changeStatus for test success response', async () => {
         const response = await request(app).put(`/admin/vehicle-type/${vehicle_id}/changeStatus`).set(apiHeader).send({ 'status': '0' });
-        
+
         expect(response.body.code).toBe(200);
     });
 
@@ -196,7 +200,7 @@ describe('Admin master test cases', () => {
     test('test endpoint admin/save-master-data when API is success', async () => {
 
         let data2 = {
-            master_id:"",
+            master_id: "",
             keyName: "colours",
             name: "Green",
             value_code: "F##1213",
@@ -204,7 +208,7 @@ describe('Admin master test cases', () => {
         };
 
         const response = await request(app).post('/admin/save-master-data').set(apiHeader).send(data2)
-        
+
         expect(response.body.code).toBe(200);
 
     });
@@ -212,7 +216,7 @@ describe('Admin master test cases', () => {
     test('test endpoint /admin/save-master-data when invalid key name is given', async () => {
 
         let data3 = {
-            master_id:"",
+            master_id: "",
             keyName: "abcd",
             name: "Green",
             value_code: "F##1213",
@@ -225,9 +229,9 @@ describe('Admin master test cases', () => {
     });
 
     test('test endpoint /admin/save-master-data when key name is property_types time is not given', async () => {
-       
+
         let data4 = {
-            master_id:"",
+            master_id: "",
             keyName: "property_types",
             name: "Green",
             value_code: "F##1213"
@@ -242,11 +246,11 @@ describe('Admin master test cases', () => {
     test('test endpoint /admin/save-master-data when API is success', async () => {
 
         let data5 = {
-            master_id:"",
+            master_id: "",
             keyName: "property_types",
             name: "blue",
             value_code: "F##1213",
-            time : "10"
+            time: "10"
         };
 
 
@@ -261,11 +265,11 @@ describe('Admin master test cases', () => {
     test('test endpoint /admin/save-master-data when key name already exists', async () => {
 
         let data6 = {
-            master_id:"",
+            master_id: "",
             keyName: "property_types",
             name: "blue",
             value_code: "F##1213",
-            time : "10"
+            time: "10"
         };
         const response = await request(app).post('/admin/save-master-data').set(apiHeader).send(data6)
 
@@ -290,13 +294,13 @@ describe('Admin master test cases', () => {
     test('test endpoint /admin/save-master-data when update', async () => {
 
         let data7 = {
-            master_id:master_id,
+            master_id: master_id,
             keyName: "property_types",
             name: "Orange",
             value_code: "F##1213",
-            time : "20"
+            time: "20"
         };
-       
+
         const response = await request(app).post('/admin/save-master-data').set(apiHeader).send(data7);
 
         expect(response.body.code).toBe(200);
@@ -331,8 +335,8 @@ describe('Admin master test cases', () => {
         expect(response.body.code).toBe(200);
     });
     /*******************************************************************************/
-     // Test cases for delete master data
-     test('test endpoint /admin/master-data/:master_id when any header missing or entered wrong', async () => {
+    // Test cases for delete master data
+    test('test endpoint /admin/master-data/:master_id when any header missing or entered wrong', async () => {
         const response = await request(app).delete('/admin/master-data/:master_id').set({}); // set header send body data 
         expect(response.body.code).toBe(100);
     });
@@ -343,7 +347,7 @@ describe('Admin master test cases', () => {
         const response = await request(app).delete('/admin/master-data/:master_id').set(header); // set header send body data 
         expect(response.body.code).toBe(103);
     });
-    
+
     // test('test endpoint /admin/master-data/:master_id when delete vehicle', async () => {
     //     const response = await request(app).delete(`/admin/master-data/${master_id}`).set(apiHeader);
 
