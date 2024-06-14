@@ -700,6 +700,10 @@ class jobService {
 
             if (jobData) {
 
+                if (jobData.job_status != this.commonConstants.JOB.JOB_STATUS.PENDING && jobData.job_status != this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_INPROGESS')
+                }
+
                 if (jobData.job_status == this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_ALREADY_CANCELLED')
                 }
