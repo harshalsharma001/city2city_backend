@@ -552,10 +552,10 @@ describe('Admin job test cases', () => {
 
     });
     
-    test('test endpoint /admin/create-job when avaibility date can not less than current date', async () => {
+    test('test endpoint /admin/create-job when job created successfully', async () => {
         const category_type_id = await BaseModel.fetchFirstObj({ 'parent_id': 0, 'is_active': 1 }, tableConstants.C2C_CATEGORIES),
             vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
-            customer_id = await BaseModel.fetchFirstObj({ 'user_role':"user_role", 'is_active': 1, 'is_deleted':0 }, tableConstants.C2C_USERS),
+            customer_id = await BaseModel.fetchFirstObj({ 'user_role':"customer", 'is_active': 1, 'is_deleted':0 }, tableConstants.C2C_USERS),
             // source_floor_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'floors' }, tableConstants.C2C_MASTER_DATA),
             source_property_type_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'property_types' }, tableConstants.C2C_MASTER_DATA),
             helper_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'helpers' }, tableConstants.C2C_MASTER_DATA);
