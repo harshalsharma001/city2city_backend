@@ -156,7 +156,7 @@ describe('Admin job test cases', () => {
         expect(response.body).toHaveProperty("data");
 
     });
-    
+
     test('test endpoint /admin/driver-quotation-list when helper id not found', async () => {
         const category_type_id = await BaseModel.fetchFirstObj({ 'parent_id': 0, 'is_active': 1 }, tableConstants.C2C_CATEGORIES),
             vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
@@ -196,7 +196,7 @@ describe('Admin job test cases', () => {
         expect(response.body).toHaveProperty("data");
 
     });
-    
+
     test('test endpoint /admin/driver-quotation-list when list fetched successfully', async () => {
         const category_type_id = await BaseModel.fetchFirstObj({ 'parent_id': 0, 'is_active': 1 }, tableConstants.C2C_CATEGORIES),
             vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
@@ -232,8 +232,8 @@ describe('Admin job test cases', () => {
         };
 
         const response = await request(app).post('/admin/driver-quotation-list').set(apiHeader).send(data);
-
-        console.log("job response", response.body);
+        driver_id = response.body.data[0].id
+        console.log("job response", response.body.data[0].id);
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
 
@@ -250,45 +250,352 @@ describe('Admin job test cases', () => {
         expect(response.body.code).toBe(105);
     });
 
-    // test('test endpoint /admin/create-job when avaibility date can not less than current date', async () => {
-    //     const category_type_id = await BaseModel.fetchFirstObj({ 'parent_id': 0, 'is_active': 1 }, tableConstants.C2C_CATEGORIES),
-    //         vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
-    //         // source_floor_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'floors' }, tableConstants.C2C_MASTER_DATA),
-    //         source_property_type_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'property_types' }, tableConstants.C2C_MASTER_DATA),
-    //         helper_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'helpers' }, tableConstants.C2C_MASTER_DATA);
+    test('test endpoint /admin/create-job when invalid category id is given', async () => {
+        const vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
+            // source_floor_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'floors' }, tableConstants.C2C_MASTER_DATA),
+            source_property_type_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'property_types' }, tableConstants.C2C_MASTER_DATA),
+            helper_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'helpers' }, tableConstants.C2C_MASTER_DATA);
 
-    //     var data = {
-    //         'category_type_id': await commonHelpers.encrypt(category_type_id.id),
-    //         'source_location': 'pipliyahana indore',
-    //         'source_latitude': '22.7196',
-    //         'source_longitude': '75.8577',
-    //         // 'source_floor_id': await commonHelpers.encrypt(source_floor_id.id),
-    //         'is_source_lift': 'true',
-    //         'destination_location': 'ujjain',
-    //         'destination_latitude': '22.7196',
-    //         'destination_longitude': '75.8577',
-    //         // 'destination_floor_id': await commonHelpers.encrypt(source_floor_id.id),
-    //         'is_destination_lift': 'true',
-    //         'add_stop': '[{"location": "vijay nagar indore","latitude": "22.7196","longitide": "22.7196"},{"location": "dewas bypass","latitude": "22.7196","longitide": "22.7196"}]',
-    //         'category_json': '[{"is_custom_item": "0","category_id": "oeEPKd","item_id": "rb29Pa","item_name": "sofa","quantity": "1","width": null,"height": null,"depth": null,"unit_id":null,"estimated_weight": null,"estimated_weight_unit_id": null},{"is_custom_item": "1","category_id": null,"item_id": null,"item_name": "lamp","quantity": "3","width": "10","height": "20","depth": "10","unit_id": "PdRqbG","estimated_weight": "30","estimated_weight_unit_id": "ZdPwbK"}]',
-    //         'vehicle_type_id': await commonHelpers.encrypt(vehicle_type_id.id),
-    //         'helper_id': await commonHelpers.encrypt(helper_id.id),
-    //         'availability_date': '2024-03-28',
-    //         'availability_time': '11:30:00',
-    //         'estimated_time': '180',
-    //         'is_packing': 'true',
-    //         'total_distance': '60',
-    //         'source_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
-    //         'destination_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
-    //         'page_no': 1,
-    //         'coupon_code': ''
-    //     };
+        var data = {
+            'category_type_id': "123456",
+            'source_location': 'pipliyahana indore',
+            'source_latitude': '22.7196',
+            'source_longitude': '75.8577',
+            // 'source_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_source_lift': 'true',
+            'destination_location': 'ujjain',
+            'destination_latitude': '22.7196',
+            'destination_longitude': '75.8577',
+            // 'destination_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_destination_lift': 'true',
+            'add_stop': '[{"location": "vijay nagar indore","latitude": "22.7196","longitide": "22.7196"},{"location": "dewas bypass","latitude": "22.7196","longitide": "22.7196"}]',
+            'category_json': '[{"is_custom_item": "0","category_id": "oeEPKd","item_id": "rb29Pa","item_name": "sofa","quantity": "1","width": null,"height": null,"depth": null,"unit_id":null,"estimated_weight": null,"estimated_weight_unit_id": null},{"is_custom_item": "1","category_id": null,"item_id": null,"item_name": "lamp","quantity": "3","width": "10","height": "20","depth": "10","unit_id": "PdRqbG","estimated_weight": "30","estimated_weight_unit_id": "ZdPwbK"}]',
+            'vehicle_type_id': await commonHelpers.encrypt(vehicle_type_id.id),
+            'helper_id': await commonHelpers.encrypt(helper_id.id),
+            'availability_date': '2025-03-28',
+            'availability_time': '11:30:00',
+            'estimated_time': '180',
+            'is_packing': 'true',
+            'driver_id': '',
+            'amount': 700,
+            'customer_id': '',
+            'source_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'destination_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'total_distance': '60',
+            'page_no': 1,
+            'coupon_code': ''
+        };
 
-    //     const response = await request(app).post('/admin/create-job').set(apiHeader).send(data);
-    //     expect(response.body.code).toBe(192);
-    //     expect(response.body).toHaveProperty("data");
+        const response = await request(app).post('/admin/create-job').set(apiHeader).send(data);
+        expect(response.body.code).toBe(148);
+        expect(response.body).toHaveProperty("data");
 
-    // });
+    });
+
+    test('test endpoint /admin/create-job when invalid coupon is given', async () => {
+        const category_type_id = await BaseModel.fetchFirstObj({ 'parent_id': 0, 'is_active': 1 }, tableConstants.C2C_CATEGORIES),
+            vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
+            // source_floor_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'floors' }, tableConstants.C2C_MASTER_DATA),
+            source_property_type_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'property_types' }, tableConstants.C2C_MASTER_DATA),
+            helper_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'helpers' }, tableConstants.C2C_MASTER_DATA);
+
+        var data = {
+            'category_type_id': await commonHelpers.encrypt(category_type_id.id),
+            'source_location': 'pipliyahana indore',
+            'source_latitude': '22.7196',
+            'source_longitude': '75.8577',
+            // 'source_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_source_lift': 'true',
+            'destination_location': 'ujjain',
+            'destination_latitude': '22.7196',
+            'destination_longitude': '75.8577',
+            // 'destination_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_destination_lift': 'true',
+            'add_stop': '[{"location": "vijay nagar indore","latitude": "22.7196","longitide": "22.7196"},{"location": "dewas bypass","latitude": "22.7196","longitide": "22.7196"}]',
+            'category_json': '[{"is_custom_item": "0","category_id": "oeEPKd","item_id": "rb29Pa","item_name": "sofa","quantity": "1","width": null,"height": null,"depth": null,"unit_id":null,"estimated_weight": null,"estimated_weight_unit_id": null},{"is_custom_item": "1","category_id": null,"item_id": null,"item_name": "lamp","quantity": "3","width": "10","height": "20","depth": "10","unit_id": "PdRqbG","estimated_weight": "30","estimated_weight_unit_id": "ZdPwbK"}]',
+            'vehicle_type_id': await commonHelpers.encrypt(vehicle_type_id.id),
+            'helper_id': await commonHelpers.encrypt(helper_id.id),
+            'availability_date': '2025-03-28',
+            'availability_time': '11:30:00',
+            'estimated_time': '180',
+            'is_packing': 'true',
+            'driver_id': '',
+            'amount': 700,
+            'customer_id': '',
+            'source_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'destination_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'total_distance': '60',
+            'page_no': 1,
+            'coupon_code': 'ABCD'
+        };
+
+        const response = await request(app).post('/admin/create-job').set(apiHeader).send(data);
+        expect(response.body.code).toBe(228);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    test('test endpoint /admin/create-job when invalid driver is given', async () => {
+        const category_type_id = await BaseModel.fetchFirstObj({ 'parent_id': 0, 'is_active': 1 }, tableConstants.C2C_CATEGORIES),
+            vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
+            // source_floor_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'floors' }, tableConstants.C2C_MASTER_DATA),
+            source_property_type_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'property_types' }, tableConstants.C2C_MASTER_DATA),
+            helper_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'helpers' }, tableConstants.C2C_MASTER_DATA);
+
+        var data = {
+            'category_type_id': await commonHelpers.encrypt(category_type_id.id),
+            'source_location': 'pipliyahana indore',
+            'source_latitude': '22.7196',
+            'source_longitude': '75.8577',
+            // 'source_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_source_lift': 'true',
+            'destination_location': 'ujjain',
+            'destination_latitude': '22.7196',
+            'destination_longitude': '75.8577',
+            // 'destination_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_destination_lift': 'true',
+            'add_stop': '[{"location": "vijay nagar indore","latitude": "22.7196","longitide": "22.7196"},{"location": "dewas bypass","latitude": "22.7196","longitide": "22.7196"}]',
+            'category_json': '[{"is_custom_item": "0","category_id": "oeEPKd","item_id": "rb29Pa","item_name": "sofa","quantity": "1","width": null,"height": null,"depth": null,"unit_id":null,"estimated_weight": null,"estimated_weight_unit_id": null},{"is_custom_item": "1","category_id": null,"item_id": null,"item_name": "lamp","quantity": "3","width": "10","height": "20","depth": "10","unit_id": "PdRqbG","estimated_weight": "30","estimated_weight_unit_id": "ZdPwbK"}]',
+            'vehicle_type_id': await commonHelpers.encrypt(vehicle_type_id.id),
+            'helper_id': await commonHelpers.encrypt(helper_id.id),
+            'availability_date': '2025-03-28',
+            'availability_time': '11:30:00',
+            'estimated_time': '180',
+            'is_packing': 'true',
+            'driver_id': '',
+            'amount': 700,
+            'customer_id': '',
+            'source_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'destination_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'total_distance': '60',
+            'page_no': 1,
+            'coupon_code': ''
+        };
+
+        const response = await request(app).post('/admin/create-job').set(apiHeader).send(data);
+        expect(response.body.code).toBe(150);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    test('test endpoint /admin/create-job when avaibility date can not less than current date', async () => {
+        const vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
+            // source_floor_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'floors' }, tableConstants.C2C_MASTER_DATA),
+            source_property_type_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'property_types' }, tableConstants.C2C_MASTER_DATA),
+            helper_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'helpers' }, tableConstants.C2C_MASTER_DATA);
+
+        var data = {
+            'category_type_id': "123456",
+            'source_location': 'pipliyahana indore',
+            'source_latitude': '22.7196',
+            'source_longitude': '75.8577',
+            // 'source_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_source_lift': 'true',
+            'destination_location': 'ujjain',
+            'destination_latitude': '22.7196',
+            'destination_longitude': '75.8577',
+            // 'destination_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_destination_lift': 'true',
+            'add_stop': '[{"location": "vijay nagar indore","latitude": "22.7196","longitide": "22.7196"},{"location": "dewas bypass","latitude": "22.7196","longitide": "22.7196"}]',
+            'category_json': '[{"is_custom_item": "0","category_id": "oeEPKd","item_id": "rb29Pa","item_name": "sofa","quantity": "1","width": null,"height": null,"depth": null,"unit_id":null,"estimated_weight": null,"estimated_weight_unit_id": null},{"is_custom_item": "1","category_id": null,"item_id": null,"item_name": "lamp","quantity": "3","width": "10","height": "20","depth": "10","unit_id": "PdRqbG","estimated_weight": "30","estimated_weight_unit_id": "ZdPwbK"}]',
+            'vehicle_type_id': await commonHelpers.encrypt(vehicle_type_id.id),
+            'helper_id': await commonHelpers.encrypt(helper_id.id),
+            'availability_date': '2025-03-28',
+            'availability_time': '11:30:00',
+            'estimated_time': '180',
+            'is_packing': 'true',
+            'driver_id': '',
+            'amount': 700,
+            'customer_id': '',
+            'source_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'destination_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'total_distance': '60',
+            'page_no': 1,
+            'coupon_code': ''
+        };
+
+        const response = await request(app).post('/admin/create-job').set(apiHeader).send(data);
+        expect(response.body.code).toBe(148);
+        expect(response.body).toHaveProperty("data");
+
+    });
+    
+    test('test endpoint /admin/create-job when invalid or inactive unit id', async () => {
+        const category_type_id = await BaseModel.fetchFirstObj({ 'parent_id': 0, 'is_active': 1 }, tableConstants.C2C_CATEGORIES),
+            vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
+            // source_floor_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'floors' }, tableConstants.C2C_MASTER_DATA),
+            source_property_type_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'property_types' }, tableConstants.C2C_MASTER_DATA),
+            helper_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'helpers' }, tableConstants.C2C_MASTER_DATA);
+
+        var data = {
+            'category_type_id': await commonHelpers.encrypt(category_type_id.id),
+            'source_location': 'pipliyahana indore',
+            'source_latitude': '22.7196',
+            'source_longitude': '75.8577',
+            // 'source_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_source_lift': 'true',
+            'destination_location': 'ujjain',
+            'destination_latitude': '22.7196',
+            'destination_longitude': '75.8577',
+            // 'destination_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_destination_lift': 'true',
+            'add_stop': '[{"location": "vijay nagar indore","latitude": "22.7196","longitide": "22.7196"},{"location": "dewas bypass","latitude": "22.7196","longitide": "22.7196"}]',
+            'category_json': '[{"is_custom_item": "0","category_id": "oeEPKd","item_id": "rb29Pa","item_name": "sofa","quantity": "1","width": null,"height": null,"depth": null,"unit_id":null,"estimated_weight": null,"estimated_weight_unit_id": null},{"is_custom_item": "1","category_id": null,"item_id": null,"item_name": "lamp","quantity": "3","width": "10","height": "20","depth": "10","unit_id": "PdRqbG","estimated_weight": "30","estimated_weight_unit_id": "ZdPwbK"}]',
+            'vehicle_type_id': await commonHelpers.encrypt(vehicle_type_id.id),
+            'helper_id': await commonHelpers.encrypt(helper_id.id),
+            'availability_date': '2025-03-28',
+            'availability_time': '11:30:00',
+            'estimated_time': '180',
+            'is_packing': 'true',
+            'driver_id': driver_id,
+            'amount': 700,
+            'customer_id': '',
+            'source_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'destination_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'total_distance': '60',
+            'page_no': 1,
+            'coupon_code': ''
+        };
+
+        const response = await request(app).post('/admin/create-job').set(apiHeader).send(data);
+        console.log("create job kjkl response", response.body);
+        expect(response.body.code).toBe(156);
+        expect(response.body).toHaveProperty("data");
+
+    });
+    
+    test('test endpoint /admin/create-job when Invalid estimated weight id', async () => {
+        const category_type_id = await BaseModel.fetchFirstObj({ 'parent_id': 0, 'is_active': 1 }, tableConstants.C2C_CATEGORIES),
+            vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
+            // source_floor_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'floors' }, tableConstants.C2C_MASTER_DATA),
+            source_property_type_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'property_types' }, tableConstants.C2C_MASTER_DATA),
+            helper_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'helpers' }, tableConstants.C2C_MASTER_DATA);
+
+        var data = {
+            'category_type_id': await commonHelpers.encrypt(category_type_id.id),
+            'source_location': 'pipliyahana indore',
+            'source_latitude': '22.7196',
+            'source_longitude': '75.8577',
+            // 'source_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_source_lift': 'true',
+            'destination_location': 'ujjain',
+            'destination_latitude': '22.7196',
+            'destination_longitude': '75.8577',
+            // 'destination_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_destination_lift': 'true',
+            'add_stop': '[{"location": "vijay nagar indore","latitude": "22.7196","longitide": "22.7196"},{"location": "dewas bypass","latitude": "22.7196","longitide": "22.7196"}]',
+            'category_json': '[{"is_custom_item": "0","category_id": "oeEPKd","item_id": "rb29Pa","item_name": "sofa","quantity": "1","width": null,"height": null,"depth": null,"unit_id":null,"estimated_weight": null,"estimated_weight_unit_id": null},{"is_custom_item": "1","category_id": null,"item_id": null,"item_name": "lamp","quantity": "3","width": "10","height": "20","depth": "10","unit_id": null,"estimated_weight": "30","estimated_weight_unit_id": "ZdPwbK"}]',
+            'vehicle_type_id': await commonHelpers.encrypt(vehicle_type_id.id),
+            'helper_id': await commonHelpers.encrypt(helper_id.id),
+            'availability_date': '2025-03-28',
+            'availability_time': '11:30:00',
+            'estimated_time': '180',
+            'is_packing': 'true',
+            'driver_id': driver_id,
+            'amount': 700,
+            'customer_id': '',
+            'source_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'destination_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'total_distance': '60',
+            'page_no': 1,
+            'coupon_code': ''
+        };
+
+        const response = await request(app).post('/admin/create-job').set(apiHeader).send(data);
+        console.log("create job kjkl response", response.body);
+        expect(response.body.code).toBe(208);
+        expect(response.body).toHaveProperty("data");
+
+    });
+    
+    test('test endpoint /admin/create-job when customer id required', async () => {
+        const category_type_id = await BaseModel.fetchFirstObj({ 'parent_id': 0, 'is_active': 1 }, tableConstants.C2C_CATEGORIES),
+            vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
+            // source_floor_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'floors' }, tableConstants.C2C_MASTER_DATA),
+            source_property_type_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'property_types' }, tableConstants.C2C_MASTER_DATA),
+            helper_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'helpers' }, tableConstants.C2C_MASTER_DATA);
+
+        var data = {
+            'category_type_id': await commonHelpers.encrypt(category_type_id.id),
+            'source_location': 'pipliyahana indore',
+            'source_latitude': '22.7196',
+            'source_longitude': '75.8577',
+            // 'source_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_source_lift': 'true',
+            'destination_location': 'ujjain',
+            'destination_latitude': '22.7196',
+            'destination_longitude': '75.8577',
+            // 'destination_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_destination_lift': 'true',
+            'add_stop': '[{"location": "vijay nagar indore","latitude": "22.7196","longitide": "22.7196"},{"location": "dewas bypass","latitude": "22.7196","longitide": "22.7196"}]',
+            'category_json': '[{"is_custom_item": "0","category_id": "oeEPKd","item_id": "rb29Pa","item_name": "sofa","quantity": "1","width": null,"height": null,"depth": null,"unit_id":null,"estimated_weight": null,"estimated_weight_unit_id": null},{"is_custom_item": "1","category_id": null,"item_id": null,"item_name": "lamp","quantity": "3","width": "10","height": "20","depth": "10","unit_id": null,"estimated_weight": "30","estimated_weight_unit_id": null}]',
+            'vehicle_type_id': await commonHelpers.encrypt(vehicle_type_id.id),
+            'helper_id': await commonHelpers.encrypt(helper_id.id),
+            'availability_date': '2025-03-28',
+            'availability_time': '11:30:00',
+            'estimated_time': '180',
+            'is_packing': 'true',
+            'driver_id': driver_id,
+            'amount': 700,
+            'customer_id': '',
+            'source_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'destination_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'total_distance': '60',
+            'page_no': 1,
+            'coupon_code': ''
+        };
+
+        const response = await request(app).post('/admin/create-job').set(apiHeader).send(data);
+        console.log("create job kjkl response", response.body);
+        expect(response.body.code).toBe(250);
+        expect(response.body).toHaveProperty("data");
+
+    });
+    
+    test('test endpoint /admin/create-job when avaibility date can not less than current date', async () => {
+        const category_type_id = await BaseModel.fetchFirstObj({ 'parent_id': 0, 'is_active': 1 }, tableConstants.C2C_CATEGORIES),
+            vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
+            customer_id = await BaseModel.fetchFirstObj({ 'user_role':"user_role", 'is_active': 1, 'is_deleted':0 }, tableConstants.C2C_USERS),
+            // source_floor_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'floors' }, tableConstants.C2C_MASTER_DATA),
+            source_property_type_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'property_types' }, tableConstants.C2C_MASTER_DATA),
+            helper_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'helpers' }, tableConstants.C2C_MASTER_DATA);
+
+        var data = {
+            'category_type_id': await commonHelpers.encrypt(category_type_id.id),
+            'source_location': 'pipliyahana indore',
+            'source_latitude': '22.7196',
+            'source_longitude': '75.8577',
+            // 'source_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_source_lift': 'true',
+            'destination_location': 'ujjain',
+            'destination_latitude': '22.7196',
+            'destination_longitude': '75.8577',
+            // 'destination_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_destination_lift': 'true',
+            'add_stop': '[{"location": "vijay nagar indore","latitude": "22.7196","longitide": "22.7196"},{"location": "dewas bypass","latitude": "22.7196","longitide": "22.7196"}]',
+            'category_json': '[{"is_custom_item": "0","category_id": "oeEPKd","item_id": "rb29Pa","item_name": "sofa","quantity": "1","width": null,"height": null,"depth": null,"unit_id":null,"estimated_weight": null,"estimated_weight_unit_id": null},{"is_custom_item": "1","category_id": null,"item_id": null,"item_name": "lamp","quantity": "3","width": "10","height": "20","depth": "10","unit_id": null,"estimated_weight": "30","estimated_weight_unit_id": null}]',
+            'vehicle_type_id': await commonHelpers.encrypt(vehicle_type_id.id),
+            'helper_id': await commonHelpers.encrypt(helper_id.id),
+            'availability_date': '2025-03-28',
+            'availability_time': '11:30:00',
+            'estimated_time': '180',
+            'is_packing': 'true',
+            'driver_id': driver_id,
+            'amount': 700,
+            'customer_id': await commonHelpers.encrypt(customer_id.id),
+            'source_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'destination_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'total_distance': '60',
+            'page_no': 1,
+            'coupon_code': ''
+        };
+
+        const response = await request(app).post('/admin/create-job').set(apiHeader).send(data);
+        console.log("create job kjkl response", response.body);
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+
+    });
 
     /*****************************************************************************************/
 

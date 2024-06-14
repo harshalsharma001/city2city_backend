@@ -117,7 +117,7 @@ class masterApiService {
 
     // function for get subcategory 
     async subCatList(id, is_level, table = this.tableConstants.C2C_CATEGORIES, type) {
-
+        table = (type == "support category") ? this.tableConstants.C2C_SUPPORT_CATEGORIES : this.tableConstants.C2C_CATEGORIES;
         const folderPath = this.commonConstants.CATEGORY.ICONS.FILE_UPLOAD_PATH;
 
         try {
