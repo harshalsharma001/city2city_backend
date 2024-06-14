@@ -880,7 +880,9 @@ describe('Driver setting api test cases', () => {
 
 
     test('test endpoint /driver-api/v1/service when success', async () => {
-        var data = { category_ids: "lejRej" };
+        let cat_id = await BaseModel.fetchAll(tableConstants.C2C_CATEGORIES);
+        
+        var data = { category_ids: await commonHelpers.encrypt(cat_id[0].id) };
 
         const response = await request(app).post('/driver-api/v1/service').set(apiHeader).send(data);
         expect(response.body.code).toBe(200);

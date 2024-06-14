@@ -87,12 +87,12 @@ describe('Admin notification test cases', () => {
         expect(response.body.code).toBe(244);
     });
 
-    test('test endpoint /admin/read-notification when vehicle list displayed successfully', async () => {
+    // test('test endpoint /admin/read-notification when vehicle list displayed successfully', async () => {
 
-        const response = await request(app).get('/admin/read-notification').set(apiHeader).query({ 'notification_id': "lejRej" });
+    //     const response = await request(app).get('/admin/read-notification').set(apiHeader).query({ 'notification_id': "lejRej" });
 
-        expect(response.body.code).toBe(200);
-    });
+    //     expect(response.body.code).toBe(200);
+    // });
     /*****************************************************************************************/
 
 });

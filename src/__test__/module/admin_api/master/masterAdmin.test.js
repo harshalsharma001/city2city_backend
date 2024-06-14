@@ -21,13 +21,14 @@ let metaData = JSON.parse(localStorage.getItem('AdminData')).metaData;
 describe('Admin master test cases', () => {
 
     beforeAll(async () => {
-        // await BaseModel.truncateTable(tableConstants.C2C_USERS);
-        await BaseModel.truncateTable(tableConstants.C2C_VEHICLE_INFOS);
-        // await BaseModel.truncateTable(tableConstants.C2C_MASTER_DATA);
-        // await BaseModel.deleteObj({ "keyName": "colours", 'name': "Green" }, tableConstants.C2C_MASTER_DATA);
-    //    var abcd = await BaseModel.deleteObj({ "keyName": "property_types", "name": "blue" }, tableConstants.C2C_MASTER_DATA);
-    //    console.log("abcd", abcd);
-    //     await BaseModel.deleteObj({ "keyName": "property_types", "name": "Orange" }, tableConstants.C2C_MASTER_DATA);
+         // await BaseModel.truncateTable(tableConstants.C2C_USERS);
+         await BaseModel.truncateTable(tableConstants.C2C_VEHICLE_INFOS);
+         // await BaseModel.truncateTable(tableConstants.C2C_MASTER_DATA);
+         await BaseModel.deleteObj({ "data_ref_key": "colours", 'value_name': "Green" }, tableConstants.C2C_MASTER_DATA);
+        var abcd = await BaseModel.deleteObj({ "data_ref_key": "property_types", "value_name": "blue" }, tableConstants.C2C_MASTER_DATA);
+        console.log("abcd", abcd);
+         await BaseModel.deleteObj({ "data_ref_key": "property_types", "value_name": "Orange" }, tableConstants.C2C_MASTER_DATA);
+
     });
 
 
