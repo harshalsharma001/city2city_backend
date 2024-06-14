@@ -46,4 +46,7 @@ job.patch("/update-job-amount/:job_id", checkApiHeaders, jwtVerifyToken, verifyA
 // Create routes for payment release jobAdminController
 job.patch("/payment-release", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { jobAdminController.paymentRelease(req, res, next); });
 
+// Create routes for unassign job jobAdminController
+job.patch("/unassign-job/:job_id", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { jobAdminController.unassignJob(req, res, next); });
+
 export { job };

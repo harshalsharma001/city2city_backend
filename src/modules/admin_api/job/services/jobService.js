@@ -448,6 +448,37 @@ class jobService {
         }
     }
 
+    /**
+     * Function to unassign job
+     * @param {*} req 
+     */
+    async unassignJob(req) {
+        try {
+            let jobId = this.commonHelpers.decrypt(req.params.job_id),
+                jobData = await this.jobAdminModel.fetchFirstObj({ 'id': jobId }, this.tableConstants.C2C_JOBS);
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            if (jobData.job_status != this.commonConstants.JOB.JOB_STATUS.PENDING) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CANT_UNASSIGN_JOB')
+            }
+
+            await this.jobAdminModel.updateObj({ 'driver_id': null, 'job_status': this.commonConstants.JOB.JOB_STATUS.PENDING, 'request_status': this.commonConstants.JOB.REQUEST_STATUS.PENDING }, { id: jobId }, this.tableConstants.C2C_JOBS);
+
+            await this.jobAdminModel.deleteObj({ 'type_id': jobId, 'type': this.commonConstants.NOTIFICATION_TYPE.JOB }, this.tableConstants.C2C_NOTIFICATIONS);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
 }
 
 module.exports = jobService;

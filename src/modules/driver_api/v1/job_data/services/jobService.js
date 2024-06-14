@@ -404,7 +404,7 @@ class jobService {
             let userDetail = await this.jobModel.fetchFirstObj({ id: jobData.driver_id }, this.tableConstants.C2C_USERS);
 
             if (requestData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT) {
-                updateCondition = { request_status: requestData.request_status, driver_id: userData.user_id, is_admin_assign: this.commonConstants.STATUS.YES }
+                updateCondition = { request_status: requestData.request_status, job_status: this.commonConstants.JOB.JOB_STATUS.PENDING, driver_id: userData.user_id, is_admin_assign: this.commonConstants.STATUS.YES }
 
                 await this.jobModel.deleteObj({ 'type_id': jobId, 'receiver_type': this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER, 'type': this.commonConstants.NOTIFICATION_TYPE.JOB }, this.tableConstants.C2C_NOTIFICATIONS);
 
