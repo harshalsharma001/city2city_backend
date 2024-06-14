@@ -421,20 +421,53 @@ class jobService {
                 }
 
                 await this.jobAdminModel.updateObj({ 'payment_release': this.commonConstants.JOB.PAYMENT_STATUS.RELEASE_PAYMENT }, where, this.tableConstants.C2C_JOBS);
+
+                var notificationData = {
+                    "sender_id": requestUser.user_id,
+                    "receiver_id": jobData.driver_id,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                    "type_id": element,
+                    "title": "Payment released",
+                    "action": "payment_released",
+                    "description": `${localeService.translate("NOTIFY_PAYMENT_RELEASED")}`,
+                }
+                await this.commonHelpers.setNotification(notificationData);
+
             }
 
-            var notificationData = {
-                "sender_id": requestUser.user_id,
-                "receiver_id": jobData.driver_id,
-                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
-                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
-                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
-                "type_id": jobId,
-                "title": "Payment released",
-                "action": "payment_released",
-                "description": `${localeService.translate("NOTIFY_PAYMENT_RELEASED")}`,
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /**
+     * Function to unassign job
+     * @param {*} req 
+     */
+    async unassignJob(req) {
+        try {
+            let jobId = this.commonHelpers.decrypt(req.params.job_id),
+                jobData = await this.jobAdminModel.fetchFirstObj({ 'id': jobId }, this.tableConstants.C2C_JOBS);
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
-            await this.commonHelpers.setNotification(notificationData);
+
+            if (jobData.job_status != this.commonConstants.JOB.JOB_STATUS.PENDING) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CANT_UNASSIGN_JOB')
+            }
+
+            await this.jobAdminModel.updateObj({ 'driver_id': null, 'job_status': this.commonConstants.JOB.JOB_STATUS.PENDING, 'request_status': this.commonConstants.JOB.REQUEST_STATUS.PENDING }, { id: jobId }, this.tableConstants.C2C_JOBS);
+
+            await this.jobAdminModel.deleteObj({ 'type_id': jobId, 'type': this.commonConstants.NOTIFICATION_TYPE.JOB }, this.tableConstants.C2C_NOTIFICATIONS);
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 

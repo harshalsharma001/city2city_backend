@@ -371,6 +371,11 @@
                 "$ref": "././driver_api/job_api/jobApiPath.json#/components/track-job-status"
             }
         },
+        "/driver-api/v1/cancel-job/{job_id}": {
+            "patch": {
+                "$ref": "././driver_api/job_api/jobApiPath.json#/components/cancel-job"
+            }
+        },
         "/driver-api/v1/notification-list": {
             "get": {
                 "$ref": "././driver_api/notification/notificationPath.json#/components/notification-list"
@@ -657,6 +662,11 @@
         "/admin/payment-release": {
             "patch": {
                 "$ref": "././admin_api/job/jobPath.json#/components/payment-release"
+            }
+        },
+        "/admin/unassign-job/{job_id}": {
+            "patch": {
+                "$ref": "././admin_api/job/jobPath.json#/components/unassign-job"
             }
         },
         "/admin/notification-list": {
