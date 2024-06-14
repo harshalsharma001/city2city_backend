@@ -22,6 +22,7 @@ describe('Driver setting api test cases', () => {
 
     beforeAll(async () => {
         await BaseModel.truncateTable(tableConstants.C2C_USER_VEHICLES);
+        await BaseModel.truncateTable(tableConstants.C2C_USER_DOCUMENTS);
     });
     /*******************************************************************************************/
     // Driver login
@@ -62,6 +63,42 @@ describe('Driver setting api test cases', () => {
     test('test endpoint /driver-api/v1/document when document added successfully', async () => {
         var data = {
             document_type: 'driving_lincence',
+            expiry_date: '2024-05-06'
+        };
+
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/document').set(apiHeader).field(data).attach('document_file', imageBuffer1, 'test_image.png');
+
+        expect(response.body.code).toBe(200);
+    }, 10000);
+    
+    test('test endpoint /driver-api/v1/document when document added successfully', async () => {
+        var data = {
+            document_type: 'goods_in_transit_insurance',
+            expiry_date: '2024-05-06'
+        };
+
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/document').set(apiHeader).field(data).attach('document_file', imageBuffer1, 'test_image.png');
+
+        expect(response.body.code).toBe(200);
+    }, 10000);
+   
+    test('test endpoint /driver-api/v1/document when document added successfully', async () => {
+        var data = {
+            document_type: 'hire_reward_insurance',
+            expiry_date: '2024-05-06'
+        };
+
+        const imageBuffer1 = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).post('/driver-api/v1/document').set(apiHeader).field(data).attach('document_file', imageBuffer1, 'test_image.png');
+
+        expect(response.body.code).toBe(200);
+    }, 10000);
+    
+    test('test endpoint /driver-api/v1/document when document added successfully', async () => {
+        var data = {
+            document_type: 'public_liability_insurance',
             expiry_date: '2024-05-06'
         };
 
