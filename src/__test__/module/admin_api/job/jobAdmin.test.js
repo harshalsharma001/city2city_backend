@@ -15,12 +15,13 @@ const fs = require('fs'),
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
     vehicleData = JSON.parse(localStorage.getItem('AdminData')).vehicleData,
-    doc_id,
+    job_id,
     driver_id;
 
 describe('Admin job test cases', () => {
 
     beforeAll(async () => {
+        await BaseModel.truncateTable(tableConstants.C2C_JOBS);
         // await BaseModel.truncateTable(tableConstants.C2C_USERS);
         // await BaseModel.truncateTable(tableConstants.C2C_VEHICLE_INFOS);
 
@@ -419,7 +420,7 @@ describe('Admin job test cases', () => {
         expect(response.body).toHaveProperty("data");
 
     });
-    
+
     test('test endpoint /admin/create-job when invalid or inactive unit id', async () => {
         const category_type_id = await BaseModel.fetchFirstObj({ 'parent_id': 0, 'is_active': 1 }, tableConstants.C2C_CATEGORIES),
             vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
@@ -463,7 +464,7 @@ describe('Admin job test cases', () => {
         expect(response.body).toHaveProperty("data");
 
     });
-    
+
     test('test endpoint /admin/create-job when Invalid estimated weight id', async () => {
         const category_type_id = await BaseModel.fetchFirstObj({ 'parent_id': 0, 'is_active': 1 }, tableConstants.C2C_CATEGORIES),
             vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
@@ -507,7 +508,7 @@ describe('Admin job test cases', () => {
         expect(response.body).toHaveProperty("data");
 
     });
-    
+
     test('test endpoint /admin/create-job when customer id required', async () => {
         const category_type_id = await BaseModel.fetchFirstObj({ 'parent_id': 0, 'is_active': 1 }, tableConstants.C2C_CATEGORIES),
             vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
@@ -551,11 +552,11 @@ describe('Admin job test cases', () => {
         expect(response.body).toHaveProperty("data");
 
     });
-    
+
     test('test endpoint /admin/create-job when job created successfully', async () => {
         const category_type_id = await BaseModel.fetchFirstObj({ 'parent_id': 0, 'is_active': 1 }, tableConstants.C2C_CATEGORIES),
             vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
-            customer_id = await BaseModel.fetchFirstObj({ 'user_role':"customer", 'is_active': 1, 'is_deleted':0 }, tableConstants.C2C_USERS),
+            customer_id = await BaseModel.fetchFirstObj({ 'user_role': "customer", 'is_active': 1, 'is_deleted': 0 }, tableConstants.C2C_USERS),
             // source_floor_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'floors' }, tableConstants.C2C_MASTER_DATA),
             source_property_type_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'property_types' }, tableConstants.C2C_MASTER_DATA),
             helper_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'helpers' }, tableConstants.C2C_MASTER_DATA);
@@ -597,6 +598,45 @@ describe('Admin job test cases', () => {
 
     });
 
+    /*****************************************************************************************/
+    // Test cases for category list API
+    test('test endpoint /admin/job-list when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/admin/job-list').set({}); // set header send body data 
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /admin/job-list for test success response', async () => {
+        const response = await request(app).get(`/admin/job-list`).set(apiHeader);
+        job_id = response.body.data.jobList[0].id;
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+
+    /*****************************************************************************************/
+    test('test endpoint /admin/job-detail when any header missing or entered wrong', async () => {
+        const response = await request(app).post('/admin/job-detail').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /admin/job-detail when any keys are missing in from body ', async () => {
+        const response = await request(app).post('/admin/job-detail').set(apiHeader).send();
+        expect(response.body.code).toBe(105);
+    });
+
+    test('test endpoint /admin/job-detail when job id is invalid', async () => {
+        const data = {job_id:"123456"};
+        const response = await request(app).post('/admin/job-detail').set(apiHeader).send(data);
+        expect(response.body.code).toBe(187);
+        expect(response.body).toHaveProperty("data");
+
+    });
+    
+    test('test endpoint /admin/job-detail when job detail fetched successfully', async () => {
+        const data = {'job_id':job_id};
+        const response = await request(app).post('/admin/job-detail').set(apiHeader).send(data);
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+    });
     /*****************************************************************************************/
 
 });
