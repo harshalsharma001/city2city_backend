@@ -164,7 +164,7 @@ class driverService {
                     "type_id": docData.user_id,
                     "title": "Document verification",
                     "action": "document_verification",
-                    "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_DOCUMENT_VERIFICATION")} ${status}`,
+                    "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_DOCUMENT_VERIFICATION")} ${status}.`,
                 }
 
                 await this.commonHelpers.setNotification(notificationData);
@@ -271,7 +271,7 @@ class driverService {
                     "type_id": driverService.driver_id,
                     "title": "Service verification",
                     "action": "service_verification",
-                    "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_SERVICE_VERIFICATION")} ${status}`,
+                    "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_SERVICE_VERIFICATION")} ${status}.`,
                 }
 
                 await this.commonHelpers.setNotification(notificationData);
@@ -338,7 +338,7 @@ class driverService {
                     "type_id": userVehicle.user_id,
                     "title": "Vehicle verification",
                     "action": "vehicle_verification",
-                    "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_VEHICLE_VERIFICATION")} ${status}`,
+                    "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_VEHICLE_VERIFICATION")} ${status}.`,
                 }
 
                 await this.commonHelpers.setNotification(notificationData);
