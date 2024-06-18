@@ -17,9 +17,8 @@ class jobModel extends BaseModel {
     */
     async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere, andWhere, listType, limit) {
 
-        const currentDate = new Date();
-        const formattedDate = this.DateTimeUtil.changeFormat(currentDate, 'YYYY-MM-DD');
-        const formattedTime = `${currentDate.getHours().toString().padStart(2, '0')}:${currentDate.getMinutes().toString().padStart(2, '0')}:${currentDate.getSeconds().toString().padStart(2, '0')}`;
+        const formattedDate = this.DateTimeUtil.getCurrentDate();
+        const formattedTime = this.DateTimeUtil.getCurrentTime();
 
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
@@ -217,9 +216,8 @@ class jobModel extends BaseModel {
     */
     async cancelJobList(query = {}, orQuery = {}, wherNot = {}, categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search = "", driverId) {
 
-        const currentDate = new Date();
-        const formattedDate = this.DateTimeUtil.changeFormat(currentDate, 'YYYY-MM-DD');
-        const formattedTime = `${currentDate.getHours().toString().padStart(2, '0')}:${currentDate.getMinutes().toString().padStart(2, '0')}:${currentDate.getSeconds().toString().padStart(2, '0')}`;
+        const formattedDate = this.DateTimeUtil.getCurrentDate();
+        const formattedTime = this.DateTimeUtil.getCurrentTime();
 
         const distanceColumn = `HaversineDistance(job.source_latitude, job.source_longitude, u2.latitude, u2.longitude) AS distance`;
 
