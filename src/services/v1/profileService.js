@@ -164,9 +164,14 @@ class profileService {
                     'email',
                     'country_code',
                     (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', image), image) AS profile_image`),
-                    'notification_enable'
+                    'notification_enable',
+                    'user_role',
+                    'signup_type'
                 ]
-
+            
+            if(userData.user_role=='customer'){
+                selectColumn.push('stripe_customer_id');
+            }
             if(userData.user_role=='driver'){
                 selectColumn.push('CalculateUserRating(id) AS rating');
             }
