@@ -17,6 +17,10 @@ class jobModel extends BaseModel {
     */
     async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search, orWhere, andWhere, listType, limit) {
 
+        const currentDate = new Date();
+        const formattedDate = this.DateTimeUtil.changeFormat(currentDate, 'YYYY-MM-DD');
+        const formattedTime = `${currentDate.getHours().toString().padStart(2, '0')}:${currentDate.getMinutes().toString().padStart(2, '0')}:${currentDate.getSeconds().toString().padStart(2, '0')}`;
+
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
             "job.job_status", "job.request_status", "job.category_id", "md.value_name as helper", "c.name as category_name",
@@ -72,6 +76,10 @@ class jobModel extends BaseModel {
             prepareQuery.offset(offset).limit(limit).orderBy("job.availability_date", "asc");
         } else {
             prepareQuery.orderBy("job.availability_date", "DESC")
+        }
+
+        if (listType == "pending") {
+            prepareQuery.whereRaw(`job.availability_date > '${formattedDate}' AND job.availability_time > '${formattedTime}'`)
         }
 
         if (search && search != "") {
@@ -209,8 +217,9 @@ class jobModel extends BaseModel {
     */
     async cancelJobList(query = {}, orQuery = {}, wherNot = {}, categoryArray = "", date, offset = "", source_latitude = "", source_longitude = "", location = "", redius = "", search = "", driverId) {
 
-        const currentDate = new Date(),
-            formattedDate = this.DateTimeUtil.changeFormat(currentDate, 'YYYY-MM-DD');
+        const currentDate = new Date();
+        const formattedDate = this.DateTimeUtil.changeFormat(currentDate, 'YYYY-MM-DD');
+        const formattedTime = `${currentDate.getHours().toString().padStart(2, '0')}:${currentDate.getMinutes().toString().padStart(2, '0')}:${currentDate.getSeconds().toString().padStart(2, '0')}`;
 
         const distanceColumn = `HaversineDistance(job.source_latitude, job.source_longitude, u2.latitude, u2.longitude) AS distance`;
 
@@ -289,6 +298,7 @@ class jobModel extends BaseModel {
             .andWhere("uv.status", 'approved')
             .whereNot(wherNot)
             .whereRaw(`days = DAYNAME(availability_date) AND availability_date >= '${formattedDate}' AND c2.id = job.category_id AND dps.vehicle_type_id = job.vehicle_type_id`)
+            .whereRaw(`job.availability_date > '${formattedDate}' AND job.availability_time > '${formattedTime}'`)
             .havingRaw(`distance <= u2.radius AND distance <= ${this.commonConstants.DEFAULT_REDIUS} AND user_doc_status = 'approved'`)
 
         if (source_latitude !== undefined && source_latitude !== "" && source_longitude !== undefined && source_longitude !== "" && redius != undefined && redius != "") {
