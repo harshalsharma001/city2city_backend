@@ -2,6 +2,7 @@ import { Router } from "express";
 import { updateServiceChargeValidator } from "../validators/updateServiceChargeValidator";
 import { staticRatingValidator } from "../validators/staticRatingValidator";
 import { commissionValidator } from "../validators/commissionValidator";
+import { addQuestionValidator } from "../validators/addQuestionValidator";
 
 // create object for setting controller routes
 const setting = new Router();
@@ -33,5 +34,17 @@ setting.get("/setting-options", checkApiHeaders, (req, res, next) => { settingCo
 
 // Create routes to update commission 
 setting.patch("/update-setting-option", checkApiHeaders, jwtVerifyToken, verifyAccess, commissionValidator, (req, res, next) => { settingController.updateCommission(req, res, next); });
+
+//  Create route to get faq list
+setting.get('/faq-list', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { settingController.faqList(req, res, next); });
+
+//  Create route to get faq list
+setting.get('/faq-list', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { settingController.faqList(req, res, next); });
+
+//  Create route to get faq list
+setting.put('/add-question', checkApiHeaders, jwtVerifyToken, verifyAccess, addQuestionValidator, (req, res, next) => { settingController.addQuestion(req, res, next); });
+
+//  Create route to get faq list
+setting.delete('/delete-question', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { settingController.deleteQuestion(req, res, next); });
 
 export { setting };

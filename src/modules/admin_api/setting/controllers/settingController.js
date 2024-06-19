@@ -36,11 +36,23 @@ class settingController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
-    // // Fetch commission controller
-    // async fetchCommission(req, res, next){
-    //     const returnData = await this.settingService.fetchCommission(req);
-    //     await this.responseHandler.handleServiceResponse(req, res, returnData);
-    // }
+    // Fetch faq list controller
+    async faqList(req, res, next){
+        const returnData = await this.settingService.faqList(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+    
+    // Add question controller
+    async addQuestion(req, res, next){
+        const returnData = await this.settingService.addQuestion(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+    
+    // Delete question controller
+    async deleteQuestion(req, res, next){
+        const returnData = await this.settingService.deleteQuestion(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
     
     // Fetch commission controller
     async updateCommission(req, res, next){

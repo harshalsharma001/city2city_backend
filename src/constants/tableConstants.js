@@ -35,7 +35,8 @@ const tableConstants = {
     C2C_STATIC_RATINGS: "c2c_static_ratings",
     C2C_OPTIONS: "c2c_options",
     C2C_TUTORIAL:"c2c_tutorials",
-    C2C_SUPPORT_CATEGORIES:"c2c_support_categories"
+    C2C_SUPPORT_CATEGORIES:"c2c_support_categories",
+    C2C_FAQ:"c2c_faqs"
 
 };
 export default tableConstants;

@@ -549,6 +549,21 @@
                 "$ref": "././admin_api/setting/settingPath.json#/components/setting-options"
             }
         },
+        "/admin/faq-list": {
+            "get": {
+                "$ref": "././admin_api/setting/settingPath.json#/components/faq-list"
+            }
+        },
+        "/admin/add-question": {
+            "put": {
+                "$ref": "././admin_api/setting/settingPath.json#/components/add-question"
+            }
+        },
+        "/admin/delete-question": {
+            "delete": {
+                "$ref": "././admin_api/setting/settingPath.json#/components/delete-question"
+            }
+        },
         "/admin/support-category-list": {
             "get": {
                 "$ref": "././admin_api/support/supportPath.json#/components/support-category-list"
