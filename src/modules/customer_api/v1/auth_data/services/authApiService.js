@@ -48,7 +48,7 @@ class authApiService {
         // social signup validation for social id 
         if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
-            fetchExistingUser = await this.baseModel.fetchFirstObj({ "social_id": social_id }, this.tableConstants.C2C_USERS);
+            fetchExistingUser = await this.baseModel.fetchFirstObj({ "social_id": social_id, "is_deleted": this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
 
 
             //check social id exists or not
@@ -197,7 +197,7 @@ class authApiService {
             }
         );
 
-        var userData = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userId[0] }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
+        var userData = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userId[0], "is_deleted": this.commonConstants.STATUS.NOT_DELETED }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
         var response = await this.commonHelpers.getLoginResponse(userData);
 
         if (!is_guest_user) {
@@ -250,7 +250,7 @@ class authApiService {
             if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
                 // check user data 
-                userData = await this.baseModel.fetchFirstObj({ 'social_id': req.body.social_id }, this.tableConstants.C2C_USERS);
+                userData = await this.baseModel.fetchFirstObj({ 'social_id': req.body.social_id, "is_deleted": this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
 
                 // if data not found then return error social user not found
 

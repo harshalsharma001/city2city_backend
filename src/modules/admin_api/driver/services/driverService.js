@@ -188,12 +188,22 @@ class driverService {
                 currentTime = this.DateTimeUtil.getCurrentTimeObjForDB();
 
             let userData = await this.driverModel.fetchFirstObj({ 'id': user_id }, this.tableConstants.C2C_USERS);
+            const deviceData = {
+                'device_token': '',
+                'device_id': '',
+                'updated_at':currentTime
+            },
+            whereQuery = {
+                'user_id': user_id
+            };
 
             if (userData) {
 
                 if (userData.is_active == this.commonConstants.STATUS.YES) {
                     await this.driverModel.updateObj({ 'is_active': this.commonConstants.STATUS.NO, 'updated_at': currentTime }, { 'id': user_id }, this.tableConstants.C2C_USERS);
+                    await this.driverModel.updateObj(deviceData, whereQuery, this.tableConstants.C2C_USER_DEVICES);
                     return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
                 }
                 else {
                     await this.driverModel.updateObj({ 'is_active': this.commonConstants.STATUS.YES, 'updated_at': currentTime }, { 'id': user_id }, this.tableConstants.C2C_USERS);

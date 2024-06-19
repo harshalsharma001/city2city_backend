@@ -187,7 +187,7 @@ class authApiService {
             /** Social signup validation for social id */
             if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
-                fetchExistingUser = await this.baseModel.fetchFirstObj({ "social_id": social_id }, this.tableConstants.C2C_USERS);
+                fetchExistingUser = await this.baseModel.fetchFirstObj({ "social_id": social_id, "is_deleted": this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
 
 
                 /** Check social id exists or not */
@@ -202,7 +202,7 @@ class authApiService {
 
             if (email) {
 
-                var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.C2C_USERS);
+                var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email, "is_deleted": this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
 
                 if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == signup_type && fetchExistingUserByEmail.user_role == this.commonConstants.USER_TYPE.CUSTOMER) {
 
@@ -237,7 +237,7 @@ class authApiService {
 
             /** If phone _number not empty then check phone number */
             if (phone_num && dial_code) {
-                var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_num }, this.tableConstants.C2C_USERS);
+                var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_num, "is_deleted": this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
 
                 if (fetchExistingUserByPhoneNum && (fetchExistingUserByPhoneNum.phone_number == phone_num && fetchExistingUserByPhoneNum.dial_code == dial_code)) {
 
@@ -436,7 +436,7 @@ class authApiService {
 
             }
 
-            var userData = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userId[0] }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
+            var userData = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userId[0], "c2c_users.is_deleted": this.commonConstants.STATUS.NOT_DELETED }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
             var response = await this.commonHelpers.getLoginResponse(userData);
 
             const mailOptions = {
@@ -478,19 +478,17 @@ class authApiService {
 
     async driverLogin(req) {
 
-
         try {
-
             /** Fetch the combination of email */
 
             var userData = "";
             var signup_type = req.body.signup_type;
-            
+
             /** Check signup type */
             if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
                 /**  Check user data */
-                userData = await this.baseModel.fetchFirstObj({ 'social_id': req.body.social_id }, this.tableConstants.C2C_USERS);
+                userData = await this.baseModel.fetchFirstObj({ 'social_id': req.body.social_id, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
 
                 /** If data not found then return error social user not found */
 
@@ -567,8 +565,6 @@ class authApiService {
 
             let saveUserData = {
                 'last_login': this.DateTimeUtil.getCurrentTimeObjForDB()
-
-
             }
 
 
