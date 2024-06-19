@@ -285,7 +285,8 @@ const commonConstants = {
         JOB: 1,
         USER: 2,
         BROADCAST: 3,
-        PAYMENT: 4,
+        VEHICLE: 4,
+        PAYMENT: 5,
         ACTION_BROADCAST: "broadcast_notification",
         READ: 1,
         UNREAD: 0
