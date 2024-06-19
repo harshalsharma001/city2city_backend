@@ -636,7 +636,7 @@ class profileService {
                 var vehicleData = await this.profileModel.createObj(vehicleDataObj, this.tableConstants.C2C_USER_VEHICLES);
 
                 if (vehicleData) {
-                    
+
                     let driverData = await this.profileModel.fetchFirstObj({ 'id': userId }, this.tableConstants.C2C_USERS),
                         vehicleDetail = await this.profileModel.fetchFirstObj({ 'id': vehicleData[0] }, this.tableConstants.C2C_USER_VEHICLES),
                         adminData = await this.profileModel.fetchFirstObj({ 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
@@ -841,12 +841,13 @@ class profileService {
                 //prepare query for fetch driver vehicle data
                 whereVehicle = { vehicle_type_id: vehicleTypeId, user_id: userId, is_deleted: this.commonConstants.STATUS.NOT_DELETED };
 
-            //Check user vehicle exists or not according to vehicle type
-            const uservehicleData = await this.profileModel.fetchObjWithSingleRecord(whereVehicle, ['id'], this.tableConstants.C2C_USER_VEHICLES);
+            // //Check user vehicle exists or not according to vehicle type
+            // const uservehicleData = await this.profileModel.fetchObjWithSingleRecord(whereVehicle, ['id'], this.tableConstants.C2C_USER_VEHICLES);
 
-            if (!uservehicleData) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PLEASE_ADD_VEHICLE')
-            }
+            // if (!uservehicleData) {
+            //     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PLEASE_ADD_VEHICLE')
+            // }
+
             // Prepare query
             const where = { driver_id: userId, vehicle_type_id: vehicleTypeId };
 
@@ -1161,10 +1162,10 @@ class profileService {
         }
     }
 
-    async getVehicleDetail(req){
+    async getVehicleDetail(req) {
         try {
             const vehicle_id = await this.commonHelpers.decrypt(req.query.vehicle_id),
-            fetchVehicle = await this.profileModel.fetchFirstObj({'id':vehicle_id, 'is_deleted':this.commonConstants.STATUS.NOT_DELETED, 'is_active':this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_USER_VEHICLES);
+                fetchVehicle = await this.profileModel.fetchFirstObj({ 'id': vehicle_id, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_USER_VEHICLES);
 
             if (!fetchVehicle) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "INVALID_VEHICLE_ID")
@@ -1172,12 +1173,12 @@ class profileService {
             const where = {
                 "uv.id": vehicle_id,
             };
-            const getVehicleDetail = await this.profileModel.getVehicleList(where, '','',1);
+            const getVehicleDetail = await this.profileModel.getVehicleList(where, '', '', 1);
 
-                getVehicleDetail.id = await this.commonHelpers.encrypt(getVehicleDetail.id);
-                getVehicleDetail.vehicle_type_id = await this.commonHelpers.encrypt(getVehicleDetail.vehicle_type_id);
-                getVehicleDetail.colour_id = await this.commonHelpers.encrypt(getVehicleDetail.colour_id);
-          
+            getVehicleDetail.id = await this.commonHelpers.encrypt(getVehicleDetail.id);
+            getVehicleDetail.vehicle_type_id = await this.commonHelpers.encrypt(getVehicleDetail.vehicle_type_id);
+            getVehicleDetail.colour_id = await this.commonHelpers.encrypt(getVehicleDetail.colour_id);
+
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', getVehicleDetail)
 
         } catch (error) {
