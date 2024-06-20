@@ -88,4 +88,9 @@ job.post('/create-payment-intent', checkApiHeaders, jwtVerifyToken, verifyAccess
  */
 job.get('/coupon-list', checkApiHeaders, (req, res, next) => { jobApiController.couponList(req, res, next); });
 
+/*
+* Jobs routes for cancel job
+*/
+job.patch('/cancel-job/:job_id', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { jobApiController.cancelJob(req, res, next); });
+
 export { job };

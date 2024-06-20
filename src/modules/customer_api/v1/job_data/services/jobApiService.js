@@ -808,6 +808,34 @@ class jobApiService {
             return error;
         }
     }
+
+    /**
+     * Cancel job service
+     * @param {*} req 
+     */
+    async cancelJob(req) {
+
+        var jobId = this.commonHelpers.decrypt(req.params.job_id),
+            userId = req.user.user_id,
+            jobData = await this.jobApiModel.fetchObjWithSingleRecord({ 'id': jobId, 'user_id': userId }, ['id', 'job_status'], this.tableConstants.C2C_JOBS);
+
+        if (!jobData) {
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID');
+        }
+
+        if ((jobData.job_status != this.commonConstants.JOB.JOB_STATUS.PENDING) && (jobData.job_status != this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER)) {
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CANT_CANCEL_THIS_JOB');
+        }
+
+        if (jobData.job_status == this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER) {
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_ALREADY_CANCELLED');
+        }
+
+        await this.jobApiModel.updateObj({ 'job_status': this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER }, { 'id': jobId }, this.tableConstants.C2C_JOBS);
+
+        return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
+
+    }
 }
 
 module.exports = jobApiService; // export module 
