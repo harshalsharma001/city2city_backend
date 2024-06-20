@@ -39,9 +39,6 @@ setting.patch("/update-setting-option", checkApiHeaders, jwtVerifyToken, verifyA
 setting.get('/faq-list', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { settingController.faqList(req, res, next); });
 
 //  Create route to get faq list
-setting.get('/faq-list', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { settingController.faqList(req, res, next); });
-
-//  Create route to get faq list
 setting.put('/add-question', checkApiHeaders, jwtVerifyToken, verifyAccess, addQuestionValidator, (req, res, next) => { settingController.addQuestion(req, res, next); });
 
 //  Create route to get faq list

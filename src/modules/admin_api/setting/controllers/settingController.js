@@ -38,7 +38,7 @@ class settingController {
 
     // Fetch faq list controller
     async faqList(req, res, next){
-        const returnData = await this.settingService.faqList(req);
+        const returnData = await this.masterApiCommonService.faqList(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
     
