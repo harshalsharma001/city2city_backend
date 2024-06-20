@@ -347,6 +347,22 @@ class masterApiService {
             return error;
         }
     }
+
+    async faqList(req){
+        try {
+            const fetchFaq = await this.baseModel.fetchAll(this.tableConstants.C2C_FAQ);
+
+            for (let index = 0; index < fetchFaq.length; index++) {
+                const element = fetchFaq[index];
+                element.id = await this.commonHelpers.encrypt(element.id)
+            }
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', fetchFaq)
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+    }
 }
 
 export default masterApiService;
