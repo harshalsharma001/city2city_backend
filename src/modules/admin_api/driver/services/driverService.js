@@ -41,11 +41,20 @@ class driverService {
                 rating_to = '5';
 
             let totalData = offset + limit,
-                loadMore = false;
+                loadMore = false,
+                list_type = req.query.list_type,
+                where = {
+                    'user_role': this.commonConstants.USER_TYPE.DRIVER,
+                    'is_deleted': this.commonConstants.STATUS.NOT_DELETED
+                };
+
+            if (list_type == this.commonConstants.DELETED_ACCOUNT) {
+                where.is_deleted = this.commonConstants.STATUS.DELETED
+            }
 
             const [driverList, driverCount] = await Promise.all([
-                this.driverModel.fetchDriverList({ 'user_role': this.commonConstants.USER_TYPE.DRIVER }, filter_by_doc, rating_from, rating_to, search, limit, offset, this.tableConstants.C2C_USERS),
-                this.driverModel.fetchDriverList({ 'user_role': this.commonConstants.USER_TYPE.DRIVER }, filter_by_doc, rating_from, rating_to, search, limit, offset, this.tableConstants.C2C_USERS, 1)
+                this.driverModel.fetchDriverList(where, filter_by_doc, rating_from, rating_to, search, limit, offset, this.tableConstants.C2C_USERS),
+                this.driverModel.fetchDriverList(where, filter_by_doc, rating_from, rating_to, search, limit, offset, this.tableConstants.C2C_USERS, 1)
             ]);
 
             driverList.forEach(element => {

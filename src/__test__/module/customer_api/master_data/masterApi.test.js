@@ -57,13 +57,13 @@ describe('Master api test cases', () => {
    });
 
    test('test endpoint /customer-api/v1/setting-options when type page but page name is not given', async () => {
-      const response = await request(app).get(`/customer-api/v1/setting-options`).set(apiHeader).query({'type':'page'});
+      const response = await request(app).get(`/customer-api/v1/setting-options`).set(apiHeader).query({ 'type': 'page' });
       expect(response.body.code).toBe(252);
       expect(response.body).toHaveProperty('data');
    });
-   
+
    test('test endpoint /customer-api/v1/setting-options for test success response', async () => {
-      const response = await request(app).get(`/customer-api/v1/setting-options`).set(apiHeader).query({'type':'page','option_name':'about_us'});
+      const response = await request(app).get(`/customer-api/v1/setting-options`).set(apiHeader).query({ 'type': 'page', 'option_name': 'about_us' });
       expect(response.body.code).toBe(200);
       expect(response.body).toHaveProperty('data');
    });
@@ -95,5 +95,16 @@ describe('Master api test cases', () => {
       expect(response.body).toHaveProperty('data');
    });
 
+   // Get faq test cases
+   test('test endpoint /customer-api/v1/faq-list when any header missing or entered wrong', async () => {
+      const response = await request(app).get('/customer-api/v1/faq-list').set({});
+      expect(response.body.code).toBe(100);
+   });
+
+   test('test endpoint /customer-api/v1/faq-list when faq list displayed successfully', async () => {
+
+      const response = await request(app).get('/customer-api/v1/faq-list').set(apiHeader);
+      expect(response.body.code).toBe(200);
+   });
 
 });

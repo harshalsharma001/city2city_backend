@@ -350,7 +350,7 @@ class masterApiService {
 
     async faqList(req){
         try {
-            const fetchFaq = await this.baseModel.fetchAll(this.tableConstants.C2C_FAQ);
+            const fetchFaq = await this.baseModel.fetchAll(this.tableConstants.C2C_FAQ, 'desc');
 
             for (let index = 0; index < fetchFaq.length; index++) {
                 const element = fetchFaq[index];

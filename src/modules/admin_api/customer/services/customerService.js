@@ -32,11 +32,20 @@ class customerService {
                 search = req.query.search;
 
             let totalData = offset + limit,
-                loadMore = false;
+                loadMore = false,
+                list_type = req.query.list_type,
+                where = {
+                    'user_role': this.commonConstants.USER_TYPE.CUSTOMER,
+                    'is_deleted': this.commonConstants.STATUS.NOT_DELETED
+                };
+
+            if (list_type == this.commonConstants.DELETED_ACCOUNT) {
+                where.is_deleted = this.commonConstants.STATUS.DELETED
+            }
 
             const [customerList, customerCount] = await Promise.all([
-                this.customerModel.fetchCustomerList({ 'user_role': this.commonConstants.USER_TYPE.CUSTOMER }, search, limit, offset, this.tableConstants.C2C_USERS),
-                this.customerModel.fetchCustomerList({ 'user_role': this.commonConstants.USER_TYPE.CUSTOMER }, search, limit, offset, this.tableConstants.C2C_USERS, 1)
+                this.customerModel.fetchCustomerList(where, search, limit, offset, this.tableConstants.C2C_USERS),
+                this.customerModel.fetchCustomerList(where, search, limit, offset, this.tableConstants.C2C_USERS, 1)
             ]);
 
             customerList.forEach(element => {
