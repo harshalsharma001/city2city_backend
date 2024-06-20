@@ -51,8 +51,8 @@ class jobApiController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
-      /** Track job api  */
-      async trackJob(req, res, next) {
+    /** Track job api  */
+    async trackJob(req, res, next) {
         const returnData = await this.jobApiService.trackJob(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
@@ -66,6 +66,12 @@ class jobApiController {
     /** coupon list api  */
     async couponList(req, res, next) {
         const returnData = await this.jobApiService.couponList(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    /** cancel job api  */
+    async cancelJob(req, res, next) {
+        const returnData = await this.jobApiService.cancelJob(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 }

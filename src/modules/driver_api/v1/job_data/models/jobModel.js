@@ -78,7 +78,7 @@ class jobModel extends BaseModel {
         }
 
         if (listType == "pending") {
-            prepareQuery.whereRaw(`job.availability_date > '${formattedDate}' AND job.availability_time > '${formattedTime}'`)
+            prepareQuery.whereRaw(`job.availability_date >= '${formattedDate}' AND job.availability_time >= '${formattedTime}'`)
         }
 
         if (search && search != "") {
@@ -296,7 +296,7 @@ class jobModel extends BaseModel {
             .andWhere("uv.status", 'approved')
             .whereNot(wherNot)
             .whereRaw(`days = DAYNAME(availability_date) AND availability_date >= '${formattedDate}' AND c2.id = job.category_id AND dps.vehicle_type_id = job.vehicle_type_id`)
-            .whereRaw(`job.availability_date > '${formattedDate}' AND job.availability_time > '${formattedTime}'`)
+            .whereRaw(`job.availability_date >= '${formattedDate}' AND job.availability_time >= '${formattedTime}'`)
             .havingRaw(`distance <= u2.radius AND distance <= ${this.commonConstants.DEFAULT_REDIUS} AND user_doc_status = 'approved'`)
 
         if (source_latitude !== undefined && source_latitude !== "" && source_longitude !== undefined && source_longitude !== "" && redius != undefined && redius != "") {
