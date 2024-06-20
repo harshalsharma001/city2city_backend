@@ -41,7 +41,7 @@ const commonConstants = {
     },
 
     PARENTID: 0,
-
+    DELETED_ACCOUNT:"deleted_account",
     STATUS: {
         NO: 0,
         YES: 1,

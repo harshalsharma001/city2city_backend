@@ -12,9 +12,10 @@ class BaseModel {
      *
      * @param {String} tableName The query to match against.
      */
-    fetchAll(tableName = this.table) {
+    fetchAll(tableName = this.table, orderBy = 'asc') {
         return db(tableName)
             .select()
+            .orderBy('id', orderBy)
             .then((res) => {
                 return res;
             });
