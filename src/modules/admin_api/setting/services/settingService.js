@@ -150,6 +150,52 @@ class settingService {
             return error;
         }
     }
+
+    async addQuestion(req){
+        try {
+            const question = req.body.question,
+            answer = req.body.answer,
+            updateObj = {
+                'question':question,
+                'answer':answer
+            },
+            fetchQuestion = await this.settingModel.fetchFirstObj({'question':question}, this.tableConstants.C2C_FAQ);
+
+            if (fetchQuestion) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'QUESTION_ALREADY_EXISTS')
+            }
+
+            const addQuestion = await this.settingModel.createObj(updateObj, this.tableConstants.C2C_FAQ);
+          
+            if (addQuestion) {
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            }
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+    }
+
+    async deleteQuestion(req){
+        try {
+            const question_id = await this.commonHelpers.decrypt(req.query.question_id),
+            fetchQuestion = await this.settingModel.fetchFirstObj({'id':question_id}, this.tableConstants.C2C_FAQ);
+
+            if (!fetchQuestion) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_QUESTION_ID')
+            }
+            const deleteQuestion = await this.settingModel.deleteObj({'id':question_id}, this.tableConstants.C2C_FAQ);
+
+            if (deleteQuestion) {
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            }
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+    }
 }
 
 module.exports = settingService;

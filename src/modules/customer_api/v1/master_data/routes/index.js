@@ -24,4 +24,6 @@ master.get('/setting-options', checkApiHeaders, (req, res, next) => { masterApiC
 
 master.get("/fetch-tutorial", checkApiHeaders, (req, res, next) => { masterApiController.tutorialList(req, res, next); });
 
+master.get("/faq-list", checkApiHeaders, (req, res, next) => { masterApiController.faqList(req, res, next); });
+
 export { master };
