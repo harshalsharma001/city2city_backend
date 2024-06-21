@@ -695,6 +695,8 @@ class jobService {
 
             let jobId = this.commonHelpers.decrypt(req.params.job_id),
                 driverId = req.user.user_id,
+                reason = req.body.reason,
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
                 // Fetch job details from the database
                 jobData = await this.jobModel.fetchObjWithSingleRecord({ id: jobId, driver_id: driverId }, ["id", "request_status", "job_status", "driver_id", "user_id"], this.tableConstants.C2C_JOBS);
 
@@ -709,6 +711,8 @@ class jobService {
                 }
 
                 await this.jobModel.updateObj({ job_status: this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER }, { id: jobId }, this.tableConstants.C2C_JOBS);
+
+                await this.jobModel.createObj({ 'job_id': jobId, 'driver_id': jobData.driver_id, 'type': this.commonConstants.JOB_HISTORY_TYPE.CANCELJOB, 'reason': reason, 'created_at': currentTime }, this.tableConstants.C2C_JOB_HISTORY);
 
                 let userDetail = await this.jobModel.fetchFirstObj({ id: jobData.driver_id }, this.tableConstants.C2C_USERS);
 

@@ -41,7 +41,7 @@ const commonConstants = {
     },
 
     PARENTID: 0,
-    DELETED_ACCOUNT:"deleted_account",
+    DELETED_ACCOUNT: "deleted_account",
     STATUS: {
         NO: 0,
         YES: 1,
@@ -300,7 +300,11 @@ const commonConstants = {
     TUTORIAL_PATH: "tutorial_videos",
     VIDEO_EXTENTIONS: [".mp4", ".avi", ".mov", ".wmv", ".mkv", ".flv", ".m4v", ".mpg", ".mpeg", ".3gp", ".webm", ".rmvb", ".ogg", ".vob", ".m2ts", ".mts", ".divx"],
     MAX_VIDEO_LIMIT: 3,
-    MINIMUM_VIDEO_LIMIT: 2
+    MINIMUM_VIDEO_LIMIT: 2,
+    JOB_HISTORY_TYPE: {
+        CANCELJOB: "cancel-job",
+        PRICE_UPDATE: "price-update"
+    }
 
 };
 

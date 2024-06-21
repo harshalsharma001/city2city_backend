@@ -256,7 +256,7 @@ class jobApiService {
                     //     request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_CUSTOMER
                     // }
                     whereInKey = "job_status"
-                whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER, this.commonConstants.JOB.JOB_STATUS.CANCLE_BY_ADMIN]
+                whereInReq = [this.commonConstants.JOB.JOB_STATUS.COMPLETE, this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER, this.commonConstants.JOB.JOB_STATUS.CANCLE_BY_ADMIN]
 
                 //manage pagination for job history
                 let page_no = requestData.page_no;
@@ -817,7 +817,9 @@ class jobApiService {
 
         var jobId = this.commonHelpers.decrypt(req.params.job_id),
             userId = req.user.user_id,
-            jobData = await this.jobApiModel.fetchObjWithSingleRecord({ 'id': jobId, 'user_id': userId }, ['id', 'job_status'], this.tableConstants.C2C_JOBS);
+            jobData = await this.jobApiModel.fetchObjWithSingleRecord({ 'id': jobId, 'user_id': userId }, ['id', 'job_status', 'driver_id','source_location','destination_location','availability_date','availability_time','amount'], this.tableConstants.C2C_JOBS),
+            currentYear = this.DateTimeUtil.getCurrentYear(),
+            nextYear = this.DateTimeUtil.getNextYear();
 
         if (!jobData) {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID');
@@ -832,6 +834,59 @@ class jobApiService {
         }
 
         await this.jobApiModel.updateObj({ 'job_status': this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER }, { 'id': jobId }, this.tableConstants.C2C_JOBS);
+
+        let userData = await this.baseModel.fetchFirstObj({ id: userId }, this.tableConstants.C2C_USERS);
+
+        var notificationData = {
+            "sender_id": userId,
+            "receiver_id": jobData.driver_id,
+            "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+            "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+            "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+            "type_id": jobId,
+            "title": "Job cancelled",
+            "action": "customer_cancelled_job",
+            "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_CUSTOMER_CANCELLED_JOB")}`,
+
+        }
+
+        await this.commonHelpers.setNotification(notificationData);
+
+        let adminData = await this.baseModel.fetchFirstObj({ is_active: this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+        var notificationData = {
+            "sender_id": userId,
+            "receiver_id": adminData.id,
+            "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+            "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+            "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+            "type_id": jobId,
+            "title": "Job cancelled",
+            "action": "customer_cancelled_job",
+            "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_CUSTOMER_CANCELLED_JOB")}`,
+
+        }
+
+        await this.commonHelpers.setNotification(notificationData);
+
+        /** Code for email **/
+        const mailOptions = {
+            from: process.env.SMTP_FROM_MAIL, // Sender address 
+            to: adminData.email, // Receiver email
+            subject: 'Job cancelled by customer ' + process.env.APP_NAME,
+            template: 'jobCancel', // The name of the template file i.e jobCancel.handlebars
+            context: {
+                jobData: jobData,
+                customerDetail: userData,
+                appName: process.env.APP_NAME,
+                logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                currentYear: currentYear,
+                nextYear: nextYear
+            }
+        };
+
+        /** Send email code  */
+        await this.Email.sendEmail(mailOptions)
 
         return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
 

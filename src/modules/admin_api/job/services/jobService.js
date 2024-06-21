@@ -91,7 +91,7 @@ class jobService {
                 return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
 
-            [jobDetail.driverList, jobDetail.items, jobDetail.rating, jobDetail.jobTrackList] = await Promise.all([
+            [jobDetail.driverList, jobDetail.items, jobDetail.rating, jobDetail.jobTrackList, jobDetail.driverCancelList] = await Promise.all([
                 this.jobAdminModel.fetchJoinObjWithSelectedFields({ 'job_id': job_id }, [`${this.tableConstants.C2C_JOB_ASSIGNMENTS}.id`, `first_name as driver_first_name`,
                     `last_name as driver_last_name`,
                     `email as driver_email`,
@@ -101,7 +101,9 @@ class jobService {
 
                 this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ['review', 'rating'], this.tableConstants.C2C_REVIEWS_RATINGS),
 
-                this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ["id", "action", "image", "created_at"], this.tableConstants.C2C_JOB_TRACKS)
+                this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ["id", "action", "image", "created_at"], this.tableConstants.C2C_JOB_TRACKS),
+
+                this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id, 'type': this.commonConstants.JOB_HISTORY_TYPE.CANCELJOB }, ["driver_id", "reason"], this.tableConstants.C2C_JOB_HISTORY)
             ]);
 
             jobDetail.jobTrackList.forEach(element => {
@@ -119,6 +121,10 @@ class jobService {
 
             jobDetail.driverList.forEach(element => {
                 element.id = this.commonHelpers.encrypt(element.id);
+            });
+
+            jobDetail.driverCancelList.forEach(element => {
+                element.driver_id = this.commonHelpers.encrypt(element.driver_id);
             });
 
             jobDetail.stops = JSON.parse(jobDetail.stops)
