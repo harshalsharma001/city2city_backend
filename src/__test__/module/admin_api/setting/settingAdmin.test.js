@@ -14,12 +14,13 @@ const fs = require('fs'),
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
     serviceChargeId,
-    rating_id;
+    rating_id,
+    question_id;
 
 describe('Admin setting test cases', () => {
 
     beforeAll(async () => {
-        // await BaseModel.truncateTable(tableConstants.C2C_USERS);
+        await BaseModel.truncateTable(tableConstants.C2C_FAQ);
         // await BaseModel.truncateTable(tableConstants.C2C_VEHICLE_INFOS);
         // await BaseModel.truncateTable(tableConstants.C2C_MASTER_DATA);
 
@@ -35,7 +36,7 @@ describe('Admin setting test cases', () => {
     test('test endpoint /admin/dashboard-data when dashboard data displayed successfully', async () => {
 
         const response = await request(app).get('/admin/dashboard-data').set(apiHeader);
-        
+
         // master_id = response.body.data.colours[0].id;
         expect(response.body.code).toBe(200);
     });
@@ -50,15 +51,15 @@ describe('Admin setting test cases', () => {
 
     test('test endpoint /admin/setting-options when type page but page name is not given', async () => {
 
-        const response = await request(app).get('/admin/setting-options').set(apiHeader).query({'type':'page'});
-       
+        const response = await request(app).get('/admin/setting-options').set(apiHeader).query({ 'type': 'page' });
+
         expect(response.body.code).toBe(252);
     });
-    
+
     test('test endpoint /admin/setting-options when setting displayed successfully', async () => {
 
-        const response = await request(app).get('/admin/setting-options').set(apiHeader).query({'type':'lift_time'});
-       
+        const response = await request(app).get('/admin/setting-options').set(apiHeader).query({ 'type': 'lift_time' });
+
         // master_id = response.body.data.colours[0].id;
         expect(response.body.code).toBe(200);
     });
@@ -182,10 +183,10 @@ describe('Admin setting test cases', () => {
     test('test endpoint /admin/update-rating when invalid rating id is given', async () => {
 
         var data = {
-            review_title:"Dummy title",
-            review_desc:"Dummy rating description",
-            rating:"4",
-            rating_id:"468809"
+            review_title: "Dummy title",
+            review_desc: "Dummy rating description",
+            rating: "4",
+            rating_id: "468809"
         };
 
         const response = await request(app).post('/admin/update-rating').set(apiHeader).send(data);
@@ -196,10 +197,10 @@ describe('Admin setting test cases', () => {
     test('test endpoint /admin/update-rating when service charge updated successfully', async () => {
 
         var data = {
-            review_title:"Dummy title",
-            review_desc:"Dummy rating description",
-            rating:"4",
-            rating_id:rating_id
+            review_title: "Dummy title",
+            review_desc: "Dummy rating description",
+            rating: "4",
+            rating_id: rating_id
         };
 
         const response = await request(app).post('/admin/update-rating').set(apiHeader).send(data);
@@ -208,6 +209,72 @@ describe('Admin setting test cases', () => {
 
     });
     /************************************************************************************/
+    test('test endpoint /admin/add-faq when any header missing or entered wrong', async () => {
+        const response = await request(app).put('/admin/add-faq').set({});
+        expect(response.body.code).toBe(100);
+    });
 
+    test('test endpoint /admin/add-faq when any keys are missing in from body ', async () => {
+        const response = await request(app).put('/admin/add-faq').set(apiHeader).send();
+        expect(response.body.code).toBe(105);
+    });
 
+    test('test endpoint /admin/add-faq when question added successfully', async () => {
+
+        var data = {
+            question: "How was journy.",
+            answer: "It was good."
+        };
+
+        const response = await request(app).put('/admin/add-faq').set(apiHeader).send(data);
+        expect(response.body.code).toBe(200);
+
+    });
+
+    test('test endpoint /admin/add-faq when question already exists', async () => {
+
+        var data = {
+            question: "How was journy.",
+            answer: "It was good."
+        };
+
+        const response = await request(app).put('/admin/add-faq').set(apiHeader).send(data);
+        expect(response.body.code).toBe(256);
+
+    });
+    /************************************************************************************/
+    // Get faq test cases
+    test('test endpoint /admin/faq-list when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/admin/faq-list').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /admin/faq-list when faq list displayed successfully', async () => {
+
+        const response = await request(app).get('/admin/faq-list').set(apiHeader);
+
+        question_id = response.body.data[0].id;
+        expect(response.body.code).toBe(200);
+    });
+    /*******************************************************************************/
+    // Test cases for delete faq question
+
+    test('test endpoint /admin/delete-faq when any header missing or entered wrong', async () => {
+        const response = await request(app).delete('/admin/delete-faq').set({}); // set header send body data 
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /admin/delete-faq when any header missing or entered wrong', async () => {
+        var header = { ...apiHeader };
+        header['access-token'] = '';
+        const response = await request(app).delete('/admin/delete-faq').set(header); // set header send body data 
+        expect(response.body.code).toBe(103);
+    });
+
+    test('test endpoint /admin/delete-faq when question deleted successfully', async () => {
+        var header = { ...apiHeader };
+
+        const response = await request(app).delete('/admin/delete-faq').set(header).query({ 'question_id': question_id }); // set header send body data 
+        expect(response.body.code).toBe(200);
+    });
 });

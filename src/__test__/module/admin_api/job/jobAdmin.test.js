@@ -21,8 +21,8 @@ var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/local
 describe('Admin job test cases', () => {
 
     beforeAll(async () => {
+        await BaseModel.truncateTable(tableConstants.C2C_JOB_ITEMS);
         await BaseModel.truncateTable(tableConstants.C2C_JOBS);
-        // await BaseModel.truncateTable(tableConstants.C2C_USERS);
         // await BaseModel.truncateTable(tableConstants.C2C_VEHICLE_INFOS);
 
     });
@@ -234,7 +234,6 @@ describe('Admin job test cases', () => {
 
         const response = await request(app).post('/admin/driver-quotation-list').set(apiHeader).send(data);
         driver_id = response.body.data[0].id
-        console.log("job response", response.body.data[0].id);
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
 
@@ -459,7 +458,6 @@ describe('Admin job test cases', () => {
         };
 
         const response = await request(app).post('/admin/create-job').set(apiHeader).send(data);
-        console.log("create job kjkl response", response.body);
         expect(response.body.code).toBe(156);
         expect(response.body).toHaveProperty("data");
 
@@ -503,7 +501,6 @@ describe('Admin job test cases', () => {
         };
 
         const response = await request(app).post('/admin/create-job').set(apiHeader).send(data);
-        console.log("create job kjkl response", response.body);
         expect(response.body.code).toBe(208);
         expect(response.body).toHaveProperty("data");
 
@@ -547,7 +544,6 @@ describe('Admin job test cases', () => {
         };
 
         const response = await request(app).post('/admin/create-job').set(apiHeader).send(data);
-        console.log("create job kjkl response", response.body);
         expect(response.body.code).toBe(250);
         expect(response.body).toHaveProperty("data");
 
@@ -592,7 +588,6 @@ describe('Admin job test cases', () => {
         };
 
         const response = await request(app).post('/admin/create-job').set(apiHeader).send(data);
-        console.log("create job kjkl response", response.body);
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
 
@@ -601,12 +596,15 @@ describe('Admin job test cases', () => {
     /*****************************************************************************************/
     // Test cases for category list API
     test('test endpoint /admin/job-list when any header missing or entered wrong', async () => {
-        const response = await request(app).get('/admin/job-list').set({}); // set header send body data 
+        const response = await request(app).get('/admin/job-list'); // set header send body data 
+        console.log("check job 100 get case", response.body.code);
         expect(response.body.code).toBe(100);
+        // expect(response.body.code).toBe(100);
     });
 
     test('test endpoint /admin/job-list for test success response', async () => {
         const response = await request(app).get(`/admin/job-list`).set(apiHeader);
+        console.log("response job module", response.body.data.jobList[0]);
         job_id = response.body.data.jobList[0].id;
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty('data');
@@ -624,15 +622,15 @@ describe('Admin job test cases', () => {
     });
 
     test('test endpoint /admin/job-detail when job id is invalid', async () => {
-        const data = {job_id:"123456"};
+        const data = { job_id: "123456" };
         const response = await request(app).post('/admin/job-detail').set(apiHeader).send(data);
         expect(response.body.code).toBe(187);
         expect(response.body).toHaveProperty("data");
 
     });
-    
+
     test('test endpoint /admin/job-detail when job detail fetched successfully', async () => {
-        const data = {'job_id':job_id};
+        const data = { 'job_id': job_id };
         const response = await request(app).post('/admin/job-detail').set(apiHeader).send(data);
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");

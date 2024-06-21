@@ -31,6 +31,15 @@
                     "schema": {
                         "type": "string"
                     }
+                },
+                {
+                    "in": "query",
+                    "name": "list_type",
+                    "required": false,
+                    "description": "To get deleted account give here 'deleted_account' any other value or empty would be considered normal account",
+                    "schema": {
+                        "type": "string"
+                    }
                 }
             ],
             "responses": {

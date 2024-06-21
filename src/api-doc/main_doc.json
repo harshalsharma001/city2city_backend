@@ -569,14 +569,14 @@
                 "$ref": "././admin_api/setting/settingPath.json#/components/faq-list"
             }
         },
-        "/admin/add-question": {
+        "/admin/add-faq": {
             "put": {
-                "$ref": "././admin_api/setting/settingPath.json#/components/add-question"
+                "$ref": "././admin_api/setting/settingPath.json#/components/add-faq"
             }
         },
-        "/admin/delete-question": {
+        "/admin/delete-faq": {
             "delete": {
-                "$ref": "././admin_api/setting/settingPath.json#/components/delete-question"
+                "$ref": "././admin_api/setting/settingPath.json#/components/delete-faq"
             }
         },
         "/admin/support-category-list": {
