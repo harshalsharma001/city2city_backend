@@ -376,7 +376,7 @@ class jobService {
             const where = { id: jobId };
 
             // Fetch job details from the database
-            const jobData = await this.jobModel.fetchObjWithSingleRecord(where, ["id", "request_status", "user_id", "driver_id"], this.tableConstants.C2C_JOBS);
+            const jobData = await this.jobModel.fetchObjWithSingleRecord(where, ["id", "request_status", "user_id", "driver_id", "job_status"], this.tableConstants.C2C_JOBS);
 
             if (!jobData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
@@ -388,7 +388,7 @@ class jobService {
             // }
 
             //Check if already status exits in db then return error
-            if (jobData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT) {
+            if (jobData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT && jobData.job_status != this.commonConstants.JOB_STATUS.CANCEL_DRIVER) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CAN_NOT_CHANGE_REQUEST_STATUS")
             }
 

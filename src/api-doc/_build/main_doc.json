@@ -19250,14 +19250,14 @@
                               "question": "How was driver's behaviour",
                               "answer": "Ok",
                               "created_at": "2024-06-19T19:05:48.000Z",
-                              "updated_at": "0000-00-00 00:00:00"
+                              "updated_at": null
                             },
                             {
                               "id": "mbk5ez",
                               "question": "How are you doing",
                               "answer": "I am good.",
                               "created_at": "2024-06-19T19:03:48.000Z",
-                              "updated_at": "0000-00-00 00:00:00"
+                              "updated_at": null
                             }
                           ]
                         }
@@ -19296,7 +19296,7 @@
         }
       }
     },
-    "/admin/add-question": {
+    "/admin/add-faq": {
       "put": {
         "summary": "Update static rating",
         "description": "Update static rating data by admin",
@@ -19319,16 +19319,6 @@
                   "answer"
                 ],
                 "properties": {
-                  "answer": {
-                    "type": "string",
-                    "minLength": 2,
-                    "maxLength": 1000,
-                    "errorMessage": {
-                      "type": "The answer field must be a string",
-                      "minLength": "Answer should have minimum 2 characters.",
-                      "maxLength": "Answer may have maximum 1000 characters."
-                    }
-                  },
                   "question": {
                     "type": "string",
                     "minLength": 3,
@@ -19337,7 +19327,19 @@
                       "type": "The question field must be a string",
                       "minLength": "Question should have minimum 3 characters.",
                       "maxLength": "Question may have maximum 150 characters."
-                    }
+                    },
+                    "description": "Minimum: 3, maximum: 150"
+                  },
+                  "answer": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 1000,
+                    "errorMessage": {
+                      "type": "The answer field must be a string",
+                      "minLength": "Answer should have minimum 2 characters.",
+                      "maxLength": "Answer may have maximum 1000 characters."
+                    },
+                    "description": "Minimum: 2, maximum: 1000"
                   }
                 }
               }
@@ -19449,7 +19451,7 @@
         }
       }
     },
-    "/admin/delete-question": {
+    "/admin/delete-faq": {
       "delete": {
         "summary": "Delete question.",
         "description": "Delete question",
