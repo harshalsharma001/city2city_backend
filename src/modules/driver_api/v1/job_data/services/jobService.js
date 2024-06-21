@@ -704,7 +704,7 @@ class jobService {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_INPROGESS')
                 }
 
-                if (jobData.job_status == this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER) {
+                if (jobData.job_status == this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER && jobData.driver_id == driverId) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_ALREADY_CANCELLED')
                 }
 
