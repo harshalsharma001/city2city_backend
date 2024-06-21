@@ -209,36 +209,36 @@ describe('Admin setting test cases', () => {
 
     });
     /************************************************************************************/
-    test('test endpoint /admin/add-question when any header missing or entered wrong', async () => {
-        const response = await request(app).put('/admin/add-question').set({});
+    test('test endpoint /admin/add-faq when any header missing or entered wrong', async () => {
+        const response = await request(app).put('/admin/add-faq').set({});
         expect(response.body.code).toBe(100);
     });
 
-    test('test endpoint /admin/add-question when any keys are missing in from body ', async () => {
-        const response = await request(app).put('/admin/add-question').set(apiHeader).send();
+    test('test endpoint /admin/add-faq when any keys are missing in from body ', async () => {
+        const response = await request(app).put('/admin/add-faq').set(apiHeader).send();
         expect(response.body.code).toBe(105);
     });
 
-    test('test endpoint /admin/add-question when question added successfully', async () => {
+    test('test endpoint /admin/add-faq when question added successfully', async () => {
 
         var data = {
             question: "How was journy.",
             answer: "It was good."
         };
 
-        const response = await request(app).put('/admin/add-question').set(apiHeader).send(data);
+        const response = await request(app).put('/admin/add-faq').set(apiHeader).send(data);
         expect(response.body.code).toBe(200);
 
     });
 
-    test('test endpoint /admin/add-question when question already exists', async () => {
+    test('test endpoint /admin/add-faq when question already exists', async () => {
 
         var data = {
             question: "How was journy.",
             answer: "It was good."
         };
 
-        const response = await request(app).put('/admin/add-question').set(apiHeader).send(data);
+        const response = await request(app).put('/admin/add-faq').set(apiHeader).send(data);
         expect(response.body.code).toBe(256);
 
     });
@@ -254,28 +254,27 @@ describe('Admin setting test cases', () => {
         const response = await request(app).get('/admin/faq-list').set(apiHeader);
 
         question_id = response.body.data[0].id;
-        console.log("question_id", question_id);
         expect(response.body.code).toBe(200);
     });
     /*******************************************************************************/
     // Test cases for delete faq question
 
-    test('test endpoint /admin/delete-question when any header missing or entered wrong', async () => {
-        const response = await request(app).delete('/admin/delete-question').set({}); // set header send body data 
+    test('test endpoint /admin/delete-faq when any header missing or entered wrong', async () => {
+        const response = await request(app).delete('/admin/delete-faq').set({}); // set header send body data 
         expect(response.body.code).toBe(100);
     });
 
-    test('test endpoint /admin/delete-question when any header missing or entered wrong', async () => {
+    test('test endpoint /admin/delete-faq when any header missing or entered wrong', async () => {
         var header = { ...apiHeader };
         header['access-token'] = '';
-        const response = await request(app).delete('/admin/delete-question').set(header); // set header send body data 
+        const response = await request(app).delete('/admin/delete-faq').set(header); // set header send body data 
         expect(response.body.code).toBe(103);
     });
 
-    test('test endpoint /admin/delete-question when question deleted successfully', async () => {
+    test('test endpoint /admin/delete-faq when question deleted successfully', async () => {
         var header = { ...apiHeader };
 
-        const response = await request(app).delete('/admin/delete-question').set(header).query({ 'question_id': question_id }); // set header send body data 
+        const response = await request(app).delete('/admin/delete-faq').set(header).query({ 'question_id': question_id }); // set header send body data 
         expect(response.body.code).toBe(200);
     });
 });
