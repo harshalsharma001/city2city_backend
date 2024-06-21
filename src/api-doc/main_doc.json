@@ -143,6 +143,11 @@
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/give-review-rating"
             }
         },
+        "/customer-api/v1/cancel-job/{job_id}": {
+            "patch": {
+                "$ref": "././customer_api/job_api/jobApiPath.json#/components/cancel-job"
+            }
+        },
         "/customer-api/v1/coupon-list": {
             "get": {
                 "$ref": "././customer_api/job_api/jobApiPath.json#/components/coupon-list"

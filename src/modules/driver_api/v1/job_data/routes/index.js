@@ -3,6 +3,7 @@ import { jobListValidator } from "../validators/jobListValidator";
 import { changeJobReqStatusValidator } from "../validators/changeJobReqStatusValidator";
 import { trackJobValidator } from "../validators/trackJobValidator";
 import { monthlyJobsDateValidator } from "../validators/monthlyJobsDateValidator";
+import { cancelJobValidator } from "../validators/cancelJobValidator";
 
 // create object for job controller routes
 const job = new Router();
@@ -49,6 +50,6 @@ job.get('/monthly-jobs-date', checkApiHeaders, jwtVerifyToken, verifyAccess, mon
 /*
 * Create routes for cancel job method in jobController
 */
-job.patch('/cancel-job/:job_id', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { jobController.cancelJob(req, res, next); });
+job.patch('/cancel-job/:job_id', checkApiHeaders, jwtVerifyToken, verifyAccess, cancelJobValidator, (req, res, next) => { jobController.cancelJob(req, res, next); });
 
 export { job };
