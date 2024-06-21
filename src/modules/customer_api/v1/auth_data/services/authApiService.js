@@ -267,7 +267,7 @@ class authApiService {
 
             } else { // normal login 
 
-                userData = await this.baseModel.fetchFirstObj({ 'email': req.body.email }, this.tableConstants.C2C_USERS);
+                userData = await this.baseModel.fetchFirstObj({ 'email': req.body.email, "is_deleted": this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
 
                 if (!userData) {
                     return {
