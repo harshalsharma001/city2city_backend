@@ -4,7 +4,7 @@
  */
 exports.up = function (knex) {
     return knex.schema.alterTable('c2c_vehicle_infos', function (table) {
-        table.integer('size').comment("vehicle sequence according to size").defaultTo(null).after('vehicle_name');
+        table.integer('size').comment("vehicle sequence according to size").comment('1 = Small, 2 = Medium, 3 = Large, 4 = Extra Large, 5 = Super Large').defaultTo(null).after('vehicle_name');
     });
 };
 

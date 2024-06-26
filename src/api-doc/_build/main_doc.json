@@ -14647,7 +14647,8 @@
                     "errorMessage": {
                       "type": "The status field must be a string",
                       "enum": "Size must be 1, 2, 3, 4 or 5"
-                    }
+                    },
+                    "description": "1 = Small, 2 = Medium, 3 = Large, 4 = Extra Large, 5 = Super Large"
                   }
                 }
               }
