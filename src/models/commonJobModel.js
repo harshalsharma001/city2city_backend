@@ -120,18 +120,75 @@ class jobModel extends BaseModel {
                     if (res != undefined) {
                         for (let index = 0; index < res.length; index++) {
 
-                            //Manage email visible like that xxx@mailinator.com
-                            if (res[index].email != undefined && res[index].email != "") {
+                            // if (res[index].email !== undefined && res[index].email !== "") {
+                            //     const emailIndex = res[index].email.indexOf('@');
+                            //     if (emailIndex !== -1) {
+                            //         const beforeText = res[index].email.slice(0, emailIndex);
+                            //         let maskedPart = '';
+                            //         if (beforeText.length > 2) {
+                            //             maskedPart = 'x'.repeat(beforeText.length - 2) + beforeText.slice(-2); // Mask all characters except the last two
+                            //         } else {
+                            //             maskedPart = 'x'.repeat(beforeText.length); // Mask all characters if there are only two characters before '@'
+                            //         }
+                            //         const domainPart = res[index].email.slice(emailIndex);
+                            //         res[index].email = maskedPart + domainPart;
+                            //     } else {
+                            //         // Return the original email if '@' is not found
+                            //         res[index].email = res[index].email;
+                            //     }
+                            // }
+
+                            if (res[index].email !== undefined && res[index].email !== "") {
                                 const emailIndex = res[index].email.indexOf('@');
                                 if (emailIndex !== -1) {
                                     const beforeText = res[index].email.slice(0, emailIndex);
-                                    const replacText = 'x'.repeat(beforeText.length);
+                                    let maskedPart = '';
+                                    if (beforeText.length > 2) {
+                                        maskedPart = 'x'.repeat(beforeText.length - 2); // Mask all characters except the first two
+                                    } else if (beforeText.length === 2) {
+                                        maskedPart = 'XX'; // Mask entire username if exactly 2 characters before '@'
+                                    } else {
+                                        maskedPart = 'x'.repeat(beforeText.length); // Mask all characters if there are fewer than two characters before '@'
+                                    }
                                     const domainPart = res[index].email.slice(emailIndex);
-                                    res[index].email = replacText + domainPart;
+                                    res[index].email = beforeText.slice(0, 2) + maskedPart + domainPart;
                                 } else {
-                                    res[index].email = res[index].email; // Return the original email if '@' is not found
+                                    // Return the original email if '@' is not found
+                                    res[index].email = res[index].email;
                                 }
                             }
+
+                            // if (res[index].email != undefined && res[index].email != "") {
+                            //     const emailIndex = res[index].email.indexOf('@');
+                            //     if (emailIndex !== -1) {
+                            //         const beforeText = res[index].email.slice(0, emailIndex);
+                            //         let maskedPart = '';
+                            //         console.log("beforeText.length", beforeText.length);
+                            //         if (beforeText.length > 2) {
+                            //             maskedPart = 'x'.repeat(beforeText.length - 2); // Mask all characters except the first two
+                            //         } else {
+                            //             maskedPart = 'x'.repeat(beforeText.length); // Mask all characters if there are only two characters before '@'
+                            //         }
+                            //         const domainPart = res[index].email.slice(emailIndex);
+                            //         res[index].email = beforeText.slice(0, 2) + maskedPart + domainPart;
+                            //     } else {
+                            //         // // Return the original email if '@' is not found
+                            //         res[index].email = res[index].email;
+                            //     }
+                            // }
+
+                            // //Manage email visible like that xxx@mailinator.com
+                            // if (res[index].email != undefined && res[index].email != "") {
+                            //     const emailIndex = res[index].email.indexOf('@');
+                            //     if (emailIndex !== -1) {
+                            //         const beforeText = res[index].email.slice(0, emailIndex);
+                            //         const replacText = 'x'.repeat(beforeText.length);
+                            //         const domainPart = res[index].email.slice(emailIndex);
+                            //         res[index].email = replacText + domainPart;
+                            //     } else {
+                            //         res[index].email = res[index].email; // Return the original email if '@' is not found
+                            //     }
+                            // }
 
                             //manage phone number like that xxxxxxx2134
                             if (res[index].phone_number != undefined && res[index].phone_number != "") {

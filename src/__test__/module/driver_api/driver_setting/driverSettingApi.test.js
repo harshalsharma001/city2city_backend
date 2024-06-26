@@ -15,14 +15,17 @@ var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/local
     normalDriverDetail1 = JSON.parse(localStorage.getItem('userDetails')).normalDriverDetail1,
     scheduleData = JSON.parse(localStorage.getItem('driverData')).scheduleData,
     support_category_id,
-    driver_vehicle_id;
-
+    driver_vehicle_id,
+    vehicle_colour_id;
 
 describe('Driver setting api test cases', () => {
 
     beforeAll(async () => {
         await BaseModel.truncateTable(tableConstants.C2C_USER_VEHICLES);
         await BaseModel.truncateTable(tableConstants.C2C_USER_DOCUMENTS);
+        vehicle_colour_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'colours', 'is_active': 1 }, tableConstants.C2C_MASTER_DATA);
+
+        console.log("vehicle_colour_id", vehicle_colour_id);
     });
     /*******************************************************************************************/
     // Driver login
@@ -71,7 +74,7 @@ describe('Driver setting api test cases', () => {
 
         expect(response.body.code).toBe(200);
     }, 10000);
-    
+
     test('test endpoint /driver-api/v1/document when document added successfully', async () => {
         var data = {
             document_type: 'goods_in_transit_insurance',
@@ -83,7 +86,7 @@ describe('Driver setting api test cases', () => {
 
         expect(response.body.code).toBe(200);
     }, 10000);
-   
+
     test('test endpoint /driver-api/v1/document when document added successfully', async () => {
         var data = {
             document_type: 'hire_reward_insurance',
@@ -95,7 +98,7 @@ describe('Driver setting api test cases', () => {
 
         expect(response.body.code).toBe(200);
     }, 10000);
-    
+
     test('test endpoint /driver-api/v1/document when document added successfully', async () => {
         var data = {
             document_type: 'public_liability_insurance',
@@ -770,11 +773,11 @@ describe('Driver setting api test cases', () => {
             driver_vehicle_id: "",
             licence_plate_number: "MP09HH12",
             vehicle_type_id: "mbk5ez",
-            vehicle_colour_id: "lejRej",
+            vehicle_colour_id: await commonHelpers.encrypt(vehicle_colour_id.id),
             vehicle_description: "test vehicle description",
             vehicle_year: "2004",
         };
-
+        console.log("data >>>>>", data);
         const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).send(data);
         expect(response.body.code).toBe(124);
     });
@@ -784,7 +787,7 @@ describe('Driver setting api test cases', () => {
             driver_vehicle_id: "",
             licence_plate_number: "MP09HH12",
             vehicle_type_id: "mbkj5ez",
-            vehicle_colour_id: "lejRej",
+            vehicle_colour_id: await commonHelpers.encrypt(vehicle_colour_id.id),
             vehicle_description: "test vehicle description",
             vehicle_year: "2004",
         };
@@ -812,7 +815,7 @@ describe('Driver setting api test cases', () => {
             driver_vehicle_id: "",
             licence_plate_number: "MP09HH12",
             vehicle_type_id: "mbk5ez",
-            vehicle_colour_id: "lejRej",
+            vehicle_colour_id: await commonHelpers.encrypt(vehicle_colour_id.id),
             vehicle_description: "test vehicle description",
             vehicle_year: "2004",
         };
@@ -826,7 +829,7 @@ describe('Driver setting api test cases', () => {
             driver_vehicle_id: "",
             licence_plate_number: "MP09HH12",
             vehicle_type_id: "mbk5ez",
-            vehicle_colour_id: "lejRej",
+            vehicle_colour_id: await commonHelpers.encrypt(vehicle_colour_id.id),
             vehicle_description: "test vehicle description",
             vehicle_year: "2004",
         };
@@ -918,7 +921,7 @@ describe('Driver setting api test cases', () => {
 
     test('test endpoint /driver-api/v1/service when success', async () => {
         let cat_id = await BaseModel.fetchAll(tableConstants.C2C_CATEGORIES);
-        
+
         var data = { category_ids: await commonHelpers.encrypt(cat_id[0].id) };
 
         const response = await request(app).post('/driver-api/v1/service').set(apiHeader).send(data);
@@ -953,22 +956,22 @@ describe('Driver setting api test cases', () => {
         expect(response.body).toHaveProperty('data');
     });
     /*******************************************************************************************/
-     // Vehicle detail
-     test('test endpoint /driver-api/v1/vehicle-detail when any header missing or entered wrong', async () => {
+    // Vehicle detail
+    test('test endpoint /driver-api/v1/vehicle-detail when any header missing or entered wrong', async () => {
         const response = await request(app).get('/driver-api/v1/vehicle-detail').set({});
         expect(response.body.code).toBe(100);
     });
 
     test('test endpoint /driver-api/v1/vehicle-detail when wrong vehicle id is given', async () => {
 
-        const response = await request(app).get(`/driver-api/v1/vehicle-detail`).set(apiHeader).query({vehicle_id:"123456"});
+        const response = await request(app).get(`/driver-api/v1/vehicle-detail`).set(apiHeader).query({ vehicle_id: "123456" });
         expect(response.body.code).toBe(131);
         expect(response.body).toHaveProperty('data');
     });
-    
+
     test('test endpoint /driver-api/v1/vehicle-detail for test success response', async () => {
 
-        const response = await request(app).get(`/driver-api/v1/vehicle-detail`).set(apiHeader).query({vehicle_id:driver_vehicle_id});
+        const response = await request(app).get(`/driver-api/v1/vehicle-detail`).set(apiHeader).query({ vehicle_id: driver_vehicle_id });
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty('data');
     });

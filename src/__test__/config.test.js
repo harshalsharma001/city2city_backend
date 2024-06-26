@@ -262,7 +262,8 @@ describe('Initial test configuration', () => {
           'vehicle_name': 'truck',
           'vehicle_description': 'This is truck',
           'vehicle_id': '',
-          'time': 10
+          'time': 10,
+          'size': 5
         },
         metaData: {
           'master_id': '',

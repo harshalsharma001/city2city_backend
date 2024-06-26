@@ -636,5 +636,30 @@ describe('Admin job test cases', () => {
         expect(response.body).toHaveProperty("data");
     });
     /*****************************************************************************************/
+    test('test endpoint /admin/assign-driver-list when any header missing or entered wrong', async () => {
+        const response = await request(app).post('/admin/assign-driver-list').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /admin/assign-driver-list when any keys are missing in from body ', async () => {
+        const response = await request(app).post('/admin/assign-driver-list').set(apiHeader).send();
+        expect(response.body.code).toBe(105);
+    });
+
+    test('test endpoint /admin/assign-driver-list when job id is invalid', async () => {
+        const data = { job_id: "123456" };
+        const response = await request(app).post('/admin/assign-driver-list').set(apiHeader).send(data);
+        expect(response.body.code).toBe(187);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    test('test endpoint /admin/assign-driver-list when job detail fetched successfully', async () => {
+        const data = { 'job_id': job_id };
+        const response = await request(app).post('/admin/assign-driver-list').set(apiHeader).send(data);
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+    });
+    /*****************************************************************************************/
 
 });
