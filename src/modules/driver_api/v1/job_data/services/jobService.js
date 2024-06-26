@@ -413,6 +413,7 @@ class jobService {
                 notificationData.description = `<strong>${userDetail.first_name} ${userDetail.last_name}</strong> ${localeService.translate("NOTIFY_JOB_ACCEPTED")}`
 
                 await this.jobModel.deleteObj({ 'job_id': jobId }, this.tableConstants.C2C_JOB_ASSIGNMENTS);
+                await this.jobModel.deleteObj({ 'job_id': jobId }, this.tableConstants.C2C_JOB_CANCELLATIONS);
 
             } else {
                 updateCondition = { request_status: requestData.request_status }

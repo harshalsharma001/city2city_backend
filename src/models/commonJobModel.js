@@ -36,7 +36,7 @@ class jobModel extends BaseModel {
         let vehicle_type_id = await this.commonHelpers.decrypt(requestData.vehicle_type_id);
         let categories_type_id = await this.commonHelpers.decrypt(requestData.category_type_id);
 
-        let query = { "categories.id": categories_type_id, "dps.vehicle_type_id": vehicle_type_id, "ds.status": this.commonConstants.DRIVER_SERVICE_STATUS.APPROVED, "uv.status": this.commonConstants.DRIVER_SERVICE_STATUS.APPROVED };
+        let query = { "users.is_active": this.commonConstants.STATUS.YES, "users.is_deleted": this.commonConstants.STATUS.NO, "categories.id": categories_type_id, "dps.vehicle_type_id": vehicle_type_id, "ds.status": this.commonConstants.DRIVER_SERVICE_STATUS.APPROVED, "uv.status": this.commonConstants.DRIVER_SERVICE_STATUS.APPROVED };
 
         try {
 
