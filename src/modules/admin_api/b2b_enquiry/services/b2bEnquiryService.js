@@ -79,6 +79,59 @@ class b2bEnquiryService {
         }
     }
 
+    async replyEnquiry(req) {
+        try {
+            const reply = req.body.reply,
+                replyData = {
+                    'type': this.commonConstants.REPLY_TYPE.ENQUIRY,
+                    'reply': reply
+                },
+                enquiry_id = await this.commonHelpers.decrypt(req.body.enquiry_id),
+                fetchEnquiry = await this.b2bEnquiryModel.fetchFirstObj({ 'id': enquiry_id }, this.tableConstants.C2C_B2B_ENQUIRES);
+
+            if (!fetchEnquiry) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_B2BENQUIRY_ID')
+            }
+
+            replyData.enquiry_id = enquiry_id;
+
+
+            /** Code for email  */
+            const mailOptions = {
+                from: process.env.SMTP_FROM_MAIL, // Sender address 
+                to: fetchEnquiry.email, // Receiver email
+                subject: 'Support revert - ' + process.env.APP_NAME,
+                template: 'replyenquiry', // The name of the template file i.e replyenquiry.handlebars
+                context: {
+                    description: reply,
+                    email: email,
+                    admin_base_url: process.env.ASSETS_URL_BASE,
+                    app_name: process.env.APP_NAME
+                }
+            };
+
+            /** Send email code  */
+            return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+
+                if (emailReturn.status) {
+
+                    const saveReply = await this.b2bEnquiryModel.createObj(replyData, this.tableConstants.C2C_B2B_ENQUIRES)
+
+                    if (saveReply) {
+                        return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                    }
+
+                } else {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+
+                }
+            })
+
+        } catch (error) {
+            this.logger.error(error); // error case 
+            return error;
+        }
+    }
 }
 
 module.exports = b2bEnquiryService;

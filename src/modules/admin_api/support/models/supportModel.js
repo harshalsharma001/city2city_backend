@@ -17,18 +17,18 @@ class supportModel extends BaseModel {
         let result = this.db(tableName)
         if (count === 1) {
             result.count(`${tableName}.id as support_count`)
-            .leftJoin(`${this.tableConstants.C2C_USERS} as users`, 'users.id', `${tableName}.user_id`)
-            .leftJoin(`${this.tableConstants.C2C_SUPPORT_CATEGORIES} as s_category`, 's_category.id', `${tableName}.support_category_id`)
-            .where(where)
+                .leftJoin(`${this.tableConstants.C2C_USERS} as users`, 'users.id', `${tableName}.user_id`)
+                .leftJoin(`${this.tableConstants.C2C_SUPPORT_CATEGORIES} as s_category`, 's_category.id', `${tableName}.support_category_id`)
+                .where(where)
         } else {
             result.select(`${tableName}.id`, `${tableName}.user_id`, `${tableName}.support_category_id`, `${tableName}.title`, `${tableName}.description`, 'email', 'first_name', 'last_name', this.db.raw(`CASE WHEN users.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', users.image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS profile_image`), `s_category.name`)
-            .leftJoin(`${this.tableConstants.C2C_USERS} as users`, 'users.id', `${tableName}.user_id`)
-            .leftJoin(`${this.tableConstants.C2C_SUPPORT_CATEGORIES} as s_category`, 's_category.id', `${tableName}.support_category_id`)
-            .where(where)
-            .limit(limit)
-            .offset(offset)
+                .leftJoin(`${this.tableConstants.C2C_USERS} as users`, 'users.id', `${tableName}.user_id`)
+                .leftJoin(`${this.tableConstants.C2C_SUPPORT_CATEGORIES} as s_category`, 's_category.id', `${tableName}.support_category_id`)
+                .where(where)
+                .limit(limit)
+                .offset(offset)
         }
-       
+
         return result.then((res) => {
             if (count === 1) {
                 return res.length == 0 ? 0 : res[0].support_count
@@ -36,6 +36,18 @@ class supportModel extends BaseModel {
                 return res
             }
         })
+    }
+
+    fetchSupportData(where, tableName = this.table) {
+        return this.db(tableName)
+
+            .leftJoin(`${this.tableConstants.C2C_USERS} as users`, 'users.id', `${tableName}.user_id`)
+            .select('users.email')
+            .where(where)
+            .first()
+            .then((res) => {
+                return res;
+            });
     }
 }
 
