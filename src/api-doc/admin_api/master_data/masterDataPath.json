@@ -175,7 +175,8 @@
                             "required": [
                                 "vehicle_name",
                                 "vehicle_description",
-                                "time"
+                                "time",
+                                "size"
                             ],
                             "properties": {
                                 "vehicle_id": {
@@ -217,6 +218,20 @@
                                     "errorMessage": {
                                         "type": "The time field must be an integer",
                                         "description": "Enter minimum time"
+                                    }
+                                },
+                                "size": {
+                                    "type": "string",
+                                    "enum": [
+                                        "1",
+                                        "2",
+                                        "3",
+                                        "4",
+                                        "5"
+                                    ],
+                                    "errorMessage": {
+                                        "type": "The status field must be a string",
+                                        "enum": "Size must be 1, 2, 3, 4 or 5"
                                     }
                                 }
                             }

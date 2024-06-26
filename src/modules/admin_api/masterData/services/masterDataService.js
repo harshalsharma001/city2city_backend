@@ -70,6 +70,7 @@ class masterDataService {
             const currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
                 vehicle_name = requestData.vehicle_name,
                 time = requestData.time,
+                size = requestData.size,
                 vehicle_description = requestData.vehicle_description;
 
             // Check user type
@@ -80,6 +81,7 @@ class masterDataService {
             /** Data for insert  **/
             let vehicleDataObj = {
                 'time': time,
+                'size': size,
                 'vehicle_description': vehicle_description,
                 'vehicle_name': vehicle_name
             };
@@ -357,7 +359,7 @@ class masterDataService {
 
             // If any unexpected keys are present, return an error
             if (!allowedKeyName.includes(refKey)) {
-              
+
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_KEY_NAME')
             }
 

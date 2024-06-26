@@ -277,7 +277,7 @@ class authApiService {
                 "location": location,
                 "latitude": latitude,
                 "longitude": longitude,
-                "unique_id": await this.commonHelpers.generateRandomNumericStringFromTime(8, 'D'),
+                "unique_id": await this.commonHelpers.generateRandomNumericStringFromTime(8, first_name.substring(0, 1).toUpperCase()) + last_name.substring(0, 1).toUpperCase(),
                 'company_name': company_name,
                 'signup_type': signup_type,
                 'user_role': 'driver',

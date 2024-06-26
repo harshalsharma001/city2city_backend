@@ -37,6 +37,7 @@ class masterApiService {
                 "id",
                 "vehicle_image",
                 "vehicle_name",
+                "size",
                 "vehicle_description",
                 "time",
                 "created_at",
@@ -235,7 +236,7 @@ class masterApiService {
                 }
                 where.option_name = req.query.option_name
             }
-            
+
             const fetchCommission = await this.baseModel.fetchObj(where, this.tableConstants.C2C_OPTIONS);
 
             for (let index = 0; index < fetchCommission.length; index++) {
@@ -348,7 +349,7 @@ class masterApiService {
         }
     }
 
-    async faqList(req){
+    async faqList(req) {
         try {
             const fetchFaq = await this.baseModel.fetchAll(this.tableConstants.C2C_FAQ, 'desc');
 
