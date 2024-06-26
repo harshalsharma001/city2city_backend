@@ -38,6 +38,7 @@ class masterDataModel extends BaseModel {
             "vehicle_name",
             "vehicle_description",
             "time",
+            "size",
             "is_active",
             this.db.raw(`IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', vehicle_image), vehicle_image) AS vehicle_image`)
         ];
