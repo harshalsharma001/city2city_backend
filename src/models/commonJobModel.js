@@ -36,7 +36,7 @@ class jobModel extends BaseModel {
         let vehicle_type_id = await this.commonHelpers.decrypt(requestData.vehicle_type_id);
         let categories_type_id = await this.commonHelpers.decrypt(requestData.category_type_id);
 
-        let query = { "categories.id": categories_type_id, "dps.vehicle_type_id": vehicle_type_id, "ds.status": this.commonConstants.DRIVER_SERVICE_STATUS.APPROVED, "uv.status": this.commonConstants.DRIVER_SERVICE_STATUS.APPROVED };
+        let query = { "users.is_active": this.commonConstants.STATUS.YES, "users.is_deleted": this.commonConstants.STATUS.NO, "categories.id": categories_type_id, "dps.vehicle_type_id": vehicle_type_id, "ds.status": this.commonConstants.DRIVER_SERVICE_STATUS.APPROVED, "uv.status": this.commonConstants.DRIVER_SERVICE_STATUS.APPROVED };
 
         try {
 
@@ -53,7 +53,7 @@ class jobModel extends BaseModel {
             const rating = `CalculateUserRating(ds.driver_id) AS rating`
 
             const column = `(CASE WHEN(image != "" ) THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg'
-                END ) AS image,driver_avail.time_slots,users.email,users.id,users.first_name,users.last_name,users.radius,users.dial_code,users.phone_number,${distanceColumn}, ${rating}, 
+                END ) AS image,driver_avail.time_slots,users.email,users.id,users.first_name,users.last_name,users.radius,users.dial_code,users.phone_number,vi.vehicle_name, ${distanceColumn}, ${rating}, 
                 (
                     CASE
                         WHEN COUNT(DISTINCT user_doc.status) = 1 AND MAX(user_doc.status) = 'approved' THEN 'approved'
@@ -72,13 +72,26 @@ class jobModel extends BaseModel {
 
             prepareQuery.innerJoin(`${tableConstants.C2C_USER_VEHICLES} as uv`, "uv.user_id", "users.id")
 
-            prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_PRICE_SETTING} as dps`, "dps.driver_id", "users.id")
+            prepareQuery.innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as vi`, "vi.id", "uv.vehicle_type_id")
 
-            // prepareQuery.innerJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "users.id");
+            prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_PRICE_SETTING} as dps`, "dps.driver_id", "users.id")
 
             prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_AVAILABILITY} as driver_avail`, "driver_avail.driver_id", "users.id");
 
             prepareQuery.innerJoin(`${tableConstants.C2C_USER_DOCUMENTS} as user_doc`, `user_doc.user_id`, `users.id`)
+
+            prepareQuery.innerJoin(
+                this.db.select('uv.user_id', this.db.raw('MIN(vi.size) as min_size'))
+                    .from(`${tableConstants.C2C_USER_VEHICLES} as uv`)
+                    .innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as vi`, 'vi.id', 'uv.vehicle_type_id')
+                    .groupBy('uv.user_id')
+                    .as('min_vi'),
+                function () {
+                    this.on('uv.user_id', '=', 'min_vi.user_id')
+                        .andOn('vi.size', '=', 'min_vi.min_size');
+                }
+            )
+
             prepareQuery.where(query)
             prepareQuery.andWhere({ "days": currentDayName })
 
@@ -92,13 +105,6 @@ class jobModel extends BaseModel {
 
             }
 
-            // prepareQuery.andWhere('start_time', '<', req.query.availability_time);
-            // prepareQuery.andWhere('end_time', '>', req.query.availability_time);
-
-            // prepareQuery.whereRaw(`JSON_EXTRACT(driver_avail.time_slots, '$[*].start_time') <= ?`, [req.query.availability_time])
-            // prepareQuery.whereRaw(`JSON_EXTRACT(driver_avail.time_slots, '$[*].end_time') >= ?`, [req.query.availability_time])
-
-
             prepareQuery.andWhere(function () {
                 this.where(function () {
                     this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= '${requestData.availability_time}'`)
@@ -108,7 +114,6 @@ class jobModel extends BaseModel {
                         .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= '${requestData.availability_time}'`);
                 });
             })
-
 
             prepareQuery.groupBy('users.id')
             prepareQuery.havingRaw('distance <= radius');
@@ -120,75 +125,18 @@ class jobModel extends BaseModel {
                     if (res != undefined) {
                         for (let index = 0; index < res.length; index++) {
 
-                            // if (res[index].email !== undefined && res[index].email !== "") {
-                            //     const emailIndex = res[index].email.indexOf('@');
-                            //     if (emailIndex !== -1) {
-                            //         const beforeText = res[index].email.slice(0, emailIndex);
-                            //         let maskedPart = '';
-                            //         if (beforeText.length > 2) {
-                            //             maskedPart = 'x'.repeat(beforeText.length - 2) + beforeText.slice(-2); // Mask all characters except the last two
-                            //         } else {
-                            //             maskedPart = 'x'.repeat(beforeText.length); // Mask all characters if there are only two characters before '@'
-                            //         }
-                            //         const domainPart = res[index].email.slice(emailIndex);
-                            //         res[index].email = maskedPart + domainPart;
-                            //     } else {
-                            //         // Return the original email if '@' is not found
-                            //         res[index].email = res[index].email;
-                            //     }
-                            // }
-
-                            if (res[index].email !== undefined && res[index].email !== "") {
+                            //Manage email visible like that xxx@mailinator.com
+                            if (res[index].email != undefined && res[index].email != "") {
                                 const emailIndex = res[index].email.indexOf('@');
                                 if (emailIndex !== -1) {
                                     const beforeText = res[index].email.slice(0, emailIndex);
-                                    let maskedPart = '';
-                                    if (beforeText.length > 2) {
-                                        maskedPart = 'x'.repeat(beforeText.length - 2); // Mask all characters except the first two
-                                    } else if (beforeText.length === 2) {
-                                        maskedPart = 'XX'; // Mask entire username if exactly 2 characters before '@'
-                                    } else {
-                                        maskedPart = 'x'.repeat(beforeText.length); // Mask all characters if there are fewer than two characters before '@'
-                                    }
+                                    const replacText = 'x'.repeat(beforeText.length);
                                     const domainPart = res[index].email.slice(emailIndex);
-                                    res[index].email = beforeText.slice(0, 2) + maskedPart + domainPart;
+                                    res[index].email = replacText + domainPart;
                                 } else {
-                                    // Return the original email if '@' is not found
-                                    res[index].email = res[index].email;
+                                    res[index].email = res[index].email; // Return the original email if '@' is not found
                                 }
                             }
-
-                            // if (res[index].email != undefined && res[index].email != "") {
-                            //     const emailIndex = res[index].email.indexOf('@');
-                            //     if (emailIndex !== -1) {
-                            //         const beforeText = res[index].email.slice(0, emailIndex);
-                            //         let maskedPart = '';
-                            //         console.log("beforeText.length", beforeText.length);
-                            //         if (beforeText.length > 2) {
-                            //             maskedPart = 'x'.repeat(beforeText.length - 2); // Mask all characters except the first two
-                            //         } else {
-                            //             maskedPart = 'x'.repeat(beforeText.length); // Mask all characters if there are only two characters before '@'
-                            //         }
-                            //         const domainPart = res[index].email.slice(emailIndex);
-                            //         res[index].email = beforeText.slice(0, 2) + maskedPart + domainPart;
-                            //     } else {
-                            //         // // Return the original email if '@' is not found
-                            //         res[index].email = res[index].email;
-                            //     }
-                            // }
-
-                            // //Manage email visible like that xxx@mailinator.com
-                            // if (res[index].email != undefined && res[index].email != "") {
-                            //     const emailIndex = res[index].email.indexOf('@');
-                            //     if (emailIndex !== -1) {
-                            //         const beforeText = res[index].email.slice(0, emailIndex);
-                            //         const replacText = 'x'.repeat(beforeText.length);
-                            //         const domainPart = res[index].email.slice(emailIndex);
-                            //         res[index].email = replacText + domainPart;
-                            //     } else {
-                            //         res[index].email = res[index].email; // Return the original email if '@' is not found
-                            //     }
-                            // }
 
                             //manage phone number like that xxxxxxx2134
                             if (res[index].phone_number != undefined && res[index].phone_number != "") {

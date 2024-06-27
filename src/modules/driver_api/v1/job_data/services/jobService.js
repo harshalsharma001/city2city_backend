@@ -394,7 +394,7 @@ class jobService {
 
             let updateCondition;
             var notificationData = {
-                "sender_id": jobData.driver_id,
+                "sender_id": userData.user_id,
                 "receiver_id": jobData.user_id,
                 "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
                 "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
@@ -413,7 +413,9 @@ class jobService {
                 notificationData.description = `<strong>${userDetail.first_name} ${userDetail.last_name}</strong> ${localeService.translate("NOTIFY_JOB_ACCEPTED")}`
 
                 await this.jobModel.deleteObj({ 'job_id': jobId }, this.tableConstants.C2C_JOB_ASSIGNMENTS);
+                await this.jobModel.deleteObj({ 'job_id': jobId }, this.tableConstants.C2C_JOB_CANCELLATIONS);
 
+                await this.commonHelpers.setNotification(notificationData);
             } else {
                 updateCondition = { request_status: requestData.request_status }
                 // add data into cancellation table 
@@ -428,7 +430,9 @@ class jobService {
                 await this.jobModel.deleteObj({ 'job_id': jobId, 'driver_id': userData.user_id }, this.tableConstants.C2C_JOB_ASSIGNMENTS);
             }
 
-            await this.commonHelpers.setNotification(notificationData);
+            if (userData.user_id == jobData.driver_id && requestData.request_status != this.commonConstants.JOB.REQUEST_STATUS.ACCEPT) {
+                await this.commonHelpers.setNotification(notificationData);
+            }
 
             // Update request status 
             let updateResult = await this.jobModel.updateObj(updateCondition, where, this.tableConstants.C2C_JOBS);
