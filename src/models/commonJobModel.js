@@ -53,7 +53,7 @@ class jobModel extends BaseModel {
             const rating = `CalculateUserRating(ds.driver_id) AS rating`
 
             const column = `(CASE WHEN(image != "" ) THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg'
-                END ) AS image,driver_avail.time_slots,users.email,users.id,users.first_name,users.last_name,users.radius,users.dial_code,users.phone_number,${distanceColumn}, ${rating}, 
+                END ) AS image,driver_avail.time_slots,users.email,users.id,users.first_name,users.last_name,users.radius,users.dial_code,users.phone_number,vi.vehicle_name, ${distanceColumn}, ${rating}, 
                 (
                     CASE
                         WHEN COUNT(DISTINCT user_doc.status) = 1 AND MAX(user_doc.status) = 'approved' THEN 'approved'
@@ -72,13 +72,26 @@ class jobModel extends BaseModel {
 
             prepareQuery.innerJoin(`${tableConstants.C2C_USER_VEHICLES} as uv`, "uv.user_id", "users.id")
 
-            prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_PRICE_SETTING} as dps`, "dps.driver_id", "users.id")
+            prepareQuery.innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as vi`, "vi.id", "uv.vehicle_type_id")
 
-            // prepareQuery.innerJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "users.id");
+            prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_PRICE_SETTING} as dps`, "dps.driver_id", "users.id")
 
             prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_AVAILABILITY} as driver_avail`, "driver_avail.driver_id", "users.id");
 
             prepareQuery.innerJoin(`${tableConstants.C2C_USER_DOCUMENTS} as user_doc`, `user_doc.user_id`, `users.id`)
+
+            prepareQuery.innerJoin(
+                this.db.select('uv.user_id', this.db.raw('MIN(vi.size) as min_size'))
+                    .from(`${tableConstants.C2C_USER_VEHICLES} as uv`)
+                    .innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as vi`, 'vi.id', 'uv.vehicle_type_id')
+                    .groupBy('uv.user_id')
+                    .as('min_vi'),
+                function () {
+                    this.on('uv.user_id', '=', 'min_vi.user_id')
+                        .andOn('vi.size', '=', 'min_vi.min_size');
+                }
+            )
+
             prepareQuery.where(query)
             prepareQuery.andWhere({ "days": currentDayName })
 
@@ -92,13 +105,6 @@ class jobModel extends BaseModel {
 
             }
 
-            // prepareQuery.andWhere('start_time', '<', req.query.availability_time);
-            // prepareQuery.andWhere('end_time', '>', req.query.availability_time);
-
-            // prepareQuery.whereRaw(`JSON_EXTRACT(driver_avail.time_slots, '$[*].start_time') <= ?`, [req.query.availability_time])
-            // prepareQuery.whereRaw(`JSON_EXTRACT(driver_avail.time_slots, '$[*].end_time') >= ?`, [req.query.availability_time])
-
-
             prepareQuery.andWhere(function () {
                 this.where(function () {
                     this.whereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[0].start_time')) <= '${requestData.availability_time}'`)
@@ -108,7 +114,6 @@ class jobModel extends BaseModel {
                         .andWhereRaw(`JSON_UNQUOTE(JSON_EXTRACT(time_slots, '$[1].end_time')) >= '${requestData.availability_time}'`);
                 });
             })
-
 
             prepareQuery.groupBy('users.id')
             prepareQuery.havingRaw('distance <= radius');
