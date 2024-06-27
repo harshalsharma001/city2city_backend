@@ -104,7 +104,7 @@ class b2bEnquiryService {
                 template: 'replyenquiry', // The name of the template file i.e replyenquiry.handlebars
                 context: {
                     description: reply,
-                    email: email,
+                    email: fetchEnquiry.email,
                     admin_base_url: process.env.ASSETS_URL_BASE,
                     app_name: process.env.APP_NAME
                 }
@@ -115,7 +115,7 @@ class b2bEnquiryService {
 
                 if (emailReturn.status) {
 
-                    const saveReply = await this.b2bEnquiryModel.createObj(replyData, this.tableConstants.C2C_B2B_ENQUIRES)
+                    const saveReply = await this.b2bEnquiryModel.createObj(replyData, this.tableConstants.C2C_REPLIES)
 
                     if (saveReply) {
                         return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')

@@ -4219,6 +4219,22 @@
                     "errorMessage": {
                       "type": "The phone number field must be a string"
                     }
+                  },
+                  "company_name": {
+                    "type": "string",
+                    "maxLength": 50,
+                    "errorMessage": {
+                      "type": "The company name field must be a string",
+                      "maxLength": "Company name may have maximum 50 digits."
+                    }
+                  },
+                  "estimated_stops": {
+                    "type": "string",
+                    "maxLength": 25,
+                    "errorMessage": {
+                      "type": "The estimated stops field must be a string",
+                      "maxLength": "Estimated stops may have maximum 25 digits."
+                    }
                   }
                 }
               }

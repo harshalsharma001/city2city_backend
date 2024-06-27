@@ -514,6 +514,8 @@ class jobApiService {
                 'dial_code ': req.body.dial_code,
                 'country_code ': req.body.country_code,
                 'phone_number ': req.body.phone_number,
+                'company_name ': req.body.company_name,
+                'estimated_stops ': req.body.estimated_stops,
                 'created_at ': this.DateTimeUtil.getCurrentTimeObjForDB(),
             };
 
@@ -817,7 +819,7 @@ class jobApiService {
 
         var jobId = this.commonHelpers.decrypt(req.params.job_id),
             userId = req.user.user_id,
-            jobData = await this.jobApiModel.fetchObjWithSingleRecord({ 'id': jobId, 'user_id': userId }, ['id', 'job_status', 'driver_id','source_location','destination_location','availability_date','availability_time','amount'], this.tableConstants.C2C_JOBS),
+            jobData = await this.jobApiModel.fetchObjWithSingleRecord({ 'id': jobId, 'user_id': userId }, ['id', 'job_status', 'driver_id', 'source_location', 'destination_location', 'availability_date', 'availability_time', 'amount'], this.tableConstants.C2C_JOBS),
             currentYear = this.DateTimeUtil.getCurrentYear(),
             nextYear = this.DateTimeUtil.getNextYear();
 

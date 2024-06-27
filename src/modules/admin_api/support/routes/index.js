@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { replySupportValidator } from "../validators/replySupportValidator";
 
 // create object for support controller routes
 const support = new Router();
@@ -24,6 +25,6 @@ support.get('/support-category-list', checkApiHeaders, jwtVerifyToken, verifyAcc
 support.delete('/delete-support-data', checkApiHeaders, jwtVerifyToken, (req, res, next) => { supportController.deleteSupportData(req, res, next); });
 
 // Routes to reply support email
-support.post('/reply-support', checkApiHeaders, jwtVerifyToken, (req, res, next) => { supportController.replySupport(req, res, next); });
+support.post('/reply-support', checkApiHeaders, jwtVerifyToken, replySupportValidator, (req, res, next) => { supportController.replySupport(req, res, next); });
 
 export { support };
