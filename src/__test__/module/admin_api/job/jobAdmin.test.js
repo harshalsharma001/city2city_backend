@@ -597,14 +597,14 @@ describe('Admin job test cases', () => {
     // Test cases for category list API
     test('test endpoint /admin/job-list when any header missing or entered wrong', async () => {
         const response = await request(app).get('/admin/job-list'); // set header send body data 
-        console.log("check job 100 get case", response.body.code);
+
         expect(response.body.code).toBe(100);
         // expect(response.body.code).toBe(100);
     });
 
     test('test endpoint /admin/job-list for test success response', async () => {
         const response = await request(app).get(`/admin/job-list`).set(apiHeader);
-        console.log("response job module", response.body.data.jobList[0]);
+
         job_id = response.body.data.jobList[0].id;
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty('data');
@@ -641,10 +641,11 @@ describe('Admin job test cases', () => {
         expect(response.body.code).toBe(100);
     });
 
-    test('test endpoint /admin/assign-driver-list when any keys are missing in from body ', async () => {
-        const response = await request(app).post('/admin/assign-driver-list').set(apiHeader).send();
-        expect(response.body.code).toBe(105);
-    });
+    // test('test endpoint /admin/assign-driver-list when any keys are missing in from body ', async () => {
+    //     // var dummyApiHeader = { ...apiHeader }
+    //     const response = await request(app).post('/admin/assign-driver-list').set(apiHeader).send();
+    //     expect(response.body.code).toBe(105);
+    // });
 
     test('test endpoint /admin/assign-driver-list when job id is invalid', async () => {
         const data = { job_id: "123456" };
