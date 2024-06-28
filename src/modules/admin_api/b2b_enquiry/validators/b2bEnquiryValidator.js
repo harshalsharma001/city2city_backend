@@ -6,11 +6,11 @@ const schema = {
     properties: {
         reply: {
             type: "string",
-            minLength: 5,
+            minLength: 2,
             maxLength: 500,
             errorMessage: {
                 type: 'The reply field must be a string',
-                minLength: "Reply should have minimum 5 characters.",
+                minLength: "Reply should have minimum 2 characters.",
                 maxLength: "Reply may have maximum 500 characters."
             },
         },
