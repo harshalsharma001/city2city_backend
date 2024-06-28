@@ -109,14 +109,15 @@ class supportService {
     async replySupport(req) {
         try {
             const reply = req.body.reply,
-                email = req.body.email,
                 replyData = {
                     'type': this.commonConstants.REPLY_TYPE.SUPPORT,
                     'reply': reply
                 },
                 support_id = await this.commonHelpers.decrypt(req.body.support_id),
-                fetchSupport = await this.supportModel.fetchSupportData({ 'c2c_supports.id': support_id }, this.tableConstants.C2C_SUPPORTS);
-            // console.log("fetchSupport", fetchSupport);
+                fetchSupport = await this.supportModel.fetchSupportData({ 'c2c_supports.id': support_id }, this.tableConstants.C2C_SUPPORTS),
+                currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear();
+
             if (!fetchSupport) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_SUPPORT_ID')
             }
@@ -130,15 +131,18 @@ class supportService {
                 template: 'replysupport', // The name of the template file i.e replysupport.handlebars
                 context: {
                     description: reply,
-                    email: email,
+                    title: fetchSupport.title,
+                    email: fetchSupport.email,
                     admin_base_url: process.env.ASSETS_URL_BASE,
-                    app_name: process.env.APP_NAME
+                    app_name: process.env.APP_NAME,
+                    currentYear: currentYear,
+                    nextYear: nextYear
                 }
             };
 
             /** Send email code  */
             return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-                console.log("emailReturn", emailReturn);
+
                 if (emailReturn.status) {
 
                     const saveReply = await this.supportModel.createObj(replyData, this.tableConstants.C2C_REPLIES);

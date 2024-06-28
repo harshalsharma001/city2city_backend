@@ -670,7 +670,7 @@ class commonJobService {
                             "type_id": jobData,
                             "title": "Job offer",
                             "action": "job_offer",
-                            "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
+                            "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
                         }
                         await this.commonHelpers.setNotification(notificationData);
 

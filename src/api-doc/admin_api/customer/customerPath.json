@@ -781,7 +781,8 @@
                                         "type": "The reply field must be a string",
                                         "minLength": "Reply should have minimum 5 characters.",
                                         "maxLength": "Reply may have maximum 500 characters."
-                                    }
+                                    },
+                                    "description": "Max reply limit is 500"
                                 },
                                 "enquiry_id": {
                                     "type": "string",
