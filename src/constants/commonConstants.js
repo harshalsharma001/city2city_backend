@@ -18,7 +18,10 @@ const commonConstants = {
         NORMAL: 'normal',
         SOCIAL: 'social',
     },
-
+    REPLY_TYPE: {
+        SUPPORT: 'support',
+        ENQUIRY: 'enquiry'
+    },
 
     USER_TYPE: {
         CUSTOMER: 'customer',

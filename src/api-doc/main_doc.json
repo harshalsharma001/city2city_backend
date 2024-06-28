@@ -554,6 +554,11 @@
                 "$ref": "././admin_api/customer/customerPath.json#/components/delete-b2bEnquiry"
             }
         },
+        "/admin/reply-enquiry": {
+            "post": {
+                "$ref": "././admin_api/customer/customerPath.json#/components/reply-enquiry"
+            }
+        },
         "/admin/dashboard-data": {
             "get": {
                 "$ref": "././admin_api/setting/settingPath.json#/components/dashboard-data"
@@ -582,6 +587,11 @@
         "/admin/support-category-list": {
             "get": {
                 "$ref": "././admin_api/support/supportPath.json#/components/support-category-list"
+            }
+        },
+        "/admin/reply-support": {
+            "post": {
+                "$ref": "././admin_api/support/supportPath.json#/components/reply-support"
             }
         },
         "/admin/delete-support-data": {

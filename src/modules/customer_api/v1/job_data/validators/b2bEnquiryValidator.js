@@ -77,6 +77,22 @@ const schema = {
                 maxLength: 'Phone number may have maximum 15 digits.'
             },
         },
+        company_name: {
+            type: "string",
+            maxLength: 50,
+            errorMessage: {
+                type: 'The company name field must be a string',
+                maxLength: 'Company name may have maximum 50 digits.'
+            },
+        },
+        estimated_stops: {
+            type: "string",
+            maxLength: 25,
+            errorMessage: {
+                type: 'The estimated stops field must be a string',
+                maxLength: 'Estimated stops may have maximum 25 digits.'
+            },
+        },
     },
 
     required: ["category_id", "description", "full_name", "email", "dial_code", "country_code", "phone_number"], /** Set required paramenter */

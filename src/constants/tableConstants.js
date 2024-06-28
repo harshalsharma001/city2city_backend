@@ -34,10 +34,11 @@ const tableConstants = {
     C2C_JOB_ASSIGNMENTS: "c2c_job_assignments",
     C2C_STATIC_RATINGS: "c2c_static_ratings",
     C2C_OPTIONS: "c2c_options",
-    C2C_TUTORIAL:"c2c_tutorials",
-    C2C_SUPPORT_CATEGORIES:"c2c_support_categories",
-    C2C_FAQ:"c2c_faqs",
-    C2C_JOB_HISTORY:"c2c_job_history"
+    C2C_TUTORIAL: "c2c_tutorials",
+    C2C_SUPPORT_CATEGORIES: "c2c_support_categories",
+    C2C_FAQ: "c2c_faqs",
+    C2C_JOB_HISTORY: "c2c_job_history",
+    C2C_REPLIES: "c2c_replies"
 
 };
 export default tableConstants;

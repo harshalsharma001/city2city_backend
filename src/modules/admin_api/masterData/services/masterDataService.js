@@ -211,18 +211,6 @@ class masterDataService {
             // Fetch vehicle type list based on the query conditions
             const vehicleListData = await this.masterDataModel.getVehicleTypeList();
 
-            // let vehicleList = {};
-            // // Encrypt vehicle id
-            // console.log("vehicleListData", vehicleListData);
-            // if (vehicleListData) {
-            //     vehicleList = vehicleListData.map((item) => ({
-            //         ...item,
-            //         // Encrypt vehicle id using commonHelpers
-            //         id: this.commonHelpers.encrypt(item.id)
-            //     }));
-            // }
-
-            // console.log("vehicleListData", vehicleListData);
             for (let index = 0; index < vehicleListData.length; index++) {
                 const element = vehicleListData[index];
                 element.id = await this.commonHelpers.encrypt(element.id);

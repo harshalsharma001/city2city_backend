@@ -556,6 +556,8 @@
                                                             "dial_code": "+91",
                                                             "country_code": "IN",
                                                             "phone_number": "989675643",
+                                                            "company_name": null,
+                                                            "estimated_stops": null,
                                                             "category": "Prescription & medicinal Delivery Service"
                                                         }
                                                     ],
@@ -733,6 +735,157 @@
                                     },
                                     {
                                         "description": "Invalid b2b enquiry id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 222
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "reply-enquiry": {
+            "summary": "Reply enquiry",
+            "description": "Reply enquiry API",
+            "tags": [
+                "Admin- Customer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "reply",
+                                "enquiry_id"
+                            ],
+                            "properties": {
+                                "reply": {
+                                    "type": "string",
+                                    "minLength": 5,
+                                    "maxLength": 500,
+                                    "errorMessage": {
+                                        "type": "The reply field must be a string",
+                                        "minLength": "Reply should have minimum 5 characters.",
+                                        "maxLength": "Reply may have maximum 500 characters."
+                                    }
+                                },
+                                "enquiry_id": {
+                                    "type": "string",
+                                    "minLength": 5,
+                                    "maxLength": 10,
+                                    "errorMessage": {
+                                        "type": "The enquiry id field must be a string",
+                                        "minLength": "Enquiry id should have minimum 5 characters.",
+                                        "maxLength": "Enquiry id may have maximum 10 characters."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "Enquiry replyed successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid enquiry id",
                                         "type": "object",
                                         "properties": {
                                             "code": {
