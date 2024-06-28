@@ -87,12 +87,13 @@ class b2bEnquiryService {
                     'reply': reply
                 },
                 enquiry_id = await this.commonHelpers.decrypt(req.body.enquiry_id),
-                fetchEnquiry = await this.b2bEnquiryModel.fetchFirstObj({ 'id': enquiry_id }, this.tableConstants.C2C_B2B_ENQUIRES);
-
+                fetchEnquiry = await this.b2bEnquiryModel.fetchFirstObj({ 'id': enquiry_id }, this.tableConstants.C2C_B2B_ENQUIRES),
+                currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear();
             if (!fetchEnquiry) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_B2BENQUIRY_ID')
             }
-
+            const fetchCategory = await this.b2bEnquiryModel.fetchFirstObj({ 'id': fetchEnquiry.B2B_category_id }, this.tableConstants.C2C_MASTER_DATA);
             replyData.enquiry_id = enquiry_id;
 
 
@@ -104,9 +105,12 @@ class b2bEnquiryService {
                 template: 'replyenquiry', // The name of the template file i.e replyenquiry.handlebars
                 context: {
                     description: reply,
+                    category: fetchCategory.value_name,
                     email: fetchEnquiry.email,
                     admin_base_url: process.env.ASSETS_URL_BASE,
-                    app_name: process.env.APP_NAME
+                    app_name: process.env.APP_NAME,
+                    currentYear: currentYear,
+                    nextYear: nextYear
                 }
             };
 
