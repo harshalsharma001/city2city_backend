@@ -23650,7 +23650,8 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "amount"
+                  "amount",
+                  "commission"
                 ],
                 "properties": {
                   "amount": {
@@ -23658,6 +23659,13 @@
                     "example": "0.5",
                     "errorMessage": {
                       "type": "The amount field must be a number"
+                    }
+                  },
+                  "commission": {
+                    "type": "number",
+                    "example": "2",
+                    "errorMessage": {
+                      "type": "The commission field must be a number"
                     }
                   }
                 }

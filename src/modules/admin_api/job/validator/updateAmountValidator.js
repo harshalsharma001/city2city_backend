@@ -10,10 +10,20 @@ const schema = {
             errorMessage: {
                 type: 'The amount field must be a number',
             },
+        },
+        commission: {
+            type: "number",
+            maximum: 100,
+            minimum: 0,
+            errorMessage: {
+                type: 'The commission field must be a number',
+                maximum: 'Commission can not be greater then 100',
+                minimum: 'Commission can not be less then 0',
+            },
         }
     },
 
-    required: ["amount"], /** Set required paramenter */
+    required: ["amount", "commission"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true **/
 }
 
