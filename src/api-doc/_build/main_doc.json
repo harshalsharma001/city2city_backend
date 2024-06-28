@@ -18911,6 +18911,8 @@
                                 "dial_code": "+91",
                                 "country_code": "IN",
                                 "phone_number": "989675643",
+                                "company_name": null,
+                                "estimated_stops": null,
                                 "category": "Prescription & medicinal Delivery Service"
                               }
                             ],
@@ -19059,6 +19061,159 @@
           },
           "401": {
             "description": "Invalid Api Key or token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/reply-enquiry": {
+      "post": {
+        "summary": "Reply enquiry",
+        "description": "Reply enquiry API",
+        "tags": [
+          "Admin- Customer"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "reply",
+                  "enquiry_id"
+                ],
+                "properties": {
+                  "reply": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 500,
+                    "errorMessage": {
+                      "type": "The reply field must be a string",
+                      "minLength": "Reply should have minimum 5 characters.",
+                      "maxLength": "Reply may have maximum 500 characters."
+                    }
+                  },
+                  "enquiry_id": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 10,
+                    "errorMessage": {
+                      "type": "The enquiry id field must be a string",
+                      "minLength": "Enquiry id should have minimum 5 characters.",
+                      "maxLength": "Enquiry id may have maximum 10 characters."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Enquiry replyed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid enquiry id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 222
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
             "content": {
               "application/json": {
                 "schema": {
@@ -19859,6 +20014,159 @@
                             "api access key is missing."
                           ]
                         }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/reply-support": {
+      "post": {
+        "summary": "Reply support",
+        "description": "Reply support API",
+        "tags": [
+          "Admin- Support"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "reply",
+                  "support_id"
+                ],
+                "properties": {
+                  "reply": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 500,
+                    "errorMessage": {
+                      "type": "The reply field must be a string",
+                      "minLength": "Reply should have minimum 5 characters.",
+                      "maxLength": "Reply may have maximum 500 characters."
+                    }
+                  },
+                  "support_id": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 10,
+                    "errorMessage": {
+                      "type": "The support id field must be a string",
+                      "minLength": "Support id should have minimum 5 characters.",
+                      "maxLength": "Support id may have maximum 10 characters."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Support replyed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid support id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 246
+                        },
+                        "data": {}
                       }
                     }
                   ]
@@ -22493,11 +22801,25 @@
                       "type": "The driver id field must be a string"
                     }
                   },
+                  "is_price_modified": {
+                    "type": "boolean",
+                    "description": "If admin update amount & commission then send true",
+                    "errorMessage": {
+                      "type": "Is price modified field must be a boolean"
+                    }
+                  },
                   "amount": {
                     "type": "number",
                     "example": "700",
                     "errorMessage": {
                       "type": "The amount field must be a number"
+                    }
+                  },
+                  "commission": {
+                    "type": "number",
+                    "example": "2",
+                    "errorMessage": {
+                      "type": "The commission field must be a number"
                     }
                   },
                   "customer_id": {

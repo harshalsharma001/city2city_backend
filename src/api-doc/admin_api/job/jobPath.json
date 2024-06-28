@@ -1250,11 +1250,25 @@
 										"type": "The driver id field must be a string"
 									}
 								},
+								"is_price_modified": {
+									"type": "boolean",
+									"description": "If admin update amount & commission then send true",
+									"errorMessage": {
+										"type": "Is price modified field must be a boolean"
+									}
+								},
 								"amount": {
 									"type": "number",
 									"example": "700",
 									"errorMessage": {
 										"type": "The amount field must be a number"
+									}
+								},
+								"commission": {
+									"type": "number",
+									"example": "2",
+									"errorMessage": {
+										"type": "The commission field must be a number"
 									}
 								},
 								"customer_id": {

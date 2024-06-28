@@ -288,6 +288,27 @@ const schema = {
                 type: 'The total distance field must be a required',
 
             }
+        },
+        is_price_modified: {
+            type: "boolean",
+            example: "false"
+        },
+        is_price_modified: {
+            type: "boolean",
+            errorMessage: {
+                type: 'Is price modified field must be a boolean',
+            },
+
+        },
+        commission: {
+            type: "number",
+            maximum: 100,
+            minimum: 0,
+            errorMessage: {
+                type: 'The commission field must be a number',
+                maximum: 'Commission can not be greater then 100',
+                minimum: 'Commission can not be less then 0',
+            },
         }
     },
 

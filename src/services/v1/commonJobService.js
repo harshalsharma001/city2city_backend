@@ -222,18 +222,22 @@ class commonJobService {
                 helper_id = this.commonHelpers.decrypt(req.body.helper_id),
                 add_stop = req.body.add_stop,
                 customer_id = this.commonHelpers.decrypt(req.body.customer_id),
-                // amount = req.body.amount,
+                new_amount = req.body.amount,
                 source_property_type_id = this.commonHelpers.decrypt(req.body.source_property_type_id),
                 destination_property_type_id = this.commonHelpers.decrypt(req.body.destination_property_type_id),
                 total_distance = req.body.total_distance,
                 coupon_code = req.body.coupon_code,
-                commission = req.body.commission;
+                commission = req.body.commission,
+                is_price_modified = req.body.is_price_modified;
 
             if (req.body.source_floor_id) {
                 var source_floor_id = await this.commonHelpers.decrypt(req.body.source_floor_id)
             }
             if (req.body.destination_floor_id) {
                 var destination_floor_id = await this.commonHelpers.decrypt(req.body.destination_floor_id)
+            }
+            if (is_price_modified == true && (!commission || !amount)) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, !commission ? 'COMMISSION_REQUIRED' : 'JOB_AMOUNT_REQUIRED')
             }
 
             /** Check category id */
@@ -413,9 +417,13 @@ class commonJobService {
                 distance: arrivalDistance[0].distance,
                 time_slots: avaibiltyData.time_slots
             }
-
-            const calAmount = await this.commonJobModel.driverCalculation(resObj, req.body);
-            const amount = Number(calAmount);
+            let amount;
+            if (is_price_modified != true) {
+                const calAmount = await this.commonJobModel.driverCalculation(resObj, req.body);
+                amount = Number(calAmount);
+            } else {
+                amount = new_amount;
+            }
 
             /** Data for insert  **/
             var insertJobData = {
@@ -608,7 +616,7 @@ class commonJobService {
                     }
                 }
 
-                if (commission) {
+                if (is_price_modified == true) {
                     jsonObjectForAdmin[0].admin_commission = commission;
                 } else {
                     const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
