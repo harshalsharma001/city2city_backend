@@ -226,7 +226,8 @@ class commonJobService {
                 source_property_type_id = this.commonHelpers.decrypt(req.body.source_property_type_id),
                 destination_property_type_id = this.commonHelpers.decrypt(req.body.destination_property_type_id),
                 total_distance = req.body.total_distance,
-                coupon_code = req.body.coupon_code;
+                coupon_code = req.body.coupon_code,
+                commission = req.body.commission;
 
             if (req.body.source_floor_id) {
                 var source_floor_id = await this.commonHelpers.decrypt(req.body.source_floor_id)
@@ -606,9 +607,15 @@ class commonJobService {
                         }
                     }
                 }
-                const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
 
-                jsonObjectForAdmin[0].admin_commission = admin_commission.option_value;
+                if (commission) {
+                    jsonObjectForAdmin[0].admin_commission = commission;
+                } else {
+                    const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
+
+                    jsonObjectForAdmin[0].admin_commission = admin_commission.option_value;
+                }
+
                 jsonObjectForAdmin[0].total_amount = (parseFloat(total_amount - jsonObjectForAdmin[0].discount)).toFixed(2);
 
                 insertJobData.payment_summary = JSON.stringify(jsonObjectForAdmin)
