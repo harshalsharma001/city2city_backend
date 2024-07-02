@@ -15,7 +15,7 @@ class jobApiModel extends BaseModel {
       function to fetch job list
       @query  where condition
     */
-    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", search, andWhere = {}, orWhere = {}, listType, limit) {
+    async jobList(query = {}, orQuery = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", search, andWhere = {}, orWhere = {}, listType, limit) {
 
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
@@ -40,7 +40,9 @@ class jobApiModel extends BaseModel {
 
             .innerJoin(`${tableConstants.C2C_CATEGORIES} as c`, "c.id", "job.category_id")
 
-            .where(query);
+            .where(function (q) {
+                q.where(query).orWhere(orQuery);
+            });
 
         if (orWhere && andWhere) {
             prepareQuery.where(function (q) {
@@ -82,7 +84,7 @@ class jobApiModel extends BaseModel {
         return prepareQuery;
     }
 
-    async jobListCount(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, search, andWhere = {}, orWhere = {}) {
+    async jobListCount(query = {}, orQuery = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, search, andWhere = {}, orWhere = {}) {
 
         // Remove the columns to be selected, replace with count
         const column = this.db.raw('COUNT(*) as count');
@@ -104,7 +106,9 @@ class jobApiModel extends BaseModel {
 
             .innerJoin(`${tableConstants.C2C_CATEGORIES} as c`, "c.id", "job.category_id")
 
-            .where(query);
+            .where(function (q) {
+                q.where(query).orWhere(orQuery);
+            });
 
         if (orWhere && andWhere) {
             prepareQuery.where(function (q) {

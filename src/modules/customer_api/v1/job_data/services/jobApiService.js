@@ -231,12 +231,17 @@ class jobApiService {
             }
 
             // Define query conditions when list type is pending 
-            let where, whereInKey, whereInReq, offset, loadMore, orWhere, andWhere;
+            let where, whereInKey, whereInReq, offset, loadMore, orWhere, andWhere, otherWhere;
             if (listType == this.commonConstants.JOB_LIST_TYPE.PENDING) { // For pending job list
                 where = {
                     user_id: userData.user_id,
                     job_status: this.commonConstants.JOB.JOB_STATUS.PENDING
                 }
+                otherWhere = {
+                    user_id: userData.user_id,
+                    job_status: this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER
+                }
+
                 whereInKey = "request_status"
                 whereInReq = [this.commonConstants.JOB.REQUEST_STATUS.PENDING, this.commonConstants.JOB.REQUEST_STATUS.ACCEPT, this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER]
             } else if (listType == this.commonConstants.JOB_LIST_TYPE.CURRENT) { // For current job list
@@ -268,7 +273,7 @@ class jobApiService {
 
                 // Fetch total count of job 
                 // const jobCount = await this.jobApiModel.getCount(this.tableConstants.C2C_JOBS, where);
-                const jobCount = await this.jobApiModel.jobListCount(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, search_query, andWhere, orWhere);
+                const jobCount = await this.jobApiModel.jobListCount(where, otherWhere, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, search_query, andWhere, orWhere);
 
                 const totalData = offset + limit;
                 loadMore = false;
@@ -300,7 +305,7 @@ class jobApiService {
             }
 
             // Fetch job list based on the query conditions
-            const jobList = await this.jobApiModel.jobList(where, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, search_query, andWhere, orWhere, listType, limit);
+            const jobList = await this.jobApiModel.jobList(where, otherWhere, whereInKey, whereInReq, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, search_query, andWhere, orWhere, listType, limit);
 
             // Process job list data
             const jobListData = await Promise.all(jobList.map(async job => {
