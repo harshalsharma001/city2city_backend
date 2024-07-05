@@ -228,7 +228,8 @@ class commonJobService {
                 total_distance = req.body.total_distance,
                 coupon_code = req.body.coupon_code,
                 commission = req.body.commission,
-                is_price_modified = req.body.is_price_modified;
+                custom_type = req.body.custom_type,
+                multiple_driver_id = req.body.multiple_driver_id.split(',');
 
             if (req.body.source_floor_id) {
                 var source_floor_id = await this.commonHelpers.decrypt(req.body.source_floor_id)
@@ -236,7 +237,7 @@ class commonJobService {
             if (req.body.destination_floor_id) {
                 var destination_floor_id = await this.commonHelpers.decrypt(req.body.destination_floor_id)
             }
-            if (is_price_modified == true && (!commission || !amount)) {
+            if (custom_type == 'true' && (!commission || !new_amount)) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, !commission ? 'COMMISSION_REQUIRED' : 'JOB_AMOUNT_REQUIRED')
             }
 
@@ -310,13 +311,23 @@ class commonJobService {
                 /** If vehicle type id not found then return error */
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'HELPER_ID_NOT_FOUND')
             }
-
             /** Check driver id */
-            const fetchExistingDriverId = await this.baseModel.fetchFirstObj({ "id": driver_id, "user_role": this.commonConstants.USER_TYPE.DRIVER, 'is_active': this.commonConstants.STATUS.ACTIVE, 'is_block': this.commonConstants.STATUS.UNBLOCK }, this.tableConstants.C2C_USERS);
+            if (custom_type == 'true') {
+                var decrypted_multiple_driver_id = [];
+                for (let index = 0; index < multiple_driver_id.length; index++) {
+                    let element = this.commonHelpers.decrypt(multiple_driver_id[index]);
+                    decrypted_multiple_driver_id.push(element);
+                }
 
-            if (fetchExistingDriverId == undefined) {
-                /** If  driver id not found then return error */
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVER_ID_NOT_FOUND')
+            } else {
+
+                const fetchExistingDriverId = await this.baseModel.fetchFirstObj({ "id": driver_id, "user_role": this.commonConstants.USER_TYPE.DRIVER, 'is_active': this.commonConstants.STATUS.ACTIVE, 'is_block': this.commonConstants.STATUS.UNBLOCK }, this.tableConstants.C2C_USERS);
+
+                if (fetchExistingDriverId == undefined) {
+                    /** If  driver id not found then return error */
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVER_ID_NOT_FOUND')
+                }
+
             }
 
             /** Check if category json is valid JSON */
@@ -398,287 +409,473 @@ class commonJobService {
 
             }));
 
-            //Fetch arrival distance
-            const arrivalDistance = await this.commonJobModel.getDistance(source_latitude, source_longitude, driver_id);
+            if (custom_type != 'true') {
 
-            // Create a Date object
-            const arrDate = new Date(availability_date);
+                //Fetch arrival distance
+                const arrivalDistance = await this.commonJobModel.getDistance(source_latitude, source_longitude, driver_id);
 
-            // Get the day name
-            const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-            const dayName = dayNames[arrDate.getDay()];
+                // Create a Date object
+                const arrDate = new Date(availability_date);
 
-            //Fetch avaibilty data of driver
-            const avaibiltyData = await this.commonJobModel.fetchObjWithSingleRecord({ driver_id: driver_id, days: dayName }, ["time_slots"], this.tableConstants.C2C_DRIVER_AVAILABILITY);
+                // Get the day name
+                const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+                const dayName = dayNames[arrDate.getDay()];
 
-            //Create obj
-            const resObj = {
-                id: driver_id,
-                distance: arrivalDistance[0].distance,
-                time_slots: avaibiltyData.time_slots
-            }
-            let amount;
-            if (is_price_modified != true) {
-                const calAmount = await this.commonJobModel.driverCalculation(resObj, req.body);
-                amount = Number(calAmount);
-            } else {
-                amount = new_amount;
-            }
+                //Fetch avaibilty data of driver
+                const avaibiltyData = await this.commonJobModel.fetchObjWithSingleRecord({ driver_id: driver_id, days: dayName }, ["time_slots"], this.tableConstants.C2C_DRIVER_AVAILABILITY);
 
-            /** Data for insert  **/
-            var insertJobData = {
-                'user_id': userId,
-                'category_id': category_type_id,
-                'source_location': source_location,
-                'source_latitude': source_latitude,
-                'source_longitude': source_longitude,
-                'source_floor_id': source_floor_id,
-                'is_source_lift': is_source_lift,
-                'destination_location': destination_location,
-                'destination_latitude': destination_latitude,
-                'destination_longitude': destination_longitude,
-                'destination_floor_id': destination_floor_id,
-                'is_destination_lift': is_destination_lift,
-                'add_stop': req.body.add_stop != undefined && req.body.add_stop != "" && JSON.parse(req.body.add_stop).length > 0 ? add_stop : null,
-                'vehicle_type_id': vehicle_type_id,
-                'helper_id': helper_id,
-                'availability_date': availability_date,
-                'availability_time': availability_time,
-                'estimated_time': estimated_time,
-                'is_packing': is_packing,
-                'driver_id': driver_id,
-                'amount': amount,
-                'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
-                'total_distance': total_distance,
-                'arrival_distance': arrivalDistance[0].distance
-            };
+                //Create obj
+                const resObj = {
+                    id: driver_id,
+                    distance: arrivalDistance[0].distance,
+                    time_slots: avaibiltyData.time_slots
+                }
+                var amount;
+                if (custom_type != 'true') {
+                    const calAmount = await this.commonJobModel.driverCalculation(resObj, req.body);
+                    amount = Number(calAmount);
+                } else {
+                    amount = new_amount;
+                }
 
-            /** If category type is home removal then  */
-            if (fetchExistingCategoryId.name == this.commonConstants.CATEGORY_TYPE.HOME_REMOVAL) {
-                insertJobData.source_property_type_id = source_property_type_id,
-                    insertJobData.destination_property_type_id = destination_property_type_id
-            }
-            if (userRole == this.commonConstants.USER_TYPE.CUSTOMER) { // For customer
+                /** Data for insert  **/
+                var insertJobData = {
+                    'user_id': userId,
+                    'category_id': category_type_id,
+                    'source_location': source_location,
+                    'source_latitude': source_latitude,
+                    'source_longitude': source_longitude,
+                    'source_floor_id': source_floor_id,
+                    'is_source_lift': is_source_lift,
+                    'destination_location': destination_location,
+                    'destination_latitude': destination_latitude,
+                    'destination_longitude': destination_longitude,
+                    'destination_floor_id': destination_floor_id,
+                    'is_destination_lift': is_destination_lift,
+                    'add_stop': req.body.add_stop != undefined && req.body.add_stop != "" && JSON.parse(req.body.add_stop).length > 0 ? add_stop : null,
+                    'vehicle_type_id': vehicle_type_id,
+                    'helper_id': helper_id,
+                    'availability_date': availability_date,
+                    'availability_time': availability_time,
+                    'estimated_time': estimated_time,
+                    'is_packing': is_packing,
+                    'driver_id': driver_id,
+                    'amount': amount,
+                    'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
+                    'total_distance': total_distance,
+                    'arrival_distance': arrivalDistance[0].distance
+                };
 
-                // Get processing fee 
-                const processingFee = await this.baseModel.fetchObjWithSingleRecord(
-                    { pay_mode: this.commonConstants.PAYMENT_MODE.STRIPE },
-                    ['flat_value', 'percent_value', 'id'],
-                    this.tableConstants.C2C_SERVICE_CHARGES
-                );
+                /** If category type is home removal then  */
+                if (fetchExistingCategoryId.name == this.commonConstants.CATEGORY_TYPE.HOME_REMOVAL) {
+                    insertJobData.source_property_type_id = source_property_type_id,
+                        insertJobData.destination_property_type_id = destination_property_type_id
+                }
+                if (userRole == this.commonConstants.USER_TYPE.CUSTOMER) { // For customer
 
-                const flatValue = processingFee.flat_value,
-                    percentValue = processingFee.percent_value;
+                    // Get processing fee 
+                    const processingFee = await this.baseModel.fetchObjWithSingleRecord(
+                        { pay_mode: this.commonConstants.PAYMENT_MODE.STRIPE },
+                        ['flat_value', 'percent_value', 'id'],
+                        this.tableConstants.C2C_SERVICE_CHARGES
+                    );
 
-                // Create a JSON object
-                var jsonObject = [{
-                    amount: amount.toFixed(2),
-                    processing_fee: 0.0,
-                    payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
-                    currency_code: this.commonConstants.CURRENCY.CODE,
-                    currency_symbol: this.commonConstants.CURRENCY.SYMBOL,
-                    discount: 0.0,
-                    coupon_code: "",
-                    coupon_code_value: ""
-                }];
+                    const flatValue = processingFee.flat_value,
+                        percentValue = processingFee.percent_value;
 
-                // Apply discount if coupon code is valid
-                if (coupon_code) {
-                    const checkCouponCode = await this.baseModel.fetchFirstObj(
-                        { "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE },
-                        this.tableConstants.C2C_COUPONS
-                    ),
-                        currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
+                    // Create a JSON object
+                    var jsonObject = [{
+                        amount: amount.toFixed(2),
+                        processing_fee: 0.0,
+                        payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
+                        currency_code: this.commonConstants.CURRENCY.CODE,
+                        currency_symbol: this.commonConstants.CURRENCY.SYMBOL,
+                        discount: 0.0,
+                        coupon_code: "",
+                        coupon_code_value: ""
+                    }];
 
-                    if (checkCouponCode && (currentDate < await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
-                        if (checkCouponCode.type == this.commonConstants.COUPON_TYPE_FLAT) {
-                            jsonObject[0].discount = parseFloat(checkCouponCode.value).toFixed(2);
-                            jsonObject[0].coupon_code = checkCouponCode.coupon_code;
-                            jsonObject[0].coupon_code_value = checkCouponCode.value;
-                        } else {
-                            jsonObject[0].discount = parseFloat((amount * checkCouponCode.value) / 100).toFixed(2);
-                            jsonObject[0].coupon_code = checkCouponCode.coupon_code;
-                            jsonObject[0].coupon_code_value = checkCouponCode.value;
+                    // Apply discount if coupon code is valid
+                    if (coupon_code) {
+                        const checkCouponCode = await this.baseModel.fetchFirstObj(
+                            { "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE },
+                            this.tableConstants.C2C_COUPONS
+                        ),
+                            currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
+
+                        if (checkCouponCode && (currentDate < await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
+                            if (checkCouponCode.type == this.commonConstants.COUPON_TYPE_FLAT) {
+                                jsonObject[0].discount = parseFloat(checkCouponCode.value).toFixed(2);
+                                jsonObject[0].coupon_code = checkCouponCode.coupon_code;
+                                jsonObject[0].coupon_code_value = checkCouponCode.value;
+                            } else {
+                                jsonObject[0].discount = parseFloat((amount * checkCouponCode.value) / 100).toFixed(2);
+                                jsonObject[0].coupon_code = checkCouponCode.coupon_code;
+                                jsonObject[0].coupon_code_value = checkCouponCode.value;
+                            }
                         }
                     }
-                }
 
-                // Calculate discounted amount
-                let discountedAmount = (amount - jsonObject[0].discount).toFixed(2);
+                    // Calculate discounted amount
+                    let discountedAmount = (amount - jsonObject[0].discount).toFixed(2);
 
-                // Calculate processing fee on the discounted amount
-                const applyProcessingFee = ((discountedAmount * (percentValue / 100)) + Number(flatValue)).toFixed(2);
-                jsonObject[0].processing_fee = applyProcessingFee;
+                    // Calculate processing fee on the discounted amount
+                    const applyProcessingFee = ((discountedAmount * (percentValue / 100)) + Number(flatValue)).toFixed(2);
+                    jsonObject[0].processing_fee = applyProcessingFee;
 
-                // Calculate total amount
-                let total_amount = Number(discountedAmount) + Number(applyProcessingFee);
-                jsonObject[0].total_amount = total_amount.toFixed(2);
-                insertJobData.payment_summary = JSON.stringify(jsonObject)
-                insertJobData.items_json = JSON.stringify(categoryData);
+                    // Calculate total amount
+                    let total_amount = Number(discountedAmount) + Number(applyProcessingFee);
+                    jsonObject[0].total_amount = total_amount.toFixed(2);
+                    insertJobData.payment_summary = JSON.stringify(jsonObject)
+                    insertJobData.items_json = JSON.stringify(categoryData);
 
-                //Check any job already exists in db or not
-                const tempData = await this.baseModel.fetchObjWithSelectedFields({ user_id: userId }, ['id'], this.tableConstants.C2C_TEMP_JOBS);
+                    //Check any job already exists in db or not
+                    const tempData = await this.baseModel.fetchObjWithSelectedFields({ user_id: userId }, ['id'], this.tableConstants.C2C_TEMP_JOBS);
 
-                if (tempData.length > 0) {
-                    let tempIds = [];
-                    tempData.map(element => {
-                        tempIds.push(element.id)
-                    });
+                    if (tempData.length > 0) {
+                        let tempIds = [];
+                        tempData.map(element => {
+                            tempIds.push(element.id)
+                        });
 
-                    //Delete all existsing entry
-                    await this.commonJobModel.deleteData(this.tableConstants.C2C_TEMP_JOBS, tempIds, "id");
-                }
-
-                const jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_TEMP_JOBS);
-
-                if (jobData) {
-
-                    const userDetails = await this.baseModel.fetchFirstObj({ 'id': userId }, this.tableConstants.C2C_USERS);
-
-                    if (!userDetails.stripe_customer_id) {
-                        // create stripe customer id start
-                        await this.StripeLib.createCustomer(userDetails.email).then(
-                            async (customer) => {
-                                if (customer.id) {
-                                    const updateData = {
-                                        stripe_customer_id: customer.id,
-                                    };
-                                    await this.baseModel.updateObj(updateData, { 'id': userId }, this.tableConstants.C2C_USERS);
-                                }
-                            }
-                        );
+                        //Delete all existsing entry
+                        await this.commonJobModel.deleteData(this.tableConstants.C2C_TEMP_JOBS, tempIds, "id");
                     }
 
-                    let response = {
-                        temp_id: this.commonHelpers.encrypt(jobData[0]),
+                    const jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_TEMP_JOBS);
+
+                    if (jobData) {
+
+                        const userDetails = await this.baseModel.fetchFirstObj({ 'id': userId }, this.tableConstants.C2C_USERS);
+
+                        if (!userDetails.stripe_customer_id) {
+                            // create stripe customer id start
+                            await this.StripeLib.createCustomer(userDetails.email).then(
+                                async (customer) => {
+                                    if (customer.id) {
+                                        const updateData = {
+                                            stripe_customer_id: customer.id,
+                                        };
+                                        await this.baseModel.updateObj(updateData, { 'id': userId }, this.tableConstants.C2C_USERS);
+                                    }
+                                }
+                            );
+                        }
+
+                        let response = {
+                            temp_id: this.commonHelpers.encrypt(jobData[0]),
+                            amount: amount.toFixed(2),
+                            processing_fee: applyProcessingFee,
+                            discount: jsonObject[0].discount,
+                            total_amount: jsonObject[0].total_amount,
+                            coupon_code: jsonObject[0].coupon_code,
+                            coupon_code_value: jsonObject[0].coupon_code_value,
+                            payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
+                            currency_code: this.commonConstants.CURRENCY.CODE,
+                            currency_symbol: this.commonConstants.CURRENCY.SYMBOL
+                        };
+
+                        /**Sucess response */
+                        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', response)
+
+                    } else {
+                        /** Error response */
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOMETHING_WENT_WRONG')
+                    }
+
+                } else if (userRole == this.commonConstants.USER_TYPE.ADMIN) { // For admin
+
+                    if (!customer_id) {
+                        /** Error response */
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CUSTOMER_ID_REQUIRED')
+                    }
+
+                    const customerData = await this.baseModel.fetchFirstObj({ 'id': customer_id }, this.tableConstants.C2C_USERS);
+
+                    if (!customerData) {
+                        /** Error response */
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CUSTOMER_ID_INVALID')
+                    }
+
+                    const applyProcessingFee = 0;
+                    let total_amount = (Number(amount) + Number(applyProcessingFee)).toFixed(2);
+
+                    // Create a JSON object
+                    var jsonObjectForAdmin = [{
                         amount: amount.toFixed(2),
                         processing_fee: applyProcessingFee,
-                        discount: jsonObject[0].discount,
-                        total_amount: jsonObject[0].total_amount,
-                        coupon_code: jsonObject[0].coupon_code,
-                        coupon_code_value: jsonObject[0].coupon_code_value,
                         payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
                         currency_code: this.commonConstants.CURRENCY.CODE,
                         currency_symbol: this.commonConstants.CURRENCY.SYMBOL
-                    };
+                    }];
 
-                    /**Sucess response */
-                    return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', response)
+                    jsonObjectForAdmin[0].discount = 0.0
+                    jsonObjectForAdmin[0].coupon_code = ""
+                    jsonObjectForAdmin[0].coupon_code_value = ""
 
-                } else {
-                    /** Error response */
-                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOMETHING_WENT_WRONG')
-                }
-
-            } else if (userRole == this.commonConstants.USER_TYPE.ADMIN) { // For admin
-
-                if (!customer_id) {
-                    /** Error response */
-                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CUSTOMER_ID_REQUIRED')
-                }
-
-                const customerData = await this.baseModel.fetchFirstObj({ 'id': customer_id }, this.tableConstants.C2C_USERS);
-
-                if (!customerData) {
-                    /** Error response */
-                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CUSTOMER_ID_INVALID')
-                }
-
-                const applyProcessingFee = 0;
-                let total_amount = (Number(amount) + Number(applyProcessingFee)).toFixed(2);
-
-                // Create a JSON object
-                var jsonObjectForAdmin = [{
-                    amount: amount.toFixed(2),
-                    processing_fee: applyProcessingFee,
-                    payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
-                    currency_code: this.commonConstants.CURRENCY.CODE,
-                    currency_symbol: this.commonConstants.CURRENCY.SYMBOL
-                }];
-
-                jsonObjectForAdmin[0].discount = 0.0
-                jsonObjectForAdmin[0].coupon_code = ""
-                jsonObjectForAdmin[0].coupon_code_value = ""
-
-                if (coupon_code) {
-                    const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_COUPONS),
-                        currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
-                    if (checkCouponCode && (currentDate < await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
-                        if (checkCouponCode.type == this.commonConstants.COUPON_TYPE_FLAT) {
-                            jsonObjectForAdmin[0].discount = parseFloat(checkCouponCode.value)
-                            jsonObjectForAdmin[0].coupon_code = checkCouponCode.coupon_code
-                            jsonObjectForAdmin[0].coupon_code_value = checkCouponCode.value
-                        } else {
-                            jsonObjectForAdmin[0].discount = parseFloat((amount * checkCouponCode.value) / 100)
-                            jsonObjectForAdmin[0].coupon_code = checkCouponCode.coupon_code
-                            jsonObjectForAdmin[0].coupon_code_value = checkCouponCode.value
+                    if (coupon_code) {
+                        const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_COUPONS),
+                            currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
+                        if (checkCouponCode && (currentDate < await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
+                            if (checkCouponCode.type == this.commonConstants.COUPON_TYPE_FLAT) {
+                                jsonObjectForAdmin[0].discount = parseFloat(checkCouponCode.value)
+                                jsonObjectForAdmin[0].coupon_code = checkCouponCode.coupon_code
+                                jsonObjectForAdmin[0].coupon_code_value = checkCouponCode.value
+                            } else {
+                                jsonObjectForAdmin[0].discount = parseFloat((amount * checkCouponCode.value) / 100)
+                                jsonObjectForAdmin[0].coupon_code = checkCouponCode.coupon_code
+                                jsonObjectForAdmin[0].coupon_code_value = checkCouponCode.value
+                            }
                         }
                     }
-                }
 
-                if (is_price_modified == true) {
-                    jsonObjectForAdmin[0].admin_commission = commission;
+                    if (custom_type == 'true') {
+                        jsonObjectForAdmin[0].admin_commission = commission;
+                    } else {
+                        const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
+
+                        jsonObjectForAdmin[0].admin_commission = admin_commission.option_value;
+                    }
+
+                    jsonObjectForAdmin[0].total_amount = (parseFloat(total_amount - jsonObjectForAdmin[0].discount)).toFixed(2);
+
+                    insertJobData.payment_summary = JSON.stringify(jsonObjectForAdmin)
+                    insertJobData.is_admin_created = this.commonConstants.STATUS.YES;
+                    insertJobData.user_id = customer_id;
+                    const jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_JOBS);
+
+                    if (jobData) {
+
+                        categoryData.map(async element => {
+
+                            const subCategories = await this.baseModel.fetchObjWithSingleRecord({ "id": element.category_id }, ["name"], this.tableConstants.C2C_CATEGORIES);
+
+                            const subInnerCategories = await this.baseModel.fetchObjWithSingleRecord({ "id": element.item_id }, ["name"], this.tableConstants.C2C_CATEGORIES);
+
+                            /**Data for insert */
+                            const InsertcategoriesJson = {
+                                'job_id': jobData[0],
+                                'category_id': element.category_id != "" & element.category_id != 0 ? element.category_id : null,
+                                'item_id': element.item_id != "" & element.item_id != 0 ? element.category_id : null,
+                                'is_custom_item': element.is_custom_item,
+                                'category_name': subCategories != undefined ? subCategories.name : null,
+                                'item_name': subInnerCategories != undefined ? subInnerCategories.name : element.item_name,
+                                'quantity': element.quantity,
+                                'width': element.width != "" & element.width != undefined ? element.width : null,
+                                'height': element.height != "" & element.height != undefined ? element.height : null,
+                                'depth': element.depth != "" & element.depth != undefined ? element.depth : null,
+                                'unit': element.unit_id != "" & element.unit_id != 0 ? element.unit_id : null,
+                                'estimated_weight': element.estimated_weight != "" & element.estimated_weight != undefined ? element.estimated_weight : null,
+                                'weight_unit': element.estimated_weight_unit_id != "" & element.estimated_weight_unit_id != 0 ? element.estimated_weight_unit_id : null,
+                                'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
+                            }
+
+                            await this.baseModel.createObj(InsertcategoriesJson, this.tableConstants.C2C_JOB_ITEMS);
+
+                            let userData = await this.baseModel.fetchFirstObj({ id: userId }, this.tableConstants.C2C_ADMIN);
+
+                            var notificationData = {
+                                "sender_id": userId,
+                                "receiver_id": driver_id,
+                                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                                "type_id": jobData,
+                                "title": "Job offer",
+                                "action": "job_offer",
+                                "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
+                            }
+                            await this.commonHelpers.setNotification(notificationData);
+
+                        });
+                        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                    }
                 } else {
-                    const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
-
-                    jsonObjectForAdmin[0].admin_commission = admin_commission.option_value;
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVER_DOES_NOT_PERMISSION')
                 }
 
-                jsonObjectForAdmin[0].total_amount = (parseFloat(total_amount - jsonObjectForAdmin[0].discount)).toFixed(2);
+            }
+            else {
 
-                insertJobData.payment_summary = JSON.stringify(jsonObjectForAdmin)
-                insertJobData.is_admin_created = this.commonConstants.STATUS.YES;
-                insertJobData.user_id = customer_id;
-                const jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_JOBS);
+                for (let index = 0; index < decrypted_multiple_driver_id.length; index++) {
+                    const element = decrypted_multiple_driver_id[index];
+                    //Fetch arrival distance
+                    var arrivalDistance = await this.commonJobModel.getDistance(source_latitude, source_longitude, element);
 
-                if (jobData) {
+                    // Create a Date object
+                    var arrDate = new Date(availability_date);
 
-                    categoryData.map(async element => {
+                    // Get the day name
+                    var dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+                    var dayName = dayNames[arrDate.getDay()];
 
-                        const subCategories = await this.baseModel.fetchObjWithSingleRecord({ "id": element.category_id }, ["name"], this.tableConstants.C2C_CATEGORIES);
+                    //Fetch avaibilty data of driver
+                    var avaibiltyData = await this.commonJobModel.fetchObjWithSingleRecord({ driver_id: element, days: dayName }, ["time_slots"], this.tableConstants.C2C_DRIVER_AVAILABILITY);
 
-                        const subInnerCategories = await this.baseModel.fetchObjWithSingleRecord({ "id": element.item_id }, ["name"], this.tableConstants.C2C_CATEGORIES);
+                    //Create obj
+                    var resObj = {
+                        id: element,
+                        distance: arrivalDistance[0].distance,
+                        time_slots: avaibiltyData.time_slots
+                    }
+                    var amount;
+                    if (custom_type != 'true') {
+                        var calAmount = await this.commonJobModel.driverCalculation(resObj, req.body);
+                        amount = Number(calAmount);
+                    } else {
+                        amount = new_amount;
+                    }
 
-                        /**Data for insert */
-                        const InsertcategoriesJson = {
-                            'job_id': jobData[0],
-                            'category_id': element.category_id != "" & element.category_id != 0 ? element.category_id : null,
-                            'item_id': element.item_id != "" & element.item_id != 0 ? element.category_id : null,
-                            'is_custom_item': element.is_custom_item,
-                            'category_name': subCategories != undefined ? subCategories.name : null,
-                            'item_name': subInnerCategories != undefined ? subInnerCategories.name : element.item_name,
-                            'quantity': element.quantity,
-                            'width': element.width != "" & element.width != undefined ? element.width : null,
-                            'height': element.height != "" & element.height != undefined ? element.height : null,
-                            'depth': element.depth != "" & element.depth != undefined ? element.depth : null,
-                            'unit': element.unit_id != "" & element.unit_id != 0 ? element.unit_id : null,
-                            'estimated_weight': element.estimated_weight != "" & element.estimated_weight != undefined ? element.estimated_weight : null,
-                            'weight_unit': element.estimated_weight_unit_id != "" & element.estimated_weight_unit_id != 0 ? element.estimated_weight_unit_id : null,
-                            'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
-                        }
-
-                        await this.baseModel.createObj(InsertcategoriesJson, this.tableConstants.C2C_JOB_ITEMS);
-
-                        let userData = await this.baseModel.fetchFirstObj({ id: userId }, this.tableConstants.C2C_ADMIN);
-
-                        var notificationData = {
-                            "sender_id": userId,
-                            "receiver_id": driver_id,
-                            "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
-                            "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
-                            "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
-                            "type_id": jobData,
-                            "title": "Job offer",
-                            "action": "job_offer",
-                            "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
-                        }
-                        await this.commonHelpers.setNotification(notificationData);
-
-                    });
-                    return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
                 }
-            } else {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVER_DOES_NOT_PERMISSION')
+
+                /** Data for insert  **/
+                var insertJobData = {
+                    'user_id': userId,
+                    'category_id': category_type_id,
+                    'source_location': source_location,
+                    'source_latitude': source_latitude,
+                    'source_longitude': source_longitude,
+                    'source_floor_id': source_floor_id,
+                    'is_source_lift': is_source_lift,
+                    'destination_location': destination_location,
+                    'destination_latitude': destination_latitude,
+                    'destination_longitude': destination_longitude,
+                    'destination_floor_id': destination_floor_id,
+                    'is_destination_lift': is_destination_lift,
+                    'add_stop': req.body.add_stop != undefined && req.body.add_stop != "" && JSON.parse(req.body.add_stop).length > 0 ? add_stop : null,
+                    'vehicle_type_id': vehicle_type_id,
+                    'helper_id': helper_id,
+                    'availability_date': availability_date,
+                    'availability_time': availability_time,
+                    'estimated_time': estimated_time,
+                    'is_packing': is_packing,
+                    'driver_id': null,
+                    'amount': amount,
+                    'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
+                    'total_distance': total_distance,
+                    'arrival_distance': arrivalDistance[0].distance
+                };
+
+                /** If category type is home removal then  */
+                if (fetchExistingCategoryId.name == this.commonConstants.CATEGORY_TYPE.HOME_REMOVAL) {
+                    insertJobData.source_property_type_id = source_property_type_id,
+                        insertJobData.destination_property_type_id = destination_property_type_id
+                }
+
+                if (userRole == this.commonConstants.USER_TYPE.ADMIN) { // For admin
+
+                    if (!customer_id) {
+                        /** Error response */
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CUSTOMER_ID_REQUIRED')
+                    }
+
+                    const customerData = await this.baseModel.fetchFirstObj({ 'id': customer_id }, this.tableConstants.C2C_USERS);
+
+                    if (!customerData) {
+                        /** Error response */
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CUSTOMER_ID_INVALID')
+                    }
+
+                    const applyProcessingFee = 0;
+                    let total_amount = (Number(amount) + Number(applyProcessingFee)).toFixed(2);
+
+                    // Create a JSON object
+                    var jsonObjectForAdmin = [{
+                        amount: amount.toFixed(2),
+                        processing_fee: applyProcessingFee,
+                        payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
+                        currency_code: this.commonConstants.CURRENCY.CODE,
+                        currency_symbol: this.commonConstants.CURRENCY.SYMBOL
+                    }];
+
+                    jsonObjectForAdmin[0].discount = 0.0
+                    jsonObjectForAdmin[0].coupon_code = ""
+                    jsonObjectForAdmin[0].coupon_code_value = ""
+
+                    if (coupon_code) {
+                        const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_COUPONS),
+                            currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
+                        if (checkCouponCode && (currentDate < await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
+                            if (checkCouponCode.type == this.commonConstants.COUPON_TYPE_FLAT) {
+                                jsonObjectForAdmin[0].discount = parseFloat(checkCouponCode.value)
+                                jsonObjectForAdmin[0].coupon_code = checkCouponCode.coupon_code
+                                jsonObjectForAdmin[0].coupon_code_value = checkCouponCode.value
+                            } else {
+                                jsonObjectForAdmin[0].discount = parseFloat((amount * checkCouponCode.value) / 100)
+                                jsonObjectForAdmin[0].coupon_code = checkCouponCode.coupon_code
+                                jsonObjectForAdmin[0].coupon_code_value = checkCouponCode.value
+                            }
+                        }
+                    }
+
+                    if (custom_type == 'true') {
+                        jsonObjectForAdmin[0].admin_commission = commission;
+                    } else {
+                        const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
+
+                        jsonObjectForAdmin[0].admin_commission = admin_commission.option_value;
+                    }
+
+                    jsonObjectForAdmin[0].total_amount = (parseFloat(total_amount - jsonObjectForAdmin[0].discount)).toFixed(2);
+
+                    insertJobData.payment_summary = JSON.stringify(jsonObjectForAdmin)
+                    insertJobData.is_admin_created = this.commonConstants.STATUS.YES;
+                    insertJobData.user_id = customer_id;
+                    const jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_JOBS);
+
+                    if (jobData) {
+                        for (let index = 0; index < decrypted_multiple_driver_id.length; index++) {
+                            const element = decrypted_multiple_driver_id[index];
+                            await this.baseModel.createObj({ 'job_id': jobData[0], 'driver_id': element }, this.tableConstants.C2C_JOB_ASSIGNMENTS)
+                        }
+                        categoryData.map(async element => {
+
+                            const subCategories = await this.baseModel.fetchObjWithSingleRecord({ "id": element.category_id }, ["name"], this.tableConstants.C2C_CATEGORIES);
+
+                            const subInnerCategories = await this.baseModel.fetchObjWithSingleRecord({ "id": element.item_id }, ["name"], this.tableConstants.C2C_CATEGORIES);
+
+                            /**Data for insert */
+                            const InsertcategoriesJson = {
+                                'job_id': jobData[0],
+                                'category_id': element.category_id != "" & element.category_id != 0 ? element.category_id : null,
+                                'item_id': element.item_id != "" & element.item_id != 0 ? element.category_id : null,
+                                'is_custom_item': element.is_custom_item,
+                                'category_name': subCategories != undefined ? subCategories.name : null,
+                                'item_name': subInnerCategories != undefined ? subInnerCategories.name : element.item_name,
+                                'quantity': element.quantity,
+                                'width': element.width != "" & element.width != undefined ? element.width : null,
+                                'height': element.height != "" & element.height != undefined ? element.height : null,
+                                'depth': element.depth != "" & element.depth != undefined ? element.depth : null,
+                                'unit': element.unit_id != "" & element.unit_id != 0 ? element.unit_id : null,
+                                'estimated_weight': element.estimated_weight != "" & element.estimated_weight != undefined ? element.estimated_weight : null,
+                                'weight_unit': element.estimated_weight_unit_id != "" & element.estimated_weight_unit_id != 0 ? element.estimated_weight_unit_id : null,
+                                'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
+                            }
+
+                            await this.baseModel.createObj(InsertcategoriesJson, this.tableConstants.C2C_JOB_ITEMS);
+
+                            let userData = await this.baseModel.fetchFirstObj({ id: userId }, this.tableConstants.C2C_ADMIN);
+
+                            var notificationData = {
+                                "sender_id": userId,
+                                "receiver_id": driver_id,
+                                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                                "type_id": jobData,
+                                "title": "Job offer",
+                                "action": "job_offer",
+                                "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
+                            }
+                            await this.commonHelpers.setNotification(notificationData);
+
+                        });
+                        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                    }
+                } else {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVER_DOES_NOT_PERMISSION')
+                }
+
             }
         } catch (error) {
             this.logger.error(error);

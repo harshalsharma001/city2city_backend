@@ -386,7 +386,7 @@ class jobService {
 
             var updateData = JSON.parse(jobData.payment_summary);
             updateData[0].admin_amount = amount;
-            updateData[0].admin_commission = commission;
+            updateData[0].new_admin_commission = commission;
 
             await this.jobAdminModel.updateObj({ 'payment_summary': JSON.stringify(updateData) }, where, this.tableConstants.C2C_JOBS);
             jobData.payment_summary = JSON.parse(jobData.payment_summary);
@@ -394,8 +394,8 @@ class jobService {
             let insertData = {
                 'job_id': jobId,
                 'type': this.commonConstants.JOB_HISTORY_TYPE.PRICE_UPDATE,
-                'amount': (!jobData.payment_summary[0].admin_amount) ? jobData.payment_summary[0].total_amount : jobData.payment_summary[0].admin_amount,
-                'commission': jobData.payment_summary[0].admin_commission,
+                'amount': (!jobData.payment_summary[0].admin_amount) ? jobData.payment_summary[0].amount : jobData.payment_summary[0].admin_amount,
+                'commission': (!jobData.payment_summary[0].new_admin_commission) ? jobData.payment_summary[0].admin_commission : jobData.payment_summary[0].new_admin_commission,
                 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB()
             }
 
