@@ -82,6 +82,7 @@ class jobModel extends BaseModel {
 
             prepareQuery.innerJoin(
                 this.db.select('uv.user_id', this.db.raw('MIN(vi.size) as min_size'))
+                    .where('vi.size', '>=', requestData.size)
                     .from(`${tableConstants.C2C_USER_VEHICLES} as uv`)
                     .innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as vi`, 'vi.id', 'uv.vehicle_type_id')
                     .groupBy('uv.user_id')
