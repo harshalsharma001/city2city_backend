@@ -91,7 +91,7 @@ class jobService {
                 return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
 
-            [jobDetail.driverList, jobDetail.items, jobDetail.rating, jobDetail.jobTrackList, jobDetail.driverCancelList] = await Promise.all([
+            [jobDetail.driverList, jobDetail.items, jobDetail.rating, jobDetail.jobTrackList, jobDetail.driverCancelList, jobDetail.updatedAmountsList] = await Promise.all([
                 this.jobAdminModel.fetchJoinObjWithSelectedFields({ 'job_id': job_id }, [`${this.tableConstants.C2C_JOB_ASSIGNMENTS}.id`, `first_name as driver_first_name`,
                     `last_name as driver_last_name`,
                     `email as driver_email`,
@@ -103,7 +103,9 @@ class jobService {
 
                 this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ["id", "action", "image", "created_at"], this.tableConstants.C2C_JOB_TRACKS),
 
-                this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id, 'type': this.commonConstants.JOB_HISTORY_TYPE.CANCELJOB }, ["driver_id", "reason"], this.tableConstants.C2C_JOB_HISTORY)
+                this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id, 'type': this.commonConstants.JOB_HISTORY_TYPE.CANCELJOB }, ["driver_id", "reason"], this.tableConstants.C2C_JOB_HISTORY),
+
+                this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id, 'type': this.commonConstants.JOB_HISTORY_TYPE.PRICE_UPDATE }, ["amount", "commission"], this.tableConstants.C2C_JOB_HISTORY)
             ]);
 
             jobDetail.jobTrackList.forEach(element => {
@@ -369,7 +371,8 @@ class jobService {
 
             // Decrypt the job_id from the request parameters
             const jobId = this.commonHelpers.decrypt(reqParam.job_id),
-                amount = parseFloat(requestData.amount).toFixed(2);
+                amount = parseFloat(requestData.amount).toFixed(2),
+                commission = requestData.commission;
 
             // Define conditions for fetching job data details
             const where = { 'id': jobId };
@@ -383,8 +386,20 @@ class jobService {
 
             var updateData = JSON.parse(jobData.payment_summary);
             updateData[0].admin_amount = amount;
+            updateData[0].new_admin_commission = commission;
 
             await this.jobAdminModel.updateObj({ 'payment_summary': JSON.stringify(updateData) }, where, this.tableConstants.C2C_JOBS);
+            jobData.payment_summary = JSON.parse(jobData.payment_summary);
+
+            let insertData = {
+                'job_id': jobId,
+                'type': this.commonConstants.JOB_HISTORY_TYPE.PRICE_UPDATE,
+                'amount': (!jobData.payment_summary[0].admin_amount) ? jobData.payment_summary[0].amount : jobData.payment_summary[0].admin_amount,
+                'commission': (!jobData.payment_summary[0].new_admin_commission) ? jobData.payment_summary[0].admin_commission : jobData.payment_summary[0].new_admin_commission,
+                'created_at': this.DateTimeUtil.getCurrentTimeObjForDB()
+            }
+
+            await this.jobAdminModel.createObj(insertData, this.tableConstants.C2C_JOB_HISTORY);
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 
