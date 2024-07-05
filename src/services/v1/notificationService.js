@@ -64,32 +64,33 @@ class notificationService {
             }
             // Set page limit & offset.
             let limit = 10,
-            offset = (pageNo - 1) * limit,
-            totalData = offset + limit;
-            
+                offset = (pageNo - 1) * limit,
+                totalData = offset + limit;
+
             var userId = "",
                 type = "";
 
             if (req.user.user_role == this.commonConstants.USER_TYPE.DRIVER) {
                 userId = req.user.user_id,
                     type = this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER
-                } else if (req.user.user_role == this.commonConstants.USER_TYPE.CUSTOMER) {
+            } else if (req.user.user_role == this.commonConstants.USER_TYPE.CUSTOMER) {
                 userId = req.user.user_id,
-                type = this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER
+                    type = this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER
             } else {
                 userId = req.user.user_id,
-                type = this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN
+                    type = this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN
             }
-            
+
             const where = {
                 "receiver_id": userId,
                 "receiver_type": type
             },
-            orWhere = {
-                "sender_type":this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
-                "type" : this.commonConstants.NOTIFICATION_USER_TYPE.BROADCAST
-            },
-            typeAll = this.commonConstants.NOTIFICATION_USER_TYPE.TYPE_ALL;
+                orWhere = {
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                    "type": this.commonConstants.NOTIFICATION_USER_TYPE.BROADCAST,
+                    "receiver_id": null
+                },
+                typeAll = this.commonConstants.NOTIFICATION_USER_TYPE.TYPE_ALL;
 
             let receiver_type1 = {};
             if (req.user.user_role == this.commonConstants.USER_TYPE.DRIVER) {
@@ -97,21 +98,21 @@ class notificationService {
             } else if (req.user.user_role == this.commonConstants.USER_TYPE.CUSTOMER) {
                 receiver_type1.receiver_type = this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER
             }
-           
+
             const whereUnread = {
                 "receiver_id": userId,
                 "receiver_type": type,
                 "is_read": 0
             },
-            fetchUser = await this.baseModel.fetchFirstObj({ 'id': req.user.user_id }, this.tableConstants.C2C_USERS);
+                fetchUser = await this.baseModel.fetchFirstObj({ 'id': req.user.user_id }, this.tableConstants.C2C_USERS);
 
             const [fetchNotificationCount, fetchNotificationList, getUnreadCount] = await Promise.all([
 
                 // Fetch notification count.
-                this.baseModel.fetchNotificationData(fetchUser != undefined ? fetchUser.created_at: 0, where, orWhere, receiver_type1, this.commonConstants.FETCH_TYPE.COUNT, limit, offset, this.tableConstants.C2C_NOTIFICATIONS, typeAll),
+                this.baseModel.fetchNotificationData(fetchUser != undefined ? fetchUser.created_at : 0, where, orWhere, receiver_type1, this.commonConstants.FETCH_TYPE.COUNT, limit, offset, this.tableConstants.C2C_NOTIFICATIONS, typeAll),
 
                 // Fetch notification list.
-                this.baseModel.fetchNotificationData(fetchUser != undefined ? fetchUser.created_at: 0, where, orWhere, receiver_type1, this.commonConstants.FETCH_TYPE.LIST, limit, offset, this.tableConstants.C2C_NOTIFICATIONS, typeAll),
+                this.baseModel.fetchNotificationData(fetchUser != undefined ? fetchUser.created_at : 0, where, orWhere, receiver_type1, this.commonConstants.FETCH_TYPE.LIST, limit, offset, this.tableConstants.C2C_NOTIFICATIONS, typeAll),
 
                 this.baseModel.getCount(this.tableConstants.C2C_NOTIFICATIONS, whereUnread)
             ])
