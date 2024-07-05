@@ -1040,7 +1040,7 @@
 								"availability_time",
 								"estimated_time",
 								"is_packing",
-								"driver_id",
+								"custom_job",
 								"helper_id",
 								"amount",
 								"total_distance",
@@ -1250,11 +1250,11 @@
 										"type": "The driver id field must be a string"
 									}
 								},
-								"is_price_modified": {
+								"custom_job": {
 									"type": "boolean",
-									"description": "If admin update amount & commission then send true",
+									"description": "If admin update amount & commission and send request to multiple drivers then send true",
 									"errorMessage": {
-										"type": "Is price modified field must be a boolean"
+										"type": "Custom job field must be a boolean"
 									}
 								},
 								"amount": {
@@ -1269,6 +1269,14 @@
 									"example": "2",
 									"errorMessage": {
 										"type": "The commission field must be a number"
+									}
+								},
+								"multiple_driver_id": {
+									"example": "lejRej,mejreH",
+									"type": "string",
+									"description": "Enter multiple driver id ",
+									"errorMessage": {
+										"type": "The multiple driver id field must be a string"
 									}
 								},
 								"customer_id": {
