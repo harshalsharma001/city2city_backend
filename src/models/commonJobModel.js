@@ -127,18 +127,19 @@ class jobModel extends BaseModel {
                     if (res != undefined) {
                         for (let index = 0; index < res.length; index++) {
 
-                            //Manage email visible like that xxx@mailinator.com
                             if (res[index].email != undefined && res[index].email != "") {
                                 const emailIndex = res[index].email.indexOf('@');
                                 if (emailIndex !== -1) {
                                     const beforeText = res[index].email.slice(0, emailIndex);
-                                    const replacText = 'x'.repeat(beforeText.length);
+                                    const visibleText = beforeText.slice(0, 2);
+                                    const replacText = 'X'.repeat(beforeText.length - 2);
                                     const domainPart = res[index].email.slice(emailIndex);
-                                    res[index].email = replacText + domainPart;
+                                    res[index].email = visibleText + replacText + domainPart;
                                 } else {
                                     res[index].email = res[index].email; // Return the original email if '@' is not found
                                 }
                             }
+
 
                             //manage phone number like that xxxxxxx2134
                             if (res[index].phone_number != undefined && res[index].phone_number != "") {
