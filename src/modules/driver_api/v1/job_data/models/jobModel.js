@@ -231,8 +231,23 @@ class jobModel extends BaseModel {
         job.destination_longitude, 
         job.availability_date, 
         job.availability_time, 
-        job.job_status, 
-        job.request_status, 
+        ${this.db.raw(`
+            (
+                CASE 
+                WHEN request_status = 'reject_driver' THEN 'pending'
+                WHEN job_status = 'cancel_driver'  THEN 'pending'
+                ELSE request_status
+                END 
+            ) AS request_status
+          `)}, 
+        ${this.db.raw(`
+            (
+                CASE 
+                WHEN job_status = 'cancel_driver' THEN 'pending'
+                ELSE job_status
+                END 
+            ) AS job_status
+          `)},
         job.category_id, 
         job.is_admin_assign, 
         md.value_name as helper, 
@@ -294,6 +309,7 @@ class jobModel extends BaseModel {
             })
             .andWhere("ds.status", 'approved')
             .andWhere("uv.status", 'approved')
+            .andWhere("uv.is_deleted", this.commonConstants.STATUS.NOT_DELETED)
             .whereNot(wherNot)
             .whereRaw(`days = DAYNAME(availability_date) AND availability_date >= '${formattedDate}' AND c2.id = job.category_id AND dps.vehicle_type_id = job.vehicle_type_id`)
             .whereRaw("CONCAT(job.availability_date, ' ', job.availability_time) >= ?", `${formattedDate} ${formattedTime}`)
@@ -353,7 +369,7 @@ class jobModel extends BaseModel {
 
             prepareQuery.andWhere(this.db.raw(search_query));
         }
-
+        console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
