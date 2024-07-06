@@ -82,6 +82,7 @@ class jobModel extends BaseModel {
 
             prepareQuery.innerJoin(
                 this.db.select('uv.user_id', this.db.raw('MIN(vi.size) as min_size'))
+                    .where('vi.size', '>=', requestData.size)
                     .from(`${tableConstants.C2C_USER_VEHICLES} as uv`)
                     .innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as vi`, 'vi.id', 'uv.vehicle_type_id')
                     .groupBy('uv.user_id')
@@ -438,12 +439,11 @@ class jobModel extends BaseModel {
 
             /** Check if any time slot satisfies the condition */
             let hasMatchingSlot = timeSlots.some(slot => {
-                return slot.start_time > '19:00:00';
+                return slot.start_time > '19:00:00' || slot.end_time < '07:00:00';
             });
 
             /** Out of hours charge 07:00 AM to after 19:00 PM */
-            if (requestData.availability_time > '19:00:00' && hasMatchingSlot) {
-
+            if (requestData.availability_time > '19:00:00' && requestData.availability_time < '07:00:00' && hasMatchingSlot) {
                 totalOutOfHoursAmount = out_of_hours_charge.toFixed(2);
             }
 

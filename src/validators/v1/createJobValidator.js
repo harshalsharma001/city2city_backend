@@ -288,7 +288,31 @@ const schema = {
                 type: 'The total distance field must be a required',
 
             }
-        }
+        },
+        custom_job: {
+            type: "boolean",
+            errorMessage: {
+                type: 'Is custom job field must be a boolean',
+            },
+
+        },
+        commission: {
+            type: "number",
+            maximum: 100,
+            minimum: 0,
+            errorMessage: {
+                type: 'The commission field must be a number',
+                maximum: 'Commission can not be greater then 100',
+                minimum: 'Commission can not be less then 0',
+            },
+        },
+        multiple_driver_id: {
+            type: "string",
+            errorMessage: {
+                type: 'The multiple driver id field must be a string',
+            },
+
+        },
     },
 
     if: {
@@ -300,8 +324,25 @@ const schema = {
         required: ["source_property_type_id", "destination_property_type_id"]
     },
 
+    // if: {
+    //     properties: {
+    //         custom_job: { "const": true }
+    //     },
+    // },
+    // then: {
+    //     required: ["multiple_driver_id", "commission", "amount"]
+    // },
 
-    required: ["category_type_id", "source_location", "source_latitude", "source_longitude", "destination_location", "destination_latitude", "destination_longitude", "category_json", "vehicle_type_id", "helper_id", "availability_date", "availability_time", "estimated_time", "is_packing", "driver_id", "amount", "total_distance"], /** Set required paramenter */
+    // if: {
+    //     properties: {
+    //         custom_job: { "const": false }
+    //     },
+    // },
+    // then: {
+    //     required: ["driver_id"]
+    // },
+
+    required: ["category_type_id", "source_location", "source_latitude", "source_longitude", "destination_location", "destination_latitude", "destination_longitude", "category_json", "vehicle_type_id", "helper_id", "availability_date", "availability_time", "estimated_time", "is_packing", "total_distance"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true  */
 }
 

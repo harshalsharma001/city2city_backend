@@ -388,7 +388,7 @@ class jobService {
             // }
 
             //Check if already status exits in db then return error
-            if (jobData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT && jobData.job_status != this.commonConstants.JOB_STATUS.CANCEL_DRIVER) {
+            if (jobData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT && jobData.job_status != this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CAN_NOT_CHANGE_REQUEST_STATUS")
             }
 
