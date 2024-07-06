@@ -89,7 +89,8 @@ class jobModel extends BaseModel {
                     .as('min_vi'),
                 function () {
                     this.on('uv.user_id', '=', 'min_vi.user_id')
-                        .andOn('vi.size', '=', 'min_vi.min_size');
+                        .andOn('vi.size', '=', 'min_vi.min_size')
+                        .andOn('uv.is_deleted', '!=', this.commonConstants.STATUS.DELETED);
                 }
             )
 
