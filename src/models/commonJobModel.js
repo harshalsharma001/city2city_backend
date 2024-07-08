@@ -447,11 +447,11 @@ class jobModel extends BaseModel {
 
             /** Check if all time slot satisfies the condition */
             let hasMatchingSlot = timeSlots.every(slot => {
-                return slot.start_time >= '19:00:00' || slot.end_time < '07:00:00';
+                return slot.start_time >= '19:00:00' || slot.end_time <= '07:00:00';
             });
 
             /** Out of hours charge 07:00 AM to after 19:00 PM */
-            if ((requestData.availability_time >= '19:00:00' || requestData.availability_time < '07:00:00') && hasMatchingSlot) {
+            if ((requestData.availability_time >= '19:00:00' || requestData.availability_time <= '07:00:00') && hasMatchingSlot) {
                 totalOutOfHoursAmount = out_of_hours_charge.toFixed(2);
             }
 
