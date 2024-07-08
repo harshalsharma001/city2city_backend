@@ -43,6 +43,8 @@ class jobModel extends BaseModel {
             const folderPath = this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH;
             const folderPathDefault = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
 
+            var deleteStatus= this.commonConstants.STATUS.DELETED;
+
             var source_latitude = requestData.source_latitude;
             var source_longitude = requestData.source_longitude;
 
@@ -90,7 +92,7 @@ class jobModel extends BaseModel {
                 function () {
                     this.on('uv.user_id', '=', 'min_vi.user_id')
                         .andOn('vi.size', '=', 'min_vi.min_size')
-                        .andOn('uv.is_deleted', '!=', this.commonConstants.STATUS.DELETED);
+                        .andOn('uv.is_deleted', '!=', deleteStatus);
                 }
             )
 
@@ -439,12 +441,17 @@ class jobModel extends BaseModel {
             let timeSlots = JSON.parse(result.time_slots);
 
             /** Check if any time slot satisfies the condition */
-            let hasMatchingSlot = timeSlots.some(slot => {
-                return slot.start_time > '19:00:00' || slot.end_time < '07:00:00';
+            // let hasMatchingSlot = timeSlots.some(slot => {
+            //     return slot.start_time > '19:00:00' || slot.end_time < '07:00:00';
+            // });
+
+            /** Check if all time slot satisfies the condition */
+            let hasMatchingSlot = timeSlots.every(slot => {
+                return slot.start_time >= '19:00:00' || slot.end_time < '07:00:00';
             });
 
             /** Out of hours charge 07:00 AM to after 19:00 PM */
-            if (requestData.availability_time > '19:00:00' && requestData.availability_time < '07:00:00' && hasMatchingSlot) {
+            if ((requestData.availability_time >= '19:00:00' || requestData.availability_time < '07:00:00') && hasMatchingSlot) {
                 totalOutOfHoursAmount = out_of_hours_charge.toFixed(2);
             }
 
