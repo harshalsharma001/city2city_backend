@@ -213,9 +213,10 @@ class jobModel extends BaseModel {
                             const emailIndex = row.email.indexOf('@');
                             if (emailIndex !== -1) {
                                 const beforeText = row.email.slice(0, emailIndex);
-                                const replacText = 'x'.repeat(beforeText.length);
+                                const visibleText = beforeText.slice(0, 2);
+                                const replacText = 'X'.repeat(beforeText.length - 2);
                                 const domainPart = row.email.slice(emailIndex);
-                                row.email = replacText + domainPart;
+                                row.email = visibleText + replacText + domainPart;
                             } else {
                                 row.email = row.email; // Return the original email if '@' is not found
                             }
