@@ -5,9 +5,9 @@ const schema = {
     type: "object",
     properties: {
         action: {
-            enum: ["start", "pickup", "on-the-way", "reached", "delivered"],
+            enum: ["start", "pickup", "on-the-way", "stop", "reached", "delivered"],
             errorMessage: {
-                enum: "Action must be equal to one of the allowed values (start,pickup,on-the-way,reached,delivered)."
+                enum: "Action must be equal to one of the allowed values (start,pickup,on-the-way,stop,reached,delivered)."
             }
         },
         job_id: {

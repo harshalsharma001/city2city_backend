@@ -7,7 +7,7 @@ exports.up = function (knex) {
         table.specificType('id', 'int(11) NOT NULL AUTO_INCREMENT').primary().comment("primary key");
         table.integer('job_id', 11).comment("FK->c2c_jobs.id");
         table.foreign('job_id').references('id').inTable('c2c_jobs').onDelete('CASCADE').onUpdate('NO ACTION');
-        table.enum('action', ['start', 'pickup', 'on-the-way', 'reached', 'delivered']).notNullable().comment('start,pickup,on-the-way,reached,delivered');
+        table.enum('action', ['start', 'pickup', 'on-the-way', 'stop', 'reached', 'delivered']).notNullable().comment('start,pickup,on-the-way,stop,reached,delivered');
         table.string('image', 150).defaultTo(null);
         table.dateTime("created_at").notNullable();
     })

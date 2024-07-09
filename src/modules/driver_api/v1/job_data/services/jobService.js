@@ -318,8 +318,21 @@ class jobService {
                 const trackingData = await this.jobModel.fetchLastObj({ job_id: jobId }, this.tableConstants.C2C_JOB_TRACKS);
 
                 jobDetail.tracking_status = trackingData != undefined ? trackingData.action : null;
+                jobDetail.stop_number = trackingData != undefined ? trackingData.stop_number : null;
+                jobDetail.stop_type = trackingData != undefined ? trackingData.type : null;
 
+                var stop_images = await this.jobModel.fetchObjWithSelectedFields({ job_id: jobId, type: this.commonConstants.STOP_TYPE.RESUME }, ['stop_number', 'image'], this.tableConstants.C2C_JOB_TRACKS)
                 //Remove unnessary data
+                jobDetail.stop_images = stop_images;
+
+                jobDetail.stop_images.forEach(element => {
+                    if (element.image) {
+                        element.image = JSON.parse(element.image);
+                        element.image.forEach((e, i) => {
+                            element.image[i] = element.image[i] ? `${process.env.S3_BASE_PATH}${folderPath}/${element.image[i]}` : null;
+                        });
+                    }
+                });
 
                 delete jobDetail.source_floor_id,
                     delete jobDetail.destination_floor_id,
@@ -462,26 +475,30 @@ class jobService {
                 action = req.body.action;
 
             // Fetch job driver id from the database
-            const jobDriverId = await this.jobModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id", "driver_id", "user_id"], this.tableConstants.C2C_JOBS);
+            const jobDetail = await this.jobModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id", "driver_id", "user_id", "add_stop"], this.tableConstants.C2C_JOBS);
 
-            if (!jobDriverId) {
+            if (!jobDetail) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
 
-            if (jobDriverId.driver_id != userId) {
+            if (jobDetail.driver_id != userId) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USER_DOES_NOT_PERMISSION')
             }
 
             const lastJobTrackStatus = await this.jobModel.fetchLastObj({ 'job_id': job_id }, this.tableConstants.C2C_JOB_TRACKS);
 
+            if (lastJobTrackStatus && lastJobTrackStatus.type) {
+                var newStoptype = lastJobTrackStatus.type == this.commonConstants.STOP_TYPE.REACHED ? this.commonConstants.STOP_TYPE.RESUME : this.commonConstants.STOP_TYPE.REACHED;
+            }
+
             //Check if already status exits in db then return error
-            if (lastJobTrackStatus && (lastJobTrackStatus.action == action)) {
+            if (lastJobTrackStatus && (lastJobTrackStatus.action == action) && (lastJobTrackStatus.action != this.commonConstants.JOB_TRACK_ACTION.STOP)) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "REQUEST_STATUS_ALREADY_EXISTS")
             }
 
             let insertData = { 'job_id': job_id, 'action': action, 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB() }
 
-            if (req.files && req.files.image && (action == this.commonConstants.JOB_TRACK_ACTION.PICKUP || action == this.commonConstants.JOB_TRACK_ACTION.DELIVERED)) {
+            if (req.files && req.files.image && (action == this.commonConstants.JOB_TRACK_ACTION.PICKUP || action == this.commonConstants.JOB_TRACK_ACTION.DELIVERED || (action == this.commonConstants.JOB_TRACK_ACTION.STOP && newStoptype == this.commonConstants.STOP_TYPE.RESUME))) {
 
                 var images = req.files.image,
                     uploadImageArr = [];
@@ -523,15 +540,46 @@ class jobService {
                 insertData.image = JSON.stringify(uploadImageArr);
             }
 
-            else if (!req.files && (action == this.commonConstants.JOB_TRACK_ACTION.PICKUP || action == this.commonConstants.JOB_TRACK_ACTION.DELIVERED)) {
+            else if (!req.files && (action == this.commonConstants.JOB_TRACK_ACTION.PICKUP || action == this.commonConstants.JOB_TRACK_ACTION.DELIVERED || (action == this.commonConstants.JOB_TRACK_ACTION.STOP && newStoptype == this.commonConstants.STOP_TYPE.RESUME))) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "IMAGE_REQUIRED_FOR_ACTION")
+            }
+
+            if (action == this.commonConstants.JOB_TRACK_ACTION.STOP) {
+                jobDetail.add_stop = jobDetail.add_stop == null ? 0 : JSON.parse(jobDetail.add_stop);
+
+                var stop_count = jobDetail.add_stop == 0 ? 0 : jobDetail.add_stop.length,
+                    lastCount = lastJobTrackStatus.stop_number;
+
+                if (stop_count == 0) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "NO_STOPS_IN_JOB")
+                }
+
+                if ((stop_count == lastCount) && lastJobTrackStatus.type == this.commonConstants.STOP_TYPE.RESUME) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "NO_MORE_STOP_AVAILBLE")
+                }
+
+                if (lastCount <= stop_count && lastJobTrackStatus.type == this.commonConstants.STOP_TYPE.REACHED) {
+                    insertData.action = this.commonConstants.JOB_TRACK_ACTION.STOP;
+                    insertData.stop_number = lastCount;
+                    insertData.type = this.commonConstants.STOP_TYPE.RESUME;
+                }
+                else if (lastCount <= stop_count && lastJobTrackStatus.type == this.commonConstants.STOP_TYPE.RESUME) {
+                    insertData.action = this.commonConstants.JOB_TRACK_ACTION.STOP;
+                    insertData.stop_number = parseInt(lastCount) + 1;
+                    insertData.type = this.commonConstants.STOP_TYPE.REACHED;
+                } else {
+                    insertData.action = this.commonConstants.JOB_TRACK_ACTION.STOP;
+                    insertData.stop_number = 1;
+                    insertData.type = this.commonConstants.STOP_TYPE.REACHED;
+                }
+
             }
 
             let userData = await this.jobModel.fetchFirstObj({ id: userId }, this.tableConstants.C2C_USERS);
 
             var notificationData = {
                 "sender_id": userId,
-                "receiver_id": jobDriverId.user_id,
+                "receiver_id": jobDetail.user_id,
                 "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
                 "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
                 "type": this.commonConstants.NOTIFICATION_TYPE.JOB,

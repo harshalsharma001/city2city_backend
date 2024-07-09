@@ -257,7 +257,13 @@ const commonConstants = {
         PICKUP: 'pickup',
         ONTHEWAY: 'on-the-way',
         REACHED: 'reached',
-        DELIVERED: 'delivered'
+        DELIVERED: 'delivered',
+        STOP: 'stop'
+    },
+
+    STOP_TYPE: {
+        REACHED: 'reached',
+        RESUME: 'resume'
     },
 
     JOB_TRACK: {

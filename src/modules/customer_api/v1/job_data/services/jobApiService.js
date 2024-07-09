@@ -444,6 +444,19 @@ class jobApiService {
                 jobDetail.pickup_image = pickupImage;
                 jobDetail.delivered_image = deliveredImage;
 
+                var stop_images = await this.jobApiModel.fetchObjWithSelectedFields({ job_id: jobId, type: this.commonConstants.STOP_TYPE.RESUME }, ['stop_number', 'image'], this.tableConstants.C2C_JOB_TRACKS)
+                //Remove unnessary data
+                jobDetail.stop_images = stop_images;
+
+                jobDetail.stop_images.forEach(element => {
+                    if (element.image) {
+                        element.image = JSON.parse(element.image);
+                        element.image.forEach((e, i) => {
+                            element.image[i] = element.image[i] ? `${process.env.S3_BASE_PATH}${folderPath}/${element.image[i]}` : null;
+                        });
+                    }
+                });
+
                 //Get category_name
                 const categoryName = await this.jobApiModel.fetchObjWithSingleRecord({ id: jobDetail.category_id }, ["name as category_name"], this.tableConstants.C2C_CATEGORIES);
                 //Get driver info
@@ -706,7 +719,7 @@ class jobApiService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
 
-            var jobTrackList = await this.jobApiModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ["id", "action", "image", "created_at"], this.tableConstants.C2C_JOB_TRACKS);
+            var jobTrackList = await this.jobApiModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ["id", "action", "image", "stop_number", "type", "created_at"], this.tableConstants.C2C_JOB_TRACKS);
 
             jobTrackList.forEach(element => {
                 element.id = this.commonHelpers.encrypt(element.id)
