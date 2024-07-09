@@ -101,7 +101,7 @@ class jobService {
 
                 this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ['review', 'rating'], this.tableConstants.C2C_REVIEWS_RATINGS),
 
-                this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ["id", "action", "image", "created_at"], this.tableConstants.C2C_JOB_TRACKS),
+                this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id }, ["id", "action", "image", "stop_number", "type", "created_at"], this.tableConstants.C2C_JOB_TRACKS),
 
                 this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id, 'type': this.commonConstants.JOB_HISTORY_TYPE.CANCELJOB }, ["driver_id", "reason"], this.tableConstants.C2C_JOB_HISTORY),
 
