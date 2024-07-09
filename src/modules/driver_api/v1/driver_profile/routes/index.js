@@ -10,6 +10,7 @@ import { updateProfileValidator } from "~/validators/v1/updateProfileValidator"
 import { changePasswordValidator } from "~/validators/v1/changePasswordValidator"
 import { userLocationValidator } from "~/validators/v1/userLocationValidator"
 import { contactSupportValidator } from "../validators/contactSupportValidator";
+import { updateBankInfo } from "../validators/updateBankInfo";
 
 
 // create object for driver profile controller routes
@@ -111,5 +112,15 @@ profile.post('/save-contact-support', checkApiHeaders, jwtVerifyToken, verifyAcc
  * Create route to get support category list
 */
 profile.get('/support-category-list', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.supportCategoryList(req, res, next); });
+
+/**
+ * Create route to fetch bank info
+*/
+profile.get('/fetch-bank-info', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.fetchBankInfo(req, res, next); });
+
+/**
+ * Create route to update bank info
+*/
+profile.patch('/update-bank-info', checkApiHeaders, jwtVerifyToken, verifyAccess, updateBankInfo, (req, res, next) => { profileController.updateBankInfo(req, res, next); });
 
 export { profile };

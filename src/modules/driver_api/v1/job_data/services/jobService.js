@@ -487,6 +487,7 @@ class jobService {
 
             const lastJobTrackStatus = await this.jobModel.fetchLastObj({ 'job_id': job_id }, this.tableConstants.C2C_JOB_TRACKS);
 
+
             if (lastJobTrackStatus && lastJobTrackStatus.type) {
                 var newStoptype = lastJobTrackStatus.type == this.commonConstants.STOP_TYPE.REACHED ? this.commonConstants.STOP_TYPE.RESUME : this.commonConstants.STOP_TYPE.REACHED;
             }
@@ -494,6 +495,14 @@ class jobService {
             //Check if already status exits in db then return error
             if (lastJobTrackStatus && (lastJobTrackStatus.action == action) && (lastJobTrackStatus.action != this.commonConstants.JOB_TRACK_ACTION.STOP)) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "REQUEST_STATUS_ALREADY_EXISTS")
+            }
+
+            jobDetail.add_stop = jobDetail.add_stop == null ? 0 : JSON.parse(jobDetail.add_stop);
+            var stop_count = jobDetail.add_stop == 0 ? 0 : jobDetail.add_stop.length,
+                lastCount = lastJobTrackStatus.stop_number;
+
+            if (stop_count > 0 && action == this.commonConstants.JOB_TRACK_ACTION.ONTHEWAY) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "STOP_ACTION_REQUIRED")
             }
 
             let insertData = { 'job_id': job_id, 'action': action, 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB() }
@@ -545,10 +554,6 @@ class jobService {
             }
 
             if (action == this.commonConstants.JOB_TRACK_ACTION.STOP) {
-                jobDetail.add_stop = jobDetail.add_stop == null ? 0 : JSON.parse(jobDetail.add_stop);
-
-                var stop_count = jobDetail.add_stop == 0 ? 0 : jobDetail.add_stop.length,
-                    lastCount = lastJobTrackStatus.stop_number;
 
                 if (stop_count == 0) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "NO_STOPS_IN_JOB")

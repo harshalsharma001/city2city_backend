@@ -1188,6 +1188,38 @@ class profileService {
             return error;
         }
     }
+
+    async fetchBankInfo(req) {
+        try {
+            let userId = req.user.user_id,
+                bankInfo = await this.profileModel.fetchObjWithSingleRecord({ user_id: userId }, ["bank_name", "bank_account_no", "sort_code"], this.tableConstants.C2C_USER_BANK_DETAILS);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', bankInfo)
+
+        } catch (error) {
+            this.logger(error);
+        }
+    }
+
+    async updateBankInfo(req) {
+        try {
+            let userId = req.user.user_id,
+                updateObj = {
+                    bank_name: req.body.bank_name,
+                    bank_account_no: req.body.bank_account_no,
+                    sort_code: req.body.sort_code,
+                    updated_at: await this.DateTimeUtil.getCurrentTimeObjForDB()
+                };
+
+            await this.profileModel.updateObj(updateObj, { 'user_id': userId }, this.tableConstants.C2C_USER_BANK_DETAILS);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
+
+        } catch (error) {
+            await this.logger(error);
+        }
+    }
+
 }
 
 module.exports = profileService; // export module 
