@@ -7518,7 +7518,10 @@
                   "pl_expire_date",
                   "location",
                   "latitude",
-                  "longitude"
+                  "longitude",
+                  "bank_name",
+                  "bank_account_no",
+                  "sort_code"
                 ],
                 "properties": {
                   "signup_type": {
@@ -7808,6 +7811,30 @@
                     "type": "string",
                     "description": "Enter expiry date of document",
                     "example": "2024-05-06"
+                  },
+                  "bank_name": {
+                    "type": "string",
+                    "description": "Enter bank name (minLength :3, maxLength : 100 )(normal- required, social- required)",
+                    "example": "ABCD bank",
+                    "errorMessage": {
+                      "type": "The description field must be a string"
+                    }
+                  },
+                  "bank_account_no": {
+                    "type": "string",
+                    "description": "Enter bank account number (minLength :2, maxLength : 25 )(normal- required, social- required)",
+                    "example": "124578985623",
+                    "errorMessage": {
+                      "type": "The bank account number field must be a string"
+                    }
+                  },
+                  "sort_code": {
+                    "type": "string",
+                    "description": "Enter sort code (minLength :2, maxLength : 25 )(normal- required, social- required)",
+                    "example": "ABCD1245",
+                    "errorMessage": {
+                      "type": "The sort code field must be a string"
+                    }
                   }
                 }
               }
