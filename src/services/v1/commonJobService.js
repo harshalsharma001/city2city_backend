@@ -229,7 +229,11 @@ class commonJobService {
                 coupon_code = req.body.coupon_code,
                 commission = req.body.commission,
                 custom_job = req.body.custom_job,
-                multiple_driver_id = req.body.multiple_driver_id.split(',');
+                multiple_driver_id = req.body.multiple_driver_id;
+
+            if (multiple_driver_id) {
+                multiple_driver_id = req.body.multiple_driver_id.split(',')
+            }
 
             if (req.body.source_floor_id) {
                 var source_floor_id = await this.commonHelpers.decrypt(req.body.source_floor_id)

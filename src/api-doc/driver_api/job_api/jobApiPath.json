@@ -742,6 +742,7 @@
                                         "start",
                                         "pickup",
                                         "on-the-way",
+                                        "stop",
                                         "reached",
                                         "delivered"
                                     ],
@@ -752,7 +753,7 @@
                                     "items": {
                                         "type": "string",
                                         "format": "binary",
-                                        "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp (MAX-10MB) (Required for - pickup & delivered)"
+                                        "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp (MAX-10MB) (Required for - pickup, delivered and stop (reached))"
                                     }
                                 }
                             }
