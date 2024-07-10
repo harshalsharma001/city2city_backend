@@ -217,7 +217,7 @@ class jobService {
                 'id': jobId
             },
                 selectedColoumm = ["source_location", "source_latitude", "source_longitude", "destination_location", "destination_latitude", "destination_longitude", "availability_date", "availability_time", "source_floor_id", "destination_floor_id",
-                    "job_status", "request_status", "payment_release", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "estimated_time", "add_stop as stops", "user_id", "payment_summary", "is_admin_assign", "is_admin_created"];
+                    "job_status", "request_status", "payment_release", "category_id", "source_property_type_id", "destination_property_type_id", "total_distance", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "estimated_time", "add_stop as stops", "user_id", "payment_summary", "is_admin_assign", "is_admin_created"];
 
             // Fetch job details based on the query conditions
             const jobData = await this.jobModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);
@@ -487,6 +487,7 @@ class jobService {
 
             const lastJobTrackStatus = await this.jobModel.fetchLastObj({ 'job_id': job_id }, this.tableConstants.C2C_JOB_TRACKS);
 
+
             if (lastJobTrackStatus && lastJobTrackStatus.type) {
                 var newStoptype = lastJobTrackStatus.type == this.commonConstants.STOP_TYPE.REACHED ? this.commonConstants.STOP_TYPE.RESUME : this.commonConstants.STOP_TYPE.REACHED;
             }
@@ -494,6 +495,14 @@ class jobService {
             //Check if already status exits in db then return error
             if (lastJobTrackStatus && (lastJobTrackStatus.action == action) && (lastJobTrackStatus.action != this.commonConstants.JOB_TRACK_ACTION.STOP)) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "REQUEST_STATUS_ALREADY_EXISTS")
+            }
+
+            jobDetail.add_stop = jobDetail.add_stop == null ? 0 : JSON.parse(jobDetail.add_stop);
+            var stop_count = jobDetail.add_stop == 0 ? 0 : jobDetail.add_stop.length,
+                lastCount = lastJobTrackStatus.stop_number;
+
+            if (stop_count > 0 && action == this.commonConstants.JOB_TRACK_ACTION.ONTHEWAY) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "STOP_ACTION_REQUIRED")
             }
 
             let insertData = { 'job_id': job_id, 'action': action, 'created_at': this.DateTimeUtil.getCurrentTimeObjForDB() }
@@ -545,10 +554,6 @@ class jobService {
             }
 
             if (action == this.commonConstants.JOB_TRACK_ACTION.STOP) {
-                jobDetail.add_stop = jobDetail.add_stop == null ? 0 : JSON.parse(jobDetail.add_stop);
-
-                var stop_count = jobDetail.add_stop == 0 ? 0 : jobDetail.add_stop.length,
-                    lastCount = lastJobTrackStatus.stop_number;
 
                 if (stop_count == 0) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "NO_STOPS_IN_JOB")
@@ -622,6 +627,18 @@ class jobService {
                     notificationData.title = "Job on the way";
                     notificationData.action = "job_ontheway";
                     notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_ONTHEWAY")}`;
+                    break;
+
+                case this.commonConstants.JOB_TRACK_ACTION.STOP && (insertData.type = this.commonConstants.STOP_TYPE.REACHED):
+                    notificationData.title = "Reached on stop";
+                    notificationData.action = "reached_on_stop";
+                    notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_REACHED_ON_STOP")} ${insertData.stop_number}.`;
+                    break;
+
+                case this.commonConstants.JOB_TRACK_ACTION.STOP && (insertData.type = this.commonConstants.STOP_TYPE.RESUME):
+                    notificationData.title = "Resumed from stop";
+                    notificationData.action = "resumed_from_stop";
+                    notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_RESUMED_FROM_STOP")} ${insertData.stop_number}.`;
                     break;
 
                 case this.commonConstants.JOB_TRACK_ACTION.REACHED:
