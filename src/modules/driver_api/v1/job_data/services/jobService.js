@@ -499,7 +499,12 @@ class jobService {
 
             jobDetail.add_stop = jobDetail.add_stop == null ? 0 : JSON.parse(jobDetail.add_stop);
             var stop_count = jobDetail.add_stop == 0 ? 0 : jobDetail.add_stop.length,
+                lastCount;
+            if (lastJobTrackStatus) {
                 lastCount = lastJobTrackStatus.stop_number;
+            } else {
+                lastCount = 0;
+            }
 
             if (stop_count > 0 && action == this.commonConstants.JOB_TRACK_ACTION.ONTHEWAY) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "STOP_ACTION_REQUIRED")
