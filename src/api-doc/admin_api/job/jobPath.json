@@ -1066,6 +1066,24 @@
 										"minLength": "Source location should have minimum 2 characters"
 									}
 								},
+								"source_city": {
+									"type": "string",
+									"minLength": 2,
+									"example": "Pune",
+									"errorMessage": {
+										"type": "The source city field must be a string",
+										"minLength": "Source city should have minimum 2 characters"
+									}
+								},
+								"source_postal_code": {
+									"type": "string",
+									"minLength": 2,
+									"example": "452012",
+									"errorMessage": {
+										"type": "The source postal code field must be a string",
+										"minLength": "Source postal code should have minimum 2 characters"
+									}
+								},
 								"source_latitude": {
 									"type": "string",
 									"example": "22.7196",
@@ -1106,6 +1124,24 @@
 									"errorMessage": {
 										"type": "The  destination location field must be a string",
 										"minLength": "Destination location should have minimum 2 characters"
+									}
+								},
+								"destination_city": {
+									"type": "string",
+									"minLength": 2,
+									"example": "Pune",
+									"errorMessage": {
+										"type": "The destination city field must be a string",
+										"minLength": "Destination city should have minimum 2 characters"
+									}
+								},
+								"destination_postal_code": {
+									"type": "string",
+									"minLength": 2,
+									"example": "452012",
+									"errorMessage": {
+										"type": "The destination postal code field must be a string",
+										"minLength": "Destination postal code should have minimum 2 characters"
 									}
 								},
 								"destination_latitude": {

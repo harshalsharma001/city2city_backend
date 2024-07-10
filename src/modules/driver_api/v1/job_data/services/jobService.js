@@ -216,7 +216,7 @@ class jobService {
                 // 'driver_id': userData.user_id,
                 'id': jobId
             },
-                selectedColoumm = ["source_location", "source_latitude", "source_longitude", "destination_location", "destination_latitude", "destination_longitude", "availability_date", "availability_time", "source_floor_id", "destination_floor_id",
+                selectedColoumm = ["source_location", "source_latitude", "source_longitude", "source_city", "source_postal_code", "destination_location", "destination_latitude", "destination_longitude", "destination_city", "destination_postal_code", "availability_date", "availability_time", "source_floor_id", "destination_floor_id",
                     "job_status", "request_status", "payment_release", "category_id", "source_property_type_id", "destination_property_type_id", "total_distance", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "estimated_time", "add_stop as stops", "user_id", "payment_summary", "is_admin_assign", "is_admin_created"];
 
             // Fetch job details based on the query conditions

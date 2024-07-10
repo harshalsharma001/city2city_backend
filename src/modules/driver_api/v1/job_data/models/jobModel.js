@@ -21,7 +21,7 @@ class jobModel extends BaseModel {
         const formattedTime = this.DateTimeUtil.getCurrentTime();
 
         // Define the columns to be selected
-        const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
+        const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.source_city", "job.source_postal_code", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.destination_city", "job.destination_postal_code", "job.availability_date", "job.availability_time",
             "job.job_status", "job.request_status", "job.category_id", "md.value_name as helper", "c.name as category_name",
             this.db.raw(`JSON_LENGTH(add_stop) as stopCount`), "amount", "payment_release", "u.first_name as customer_first_name", "u.last_name as customer_last_name", "job.is_admin_assign", "job.is_admin_created", "payment_summary"];
 
@@ -226,9 +226,13 @@ class jobModel extends BaseModel {
         job.source_location, 
         job.source_latitude, 
         job.source_longitude, 
+        job.source_city,
+        job.source_postal_code,
         job.destination_location, 
         job.destination_latitude, 
         job.destination_longitude, 
+        job.destination_city,
+        job.destination_postal_code,
         job.availability_date, 
         job.availability_time, 
         ${this.db.raw(`

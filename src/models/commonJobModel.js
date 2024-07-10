@@ -43,7 +43,7 @@ class jobModel extends BaseModel {
             const folderPath = this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH;
             const folderPathDefault = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
 
-            var deleteStatus= this.commonConstants.STATUS.DELETED;
+            var deleteStatus = this.commonConstants.STATUS.DELETED;
 
             var source_latitude = requestData.source_latitude;
             var source_longitude = requestData.source_longitude;
@@ -295,7 +295,8 @@ class jobModel extends BaseModel {
             }
 
         } catch (error) {
-            this.logger(error);
+            console.log(error);
+            // this.logger(error);
             return error;
         }
 
