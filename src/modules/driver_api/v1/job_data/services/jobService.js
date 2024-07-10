@@ -503,7 +503,7 @@ class jobService {
             if (lastJobTrackStatus) {
                 lastCount = lastJobTrackStatus.stop_number;
             } else {
-                lastCount = 0;
+                lastCount = 1;
             }
 
             if (stop_count > 0 && action == this.commonConstants.JOB_TRACK_ACTION.ONTHEWAY) {
