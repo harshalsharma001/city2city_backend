@@ -232,8 +232,9 @@ class commonJobService {
                 total_distance = req.body.total_distance,
                 coupon_code = req.body.coupon_code,
                 commission = req.body.commission,
-                custom_job = req.body.custom_job,
-                multiple_driver_id = req.body.multiple_driver_id;
+                custom_job = req.body.custom_job;
+
+            let multiple_driver_id = req.body.multiple_driver_id;
 
             if (multiple_driver_id) {
                 multiple_driver_id = req.body.multiple_driver_id.split(',')
@@ -320,7 +321,7 @@ class commonJobService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'HELPER_ID_NOT_FOUND')
             }
             /** Check driver id */
-            if (custom_job == 'true') {
+            if (custom_job == 'true' || custom_job === true) {
                 var decrypted_multiple_driver_id = [];
                 for (let index = 0; index < multiple_driver_id.length; index++) {
                     let element = this.commonHelpers.decrypt(multiple_driver_id[index]);
@@ -417,7 +418,7 @@ class commonJobService {
 
             }));
 
-            if (custom_job != 'true') {
+            if (custom_job != 'true' && custom_job !== true) {
 
                 //Fetch arrival distance
                 const arrivalDistance = await this.commonJobModel.getDistance(source_latitude, source_longitude, driver_id);
@@ -439,7 +440,7 @@ class commonJobService {
                     time_slots: avaibiltyData.time_slots
                 }
                 var amount;
-                if (custom_job != 'true') {
+                if (custom_job != 'true' && custom_job !== true) {
                     const calAmount = await this.commonJobModel.driverCalculation(resObj, req.body);
                     amount = Number(calAmount);
                 } else {
@@ -641,7 +642,7 @@ class commonJobService {
                         }
                     }
 
-                    if (custom_job == 'true') {
+                    if (custom_job == 'true' || custom_job === true) {
                         jsonObjectForAdmin[0].admin_commission = commission;
                     } else {
                         const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
@@ -731,7 +732,7 @@ class commonJobService {
                         time_slots: avaibiltyData.time_slots
                     }
                     var amount;
-                    if (custom_job != 'true') {
+                    if (custom_job != 'true' && custom_job !== true) {
                         var calAmount = await this.commonJobModel.driverCalculation(resObj, req.body);
                         amount = Number(calAmount);
                     } else {
@@ -824,7 +825,7 @@ class commonJobService {
                         }
                     }
 
-                    if (custom_job == 'true') {
+                    if (custom_job == 'true' && custom_job !== true) {
                         jsonObjectForAdmin[0].admin_commission = commission;
                     } else {
                         const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
