@@ -825,7 +825,7 @@ class commonJobService {
                         }
                     }
 
-                    if (custom_job == 'true' && custom_job !== true) {
+                    if (custom_job == 'true' || custom_job === true) {
                         jsonObjectForAdmin[0].admin_commission = commission;
                     } else {
                         const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
