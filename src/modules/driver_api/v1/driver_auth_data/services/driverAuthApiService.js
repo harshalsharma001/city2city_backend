@@ -518,22 +518,15 @@ class authApiService {
 
             } else { /** Normal login */
 
-                userData = await this.baseModel.fetchFirstObj({ 'email': req.body.email }, this.tableConstants.C2C_USERS);
+                userData = await this.baseModel.fetchFirstObj({ 'email': req.body.email, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED  }, this.tableConstants.C2C_USERS);
 
                 if (!userData) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USER_NOT_FOUND')
 
 
                 } else {
-
-
-
-
-
                     if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL && req.body.email == userData.email) {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_LINKED_WITH_SOCIAL')
-
-
                     }
 
                 }
