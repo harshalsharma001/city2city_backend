@@ -75,12 +75,16 @@ class jobApiService {
                 'user_id': userId,
                 'category_id': fetchExistingTempId.category_id,
                 'source_location': fetchExistingTempId.source_location,
+                'source_city': fetchExistingTempId.source_city,
+                'source_postal_code': fetchExistingTempId.source_postal_code,
                 'source_latitude': parseFloat(fetchExistingTempId.source_latitude),
                 'source_longitude': parseFloat(fetchExistingTempId.source_longitude),
                 'source_property_type_id': fetchExistingTempId.source_property_type_id,
                 'source_floor_id': fetchExistingTempId.source_floor_id,
                 'is_source_lift': fetchExistingTempId.is_source_lift,
                 'destination_location': fetchExistingTempId.destination_location,
+                'destination_city': fetchExistingTempId.destination_city,
+                'destination_postal_code': fetchExistingTempId.destination_postal_code,
                 'destination_latitude': parseFloat(fetchExistingTempId.destination_latitude),
                 'destination_longitude': parseFloat(fetchExistingTempId.destination_longitude),
                 'destination_property_type_id': fetchExistingTempId.destination_property_type_id,
@@ -360,7 +364,7 @@ class jobApiService {
                 'user_id': userData.user_id,
                 'id': jobId
             },
-                selectedColoumm = ["source_location", "source_latitude", "source_longitude", "destination_location", "destination_latitude", "destination_longitude", "availability_date", "availability_time", "source_floor_id", "destination_floor_id",
+                selectedColoumm = ["source_location", "source_latitude", "source_longitude", "source_city", "source_postal_code", "destination_location", "destination_latitude", "destination_longitude", "destination_city", "destination_postal_code", "availability_date", "availability_time", "source_floor_id", "destination_floor_id",
                     "job_status", "request_status", "ROUND(amount, 2) as amount", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "total_distance", "estimated_time", "add_stop as stops", "driver_id", "payment_summary", "CalculateUserRating(driver_id) AS rating"];
 
             // Fetch job details based on the query conditions

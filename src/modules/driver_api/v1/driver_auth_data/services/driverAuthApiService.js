@@ -48,7 +48,10 @@ class authApiService {
                 vehicle_type_id = await this.commonHelpers.decrypt(req.body.vehicle_type_id),
                 vehicle_colour_id = await this.commonHelpers.decrypt(req.body.vehicle_colour_id),
                 vehicle_year = req.body.vehicle_year,
-                vehicle_description = req.body.vehicle_description;
+                vehicle_description = req.body.vehicle_description,
+                bank_name = req.body.bank_name,
+                bank_account_no = req.body.bank_account_no,
+                sort_code = req.body.sort_code;
 
             /** ============================== Vehicle image error start =========================== **/
 
@@ -433,6 +436,19 @@ class authApiService {
                 };
 
                 var userID = await this.baseModel.createObj(deviceDataInsert, this.tableConstants.C2C_USER_DEVICES);
+
+                /**  Bank detail for insert  */
+                var userBankDetails = {
+
+                    'user_id': userId[0],
+                    'bank_name': bank_name,
+                    'bank_account_no': bank_account_no,
+                    'sort_code': sort_code,
+                    'created_at': currentTime,
+
+                };
+
+                await this.baseModel.createObj(userBankDetails, this.tableConstants.C2C_USER_BANK_DETAILS);
 
             }
 

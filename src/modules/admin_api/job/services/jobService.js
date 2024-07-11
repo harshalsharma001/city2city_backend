@@ -151,6 +151,11 @@ class jobService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
 
+            /** Check vehicle type id */
+            const fetchExistingVehicleTypeId = await this.commonJobModel.fetchFirstObj({ "id": jobData.vehicle_type_id, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_VEHICLE_INFOS);
+
+            jobData.size = fetchExistingVehicleTypeId.size;
+
             jobData.vehicle_type_id = this.commonHelpers.encrypt(jobData.vehicle_type_id)
             jobData.category_type_id = this.commonHelpers.encrypt(jobData.category_id)
             jobData.helper_id = this.commonHelpers.encrypt(jobData.helper_id)

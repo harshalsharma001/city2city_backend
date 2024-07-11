@@ -330,6 +330,16 @@
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/vehicle-detail"
             }
         },
+        "/driver-api/v1/fetch-bank-info": {
+            "get": {
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/fetch-bank-info"
+            }
+        },
+        "/driver-api/v1/update-bank-info": {
+            "patch": {
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/update-bank-info"
+            }
+        },
         "/driver-api/v1/vehicle/{driver_vehicle_id}": {
             "delete": {
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/delete-vehicle"

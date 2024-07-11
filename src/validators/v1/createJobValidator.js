@@ -22,6 +22,30 @@ const schema = {
 
         },
 
+        source_city: {
+            type: "string",
+            minLength: 2,
+            maxLength: 25,
+            errorMessage: {
+                type: 'The source city field must be a string',
+                minLength: 'Source city should have minimum 2 characters',
+                maxLength: 'Source city should have maximum 25 characters',
+            },
+
+        },
+
+        source_postal_code: {
+            type: "string",
+            minLength: 2,
+            maxLength: 25,
+            errorMessage: {
+                type: 'The source postal code field must be a string',
+                minLength: 'Source postal code should have minimum 2 characters',
+                maxLength: 'Source postal code should have maximum 25 characters',
+            },
+
+        },
+
         source_latitude: {
             type: "string",
             pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
@@ -64,6 +88,30 @@ const schema = {
             errorMessage: {
                 type: 'The  destination location field must be a string',
                 minLength: 'Destination location should have minimum 2 characters',
+            },
+
+        },
+
+        destination_city: {
+            type: "string",
+            minLength: 2,
+            maxLength: 25,
+            errorMessage: {
+                type: 'The destination city field must be a string',
+                minLength: 'Destination city should have minimum 2 characters',
+                maxLength: 'Destination city should have maximum 25 characters',
+            },
+
+        },
+
+        destination_postal_code: {
+            type: "string",
+            minLength: 2,
+            maxLength: 25,
+            errorMessage: {
+                type: 'The destination postal code field must be a string',
+                minLength: 'Destination postal code should have minimum 2 characters',
+                maxLength: 'Destination postal code should have maximum 25 characters',
             },
 
         },
@@ -420,6 +468,22 @@ export const createJobValidator = async function (req, res, next) {
 
     if (req.body.customer_id !== undefined && req.body.customer_id.trim() == '') {
         delete req.body.customer_id;
+    }
+
+    if (req.body.source_city !== undefined && req.body.source_city.trim() == '') {
+        delete req.body.source_city;
+    }
+
+    if (req.body.source_postal_code !== undefined && req.body.source_postal_code.trim() == '') {
+        delete req.body.source_postal_code;
+    }
+
+    if (req.body.destination_city !== undefined && req.body.destination_city.trim() == '') {
+        delete req.body.destination_city;
+    }
+
+    if (req.body.destination_postal_code !== undefined && req.body.destination_postal_code.trim() == '') {
+        delete req.body.destination_postal_code;
     }
 
     const isValid = validateSchema(req, schema);
