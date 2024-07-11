@@ -48,7 +48,7 @@ const schema = {
 
         source_latitude: {
             type: "string",
-            pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+            pattern: "^(-?([1-8]?\\d(\\.\\d+)?|90(\\.0+)?))$",
             errorMessage: {
                 type: 'The source latitude field must be a string',
                 pattern: 'Source latitude not valid '
@@ -59,7 +59,7 @@ const schema = {
 
         source_longitude: {
             type: "string",
-            pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+            pattern: "^(-?(1[0-7]?\\d(\\.\\d+)?|180(\\.0+)?|[0-9]?\\d(\\.\\d+)?))$",
             errorMessage: {
                 type: 'The source longitude field must be a string',
                 pattern: 'Source longitude not valid '
@@ -118,7 +118,7 @@ const schema = {
 
         destination_latitude: {
             type: "string",
-            pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+            pattern: "^(-?([1-8]?\\d(\\.\\d+)?|90(\\.0+)?))$",
             errorMessage: {
                 type: 'The destination latitude field must be a string',
                 pattern: 'Destination latitude not valid '
@@ -129,7 +129,7 @@ const schema = {
 
         destination_longitude: {
             type: "string",
-            pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+            pattern: "^(-?(1[0-7]?\\d(\\.\\d+)?|180(\\.0+)?|[0-9]?\\d(\\.\\d+)?))$",
             errorMessage: {
                 type: 'The destination longitude field must be a string',
                 pattern: 'Destination longitude not valid '
