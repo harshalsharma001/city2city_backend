@@ -330,6 +330,29 @@ class notificationService {
 
     }
 
+    async clearAllNotification(req) {
+
+        try {
+            // Decrypt the id from the request parameters
+            let id = this.commonHelpers.decrypt(req.params.id),
+                userDetail = await this.baseModel.fetchObjWithSingleRecord({ id: id }, ["id"], this.tableConstants.C2C_USERS);
+
+            if (!userDetail) {
+                INVALID_ID
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_GATEWAY, 'INVALID_ID');
+            }
+
+            await this.baseModel.deleteObj({ 'receiver_id': id }, this.tableConstants.C2C_NOTIFICATIONS);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
+
+        } catch (error) {
+            console.log(error);
+            this.logger.error(error);
+        }
+
+    }
+
 }
 
 export default notificationService;

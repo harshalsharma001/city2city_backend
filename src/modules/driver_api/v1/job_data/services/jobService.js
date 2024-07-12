@@ -624,7 +624,7 @@ class jobService {
 
             switch (action) {
                 case this.commonConstants.JOB_TRACK_ACTION.START:
-                   
+
                     await this.jobModel.updateObj(
                         { 'job_status': this.commonConstants.JOB.JOB_STATUS.INPROGRESS },
                         { 'id': job_id },
@@ -650,12 +650,12 @@ class jobService {
                     return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
 
                         if (emailReturn.status) {
-        
-                                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-        
+
+                            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
                         } else {
                             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
-        
+
                         }
                     })
 
@@ -686,17 +686,17 @@ class jobService {
                     }
 
                     return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-    
-                            if (emailReturn.status) {
-            
-                                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-            
-                            } else {
-                                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
-            
-                            }
-                        })
-    
+
+                        if (emailReturn.status) {
+
+                            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+                        } else {
+                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+
+                        }
+                    })
+
                     break;
 
                 case this.commonConstants.JOB_TRACK_ACTION.PICKUP:
@@ -719,16 +719,16 @@ class jobService {
                     }
 
                     return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-    
-                            if (emailReturn.status) {
-            
-                                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-            
-                            } else {
-                                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
-            
-                            }
-                        })
+
+                        if (emailReturn.status) {
+
+                            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+                        } else {
+                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+
+                        }
+                    })
 
                     break;
 
@@ -751,18 +751,18 @@ class jobService {
                     }
 
                     return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-    
-                            if (emailReturn.status) {
-            
-                                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-            
-                            } else {
-                                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
-            
-                            }
-                        })
 
-                        
+                        if (emailReturn.status) {
+
+                            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+                        } else {
+                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+
+                        }
+                    })
+
+
                     break;
 
                 case this.commonConstants.JOB_TRACK_ACTION.STOP && (insertData.type = this.commonConstants.STOP_TYPE.REACHED):
@@ -784,53 +784,89 @@ class jobService {
                     }
 
                     return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-    
+
+                        if (emailReturn.status) {
+
+                            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+                        } else {
+                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+
+                        }
+                    })
+
+
+                    break;
+
+                case (this.commonConstants.JOB_TRACK_ACTION.STOP):
+
+                    if (insertData.type == this.commonConstants.STOP_TYPE.REACHED) {
+                        notificationData.title = "Reached on stop";
+                        notificationData.action = "reached_on_stop";
+                        notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_REACHED_ON_STOP")} ${insertData.stop_number}.`;
+
+                        /** Code for email  */
+                        mailOptions = {
+                            from: process.env.SMTP_FROM_MAIL, // Sender address 
+                            to: userEmail.email, // Receiver email
+                            subject: 'Job status - ' + process.env.APP_NAME,
+                            template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                            context: {
+                                description: this.commonConstants.STOP_TYPE.RESUME,
+                                // title: fetchSupport.title,
+                                email: userEmail.email
+                            },
+                            attachments: attachmentImages
+                        }
+
+                        return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+
                             if (emailReturn.status) {
-            
-                                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-            
+
+                                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
                             } else {
                                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
-            
+
                             }
                         })
 
-                        
-                    break;
+                        break;
+                    }
+                    else {
+                        notificationData.title = "Resumed from stop";
+                        notificationData.action = "resumed_from_stop";
+                        notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_RESUMED_FROM_STOP")} ${insertData.stop_number}.`;
 
-                case this.commonConstants.JOB_TRACK_ACTION.STOP && (insertData.type = this.commonConstants.STOP_TYPE.RESUME):
-                    notificationData.title = "Resumed from stop";
-                    notificationData.action = "resumed_from_stop";
-                    notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_RESUMED_FROM_STOP")} ${insertData.stop_number}.`;
+                        /** Code for email  */
+                        mailOptions = {
+                            from: process.env.SMTP_FROM_MAIL, // Sender address 
+                            to: userEmail.email, // Receiver email
+                            subject: 'Job status - ' + process.env.APP_NAME,
+                            template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                            context: {
+                                description: this.commonConstants.STOP_TYPE.RESUME,
+                                // title: fetchSupport.title,
+                                email: userEmail.email
+                            },
+                            attachments: attachmentImages
+                        }
 
-                    /** Code for email  */
-                    mailOptions = {
-                        from: process.env.SMTP_FROM_MAIL, // Sender address 
-                        to: userEmail.email, // Receiver email
-                        subject: 'Job status - ' + process.env.APP_NAME,
-                        template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
-                        context: {
-                            description: this.commonConstants.STOP_TYPE.RESUME,
-                            // title: fetchSupport.title,
-                            email: userEmail.email
-                        },
-                        attachments: attachmentImages
+                        return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+
+                            if (emailReturn.status) {
+
+                                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+                            } else {
+                                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+
+                            }
+                        })
+
+                        break;
                     }
 
-                    return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-    
-                            if (emailReturn.status) {
-            
-                                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-            
-                            } else {
-                                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
-            
-                            }
-                        })
-
-                        
-                    break;
 
                 case this.commonConstants.JOB_TRACK_ACTION.REACHED:
                     notificationData.title = "Job reached";
@@ -851,17 +887,17 @@ class jobService {
                     }
 
                     return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-    
-                            if (emailReturn.status) {
-            
-                                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-            
-                            } else {
-                                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
-            
-                            }
-                        })
-    
+
+                        if (emailReturn.status) {
+
+                            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+                        } else {
+                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+
+                        }
+                    })
+
 
                     break;
             }
