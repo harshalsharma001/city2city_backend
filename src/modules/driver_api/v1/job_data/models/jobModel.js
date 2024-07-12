@@ -41,8 +41,8 @@ class jobModel extends BaseModel {
             .where(query);
 
         if (orWhere && andWhere) {
-            prepareQuery.where(function (q) {
-                q.orWhere(andWhere).orWhere(orWhere);
+            prepareQuery.orWhere(function (q) {
+                q.orWhere(orWhere);
             });
         }
 
