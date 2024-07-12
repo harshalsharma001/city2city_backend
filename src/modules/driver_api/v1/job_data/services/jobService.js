@@ -68,12 +68,12 @@ class jobService {
             if (listType == this.commonConstants.JOB_LIST_TYPE.PENDING) { // For pending job list
                 where = {
                     'job.driver_id': userData.user_id,
-                    job_status: this.commonConstants.JOB.JOB_STATUS.PENDING,
+                    'request_status': this.commonConstants.JOB.REQUEST_STATUS.PENDING,
+                    'job_status': this.commonConstants.JOB.JOB_STATUS.PENDING,
                 }
-                andWhere = {
-                    request_status: this.commonConstants.JOB.REQUEST_STATUS.PENDING
-                }
+                andWhere = {}
                 orWhere = {
+                    'job_status': this.commonConstants.JOB.JOB_STATUS.PENDING,
                     'ja.driver_id': userData.user_id
                 }
 
