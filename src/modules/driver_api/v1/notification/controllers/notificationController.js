@@ -17,6 +17,12 @@ class notificationController {
         await this.responseHandler.handleServiceResponse(req, res, returnData)
     }
 
+    //Clear all notification controller
+    async clearAllNotification(req, res, next) {
+        const returnData = await this.notificationService.clearAllNotification(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData)
+    }
+
 }
 
 module.exports = notificationController;
