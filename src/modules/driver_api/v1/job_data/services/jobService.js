@@ -634,17 +634,20 @@ class jobService {
                     notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_ONTHEWAY")}`;
                     break;
 
-                case this.commonConstants.JOB_TRACK_ACTION.STOP && (insertData.type = this.commonConstants.STOP_TYPE.REACHED):
-                    notificationData.title = "Reached on stop";
-                    notificationData.action = "reached_on_stop";
-                    notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_REACHED_ON_STOP")} ${insertData.stop_number}.`;
-                    break;
+                case (this.commonConstants.JOB_TRACK_ACTION.STOP):
 
-                case this.commonConstants.JOB_TRACK_ACTION.STOP && (insertData.type = this.commonConstants.STOP_TYPE.RESUME):
-                    notificationData.title = "Resumed from stop";
-                    notificationData.action = "resumed_from_stop";
-                    notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_RESUMED_FROM_STOP")} ${insertData.stop_number}.`;
-                    break;
+                    if (insertData.type == this.commonConstants.STOP_TYPE.REACHED) {
+                        notificationData.title = "Reached on stop";
+                        notificationData.action = "reached_on_stop";
+                        notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_REACHED_ON_STOP")} ${insertData.stop_number}.`;
+                        break;
+                    }
+                    else {
+                        notificationData.title = "Resumed from stop";
+                        notificationData.action = "resumed_from_stop";
+                        notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_RESUMED_FROM_STOP")} ${insertData.stop_number}.`;
+                        break;
+                    }
 
                 case this.commonConstants.JOB_TRACK_ACTION.REACHED:
                     notificationData.title = "Job reached";
