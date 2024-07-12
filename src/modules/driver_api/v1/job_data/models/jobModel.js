@@ -34,6 +34,7 @@ class jobModel extends BaseModel {
 
             // .innerJoin(`${tableConstants.C2C_USERS} as u`, "u.id", "job.user_id")
             .leftJoin(`${tableConstants.C2C_USERS} as u`, "u.id", "job.user_id")
+
             .leftJoin(`${tableConstants.C2C_JOB_ASSIGNMENTS} as ja`, "ja.job_id", "job.id")
 
             // .leftJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "job.driver_id")
@@ -41,8 +42,8 @@ class jobModel extends BaseModel {
             .where(query);
 
         if (orWhere && andWhere) {
-            prepareQuery.where(function (q) {
-                q.orWhere(andWhere).orWhere(orWhere);
+            prepareQuery.orWhere(function (q) {
+                q.orWhere(orWhere);
             });
         }
 
@@ -84,7 +85,6 @@ class jobModel extends BaseModel {
         if (search && search != "") {
             prepareQuery.andWhere(this.db.raw(search));
         }
-        console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
@@ -373,7 +373,6 @@ class jobModel extends BaseModel {
 
             prepareQuery.andWhere(this.db.raw(search_query));
         }
-        console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
