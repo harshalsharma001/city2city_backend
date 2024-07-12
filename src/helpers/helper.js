@@ -7,10 +7,6 @@ module.exports = (app) => {
         return DateTimeUtil.changeFormat(date,formate);
     }
 
-    app.locals.getCurrentYear = function() {
-        return DateTimeUtil.getCurrentYear();
-    }
-
     app.locals.getCurrentMonth = function() {
         return DateTimeUtil.getCurrentMonth();
     }
@@ -23,4 +19,12 @@ module.exports = (app) => {
         return process.env.APP_NAME
     }
 
+    app.locals.getCurrentYear = function() {
+        return DateTimeUtil.getCurrentYear();
+    }
+
+    app.locals.getNextYear = function() {
+        return this.DateTimeUtil.getNextYear();
+
+    }
 };
