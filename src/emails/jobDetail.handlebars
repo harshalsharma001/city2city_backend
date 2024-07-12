@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{appName()}}</title>
+    <title>{{appName}}</title>
     <link href="https://fonts.googleapis.com/css2?family=Asap:wght@400;600&display=swap" rel="stylesheet">
     <style>
         body {
@@ -116,28 +116,28 @@
             <div class="section">
                 <h3>Job Summary</h3>
                 <ul>
-                    <li><img src="{{adminBaseUrl()}}image/location.png" alt="Location"></li>
+                    <li><img src="{{adminBaseUrl}}image/location.png" alt="Location"></li>
                     <li>
                         <b>Source Location</b>
                         <p>{{jobData.source_location}}</p>
                     </li>
                 </ul>
                 <ul>
-                    <li><img src="{{adminBaseUrl()}}image/location.png" alt="Location"></li>
+                    <li><img src="{{adminBaseUrl}}image/location.png" alt="Location"></li>
                     <li>
                         <b>Destination Location</b>
                         <p>{{jobData.destination_location}}</p>
                     </li>
                 </ul>
                 <ul>
-                    <li><img src="{{adminBaseUrl()}}image/timetable.png" alt="Date"></li>
+                    <li><img src="{{adminBaseUrl}}image/timetable.png" alt="Date"></li>
                     <li>
                         <b>Date</b>
                         <p>{{jobData.availability_date}}</p>
                     </li>
                 </ul>
                 <ul>
-                    <li><img src="{{adminBaseUrl()}}image/timetable.png" alt="Time"></li>
+                    <li><img src="{{adminBaseUrl}}image/timetable.png" alt="Time"></li>
                     <li>
                         <b>Time</b>
                         <p>{{jobData.availability_time}}</p>
@@ -189,7 +189,7 @@
         </div>
 
         <div class="footer">
-            <p>Copyright © {{getCurrentYear()}} - {{getNextYear()}} {{appName()}}. All Rights Reserved.</p>
+            <p>Copyright © {{getCurrentYear}} - {{getNextYear}} {{appName}}. All Rights Reserved.</p>
         </div>
     </div>
 </body>
