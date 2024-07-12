@@ -9,7 +9,7 @@ import {
 var localeService = new LocaleService(i18n);
 
 class jobService {
-    constructor({ jobModel, DateTimeUtil, logger, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService }) {
+    constructor({ jobModel, DateTimeUtil, logger, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService, Email }) {
         this.jobModel = jobModel;
         this.DateTimeUtil = DateTimeUtil;
         this.logger = logger;
@@ -19,6 +19,8 @@ class jobService {
         this.folderConstants = folderConstants;
         this.tableConstants = tableConstants;
         this.masterApiCommonService = masterApiCommonService;
+        this.Email = Email;
+
     }
 
     /*
@@ -598,9 +600,31 @@ class jobService {
 
             // Update action 
             let updateResult = await this.jobModel.createObj(insertData, this.tableConstants.C2C_JOB_TRACKS);
+            const userEmail = await this.jobModel.fetchObjWithSingleRecord({ 'id': jobDetail.user_id }, ["email"], this.tableConstants.C2C_USERS);
+
+            let mailOptions = {};
+            let attachmentImages = [];
+            var imagesForAttachment = req.files.image;
+
+            if (!Array.isArray(imagesForAttachment)) {
+                // If it's not an array, convert it into an array
+                imagesForAttachment = [imagesForAttachment];
+            }
+
+            for (let index = 0; index < imagesForAttachment.length; index++) {
+                const element = imagesForAttachment[index];
+
+                attachmentImages.push({
+                    name: "city2cityimg.png",
+                    contentType: "image/png",
+                    contentInBase64: element.toString("base64"),
+                })
+
+            }
 
             switch (action) {
                 case this.commonConstants.JOB_TRACK_ACTION.START:
+                   
                     await this.jobModel.updateObj(
                         { 'job_status': this.commonConstants.JOB.JOB_STATUS.INPROGRESS },
                         { 'id': job_id },
@@ -609,6 +633,32 @@ class jobService {
                     notificationData.title = "Job start";
                     notificationData.action = "job_start";
                     notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_START")}`;
+
+                    /** Code for email  */
+                    mailOptions = {
+                        from: process.env.SMTP_FROM_MAIL, // Sender address 
+                        to: userEmail.email, // Receiver email
+                        subject: 'Job status - ' + process.env.APP_NAME,
+                        template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                        context: {
+                            description: this.commonConstants.JOB_TRACK_ACTION.START,
+                            // title: fetchSupport.title,
+                            email: userEmail.email
+                        }
+                    }
+
+                    return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+
+                        if (emailReturn.status) {
+        
+                                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+        
+                        } else {
+                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+        
+                        }
+                    })
+
                     break;
 
                 case this.commonConstants.JOB_TRACK_ACTION.DELIVERED:
@@ -620,36 +670,199 @@ class jobService {
                     notificationData.title = "Job delivered";
                     notificationData.action = "job_delivered";
                     notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_DELIVERED")}`;
+
+                    /** Code for email  */
+                    mailOptions = {
+                        from: process.env.SMTP_FROM_MAIL, // Sender address 
+                        to: userEmail.email, // Receiver email
+                        subject: 'Job status - ' + process.env.APP_NAME,
+                        template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                        context: {
+                            description: this.commonConstants.JOB_TRACK_ACTION.DELIVERED,
+                            // title: fetchSupport.title,
+                            email: userEmail.email
+                        },
+                        attachments: attachmentImages
+                    }
+
+                    return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+    
+                            if (emailReturn.status) {
+            
+                                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            
+                            } else {
+                                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+            
+                            }
+                        })
+    
                     break;
 
                 case this.commonConstants.JOB_TRACK_ACTION.PICKUP:
                     notificationData.title = "Job pickup";
                     notificationData.action = "job_pickup";
                     notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_PICKUP")}`;
+
+                    /** Code for email  */
+                    mailOptions = {
+                        from: process.env.SMTP_FROM_MAIL, // Sender address 
+                        to: userEmail.email, // Receiver email
+                        subject: 'Job status - ' + process.env.APP_NAME,
+                        template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                        context: {
+                            description: this.commonConstants.JOB_TRACK_ACTION.PICKUP,
+                            // title: fetchSupport.title,
+                            email: userEmail.email
+                        },
+                        attachments: attachmentImages
+                    }
+
+                    return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+    
+                            if (emailReturn.status) {
+            
+                                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            
+                            } else {
+                                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+            
+                            }
+                        })
+
                     break;
 
                 case this.commonConstants.JOB_TRACK_ACTION.ONTHEWAY:
                     notificationData.title = "Job on the way";
                     notificationData.action = "job_ontheway";
                     notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_ONTHEWAY")}`;
+
+                    /** Code for email  */
+                    mailOptions = {
+                        from: process.env.SMTP_FROM_MAIL, // Sender address 
+                        to: userEmail.email, // Receiver email
+                        subject: 'Job status - ' + process.env.APP_NAME,
+                        template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                        context: {
+                            description: this.commonConstants.JOB_TRACK_ACTION.ONTHEWAY,
+                            // title: fetchSupport.title,
+                            email: userEmail.email
+                        }
+                    }
+
+                    return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+    
+                            if (emailReturn.status) {
+            
+                                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            
+                            } else {
+                                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+            
+                            }
+                        })
+
+                        
                     break;
 
                 case this.commonConstants.JOB_TRACK_ACTION.STOP && (insertData.type = this.commonConstants.STOP_TYPE.REACHED):
                     notificationData.title = "Reached on stop";
                     notificationData.action = "reached_on_stop";
                     notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_REACHED_ON_STOP")} ${insertData.stop_number}.`;
+
+                    /** Code for email  */
+                    mailOptions = {
+                        from: process.env.SMTP_FROM_MAIL, // Sender address 
+                        to: userEmail.email, // Receiver email
+                        subject: 'Job status - ' + process.env.APP_NAME,
+                        template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                        context: {
+                            description: this.commonConstants.STOP_TYPE.REACHED,
+                            // title: fetchSupport.title,
+                            email: userEmail.email
+                        }
+                    }
+
+                    return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+    
+                            if (emailReturn.status) {
+            
+                                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            
+                            } else {
+                                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+            
+                            }
+                        })
+
+                        
                     break;
 
                 case this.commonConstants.JOB_TRACK_ACTION.STOP && (insertData.type = this.commonConstants.STOP_TYPE.RESUME):
                     notificationData.title = "Resumed from stop";
                     notificationData.action = "resumed_from_stop";
                     notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_RESUMED_FROM_STOP")} ${insertData.stop_number}.`;
+
+                    /** Code for email  */
+                    mailOptions = {
+                        from: process.env.SMTP_FROM_MAIL, // Sender address 
+                        to: userEmail.email, // Receiver email
+                        subject: 'Job status - ' + process.env.APP_NAME,
+                        template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                        context: {
+                            description: this.commonConstants.STOP_TYPE.RESUME,
+                            // title: fetchSupport.title,
+                            email: userEmail.email
+                        },
+                        attachments: attachmentImages
+                    }
+
+                    return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+    
+                            if (emailReturn.status) {
+            
+                                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            
+                            } else {
+                                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+            
+                            }
+                        })
+
+                        
                     break;
 
                 case this.commonConstants.JOB_TRACK_ACTION.REACHED:
                     notificationData.title = "Job reached";
                     notificationData.action = "job_reached";
                     notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_REACHED")}`;
+
+                    /** Code for email  */
+                    mailOptions = {
+                        from: process.env.SMTP_FROM_MAIL, // Sender address 
+                        to: userEmail.email, // Receiver email
+                        subject: 'Job status - ' + process.env.APP_NAME,
+                        template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                        context: {
+                            description: this.commonConstants.JOB_TRACK_ACTION.REACHED,
+                            // title: fetchSupport.title,
+                            email: userEmail.email
+                        }
+                    }
+
+                    return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+    
+                            if (emailReturn.status) {
+            
+                                    return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            
+                            } else {
+                                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+            
+                            }
+                        })
+    
+
                     break;
             }
 
