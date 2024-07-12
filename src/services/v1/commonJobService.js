@@ -499,7 +499,8 @@ class commonJobService {
                     // Create a JSON object
                     var jsonObject = [{
                         amount: amount.toFixed(2),
-                        processing_fee: 0.0,
+                        admin_commission: 0.0,
+                        sub_amount: 0.0,
                         payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
                         currency_code: this.commonConstants.CURRENCY.CODE,
                         currency_symbol: this.commonConstants.CURRENCY.SYMBOL,
@@ -529,12 +530,13 @@ class commonJobService {
                         }
                     }
 
+                    const adminCommission = await this.baseModel.fetchFirstObj(
+                        { "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE },
+                        this.tableConstants.C2C_COUPONS
+                    )
+
                     // Calculate discounted amount
                     let discountedAmount = (amount - jsonObject[0].discount).toFixed(2);
-
-                    // // Calculate processing fee on the discounted amount
-                    // const applyProcessingFee = ((discountedAmount * (percentValue / 100)) + Number(flatValue)).toFixed(2);
-                    // jsonObject[0].processing_fee = applyProcessingFee;
 
                     // Calculate total amount
                     let total_amount = Number(discountedAmount) + Number(applyProcessingFee);
@@ -578,7 +580,6 @@ class commonJobService {
                         let response = {
                             temp_id: this.commonHelpers.encrypt(jobData[0]),
                             amount: amount.toFixed(2),
-                            processing_fee: applyProcessingFee,
                             discount: jsonObject[0].discount,
                             total_amount: jsonObject[0].total_amount,
                             coupon_code: jsonObject[0].coupon_code,
