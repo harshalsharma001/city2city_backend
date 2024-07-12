@@ -240,7 +240,7 @@
             }
         },
         "clear-all-notification": {
-            "summary": "Customer read notifications",
+            "summary": "Driver clear all notifications",
             "description": "By using this API user clear all notification.",
             "tags": [
                 "Driver- Notification"
