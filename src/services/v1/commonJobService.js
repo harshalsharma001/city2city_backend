@@ -488,9 +488,9 @@ class commonJobService {
 
                     // Create a JSON object
                     var jsonObject = [{
-                        amount: amount.toFixed(2),
-                        admin_commission_amount: 0.0,
-                        sub_amount: 0.0,
+                        amount: amount.toFixed(2), // Main amount
+                        admin_commission_amount: 0.0, // Admin commission
+                        sub_amount: 0.0, // Amount with admin commission
                         payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
                         currency_code: this.commonConstants.CURRENCY.CODE,
                         currency_symbol: this.commonConstants.CURRENCY.SYMBOL,
@@ -522,7 +522,7 @@ class commonJobService {
 
                     var adminCommissionData = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
 
-                    jsonObject[0].admin_commission_amount = parseFloat((amount * adminCommissionData.value) / 100).toFixed(2);
+                    jsonObject[0].admin_commission_amount = parseFloat((amount * adminCommissionData.option_value) / 100).toFixed(2);
 
                     // Calculate discounted amount
                     let discountedAmount = (amount - jsonObject[0].discount).toFixed(2);
@@ -571,6 +571,8 @@ class commonJobService {
                         let response = {
                             temp_id: this.commonHelpers.encrypt(jobData[0]),
                             amount: amount.toFixed(2),
+                            admin_commission_amount: jsonObject[0].admin_commission_amount,
+                            sub_amount: jsonObject[0].sub_amount,
                             discount: jsonObject[0].discount,
                             total_amount: jsonObject[0].total_amount,
                             coupon_code: jsonObject[0].coupon_code,
