@@ -64,7 +64,7 @@ class customerProfileService {
                 /** Code for email  */
                 const mailOptions = {
                     from: process.env.SMTP_FROM_MAIL, // Sender address 
-                    to: 'hiivineet@gmail.com',//adminData[0].email, // Receiver email
+                    to: adminData[0].email, // Receiver email
                     subject: 'Customer - support ' + process.env.APP_NAME,
                     template: 'support', // The name of the template file i.e support.handlebars
                     context: {
