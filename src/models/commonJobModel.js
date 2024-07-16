@@ -533,7 +533,12 @@ class jobModel extends BaseModel {
             totalAmount = Number(arrivalMilesAmount) + Number(totalmilleageAmount) + Number(totalOutOfHoursAmount) + Number(totalStoppageAmount) + Number(getDriverHelpAmount) + Number(totalStairsAmount) + Number(packingAmount);
 
         }
-        return totalAmount.toFixed(2);
+
+        var adminCommissionData = await this.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], tableConstants.C2C_OPTIONS);
+
+        var admin_commission_amount = parseFloat((totalAmount.toFixed(2) * adminCommissionData.option_value) / 100).toFixed(2);
+
+        return (Number(totalAmount.toFixed(2)) + Number(admin_commission_amount));
 
     }
 
