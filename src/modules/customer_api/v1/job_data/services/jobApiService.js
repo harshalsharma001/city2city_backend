@@ -59,6 +59,8 @@ class jobApiService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_INTENT_ID_ALREADY')
             }
 
+            const payment_json = JSON.parse(fetchExistingTempId.payment_summary);
+
             /** Data for insert  **/
             var insertJobData = {
                 'user_id': userId,
