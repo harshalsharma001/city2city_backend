@@ -491,6 +491,7 @@ class commonJobService {
                         amount: amount.toFixed(2), // Main amount
                         admin_commission: 0,
                         admin_commission_amount: 0.0, // Admin commission
+                        processing_fee: 0.0,
                         sub_amount: 0.0, // Amount with admin commission
                         payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
                         currency_code: this.commonConstants.CURRENCY.CODE,
@@ -505,7 +506,7 @@ class commonJobService {
                     jsonObject[0].admin_commission = adminCommissionData.option_value;
                     jsonObject[0].admin_commission_amount = parseFloat((amount * adminCommissionData.option_value) / 100).toFixed(2);
 
-                    let subAmount = Number(amount) + Number(jsonObject[0].admin_commission_amount);
+                    let subAmount = Number(jsonObject[0].amount) + Number(jsonObject[0].admin_commission_amount);
                     jsonObject[0].sub_amount = subAmount.toFixed(2);
 
                     // Apply discount if coupon code is valid
@@ -573,10 +574,11 @@ class commonJobService {
 
                         let response = {
                             temp_id: this.commonHelpers.encrypt(jobData[0]),
-                            amount: amount.toFixed(2),
+                            amount: jsonObject[0].amount,
                             admin_commission: jsonObject[0].admin_commission,
                             admin_commission_amount: jsonObject[0].admin_commission_amount,
                             sub_amount: jsonObject[0].sub_amount,
+                            processing_fee: jsonObject[0].processing_fee,
                             discount: jsonObject[0].discount,
                             total_amount: jsonObject[0].total_amount,
                             coupon_code: jsonObject[0].coupon_code,
@@ -615,6 +617,7 @@ class commonJobService {
                         admin_commission: 0,
                         admin_commission_amount: 0.0, // Admin commission
                         sub_amount: 0.0, // Amount with admin commission
+                        processing_fee: 0.0,
                         payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
                         currency_code: this.commonConstants.CURRENCY.CODE,
                         currency_symbol: this.commonConstants.CURRENCY.SYMBOL,
@@ -631,9 +634,9 @@ class commonJobService {
                         jsonObjectForAdmin[0].admin_commission = admin_commission.option_value;
                     }
 
-                    jsonObjectForAdmin[0].admin_commission_amount = parseFloat((amount * jsonObjectForAdmin[0].admin_commission) / 100).toFixed(2);
+                    jsonObjectForAdmin[0].admin_commission_amount = parseFloat((jsonObjectForAdmin[0].amount * jsonObjectForAdmin[0].admin_commission) / 100).toFixed(2);
 
-                    let subAmount = Number(amount) + Number(jsonObjectForAdmin[0].admin_commission_amount);
+                    let subAmount = Number(jsonObjectForAdmin[0].amount) + Number(jsonObjectForAdmin[0].admin_commission_amount);
                     jsonObjectForAdmin[0].sub_amount = subAmount.toFixed(2);
 
                     if (coupon_code) {
@@ -801,6 +804,7 @@ class commonJobService {
                         admin_commission: 0,
                         admin_commission_amount: 0.0, // Admin commission
                         sub_amount: 0.0, // Amount with admin commission
+                        processing_fee: 0.0,
                         payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
                         currency_code: this.commonConstants.CURRENCY.CODE,
                         currency_symbol: this.commonConstants.CURRENCY.SYMBOL,
@@ -817,9 +821,9 @@ class commonJobService {
                         jsonObjectForAdmin[0].admin_commission = admin_commission.option_value;
                     }
 
-                    jsonObjectForAdmin[0].admin_commission_amount = parseFloat((amount * jsonObjectForAdmin[0].admin_commission) / 100).toFixed(2);
+                    jsonObjectForAdmin[0].admin_commission_amount = parseFloat((jsonObjectForAdmin[0].amount * jsonObjectForAdmin[0].admin_commission) / 100).toFixed(2);
 
-                    let subAmount = Number(amount) + Number(jsonObjectForAdmin[0].admin_commission_amount);
+                    let subAmount = Number(jsonObjectForAdmin[0].amount) + Number(jsonObjectForAdmin[0].admin_commission_amount);
                     jsonObjectForAdmin[0].sub_amount = subAmount.toFixed(2);
 
                     if (coupon_code) {
@@ -831,7 +835,7 @@ class commonJobService {
                                 jsonObjectForAdmin[0].coupon_code = checkCouponCode.coupon_code
                                 jsonObjectForAdmin[0].coupon_code_value = checkCouponCode.value
                             } else {
-                                jsonObjectForAdmin[0].discount = parseFloat((amount * checkCouponCode.value) / 100)
+                                jsonObjectForAdmin[0].discount = parseFloat((jsonObjectForAdmin[0].sub_amount * checkCouponCode.value) / 100)
                                 jsonObjectForAdmin[0].coupon_code = checkCouponCode.coupon_code
                                 jsonObjectForAdmin[0].coupon_code_value = checkCouponCode.value
                             }
