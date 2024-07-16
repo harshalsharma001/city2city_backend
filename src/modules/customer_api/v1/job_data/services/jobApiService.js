@@ -184,6 +184,7 @@ class jobApiService {
                         customerDetail: userData,
                         appName: process.env.APP_NAME,
                         logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                        adminBaseUrl:`${process.env.ASSETS_URL_BASE}/`,
                         jobData: insertJobData,
                         payment_summary: insertJobData.payment_summary[0],
                         vehicelType: vehicelType,

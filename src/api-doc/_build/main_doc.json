@@ -6491,6 +6491,118 @@
         }
       }
     },
+    "/customer-api/v1/clear-all-notification/{id}": {
+      "delete": {
+        "summary": "Customer clear all notifications",
+        "description": "By using this API user clear all notification.",
+        "tags": [
+          "Customer- Notification"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "id (encrypted)",
+            "schema": {
+              "type": "string",
+              "example": "lejRej"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When all notifications cleared successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid id.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 197
+                        }
+                      }
+                    },
+                    {
+                      "description": "Header is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        }
+                      }
+                    },
+                    {
+                      "description": "Access token is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 103
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/driver-api/v1/vehicle-info-list": {
       "get": {
         "summary": "Vehicle category/type list",
@@ -14212,6 +14324,118 @@
                         "code": {
                           "type": "integer",
                           "example": 168
+                        }
+                      }
+                    },
+                    {
+                      "description": "Header is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        }
+                      }
+                    },
+                    {
+                      "description": "Access token is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 103
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/driver-api/v1/clear-all-notification/{job_id}": {
+      "delete": {
+        "summary": "Customer read notifications",
+        "description": "By using this API user clear all notification.",
+        "tags": [
+          "Driver- Notification"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "id (encrypted)",
+            "schema": {
+              "type": "string",
+              "example": "lejRej"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When all notifications cleared successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid id.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 197
                         }
                       }
                     },

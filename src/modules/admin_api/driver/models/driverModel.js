@@ -62,6 +62,7 @@ class driverModel extends BaseModel {
                 this.db.raw(`CASE WHEN ${tableName}.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS profile_image`),
                 `${tableName}.country_code`,
                 `${tableName}.phone_number`,
+                `${tableName}.unique_id`,
                 `${tableName}.is_active`,
                 this.db.raw(`(
                     CASE
@@ -89,6 +90,7 @@ class driverModel extends BaseModel {
                     builder.where(`${tableName}.first_name`, 'like', `%${search}%`)
                         .orWhere(`${tableName}.last_name`, 'like', `%${search}%`)
                         .orWhere(`${tableName}.email`, 'like', `%${search}%`)
+                        .orWhere(`${tableName}.unique_id`, 'like', `%${search}%`)
                         .orWhere(`${tableName}.phone_number`, 'like', `%${search}%`);
                 });
             }

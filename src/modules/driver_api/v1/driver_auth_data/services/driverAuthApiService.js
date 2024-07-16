@@ -470,7 +470,6 @@ class authApiService {
 
             this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
                 if (emailReturn.emailReturn == true) {
-                    console.log('welcome mail sent', emailReturn);
                 }
 
             })
@@ -502,14 +501,13 @@ class authApiService {
 
             /** Check signup type */
             if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
-
+                
                 /**  Check user data */
                 userData = await this.baseModel.fetchFirstObj({ 'social_id': req.body.social_id, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
 
                 /** If data not found then return error social user not found */
 
                 if (!userData) {
-
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'SOCIAL_USER_NOT_FOUND')
 
                 }
@@ -523,8 +521,8 @@ class authApiService {
                 if (!userData) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USER_NOT_FOUND')
 
-
                 } else {
+
                     if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL && req.body.email == userData.email) {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_LINKED_WITH_SOCIAL')
                     }
@@ -537,6 +535,7 @@ class authApiService {
 
                 /**  Match hash password and request body password */
                 const isMatch = this.passwordHash.compareSync(req.body.password, userData.password);
+                
                 if (!isMatch) {
                     /** Return response is password not match */
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_LOGIN_CREDENTIALS')
@@ -599,6 +598,8 @@ class authApiService {
             let userDeviceQuery = {
                 'user_id': userData.id
             };
+
+
             /** Update device id and token if already used */
             const updateResult = await this.baseModel.updateObj(updateHeaderData, whereQuery, this.tableConstants.C2C_USER_DEVICES, orWhereQuery);
 
@@ -613,7 +614,7 @@ class authApiService {
 
 
             /**  Update device id and token in login user detail */
-            await this.baseModel.updateObj(saveData, userDeviceQuery, this.tableConstants.C2C_USER_DEVICES);
+          const abc =  await this.baseModel.updateObj(saveData, userDeviceQuery, this.tableConstants.C2C_USER_DEVICES);
 
             /** Get user details */
             var userDetails = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userData.id }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);

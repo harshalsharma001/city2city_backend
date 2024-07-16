@@ -16,4 +16,7 @@ notification.get("/notification-list", checkApiHeaders, jwtVerifyToken, verifyAc
 // Create routes for read notification method in customerNotificationController
 notification.get("/read-notification", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { customerNotificationController.readNotification(req, res, next); });
 
+// Create routes for read notification method in customerNotificationController
+notification.delete("/clear-all-notification/:id", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { customerNotificationController.clearAllNotification(req, res, next); });
+
 export { notification };
