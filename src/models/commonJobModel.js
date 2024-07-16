@@ -155,6 +155,11 @@ class jobModel extends BaseModel {
                             const hour = Number(requestData.estimated_time) / Number(this.commonConstants.PER_HOUR_VALUE)
 
                             res[index].amount = await this.driverCalculation(res[index], requestData);
+                            var adminCommissionData = await this.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], tableConstants.C2C_OPTIONS);
+
+                            var admin_commission_amount = parseFloat((res[index].amount * adminCommissionData.option_value) / 100).toFixed(2);
+
+                            res[index].amount = Number(res[index].amount) + Number(admin_commission_amount);
                             res[index].discount = 0.0;
                             res[index].coupon_code = "";
                             res[index].coupon_code_value = "";
@@ -234,6 +239,12 @@ class jobModel extends BaseModel {
                         const hour = Number(requestData.estimated_time) / Number(this.commonConstants.PER_HOUR_VALUE)
 
                         row.amount = await this.driverCalculation(row, requestData);
+
+                        var adminCommissionData = await this.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], tableConstants.C2C_OPTIONS);
+
+                        var admin_commission_amount = parseFloat((row.amount * adminCommissionData.option_value) / 100).toFixed(2);
+
+                        row.amount = Number(row.amount) + Number(admin_commission_amount);
                         row.discount = 0.0;
                         row.coupon_code = "";
                         row.coupon_code_value = "";
@@ -534,11 +545,7 @@ class jobModel extends BaseModel {
 
         }
 
-        var adminCommissionData = await this.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], tableConstants.C2C_OPTIONS);
-
-        var admin_commission_amount = parseFloat((totalAmount.toFixed(2) * adminCommissionData.option_value) / 100).toFixed(2);
-
-        return (Number(totalAmount.toFixed(2)) + Number(admin_commission_amount));
+        return (Number(totalAmount.toFixed(2)));
 
     }
 
