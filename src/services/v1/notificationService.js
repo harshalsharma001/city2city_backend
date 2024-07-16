@@ -338,7 +338,7 @@ class notificationService {
                 userDetail = await this.baseModel.fetchObjWithSingleRecord({ id: id }, ["id"], this.tableConstants.C2C_USERS);
 
             if (!userDetail) {
-                INVALID_ID
+
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_GATEWAY, 'INVALID_ID');
             }
 
