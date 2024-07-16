@@ -548,7 +548,7 @@ class jobApiService {
                 from: process.env.SMTP_FROM_MAIL, // Sender address 
                 to: adminEmailArr, // Receiver email
                 subject: 'B2B Enquiry ' + process.env.APP_NAME,
-                template: 'b2bEnquiry', // The name of the template file i.e support.handlebars
+                template: 'b2bEnquiry', // The name of the template file i.e b2bEnquiry.handlebars
                 context: {
                     admin: true,
                     full_name: req.body.full_name,
@@ -576,7 +576,7 @@ class jobApiService {
                 from: process.env.SMTP_FROM_MAIL, // Sender address 
                 to: req.body.email, // Receiver email
                 subject: 'B2B Enquiry ' + process.env.APP_NAME,
-                template: 'b2bEnquiry', // The name of the template file i.e support.handlebars
+                template: 'b2bEnquiry', // The name of the template file i.e b2bEnquiry.handlebars
                 context: {
                     full_name: req.body.full_name,
                     appName: process.env.APP_NAME,
@@ -586,6 +586,7 @@ class jobApiService {
                     category: checkCatData.value_name,
                     dial_code: req.body.dial_code,
                     phone_number: req.body.phone_number,
+                    admin_base_url: process.env.ASSETS_URL_BASE,
                     currentYear: currentYear,
                     nextYear: nextYear
                 }
@@ -896,6 +897,7 @@ class jobApiService {
                 customerDetail: userData,
                 appName: process.env.APP_NAME,
                 logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                admin_base_url: process.env.ASSETS_URL_BASE,
                 currentYear: currentYear,
                 nextYear: nextYear
             }

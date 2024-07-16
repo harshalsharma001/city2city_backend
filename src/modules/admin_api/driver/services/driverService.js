@@ -151,7 +151,7 @@ class driverService {
                     from: process.env.SMTP_FROM_MAIL, // Sender address 
                     to: driverData.email, // Receiver email
                     subject: 'Document verfication ' + process.env.APP_NAME,
-                    template: 'driverDocumentVerfication', // The name of the template file i.e support.handlebars
+                    template: 'driverDocumentVerfication', // The name of the template file i.e driverDocumentVerfication.handlebars
                     context: {
                         first_name: driverData.first_name,
                         last_name: driverData.last_name,
@@ -159,6 +159,7 @@ class driverService {
                         status: status,
                         appName: process.env.APP_NAME,
                         logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                        admin_base_url: process.env.ASSETS_URL_BASE,
                         currentYear: currentYear,
                         nextYear: nextYear
                     }
@@ -258,7 +259,7 @@ class driverService {
                     from: process.env.SMTP_FROM_MAIL, // Sender address 
                     to: driverData.email, // Receiver email
                     subject: 'Service verfication ' + process.env.APP_NAME,
-                    template: 'driverServiceVerfication', // The name of the template file i.e support.handlebars
+                    template: 'driverServiceVerfication', // The name of the template file i.e driverServiceVerfication.handlebars
                     context: {
                         first_name: driverData.first_name,
                         last_name: driverData.last_name,
@@ -266,6 +267,7 @@ class driverService {
                         status: status,
                         appName: process.env.APP_NAME,
                         logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                        admin_base_url: process.env.ASSETS_URL_BASE,
                         currentYear: currentYear,
                         nextYear: nextYear
                     }
@@ -325,7 +327,7 @@ class driverService {
                     from: process.env.SMTP_FROM_MAIL, // Sender address 
                     to: driverData.email, // Receiver email
                     subject: 'Vehicle verfication ' + process.env.APP_NAME,
-                    template: 'driverVehicleVerfication', // The name of the template file i.e support.handlebars
+                    template: 'driverVehicleVerfication', // The name of the template file i.e driverVehicleVerfication.handlebars
                     context: {
                         first_name: driverData.first_name,
                         last_name: driverData.last_name,
@@ -333,6 +335,7 @@ class driverService {
                         status: status,
                         appName: process.env.APP_NAME,
                         logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                        admin_base_url: process.env.ASSETS_URL_BASE,
                         currentYear: currentYear,
                         nextYear: nextYear
                     }

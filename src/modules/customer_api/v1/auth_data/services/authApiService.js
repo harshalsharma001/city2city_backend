@@ -140,7 +140,7 @@ class authApiService {
                     from: process.env.SMTP_FROM_MAIL, // sender address 
                     to: email, // receiver email
                     subject: `Your ${process.env.APP_NAME} login credentials`,
-                    template: 'guestUserEmail', // the name of the template file i.e welcomeEmail.handlebars
+                    template: 'guestUserEmail', // the name of the template file i.e guestUserEmail.handlebars
                     context: {
                         email: email,
                         password: randomPassword,
@@ -210,7 +210,9 @@ class authApiService {
                     fullname: `${userData.first_name} ${userData.last_name}`,
                     admin_base_url: process.env.ASSETS_URL_BASE,
                     logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
-                    app_name: process.env.APP_NAME
+                    app_name: process.env.APP_NAME,
+                    currentYear: currentYear,
+                    nextYear: nextYear
                 }
             };
 
@@ -431,7 +433,7 @@ class authApiService {
                 context: {
                     code: code,
                     email: email,
-                    admin_base_url: process.env.ASSETS_URL_BASE,
+                    admin_base_url: process.env.ASSETS_URL_BASE + '/',
                     app_name: process.env.APP_NAME
                 }
             };

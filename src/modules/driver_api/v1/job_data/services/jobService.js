@@ -477,7 +477,9 @@ class jobService {
                 action = req.body.action;
 
             // Fetch job driver id from the database
-            const jobDetail = await this.jobModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id", "driver_id", "user_id", "add_stop"], this.tableConstants.C2C_JOBS);
+            const jobDetail = await this.jobModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id", "driver_id", "user_id", "add_stop"], this.tableConstants.C2C_JOBS),
+            currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear();
 
             if (!jobDetail) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
@@ -643,7 +645,12 @@ class jobService {
                         from: process.env.SMTP_FROM_MAIL, // Sender address 
                         to: userEmail.email, // Receiver email
                         subject: 'Job status - ' + process.env.APP_NAME,
-                        template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                        template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
+                        admin_base_url: process.env.ASSETS_URL_BASE,
+                        app_name: process.env.APP_NAME,
+                        currentYear: currentYear,
+                        logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                        nextYear: nextYear,
                         context: {
                             description: this.commonConstants.JOB_TRACK_ACTION.START,
                             // title: fetchSupport.title,
@@ -669,7 +676,12 @@ class jobService {
                         from: process.env.SMTP_FROM_MAIL, // Sender address 
                         to: userEmail.email, // Receiver email
                         subject: 'Job status - ' + process.env.APP_NAME,
-                        template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                        template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
+                        admin_base_url: process.env.ASSETS_URL_BASE,
+                        app_name: process.env.APP_NAME,
+                        currentYear: currentYear,
+                        nextYear: nextYear,
+                        logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
                         context: {
                             description: this.commonConstants.JOB_TRACK_ACTION.DELIVERED,
                             // title: fetchSupport.title,
@@ -690,7 +702,12 @@ class jobService {
                         from: process.env.SMTP_FROM_MAIL, // Sender address 
                         to: userEmail.email, // Receiver email
                         subject: 'Job status - ' + process.env.APP_NAME,
-                        template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                        template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
+                        admin_base_url: process.env.ASSETS_URL_BASE,
+                        app_name: process.env.APP_NAME,
+                        currentYear: currentYear,
+                        nextYear: nextYear,
+                        logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
                         context: {
                             description: this.commonConstants.JOB_TRACK_ACTION.PICKUP,
                             // title: fetchSupport.title,
@@ -711,7 +728,12 @@ class jobService {
                         from: process.env.SMTP_FROM_MAIL, // Sender address 
                         to: userEmail.email, // Receiver email
                         subject: 'Job status - ' + process.env.APP_NAME,
-                        template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                        template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
+                        admin_base_url: process.env.ASSETS_URL_BASE,
+                        app_name: process.env.APP_NAME,
+                        currentYear: currentYear,
+                        nextYear: nextYear,
+                        logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
                         context: {
                             description: this.commonConstants.JOB_TRACK_ACTION.ONTHEWAY,
                             // title: fetchSupport.title,
@@ -731,7 +753,12 @@ class jobService {
                         from: process.env.SMTP_FROM_MAIL, // Sender address 
                         to: userEmail.email, // Receiver email
                         subject: 'Job status - ' + process.env.APP_NAME,
-                        template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                        template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
+                        admin_base_url: process.env.ASSETS_URL_BASE,
+                        app_name: process.env.APP_NAME,
+                        currentYear: currentYear,
+                        nextYear: nextYear,
+                        logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
                         context: {
                             description: this.commonConstants.STOP_TYPE.REACHED,
                             // title: fetchSupport.title,
@@ -753,7 +780,12 @@ class jobService {
                             from: process.env.SMTP_FROM_MAIL, // Sender address 
                             to: userEmail.email, // Receiver email
                             subject: 'Job status - ' + process.env.APP_NAME,
-                            template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                            template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
+                            admin_base_url: process.env.ASSETS_URL_BASE,
+                            app_name: process.env.APP_NAME,
+                            currentYear: currentYear,
+                            nextYear: nextYear,
+                            logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
                             context: {
                                 description: this.commonConstants.STOP_TYPE.RESUME,
                                 // title: fetchSupport.title,
@@ -774,7 +806,12 @@ class jobService {
                             from: process.env.SMTP_FROM_MAIL, // Sender address 
                             to: userEmail.email, // Receiver email
                             subject: 'Job status - ' + process.env.APP_NAME,
-                            template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                            template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
+                            admin_base_url: process.env.ASSETS_URL_BASE,
+                            app_name: process.env.APP_NAME,
+                            currentYear: currentYear,
+                            nextYear: nextYear,
+                            logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
                             context: {
                                 description: this.commonConstants.STOP_TYPE.RESUME,
                                 // title: fetchSupport.title,
@@ -797,7 +834,12 @@ class jobService {
                         from: process.env.SMTP_FROM_MAIL, // Sender address 
                         to: userEmail.email, // Receiver email
                         subject: 'Job status - ' + process.env.APP_NAME,
-                        template: 'trackStatus', // The name of the template file i.e replysupport.handlebars
+                        template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
+                        admin_base_url: process.env.ASSETS_URL_BASE,
+                        app_name: process.env.APP_NAME,
+                        currentYear: currentYear,
+                        logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                        nextYear: nextYear,
                         context: {
                             description: this.commonConstants.JOB_TRACK_ACTION.REACHED,
                             // title: fetchSupport.title,
