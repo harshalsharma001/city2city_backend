@@ -140,7 +140,7 @@ class authApiService {
                     from: process.env.SMTP_FROM_MAIL, // sender address 
                     to: email, // receiver email
                     subject: `Your ${process.env.APP_NAME} login credentials`,
-                    template: 'guestUserEmail', // the name of the template file i.e welcomeEmail.handlebars
+                    template: 'guestUserEmail', // the name of the template file i.e guestUserEmail.handlebars
                     context: {
                         email: email,
                         password: randomPassword,

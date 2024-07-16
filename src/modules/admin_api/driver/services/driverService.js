@@ -259,7 +259,7 @@ class driverService {
                     from: process.env.SMTP_FROM_MAIL, // Sender address 
                     to: driverData.email, // Receiver email
                     subject: 'Service verfication ' + process.env.APP_NAME,
-                    template: 'driverServiceVerfication', // The name of the template file i.e support.handlebars
+                    template: 'driverServiceVerfication', // The name of the template file i.e driverServiceVerfication.handlebars
                     context: {
                         first_name: driverData.first_name,
                         last_name: driverData.last_name,

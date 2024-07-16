@@ -557,7 +557,7 @@ class jobApiService {
                 from: process.env.SMTP_FROM_MAIL, // Sender address 
                 to: adminEmailArr, // Receiver email
                 subject: 'B2B Enquiry ' + process.env.APP_NAME,
-                template: 'b2bEnquiry', // The name of the template file i.e support.handlebars
+                template: 'b2bEnquiry', // The name of the template file i.e b2bEnquiry.handlebars
                 context: {
                     admin: true,
                     full_name: req.body.full_name,

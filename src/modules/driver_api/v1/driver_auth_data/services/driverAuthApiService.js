@@ -53,6 +53,8 @@ class authApiService {
                 bank_account_no = req.body.bank_account_no,
                 sort_code = req.body.sort_code;
 
+                const currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear();
             /** ============================== Vehicle image error start =========================== **/
 
             if (req.files == undefined) {

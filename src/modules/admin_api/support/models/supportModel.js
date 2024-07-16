@@ -29,7 +29,7 @@ class supportModel extends BaseModel {
                 .limit(limit)
                 .offset(offset)
         }
-        console.log("result", result.toString());
+        
         return result.then((res) => {
             if (count === 1) {
                 return res.length == 0 ? 0 : res[0].support_count
