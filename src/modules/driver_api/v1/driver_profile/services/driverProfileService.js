@@ -130,6 +130,7 @@ class profileService {
                                 document_type: requestData.document_type,
                                 appName: process.env.APP_NAME,
                                 logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                                admin_base_url: process.env.ASSETS_URL_BASE,
                                 currentYear: currentYear,
                                 nextYear: nextYear
                             }
@@ -424,6 +425,7 @@ class profileService {
                         showCategory: showCategory,
                         appName: process.env.APP_NAME,
                         logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                        admin_base_url: process.env.ASSETS_URL_BASE,
                         currentYear: currentYear,
                         nextYear: nextYear
                     }
@@ -653,6 +655,7 @@ class profileService {
                             licence_plate_number: vehicleDetail.licence_plate_number,
                             appName: process.env.APP_NAME,
                             logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                            admin_base_url: process.env.ASSETS_URL_BASE,
                             currentYear: currentYear,
                             nextYear: nextYear
                         }
@@ -1128,7 +1131,7 @@ class profileService {
                     from: process.env.SMTP_FROM_MAIL, // Sender address 
                     to: adminData[0].email, // Receiver email
                     subject: 'Customer - support ' + process.env.APP_NAME,
-                    template: 'supportContact', // The name of the template file i.e support.handlebars
+                    template: 'supportContact', // The name of the template file i.e supportContact.handlebars
                     context: {
                         adminName: adminData[0].fullname,
                         userName: `${userData.first_name} ${userData.last_name}`,

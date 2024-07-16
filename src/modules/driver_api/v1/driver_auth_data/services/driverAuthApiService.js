@@ -464,7 +464,9 @@ class authApiService {
                     fullname: `${userData.first_name} ${userData.last_name}`,
                     admin_base_url: process.env.ASSETS_URL_BASE,
                     logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
-                    app_name: process.env.APP_NAME
+                    app_name: process.env.APP_NAME,
+                    currentYear: currentYear,
+                    nextYear: nextYear
                 }
             };
 
@@ -671,7 +673,7 @@ class authApiService {
                 context: {
                     code: code,
                     email: email,
-                    admin_base_url: process.env.ASSETS_URL_BASE,
+                    admin_base_url: process.env.ASSETS_URL_BASE + '/',
                     logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
                     app_name: process.env.APP_NAME
                 }
