@@ -416,7 +416,7 @@ class jobService {
                 "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
                 "type_id": jobData.id
             }
-            let userDetail = await this.jobModel.fetchFirstObj({ id: jobData.driver_id }, this.tableConstants.C2C_USERS);
+            let userDetail = await this.jobModel.fetchFirstObj({ id: userData.user_id }, this.tableConstants.C2C_USERS);
 
             if (requestData.request_status == this.commonConstants.JOB.REQUEST_STATUS.ACCEPT) {
                 updateCondition = { request_status: requestData.request_status, job_status: this.commonConstants.JOB.JOB_STATUS.PENDING, driver_id: userData.user_id, is_admin_assign: this.commonConstants.STATUS.YES }
@@ -604,7 +604,11 @@ class jobService {
 
             let mailOptions = {};
             let attachmentImages = [];
-            var imagesForAttachment = req.files.image;
+            var imagesForAttachment = [];
+
+            if (req.files) {
+                imagesForAttachment = req.files.image;
+            }
 
             if (!Array.isArray(imagesForAttachment)) {
                 // If it's not an array, convert it into an array
@@ -647,19 +651,8 @@ class jobService {
                         }
                     }
 
-                    return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-
-                        if (emailReturn.status) {
-
-                            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-
-                        } else {
-                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
-
-                        }
-                    })
-
                     break;
+
 
                 case this.commonConstants.JOB_TRACK_ACTION.DELIVERED:
                     await this.jobModel.updateObj(
@@ -685,18 +678,6 @@ class jobService {
                         attachments: attachmentImages
                     }
 
-                    return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-
-                        if (emailReturn.status) {
-
-                            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-
-                        } else {
-                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
-
-                        }
-                    })
-
                     break;
 
                 case this.commonConstants.JOB_TRACK_ACTION.PICKUP:
@@ -718,18 +699,6 @@ class jobService {
                         attachments: attachmentImages
                     }
 
-                    return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-
-                        if (emailReturn.status) {
-
-                            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-
-                        } else {
-                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
-
-                        }
-                    })
-
                     break;
 
                 case this.commonConstants.JOB_TRACK_ACTION.ONTHEWAY:
@@ -750,19 +719,6 @@ class jobService {
                         }
                     }
 
-                    return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-
-                        if (emailReturn.status) {
-
-                            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-
-                        } else {
-                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
-
-                        }
-                    })
-
-
                     break;
 
                 case this.commonConstants.JOB_TRACK_ACTION.STOP && (insertData.type = this.commonConstants.STOP_TYPE.REACHED):
@@ -782,19 +738,6 @@ class jobService {
                             email: userEmail.email
                         }
                     }
-
-                    return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-
-                        if (emailReturn.status) {
-
-                            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-
-                        } else {
-                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
-
-                        }
-                    })
-
 
                     break;
 
@@ -819,18 +762,6 @@ class jobService {
                             attachments: attachmentImages
                         }
 
-                        return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-
-                            if (emailReturn.status) {
-
-                                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-
-                            } else {
-                                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
-
-                            }
-                        })
-
                         break;
                     }
                     else {
@@ -851,18 +782,6 @@ class jobService {
                             },
                             attachments: attachmentImages
                         }
-
-                        return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-
-                            if (emailReturn.status) {
-
-                                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-
-                            } else {
-                                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
-
-                            }
-                        })
 
                         break;
                     }
@@ -886,23 +805,11 @@ class jobService {
                         }
                     }
 
-                    return this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-
-                        if (emailReturn.status) {
-
-                            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
-
-                        } else {
-                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
-
-                        }
-                    })
-
-
                     break;
             }
 
             await this.commonHelpers.setNotification(notificationData);
+            await this.Email.sendEmail(mailOptions);
 
             if (updateResult) {
                 // return login success response
