@@ -59,16 +59,7 @@ class jobApiService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_INTENT_ID_ALREADY')
             }
 
-            // if (paymentResult.data.status != this.commonConstants.PAYMENT_INTENT_STATUS) {
-            //     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_IS_INCOMPLETE')
-            // }
-
-            const payment_json = JSON.parse(fetchExistingTempId.payment_summary),
-                admin_commission = await this.jobApiModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
-
-            fetchExistingTempId.payment_summary = JSON.parse(fetchExistingTempId.payment_summary);
-            fetchExistingTempId.payment_summary[0].admin_commission = admin_commission.option_value;
-            fetchExistingTempId.payment_summary = JSON.stringify(fetchExistingTempId.payment_summary)
+            const payment_json = JSON.parse(fetchExistingTempId.payment_summary);
 
             /** Data for insert  **/
             var insertJobData = {
