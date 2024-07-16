@@ -489,6 +489,7 @@ class commonJobService {
                     // Create a JSON object
                     var jsonObject = [{
                         amount: amount.toFixed(2), // Main amount
+                        admin_commission: 0,
                         admin_commission_amount: 0.0, // Admin commission
                         sub_amount: 0.0, // Amount with admin commission
                         payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
@@ -498,6 +499,14 @@ class commonJobService {
                         coupon_code: "",
                         coupon_code_value: ""
                     }];
+
+                    var adminCommissionData = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
+
+                    jsonObject[0].admin_commission = adminCommissionData.option_value;
+                    jsonObject[0].admin_commission_amount = parseFloat((amount * adminCommissionData.option_value) / 100).toFixed(2);
+
+                    let subAmount = Number(amount) + Number(jsonObject[0].admin_commission_amount);
+                    jsonObject[0].sub_amount = subAmount.toFixed(2);
 
                     // Apply discount if coupon code is valid
                     if (coupon_code) {
@@ -513,24 +522,18 @@ class commonJobService {
                                 jsonObject[0].coupon_code = checkCouponCode.coupon_code;
                                 jsonObject[0].coupon_code_value = checkCouponCode.value;
                             } else {
-                                jsonObject[0].discount = parseFloat((amount * checkCouponCode.value) / 100).toFixed(2);
+                                jsonObject[0].discount = parseFloat((jsonObject[0].sub_amount * checkCouponCode.value) / 100).toFixed(2);
                                 jsonObject[0].coupon_code = checkCouponCode.coupon_code;
                                 jsonObject[0].coupon_code_value = checkCouponCode.value;
                             }
                         }
                     }
 
-                    var adminCommissionData = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
-
-                    jsonObject[0].admin_commission_amount = parseFloat((amount * adminCommissionData.option_value) / 100).toFixed(2);
-
                     // Calculate discounted amount
-                    let discountedAmount = (amount - jsonObject[0].discount).toFixed(2);
-                    let subAmount = Number(amount) + Number(jsonObject[0].admin_commission_amount);
-                    jsonObject[0].sub_amount = subAmount
+                    let discountedAmount = (jsonObject[0].sub_amount - jsonObject[0].discount).toFixed(2);
 
                     // Calculate total amount
-                    let total_amount = Number(discountedAmount) + Number(jsonObject[0].admin_commission_amount);
+                    let total_amount = Number(discountedAmount);
                     jsonObject[0].total_amount = total_amount.toFixed(2);
                     insertJobData.payment_summary = JSON.stringify(jsonObject)
                     insertJobData.items_json = JSON.stringify(categoryData);
@@ -571,6 +574,7 @@ class commonJobService {
                         let response = {
                             temp_id: this.commonHelpers.encrypt(jobData[0]),
                             amount: amount.toFixed(2),
+                            admin_commission: jsonObject[0].admin_commission,
                             admin_commission_amount: jsonObject[0].admin_commission_amount,
                             sub_amount: jsonObject[0].sub_amount,
                             discount: jsonObject[0].discount,
@@ -604,21 +608,33 @@ class commonJobService {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CUSTOMER_ID_INVALID')
                     }
 
-                    const applyProcessingFee = 0;
-                    let total_amount = (Number(amount) + Number(applyProcessingFee)).toFixed(2);
 
                     // Create a JSON object
                     var jsonObjectForAdmin = [{
                         amount: amount.toFixed(2),
-                        processing_fee: applyProcessingFee,
+                        admin_commission: 0,
+                        admin_commission_amount: 0.0, // Admin commission
+                        sub_amount: 0.0, // Amount with admin commission
                         payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
                         currency_code: this.commonConstants.CURRENCY.CODE,
-                        currency_symbol: this.commonConstants.CURRENCY.SYMBOL
+                        currency_symbol: this.commonConstants.CURRENCY.SYMBOL,
+                        discount: 0.0,
+                        coupon_code: "",
+                        coupon_code_value: ""
                     }];
 
-                    jsonObjectForAdmin[0].discount = 0.0
-                    jsonObjectForAdmin[0].coupon_code = ""
-                    jsonObjectForAdmin[0].coupon_code_value = ""
+                    if (custom_job == 'true' || custom_job === true) {
+                        jsonObjectForAdmin[0].admin_commission = commission;
+                    } else {
+                        const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
+
+                        jsonObjectForAdmin[0].admin_commission = admin_commission.option_value;
+                    }
+
+                    jsonObjectForAdmin[0].admin_commission_amount = parseFloat((amount * jsonObjectForAdmin[0].admin_commission) / 100).toFixed(2);
+
+                    let subAmount = Number(amount) + Number(jsonObjectForAdmin[0].admin_commission_amount);
+                    jsonObjectForAdmin[0].sub_amount = subAmount.toFixed(2);
 
                     if (coupon_code) {
                         const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_COUPONS),
@@ -629,22 +645,14 @@ class commonJobService {
                                 jsonObjectForAdmin[0].coupon_code = checkCouponCode.coupon_code
                                 jsonObjectForAdmin[0].coupon_code_value = checkCouponCode.value
                             } else {
-                                jsonObjectForAdmin[0].discount = parseFloat((amount * checkCouponCode.value) / 100)
+                                jsonObjectForAdmin[0].discount = parseFloat((jsonObjectForAdmin[0].sub_amount * checkCouponCode.value) / 100)
                                 jsonObjectForAdmin[0].coupon_code = checkCouponCode.coupon_code
                                 jsonObjectForAdmin[0].coupon_code_value = checkCouponCode.value
                             }
                         }
                     }
 
-                    if (custom_job == 'true' || custom_job === true) {
-                        jsonObjectForAdmin[0].admin_commission = commission;
-                    } else {
-                        const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
-
-                        jsonObjectForAdmin[0].admin_commission = admin_commission.option_value;
-                    }
-
-                    jsonObjectForAdmin[0].total_amount = (parseFloat(total_amount - jsonObjectForAdmin[0].discount)).toFixed(2);
+                    jsonObjectForAdmin[0].total_amount = ((parseFloat(jsonObjectForAdmin[0].sub_amount - jsonObjectForAdmin[0].discount)).toFixed(2));
 
                     insertJobData.payment_summary = JSON.stringify(jsonObjectForAdmin)
                     insertJobData.is_admin_created = this.commonConstants.STATUS.YES;
@@ -787,21 +795,32 @@ class commonJobService {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CUSTOMER_ID_INVALID')
                     }
 
-                    const applyProcessingFee = 0;
-                    let total_amount = (Number(amount) + Number(applyProcessingFee)).toFixed(2);
-
                     // Create a JSON object
                     var jsonObjectForAdmin = [{
                         amount: amount.toFixed(2),
-                        processing_fee: applyProcessingFee,
+                        admin_commission: 0,
+                        admin_commission_amount: 0.0, // Admin commission
+                        sub_amount: 0.0, // Amount with admin commission
                         payment_mode: this.commonConstants.PAYMENT_MODE.STRIPE,
                         currency_code: this.commonConstants.CURRENCY.CODE,
-                        currency_symbol: this.commonConstants.CURRENCY.SYMBOL
+                        currency_symbol: this.commonConstants.CURRENCY.SYMBOL,
+                        discount: 0.0,
+                        coupon_code: "",
+                        coupon_code_value: ""
                     }];
 
-                    jsonObjectForAdmin[0].discount = 0.0
-                    jsonObjectForAdmin[0].coupon_code = ""
-                    jsonObjectForAdmin[0].coupon_code_value = ""
+                    if (custom_job == 'true' || custom_job === true) {
+                        jsonObjectForAdmin[0].admin_commission = commission;
+                    } else {
+                        const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
+
+                        jsonObjectForAdmin[0].admin_commission = admin_commission.option_value;
+                    }
+
+                    jsonObjectForAdmin[0].admin_commission_amount = parseFloat((amount * jsonObjectForAdmin[0].admin_commission) / 100).toFixed(2);
+
+                    let subAmount = Number(amount) + Number(jsonObjectForAdmin[0].admin_commission_amount);
+                    jsonObjectForAdmin[0].sub_amount = subAmount.toFixed(2);
 
                     if (coupon_code) {
                         const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_COUPONS),
@@ -819,15 +838,7 @@ class commonJobService {
                         }
                     }
 
-                    if (custom_job == 'true' || custom_job === true) {
-                        jsonObjectForAdmin[0].admin_commission = commission;
-                    } else {
-                        const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
-
-                        jsonObjectForAdmin[0].admin_commission = admin_commission.option_value;
-                    }
-
-                    jsonObjectForAdmin[0].total_amount = (parseFloat(total_amount - jsonObjectForAdmin[0].discount)).toFixed(2);
+                    jsonObjectForAdmin[0].total_amount = ((parseFloat(jsonObjectForAdmin[0].sub_amount - jsonObjectForAdmin[0].discount)).toFixed(2));
 
                     insertJobData.payment_summary = JSON.stringify(jsonObjectForAdmin)
                     insertJobData.is_admin_created = this.commonConstants.STATUS.YES;

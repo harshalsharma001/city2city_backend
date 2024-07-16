@@ -59,17 +59,6 @@ class jobApiService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_INTENT_ID_ALREADY')
             }
 
-            // if (paymentResult.data.status != this.commonConstants.PAYMENT_INTENT_STATUS) {
-            //     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_IS_INCOMPLETE')
-            // }
-
-            const payment_json = JSON.parse(fetchExistingTempId.payment_summary),
-                admin_commission = await this.jobApiModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
-
-            fetchExistingTempId.payment_summary = JSON.parse(fetchExistingTempId.payment_summary);
-            fetchExistingTempId.payment_summary[0].admin_commission = admin_commission.option_value;
-            fetchExistingTempId.payment_summary = JSON.stringify(fetchExistingTempId.payment_summary)
-
             /** Data for insert  **/
             var insertJobData = {
                 'user_id': userId,
@@ -184,7 +173,7 @@ class jobApiService {
                         customerDetail: userData,
                         appName: process.env.APP_NAME,
                         logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
-                        adminBaseUrl:`${process.env.ASSETS_URL_BASE}/`,
+                        adminBaseUrl: `${process.env.ASSETS_URL_BASE}/`,
                         jobData: insertJobData,
                         payment_summary: insertJobData.payment_summary[0],
                         vehicelType: vehicelType,
