@@ -527,7 +527,7 @@ class authApiService {
 
                 } else {
 
-                    if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL && req.body.email == userData.email) {
+                    if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL ) {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_LINKED_WITH_SOCIAL')
                     }
 
