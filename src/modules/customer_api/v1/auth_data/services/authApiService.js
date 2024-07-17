@@ -279,16 +279,14 @@ class authApiService {
 
                 } else {
 
+                    if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
-
-                    if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL && req.body.email == userData.email) {
                         return {
                             status_code: StatusCodes.BAD_REQUEST,
                             code: await this.commonHelpers.getResponseCode('EMAIL_LINKED_WITH_SOCIAL')
                         };
                     }
                 }
-
 
                 // match hash password and request body password
                 const isMatch = this.passwordHash.compareSync(req.body.password, userData.password);
