@@ -43,7 +43,7 @@ class supportModel extends BaseModel {
         return this.db(tableName)
 
             .leftJoin(`${this.tableConstants.C2C_USERS} as users`, 'users.id', `${tableName}.user_id`)
-            .select('users.email')
+            .select('users.email','title')
             .where(where)
             .first()
             .then((res) => {
