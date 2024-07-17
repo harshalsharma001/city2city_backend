@@ -138,7 +138,7 @@ class jobApiService {
                 });
 
                 let userData = await this.baseModel.fetchFirstObj({ id: userId }, this.tableConstants.C2C_USERS);
-
+console.log("userData", userData);
                 insertJobData.payment_summary = JSON.parse(insertJobData.payment_summary)
                 var notificationData = {
                     "sender_id": userId,
@@ -155,7 +155,7 @@ class jobApiService {
 
                 //Get driver info
                 const recieverData = await this.jobApiModel.fetchObjWithSingleRecord({ id: fetchExistingTempId.driver_id }, ["first_name", "last_name", "email", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/', image), image) AS profile_image`)], this.tableConstants.C2C_USERS);
-
+console.log("recieverData",recieverData);
                 //Get vehicel Type info
                 const selectedColoumm = [
                     "vehicle_name",
@@ -184,12 +184,23 @@ class jobApiService {
                     }
                 };
 
-                /** Send email code  */
+                /** Send email code for driver */
                 await this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
                     if (!emailReturn.status) {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
                     }
                 })
+
+                mailOptions.to = userData.email
+                mailOptions.template = 'customerJob'
+                
+                /** Send email code for customer */
+                await this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+                    if (!emailReturn.status) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+                    }
+                })
+
 
                 /**Success response */
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { 'id': this.commonHelpers.encrypt(jobData) })
