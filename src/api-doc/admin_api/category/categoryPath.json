@@ -30,6 +30,15 @@
                     "schema": {
                         "type": "string"
                     }
+                },
+                {
+                    "in": "query",
+                    "name": "list_type",
+                    "required": false,
+                    "description": "list_type active ( to fetch data with active status)",
+                    "schema": {
+                        "type": "active"
+                    }
                 }
             ],
             "responses": {

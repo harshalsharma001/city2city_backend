@@ -621,18 +621,8 @@ class jobService {
                 const element = imagesForAttachment[index];
 
                 attachmentImages.push({
-                    name: "city2cityimg.png",
-                    // contentType: "image/png",
-                    // contentInBase64: element.toString("base64"),
-                    content: element.toString("base64"),
-                    encoding: 'base64',
-
-                    // {
-                        // filename: `imageName.jpg`,
-                        // contentType: 'image/jpeg',
-                        // content: Buffer.from(element, 'binary')
-                
-                        // }
+                    filename: "city2cityimg.png",
+                    content: element.data
                 })
 
             }

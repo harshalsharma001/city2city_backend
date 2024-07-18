@@ -198,7 +198,7 @@ class BaseModel {
  * @param {Object} order
  * @returns {Array} An array holding resultant models.
  */
-    fetchObjWithSelectedFieldsRow(query = {}, opts = {}, tableName = this.table, orderby, order) {
+    fetchObjWithSelectedFieldsRow(query = {}, opts = {}, tableName = this.table, orderby, order, list_type = 'inactive') {
         let prepareQuery = db(tableName)
         prepareQuery.select(db.raw(opts))
         prepareQuery.where(query);
@@ -207,6 +207,10 @@ class BaseModel {
             prepareQuery = prepareQuery.orderBy(orderby, order);
         }
 
+        if (list_type == 'active') {
+            prepareQuery.where('is_active', commonConstants.STATUS.ACTIVE)
+        }
+        
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
@@ -242,7 +246,7 @@ class BaseModel {
      * @param {String} tableName The query to match against.
      * @returns {Array} An array holding resultant models.
      */
-    fetchObjWhereIn(query = {}, whereinkey, wherein = [], tableName = this.table) {
+    fetchObjWhereIn(query = {}, whereinkey, wherein = [], tableName = this.table, list_type = 'inactive') {
         let prepareQuery = db(tableName)
         prepareQuery.select()
         prepareQuery.where(query);
@@ -252,6 +256,10 @@ class BaseModel {
 
         }
 
+        if (list_type == 'active') {
+            prepareQuery.where('is_active', commonConstants.STATUS.ACTIVE)
+        }
+        
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });

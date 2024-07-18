@@ -22,6 +22,16 @@
                         "type": "string",
                         "example": "colours,property_types"
                     }
+                },
+                {
+                    "in": "query",
+                    "name": "list_type",
+                    "required": true,
+                    "description": "<b>list_type</b>: active",
+                    "schema": {
+                        "type": "string",
+                        "example": "active"
+                    }
                 }
             ],
             "responses": {
@@ -421,6 +431,17 @@
             ],
             "produces": [
                 "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "list_type",
+                    "required": false,
+                    "description": "list_type active ( to fetch data with active status)",
+                    "schema": {
+                        "type": "active"
+                    }
+                }
             ],
             "responses": {
                 "200": {

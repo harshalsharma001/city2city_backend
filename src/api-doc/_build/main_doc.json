@@ -703,6 +703,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "list_type",
+            "required": false,
+            "description": "list_type active ( to fetch data with active status)",
+            "schema": {
+              "type": "active"
+            }
           }
         ],
         "responses": {
@@ -875,6 +884,15 @@
             "schema": {
               "type": "string",
               "example": "colours,property_types"
+            }
+          },
+          {
+            "in": "query",
+            "name": "list_type",
+            "required": false,
+            "description": "list_type active ( to fetch data with active status)",
+            "schema": {
+              "type": "active"
             }
           }
         ],
@@ -7030,6 +7048,15 @@
               "type": "string",
               "example": "true"
             }
+          },
+          {
+            "in": "query",
+            "name": "list_type",
+            "required": false,
+            "description": "list_type active ( to fetch data with active status)",
+            "schema": {
+              "type": "active"
+            }
           }
         ],
         "responses": {
@@ -7202,6 +7229,15 @@
             "schema": {
               "type": "string",
               "example": "colours,property_types"
+            }
+          },
+          {
+            "in": "query",
+            "name": "list_type",
+            "required": false,
+            "description": "list_type active ( to fetch data with active status)",
+            "schema": {
+              "type": "active"
             }
           }
         ],
@@ -14380,7 +14416,7 @@
     },
     "/driver-api/v1/clear-all-notification/{job_id}": {
       "delete": {
-        "summary": "Customer read notifications",
+        "summary": "Driver clear all notifications",
         "description": "By using this API user clear all notification.",
         "tags": [
           "Driver- Notification"
@@ -15414,6 +15450,17 @@
         "produces": [
           "application/json"
         ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "list_type",
+            "required": false,
+            "description": "list_type active ( to fetch data with active status)",
+            "schema": {
+              "type": "active"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "When vehicle category/type list get successfully",
@@ -16117,6 +16164,16 @@
               "type": "string",
               "example": "colours,property_types"
             }
+          },
+          {
+            "in": "query",
+            "name": "list_type",
+            "required": true,
+            "description": "<b>list_type</b>: active",
+            "schema": {
+              "type": "string",
+              "example": "active"
+            }
           }
         ],
         "responses": {
@@ -16601,6 +16658,15 @@
             "description": "is_level true ( to fetch data with it's level or sub-category)",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "list_type",
+            "required": false,
+            "description": "list_type active ( to fetch data with active status)",
+            "schema": {
+              "type": "active"
             }
           }
         ],

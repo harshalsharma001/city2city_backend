@@ -79,12 +79,13 @@ class masterApiService {
         try {
             const folderPath = this.commonConstants.CATEGORY.ICONS.FILE_UPLOAD_PATH;
             // get parent id 
-            let parent_id = requestData.query.id && requestData.query.id == "" ? 0 : requestData.query.id;
+            let parent_id = requestData.query.id && requestData.query.id == "" ? 0 : requestData.query.id,
+            list_type = requestData.query.list_type;
 
             let parent_id_decrypt = await this.commonHelpers.decrypt(parent_id);
 
             // get category list data
-            let category_list = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': parent_id_decrypt }, ['id', 'parent_id', 'name', 'time', `IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon`, 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'ASC')
+            let category_list = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': parent_id_decrypt }, ['id', 'parent_id', 'name', 'time', `IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon`, 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'ASC', list_type)
 
             if (category_list.length > 0) { // check category length 
 
@@ -165,11 +166,12 @@ class masterApiService {
 
         try {
             const str = requestData.ref_key.replace(", ", ",");
-            const refKey = str.split(',');
+            const refKey = str.split(','),
+            list_type = requestData.list_type;
 
             if (userData && userData.user_role == this.commonConstants.USER_TYPE.ADMIN) {
                 // get data from baseModel
-                var masterData = await this.baseModel.fetchObjWhereIn({}, 'data_ref_key', refKey, this.tableConstants.C2C_MASTER_DATA);
+                var masterData = await this.baseModel.fetchObjWhereIn({}, 'data_ref_key', refKey, this.tableConstants.C2C_MASTER_DATA, list_type);
             } else {
                 // get data from baseModel
                 var masterData = await this.baseModel.fetchObjWhereIn({ 'is_active': this.commonConstants.STATUS.ACTIVE }, 'data_ref_key', refKey, this.tableConstants.C2C_MASTER_DATA);
