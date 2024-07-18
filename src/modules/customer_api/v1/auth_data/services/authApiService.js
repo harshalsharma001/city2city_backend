@@ -52,7 +52,7 @@ class authApiService {
 
 
             //check social id exists or not
-            if (fetchExistingUser && fetchExistingUser.social_id == social_id) {
+            if (fetchExistingUser) {
                 return {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('SOCIAL_ID_EXIST'),
@@ -104,7 +104,7 @@ class authApiService {
         if (phone_num && dial_code) {
             var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_num, "is_deleted": this.commonConstants.STATUS.NO }, this.tableConstants.C2C_USERS);
 
-            if (fetchExistingUserByPhoneNum && (fetchExistingUserByPhoneNum.phone_number == phone_num && fetchExistingUserByPhoneNum.dial_code == dial_code)) {
+            if (fetchExistingUserByPhoneNum) {
                 return {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('PHONE_NUMBER_EXIST'),
@@ -140,7 +140,7 @@ class authApiService {
                     from: process.env.SMTP_FROM_MAIL, // sender address 
                     to: email, // receiver email
                     subject: `Your ${process.env.APP_NAME} login credentials`,
-                    template: 'guestUserEmail', // the name of the template file i.e welcomeEmail.handlebars
+                    template: 'guestUserEmail', // the name of the template file i.e guestUserEmail.handlebars
                     context: {
                         email: email,
                         password: randomPassword,
@@ -210,7 +210,9 @@ class authApiService {
                     fullname: `${userData.first_name} ${userData.last_name}`,
                     admin_base_url: process.env.ASSETS_URL_BASE,
                     logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
-                    app_name: process.env.APP_NAME
+                    app_name: process.env.APP_NAME,
+                    currentYear: currentYear,
+                    nextYear: nextYear
                 }
             };
 
@@ -263,8 +265,6 @@ class authApiService {
 
                 }
 
-
-
             } else { // normal login 
 
                 userData = await this.baseModel.fetchFirstObj({ 'email': req.body.email, "is_deleted": this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
@@ -277,16 +277,14 @@ class authApiService {
 
                 } else {
 
+                    if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
-
-                    if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL && req.body.email == userData.email) {
                         return {
                             status_code: StatusCodes.BAD_REQUEST,
                             code: await this.commonHelpers.getResponseCode('EMAIL_LINKED_WITH_SOCIAL')
                         };
                     }
                 }
-
 
                 // match hash password and request body password
                 const isMatch = this.passwordHash.compareSync(req.body.password, userData.password);
@@ -431,7 +429,7 @@ class authApiService {
                 context: {
                     code: code,
                     email: email,
-                    admin_base_url: process.env.ASSETS_URL_BASE,
+                    admin_base_url: process.env.ASSETS_URL_BASE + '/',
                     app_name: process.env.APP_NAME
                 }
             };

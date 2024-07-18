@@ -134,7 +134,7 @@ class supportService {
                     title: fetchSupport.title,
                     email: fetchSupport.email,
                     admin_base_url: process.env.ASSETS_URL_BASE,
-                    app_name: process.env.APP_NAME,
+                    appName: process.env.APP_NAME,
                     currentYear: currentYear,
                     nextYear: nextYear
                 }
