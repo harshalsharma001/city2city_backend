@@ -39,7 +39,10 @@ class commonJobService {
                 source_property_type_id = this.commonHelpers.decrypt(requestData.source_property_type_id),
                 destination_property_type_id = this.commonHelpers.decrypt(requestData.destination_property_type_id),
                 availability_date = req.body.availability_date,
-                coupon_code = req.body.coupon_code;
+                coupon_code = req.body.coupon_code,
+                commission = req.body.commission,
+                amount = req.body.amount,
+                custom_job = req.body.custom_job;
 
             if (requestData.source_floor_id) {
                 var source_floor_id = await this.commonHelpers.decrypt(requestData.source_floor_id)

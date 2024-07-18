@@ -267,7 +267,7 @@ class jobService {
             const where = { 'id': jobId };
 
             // Fetch job details from the database
-            let jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["job_status", "amount", "user_id", "driver_id", "payment_intent", "request_status"], this.tableConstants.C2C_JOBS);
+            let jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["job_status", "amount", "user_id", "driver_id", "payment_summary", "payment_intent", "request_status"], this.tableConstants.C2C_JOBS);
 
             if (!jobData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
