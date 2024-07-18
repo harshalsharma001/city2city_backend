@@ -267,7 +267,7 @@ class jobService {
             const where = { 'id': jobId };
 
             // Fetch job details from the database
-            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["job_status", "amount", "user_id", "driver_id", "payment_intent", "request_status"], this.tableConstants.C2C_JOBS);
+            let jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["job_status", "amount", "user_id", "driver_id", "payment_intent", "request_status"], this.tableConstants.C2C_JOBS);
 
             if (!jobData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
@@ -279,7 +279,9 @@ class jobService {
 
             if (jobData.is_admin_created != this.commonConstants.STATUS.YES) {
 
-                const refund = await this.StripeLib.refundAmount(jobData.payment_intent, jobData.amount);
+                jobData.payment_summary = JSON.parse(jobData.payment_summary);
+
+                const refund = await this.StripeLib.refundAmount(jobData.payment_intent, jobData.payment_summary[0].total_amount);
 
                 if (refund.status == false) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'REFUND_PAYMENT_IS_INCOMPLETE')
@@ -522,7 +524,9 @@ class jobService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_IS_NOT_CANCELLED_BY_CUSTOMER')
             }
 
-            const refund = await this.StripeLib.refundAmount(jobData.payment_intent, jobData.amount);
+            jobData.payment_summary = JSON.parse(jobData.payment_summary);
+
+            const refund = await this.StripeLib.refundAmount(jobData.payment_intent, jobData.payment_summary[0].total_amount);
 
             if (refund.status == false) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'REFUND_PAYMENT_IS_INCOMPLETE')
