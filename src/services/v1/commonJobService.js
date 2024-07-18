@@ -31,7 +31,7 @@ class commonJobService {
         try {
             const requestData = req.body;
             /** Get requestion body */
-            const category_type_id = await this.commonHelpers.decrypt(requestData.category_type_id),
+            let category_type_id = await this.commonHelpers.decrypt(requestData.category_type_id),
                 vehicle_type_id = this.commonHelpers.decrypt(requestData.vehicle_type_id),
                 category_json = requestData.category_json,
                 helper_id = this.commonHelpers.decrypt(requestData.helper_id),
@@ -39,10 +39,7 @@ class commonJobService {
                 source_property_type_id = this.commonHelpers.decrypt(requestData.source_property_type_id),
                 destination_property_type_id = this.commonHelpers.decrypt(requestData.destination_property_type_id),
                 availability_date = req.body.availability_date,
-                coupon_code = req.body.coupon_code,
-                commission = req.body.commission,
-                amount = req.body.amount,
-                custom_job = req.body.custom_job;
+                coupon_code = req.body.coupon_code;
 
             if (requestData.source_floor_id) {
                 var source_floor_id = await this.commonHelpers.decrypt(requestData.source_floor_id)
