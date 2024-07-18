@@ -22,7 +22,7 @@ class jobModel extends BaseModel {
 
         // Define the columns to be selected
         const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.source_city", "job.source_postal_code", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.destination_city", "job.destination_postal_code", "job.availability_date", "job.availability_time",
-            "job.job_status", "job.request_status", "job.category_id", "md.value_name as helper", "c.name as category_name",
+            "job.job_status", "job.request_status", "job.category_id", "md.value_name as helper", "c.name as category_name", "vi.vehicle_name",
             this.db.raw(`JSON_LENGTH(add_stop) as stopCount`), "amount", "payment_release", "u.first_name as customer_first_name", "u.last_name as customer_last_name", "job.is_admin_assign", "job.is_admin_created", "payment_summary"];
 
         let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
@@ -37,6 +37,7 @@ class jobModel extends BaseModel {
 
             .leftJoin(`${tableConstants.C2C_JOB_ASSIGNMENTS} as ja`, "ja.job_id", "job.id")
 
+            .innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as vi`, "vi.id", "job.vehicle_type_id")
             // .leftJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "job.driver_id")
 
             .where(query);
@@ -253,6 +254,7 @@ class jobModel extends BaseModel {
             ) AS job_status
           `)},
         job.category_id, 
+        vi.vehicle_name,
         job.is_admin_assign, 
         md.value_name as helper, 
         c1.name as category_name, 
@@ -306,6 +308,7 @@ class jobModel extends BaseModel {
             .innerJoin(`${tableConstants.C2C_DRIVER_AVAILABILITY} as driver_avail`, "driver_avail.driver_id", "u2.id")
 
             .innerJoin(`${tableConstants.C2C_USER_VEHICLES} as uv`, "uv.user_id", "u2.id")
+            .innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as vi`, "vi.id", "job.vehicle_type_id")
             .innerJoin(`${tableConstants.C2C_USER_DOCUMENTS} AS ud`, 'ud.user_id', "u2.id")
             .where(function () {
                 this.where(query)
