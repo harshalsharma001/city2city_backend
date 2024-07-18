@@ -2546,6 +2546,310 @@
 					}
 				}
 			}
+		},
+		"refund-job-amount": {
+			"summary": "Refund job amount",
+			"description": "This API used to refund job amount to customer.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "path",
+					"name": "job_id",
+					"required": true,
+					"description": "job_id (encrypted)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					}
+				}
+			],
+			"responses": {
+				"200": {
+					"description": "When refunded job amount successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid job id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Job is not cancelled by customer.",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 263
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"reschedule-job": {
+			"summary": "reschedule job",
+			"description": "This API used to reschedule job.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "path",
+					"name": "job_id",
+					"required": true,
+					"description": "job_id (encrypted)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					}
+				}
+			],
+			"requestBody": {
+				"content": {
+					"multipart/form-data": {
+						"schema": {
+							"type": "object",
+							"required": [
+								"availability_date",
+								"availability_time"
+							],
+							"properties": {
+								"availability_date": {
+									"type": "string",
+									"format": "date",
+									"example": "2024-03-28",
+									"errorMessage": {
+										"type": "The availability date field must be a string",
+										"format": "The availability date field must match format YYYY-MM-DD"
+									}
+								},
+								"availability_time": {
+									"type": "string",
+									"example": "11:30:00",
+									"minLength": 1,
+									"maxLength": 20,
+									"errorMessage": {
+										"type": "The estimated arrival time field must be a string",
+										"minLength": "Estimated arrival time should have minimum 1 characters.",
+										"maxLength": "Estimated arrival time may have maximum 20 characters."
+									}
+								}
+							}
+						}
+					}
+				},
+				"required": true
+			},
+			"responses": {
+				"200": {
+					"description": "When rescheduled job successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid job id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Can't reschedule this job.",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 264
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 }

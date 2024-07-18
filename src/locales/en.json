@@ -21,5 +21,7 @@
 	"NOTIFY_JOB_TODAY": "You have a job scheduled today. Please start on time.",
 	"NOTIFY_DRIVER_CANCELLED_JOB": "has cancelled your job.",
 	"NOTIFY_PAYMENT_RELEASED": "Admin has released payment for your job.",
-	"NOTIFY_CUSTOMER_CANCELLED_JOB": "has cancelled this job."
+	"NOTIFY_CUSTOMER_CANCELLED_JOB": "has cancelled this job.",
+	"NOTIFY_JOB_AMOUNT_REFUNDED": "has refunded your job amount.",
+	"NOTIFY_JOB_RESCHEDULED": "has rescheduled you job."
 }

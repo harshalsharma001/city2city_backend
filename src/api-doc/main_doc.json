@@ -729,6 +729,16 @@
                 "$ref": "././admin_api/job/jobPath.json#/components/unassign-job"
             }
         },
+        "/admin/refund-job-amount/{job_id}": {
+            "patch": {
+                "$ref": "././admin_api/job/jobPath.json#/components/refund-job-amount"
+            }
+        },
+        "/admin/reschedule-job/{job_id}": {
+            "patch": {
+                "$ref": "././admin_api/job/jobPath.json#/components/reschedule-job"
+            }
+        },
         "/admin/notification-list": {
             "get": {
                 "$ref": "././admin_api/notification/notificationPath.json#/components/notification-list"

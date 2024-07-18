@@ -72,6 +72,19 @@ class jobController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    /** Create refund job amount api  */
+    async refundJobAmount(req, res, next) {
+        const returnData = await this.jobAdminService.refundJobAmount(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    /** Create reschedule job api  */
+    async rescheduleJob(req, res, next) {
+        const returnData = await this.jobAdminService.rescheduleJob(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+
 }
 
 module.exports = jobController;
