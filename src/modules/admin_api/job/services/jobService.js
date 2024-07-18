@@ -505,6 +505,104 @@ class jobService {
         }
     }
 
+    /**
+     * Function to unassign job
+     * @param {*} req 
+     */
+    async refundJobAmount(req) {
+        try {
+            let jobId = this.commonHelpers.decrypt(req.params.job_id),
+                jobData = await this.jobAdminModel.fetchFirstObj({ 'id': jobId }, this.tableConstants.C2C_JOBS);
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            if (jobData.job_status != this.commonConstants.JOB.JOB_STATUS.CANCLE_CUSTOMER) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_IS_NOT_CANCELLED_BY_CUSTOMER')
+            }
+
+            const refund = await this.StripeLib.refundAmount(jobData.payment_intent, jobData.amount);
+
+            if (refund.status == false) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'REFUND_PAYMENT_IS_INCOMPLETE')
+            }
+
+            await this.jobAdminModel.updateObj({ "payment_status": this.commonConstants.JOB.PAYMENT_STATUS.REFUNDED }, { id: jobId }, this.tableConstants.C2C_JOBS);
+
+            let userData = await this.jobAdminModel.fetchFirstObj({ id: req.user.user_id }, this.tableConstants.C2C_ADMIN);
+
+            const notificationData = {
+                "sender_id": userData.id,
+                "receiver_id": jobData.user_id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                "type_id": jobId,
+                "title": "Job amount refunded",
+                "action": "job_amount_refunded",
+                "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_AMOUNT_REFUNDED")}`,
+            };
+
+            await this.commonHelpers.setNotification(notificationData);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /**
+     * Function to reschedule job
+     * @param {*} req 
+     */
+    async rescheduleJob(req) {
+        try {
+            let jobId = this.commonHelpers.decrypt(req.params.job_id),
+                jobData = await this.jobAdminModel.fetchFirstObj({ 'id': jobId }, this.tableConstants.C2C_JOBS),
+                availability_date = req.body.availability_date,
+                availability_time = req.body.availability_time;
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            if ((jobData.job_status == this.commonConstants.JOB.JOB_STATUS.INPROGRESS) || (jobData.job_status == this.commonConstants.JOB.JOB_STATUS.COMPLETE) || (jobData.job_status == this.commonConstants.JOB.JOB_STATUS.CANCLE_BY_ADMIN)) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CANT_UPDATE_JOB_DATE_TIME')
+            }
+
+            await this.jobAdminModel.updateObj({ "availability_date": availability_date, "availability_time": availability_time }, { id: jobId }, this.tableConstants.C2C_JOBS);
+
+            let userData = await this.jobAdminModel.fetchFirstObj({ id: req.user.user_id }, this.tableConstants.C2C_ADMIN);
+
+            const notificationData = {
+                "sender_id": userData.id,
+                "receiver_id": jobData.user_id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                "type_id": jobId,
+                "title": "Job rescheduled",
+                "action": "job_rescheduled",
+                "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_RESCHEDULED")}`,
+            };
+
+            await this.commonHelpers.setNotification(notificationData);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
 }
 
 module.exports = jobService;

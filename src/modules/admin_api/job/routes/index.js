@@ -4,6 +4,7 @@ import { createdriverListValidator } from "~/validators/v1/createdriverListValid
 import { createJobValidator } from "~/validators/v1/createJobValidator";
 import { assignJobValidator } from "../validator/assignJobValidator";
 import { updateAmountValidator } from "../validator/updateAmountValidator";
+import { rescheduleJobValidator } from "../validator/rescheduleJobValidator";
 
 
 // create object for job controller routes
@@ -48,5 +49,11 @@ job.patch("/payment-release", checkApiHeaders, jwtVerifyToken, verifyAccess, (re
 
 // Create routes for unassign job jobAdminController
 job.patch("/unassign-job/:job_id", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { jobAdminController.unassignJob(req, res, next); });
+
+// Create routes for refund job amount jobAdminController
+job.patch("/refund-job-amount/:job_id", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { jobAdminController.refundJobAmount(req, res, next); });
+
+// Create routes for reschedule job jobAdminController
+job.patch("/reschedule-job/:job_id", checkApiHeaders, jwtVerifyToken, verifyAccess, rescheduleJobValidator, (req, res, next) => { jobAdminController.rescheduleJob(req, res, next); });
 
 export { job };
