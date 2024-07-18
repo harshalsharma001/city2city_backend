@@ -52,7 +52,7 @@ class authApiService {
 
 
             //check social id exists or not
-            if (fetchExistingUser && fetchExistingUser.social_id == social_id) {
+            if (fetchExistingUser) {
                 return {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('SOCIAL_ID_EXIST'),
@@ -104,7 +104,7 @@ class authApiService {
         if (phone_num && dial_code) {
             var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_num, "is_deleted": this.commonConstants.STATUS.NO }, this.tableConstants.C2C_USERS);
 
-            if (fetchExistingUserByPhoneNum && (fetchExistingUserByPhoneNum.phone_number == phone_num && fetchExistingUserByPhoneNum.dial_code == dial_code)) {
+            if (fetchExistingUserByPhoneNum) {
                 return {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('PHONE_NUMBER_EXIST'),
@@ -264,8 +264,6 @@ class authApiService {
                     };
 
                 }
-
-
 
             } else { // normal login 
 

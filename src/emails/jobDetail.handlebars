@@ -108,9 +108,16 @@
     <div class="container">
         <div class="header">
             <img src="{{logo_img}}" alt="Logo">
-            <p>Hi, <b>{{driverDetail.first_name}} {{driverDetail.last_name}}</b></p>
-            <p style="font-size: 15px; color: #e4e4e4;">Here is your job detail</p>
         </div>
+
+        <table width="100%" border="0" cellpadding="30" cellspacing="0" bgcolor="#fff">
+            <tr>
+                <td style="font-size: 15px; margin: 15px 0; text-align: left;">
+                    <p>Hi, {{driverDetail.first_name}} {{driverDetail.last_name}},</p>
+                    <p>Here is your job detail</p>
+                </td>
+            </tr>
+        </table>
 
         <div class="body">
             <div class="section">
@@ -146,13 +153,13 @@
             </div>
 
             <div class="section">
-                <h3>Driver Info</h3>
+                <h3>Customer Info</h3>
                 <ul>
-                    <li><img src="{{driverDetail.profile_image}}" alt="Driver Image"
+                    <li><img src="{{customerDetail.profile_image}}" alt="Driver Image"
                             style="border-radius: 50%; width: 44px; height: 44px;"></li>
                     <li>
-                        <b>{{driverDetail.first_name}} {{driverDetail.last_name}}</b>
-                        <p style="color: #828282;">{{driverDetail.email}}</p>
+                        <b>{{customerDetail.first_name}} {{customerDetail.last_name}}</b>
+                        <p style="color: #828282;">{{customerDetail.email}}</p>
                     </li>
                 </ul>
             </div>
