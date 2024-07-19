@@ -176,7 +176,7 @@ class jobModel extends BaseModel {
                                 admin_commission_amount = parseFloat((res[index].amount * adminCommissionData.option_value) / 100).toFixed(2);
                             }
 
-                            res[index].amount = Number(res[index].amount) + Number(admin_commission_amount);
+                            res[index].amount = (Number(res[index].amount) + Number(admin_commission_amount)).toFixed(2);
                             res[index].discount = 0.0;
                             res[index].coupon_code = "";
                             res[index].coupon_code_value = "";
@@ -279,6 +279,7 @@ class jobModel extends BaseModel {
                             admin_commission_amount = parseFloat((row.amount * adminCommissionData.option_value) / 100).toFixed(2);
                         }
 
+                        row.amount = (Number(row.amount) + Number(admin_commission_amount)).toFixed(2);
                         row.discount = 0.0;
                         row.coupon_code = "";
                         row.coupon_code_value = "";

@@ -22848,6 +22848,27 @@
                     "errorMessage": {
                       "type": "The coupon_code field must be a string"
                     }
+                  },
+                  "custom_job": {
+                    "type": "boolean",
+                    "description": "If admin update amount & commission and send request to multiple drivers then send true",
+                    "errorMessage": {
+                      "type": "Custom job field must be a boolean"
+                    }
+                  },
+                  "amount": {
+                    "type": "number",
+                    "example": "700",
+                    "errorMessage": {
+                      "type": "The amount field must be a number"
+                    }
+                  },
+                  "commission": {
+                    "type": "number",
+                    "example": "2",
+                    "errorMessage": {
+                      "type": "The commission field must be a number"
+                    }
                   }
                 }
               }
