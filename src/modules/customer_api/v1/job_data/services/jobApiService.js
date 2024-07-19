@@ -178,8 +178,8 @@ console.log("insertJobData", insertJobData);
                     template: 'jobDetail', // The name of the template file i.e jobDetail.handlebars
                     context: {
                         driverDetail: recieverData,
-                        driver_image: recieverData.profile_image == null ? process.env.S3_BASE_PATH/ this.commonConstants.DEFAULT.USERS_DEFAULT_IMAGE : recieverData.profile_image,
-                        customer_image: userData.profile_image == null ? process.env.S3_BASE_PATH/ this.commonConstants.DEFAULT.USERS_DEFAULT_IMAGE : userData.profile_image,
+                        driver_image: recieverData.profile_image == null ? process.env.S3_BASE_PATH/ this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE : recieverData.profile_image,
+                        customer_image: userData.profile_image == null ? process.env.S3_BASE_PATH/ this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE : userData.profile_image,
                         customerDetail: userData,
                         appName: process.env.APP_NAME,
                         logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
