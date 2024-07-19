@@ -28,9 +28,10 @@ class masterDataService {
         try {
 
             const refKey = requestData.ref_key.split(','),
-                for_admin = requestData.for_admin;
+                for_admin = requestData.for_admin,
+                list_type = requestData.list_type;
 
-            var masterData = await this.masterDataModel.fetchMasterDataList(refKey, for_admin, this.tableConstants.C2C_MASTER_DATA)
+            var masterData = await this.masterDataModel.fetchMasterDataList(refKey, for_admin, this.tableConstants.C2C_MASTER_DATA, list_type)
 
             const groupedObjects = {};
 
@@ -201,15 +202,17 @@ class masterDataService {
        Function to fetch vehicle type data
        @userData
    */
-    async vehicleTypeList(userData) {
+    async vehicleTypeList(userData, req) {
         try {
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.ADMIN) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_DOES_NOT_PERMISSION")
             }
 
+            const list_type = req.query.list_type;
+
             // Fetch vehicle type list based on the query conditions
-            const vehicleListData = await this.masterDataModel.getVehicleTypeList();
+            const vehicleListData = await this.masterDataModel.getVehicleTypeList({}, list_type);
 
             for (let index = 0; index < vehicleListData.length; index++) {
                 const element = vehicleListData[index];

@@ -206,7 +206,7 @@ class BaseModel {
         if (orderby !== undefined && order !== undefined) {
             prepareQuery = prepareQuery.orderBy(orderby, order);
         }
-
+        
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
@@ -242,7 +242,7 @@ class BaseModel {
      * @param {String} tableName The query to match against.
      * @returns {Array} An array holding resultant models.
      */
-    fetchObjWhereIn(query = {}, whereinkey, wherein = [], tableName = this.table) {
+    fetchObjWhereIn(query = {}, whereinkey, wherein = [], tableName = this.table, list_type = 'inactive') {
         let prepareQuery = db(tableName)
         prepareQuery.select()
         prepareQuery.where(query);
@@ -252,6 +252,10 @@ class BaseModel {
 
         }
 
+        if (list_type == 'active') {
+            prepareQuery.where('is_active', commonConstants.STATUS.ACTIVE)
+        }
+        
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
