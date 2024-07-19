@@ -166,10 +166,8 @@ class jobApiService {
 
                 insertJobData.availability_date = await this.DateTimeUtil.changeFormat(insertJobData.availability_date, "YYYY-MM-DD");
 
-console.log("recieverData", recieverData);
-console.log("userData", userData);
-console.log("insertJobData", insertJobData);
-
+                var driver_image = recieverData.profile_image == null ? process.env.S3_BASE_PATH / this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE : recieverData.profile_image,
+                    customer_image = userData.profile_image == null ? process.env.S3_BASE_PATH / this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE : userData.profile_image
                 /** Code for email **/
                 const mailOptions = {
                     from: process.env.SMTP_FROM_MAIL, // Sender address 
@@ -178,8 +176,8 @@ console.log("insertJobData", insertJobData);
                     template: 'jobDetail', // The name of the template file i.e jobDetail.handlebars
                     context: {
                         driverDetail: recieverData,
-                        driver_image: recieverData.profile_image == null ? process.env.S3_BASE_PATH/ this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE : recieverData.profile_image,
-                        customer_image: userData.profile_image == null ? process.env.S3_BASE_PATH/ this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE : userData.profile_image,
+                        driver_image: driver_image,
+                        customer_image: customer_image,
                         customerDetail: userData,
                         appName: process.env.APP_NAME,
                         logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
@@ -191,7 +189,7 @@ console.log("insertJobData", insertJobData);
                         nextYear: nextYear
                     }
                 };
-console.log("mailOptions", mailOptions);
+                console.log("mailOptions", mailOptions);
                 /** Send email code for driver */
                 await this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
                     if (!emailReturn.status) {
@@ -201,8 +199,8 @@ console.log("mailOptions", mailOptions);
 
                 mailOptions.to = userData.email
                 mailOptions.template = 'customerJob'
-console.log("mailOptions for customer", mailOptions);
-                
+                console.log("mailOptions for customer", mailOptions);
+
                 /** Send email code for customer */
                 await this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
                     if (!emailReturn.status) {
