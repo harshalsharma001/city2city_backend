@@ -341,7 +341,7 @@ class jobService {
     Function to remove assigned user
     @requestData request req body
    */
-    async removeAssignedUser(reqParam, requestData) {
+    async removeAssignedUser(reqParam, req) {
         try {
 
             // Decrypt the id from the request parameters
@@ -351,13 +351,29 @@ class jobService {
             const where = { 'id': id };
 
             // Fetch details from the database
-            const getData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["id"], this.tableConstants.C2C_JOB_ASSIGNMENTS);
+            const getData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["id", "driver_id", "job_id"], this.tableConstants.C2C_JOB_ASSIGNMENTS);
 
             if (!getData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_ID')
             }
 
             await this.jobAdminModel.deleteObj(where, this.tableConstants.C2C_JOB_ASSIGNMENTS);
+
+            let userData = await this.jobAdminModel.fetchFirstObj({ id: req.user.user_id }, this.tableConstants.C2C_ADMIN);
+
+            const notificationData = {
+                "sender_id": userData.id,
+                "receiver_id": getData.driver_id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                "type_id": getData.job_id,
+                "title": "Job unassigned",
+                "action": "job_unassigned",
+                "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_UNASSIGNED")}`,
+            };
+
+            await this.commonHelpers.setNotification(notificationData);
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 
@@ -496,6 +512,22 @@ class jobService {
             await this.jobAdminModel.updateObj({ 'driver_id': null, 'job_status': this.commonConstants.JOB.JOB_STATUS.PENDING, 'request_status': this.commonConstants.JOB.REQUEST_STATUS.PENDING }, { id: jobId }, this.tableConstants.C2C_JOBS);
 
             await this.jobAdminModel.deleteObj({ 'type_id': jobId, 'type': this.commonConstants.NOTIFICATION_TYPE.JOB }, this.tableConstants.C2C_NOTIFICATIONS);
+
+            let userData = await this.jobAdminModel.fetchFirstObj({ id: req.user.user_id }, this.tableConstants.C2C_ADMIN);
+
+            const notificationData = {
+                "sender_id": userData.id,
+                "receiver_id": jobData.driver_id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                "type_id": jobId,
+                "title": "Job unassigned",
+                "action": "job_unassigned",
+                "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_UNASSIGNED")}`,
+            };
+
+            await this.commonHelpers.setNotification(notificationData);
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 

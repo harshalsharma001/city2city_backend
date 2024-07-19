@@ -50,7 +50,7 @@ class jobController {
 
     /** Create remove assigned user api  */
     async removeAssignedUser(req, res, next) {
-        const returnData = await this.jobAdminService.removeAssignedUser(req.params, req.body);
+        const returnData = await this.jobAdminService.removeAssignedUser(req.params, req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
