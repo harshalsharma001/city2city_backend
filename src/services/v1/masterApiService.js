@@ -165,11 +165,12 @@ class masterApiService {
 
         try {
             const str = requestData.ref_key.replace(", ", ",");
-            const refKey = str.split(',');
+            const refKey = str.split(','),
+            list_type = requestData.list_type;
 
             if (userData && userData.user_role == this.commonConstants.USER_TYPE.ADMIN) {
                 // get data from baseModel
-                var masterData = await this.baseModel.fetchObjWhereIn({}, 'data_ref_key', refKey, this.tableConstants.C2C_MASTER_DATA);
+                var masterData = await this.baseModel.fetchObjWhereIn({}, 'data_ref_key', refKey, this.tableConstants.C2C_MASTER_DATA, list_type);
             } else {
                 // get data from baseModel
                 var masterData = await this.baseModel.fetchObjWhereIn({ 'is_active': this.commonConstants.STATUS.ACTIVE }, 'data_ref_key', refKey, this.tableConstants.C2C_MASTER_DATA);

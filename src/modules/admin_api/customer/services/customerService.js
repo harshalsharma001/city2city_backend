@@ -43,6 +43,10 @@ class customerService {
                 where.is_deleted = this.commonConstants.STATUS.DELETED
             }
 
+            if (list_type == this.commonConstants.ACTIVE_ACCOUNT) {
+                where.is_active = this.commonConstants.STATUS.ACTIVE
+            }
+
             const [customerList, customerCount] = await Promise.all([
                 this.customerModel.fetchCustomerList(where, search, limit, offset, this.tableConstants.C2C_USERS),
                 this.customerModel.fetchCustomerList(where, search, limit, offset, this.tableConstants.C2C_USERS, 1)

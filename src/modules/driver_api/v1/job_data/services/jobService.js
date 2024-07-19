@@ -477,7 +477,7 @@ class jobService {
                 action = req.body.action;
 
             // Fetch job driver id from the database
-            const jobDetail = await this.jobModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id", "driver_id", "user_id", "add_stop"], this.tableConstants.C2C_JOBS),
+            const jobDetail = await this.jobModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id", "driver_id", "user_id", "add_stop", "source_location", "destination_location", "availability_time", "availability_date"], this.tableConstants.C2C_JOBS),
                 currentYear = this.DateTimeUtil.getCurrentYear(),
                 nextYear = this.DateTimeUtil.getNextYear();
 
@@ -621,21 +621,13 @@ class jobService {
                 const element = imagesForAttachment[index];
 
                 attachmentImages.push({
-                    name: "city2cityimg.png",
-                    // contentType: "image/png",
-                    // contentInBase64: element.toString("base64"),
-                    content: element.toString("base64"),
-                    encoding: 'base64',
-
-                    // {
-                        // filename: `imageName.jpg`,
-                        // contentType: 'image/jpeg',
-                        // content: Buffer.from(element, 'binary')
-                
-                        // }
+                    filename: "city2cityimg.png",
+                    content: element.data
                 })
 
             }
+
+            jobDetail.availability_date = await this.DateTimeUtil.changeFormat(jobDetail.availability_date, "YYYY-MM-DD");
 
             switch (action) {
                 case this.commonConstants.JOB_TRACK_ACTION.START:
@@ -656,8 +648,12 @@ class jobService {
                         subject: 'Job status - ' + process.env.APP_NAME,
                         template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
                         context: {
-                            description: this.commonConstants.JOB_TRACK_ACTION.START,
-                            // title: fetchSupport.title,
+                            job_status: this.commonConstants.JOB_TRACK_ACTION.START,
+                            source_location: jobDetail.source_location,
+                            destination_location: jobDetail.destination_location,
+                            availability_date: jobDetail.availability_date,
+                            availability_time: jobDetail.availability_time,
+                            user_name: userData.first_name,
                             email: userEmail.email,
                             admin_base_url: process.env.ASSETS_URL_BASE,
                             app_name: process.env.APP_NAME,
@@ -687,8 +683,13 @@ class jobService {
                         subject: 'Job status - ' + process.env.APP_NAME,
                         template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
                         context: {
-                            description: this.commonConstants.JOB_TRACK_ACTION.DELIVERED,
-                            // title: fetchSupport.title,
+                            job_status: this.commonConstants.JOB_TRACK_ACTION.DELIVERED,
+                            source_location: jobDetail.source_location,
+                            destination_location: jobDetail.destination_location,
+                            availability_date: jobDetail.availability_date,
+                            availability_time: jobDetail.availability_time,
+                            user_name: userData.first_name,
+                            user_name: userData.first_name,
                             email: userEmail.email,
                             admin_base_url: process.env.ASSETS_URL_BASE,
                             app_name: process.env.APP_NAME,
@@ -713,8 +714,12 @@ class jobService {
                         subject: 'Job status - ' + process.env.APP_NAME,
                         template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
                         context: {
-                            description: this.commonConstants.JOB_TRACK_ACTION.PICKUP,
-                            // title: fetchSupport.title,
+                            job_status: this.commonConstants.JOB_TRACK_ACTION.PICKUP,
+                            source_location: jobDetail.source_location,
+                            destination_location: jobDetail.destination_location,
+                            availability_date: jobDetail.availability_date,
+                            user_name: userData.first_name,
+                            availability_time: jobDetail.availability_time,
                             email: userEmail.email,
                             admin_base_url: process.env.ASSETS_URL_BASE,
                             app_name: process.env.APP_NAME,
@@ -739,8 +744,12 @@ class jobService {
                         subject: 'Job status - ' + process.env.APP_NAME,
                         template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
                         context: {
-                            description: this.commonConstants.JOB_TRACK_ACTION.ONTHEWAY,
-                            // title: fetchSupport.title,
+                            job_status: this.commonConstants.JOB_TRACK_ACTION.ONTHEWAY,
+                            source_location: jobDetail.source_location,
+                            destination_location: jobDetail.destination_location,
+                            availability_date: jobDetail.availability_date,
+                            user_name: userData.first_name,
+                            availability_time: jobDetail.availability_time,
                             email: userEmail.email,
                             admin_base_url: process.env.ASSETS_URL_BASE,
                             app_name: process.env.APP_NAME,
@@ -752,7 +761,7 @@ class jobService {
 
                     break;
 
-                case this.commonConstants.JOB_TRACK_ACTION.STOP && (insertData.type = this.commonConstants.STOP_TYPE.REACHED):
+                case this.commonConstants.JOB_TRACK_ACTION.STOP && (insertData.type == this.commonConstants.STOP_TYPE.REACHED):
                     notificationData.title = "Reached on stop";
                     notificationData.action = "reached_on_stop";
                     notificationData.description = `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_REACHED_ON_STOP")} ${insertData.stop_number}.`;
@@ -764,8 +773,12 @@ class jobService {
                         subject: 'Job status - ' + process.env.APP_NAME,
                         template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
                         context: {
-                            description: this.commonConstants.STOP_TYPE.REACHED,
-                            // title: fetchSupport.title,
+                            job_status: this.commonConstants.JOB_TRACK_ACTION.STOP,
+                            source_location: jobDetail.source_location,
+                            destination_location: jobDetail.destination_location,
+                            availability_date: jobDetail.availability_date,
+                            user_name: userData.first_name,
+                            availability_time: jobDetail.availability_time,
                             email: userEmail.email,
                             admin_base_url: process.env.ASSETS_URL_BASE,
                             app_name: process.env.APP_NAME,
@@ -791,8 +804,12 @@ class jobService {
                             subject: 'Job status - ' + process.env.APP_NAME,
                             template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
                             context: {
-                                description: this.commonConstants.STOP_TYPE.RESUME,
-                                // title: fetchSupport.title,
+                                job_status: this.commonConstants.JOB_TRACK_ACTION.REACHED,
+                                source_location: jobDetail.source_location,
+                                destination_location: jobDetail.destination_location,
+                                availability_date: jobDetail.availability_date,
+                                user_name: userData.first_name,
+                                availability_time: jobDetail.availability_time,
                                 email: userEmail.email,
                                 admin_base_url: process.env.ASSETS_URL_BASE,
                                 app_name: process.env.APP_NAME,
@@ -817,8 +834,12 @@ class jobService {
                             subject: 'Job status - ' + process.env.APP_NAME,
                             template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
                             context: {
-                                description: this.commonConstants.STOP_TYPE.RESUME,
-                                // title: fetchSupport.title,
+                                job_status: this.commonConstants.JOB_TRACK_ACTION.STOP,
+                                source_location: jobDetail.source_location,
+                                destination_location: jobDetail.destination_location,
+                                availability_date: jobDetail.availability_date,
+                                user_name: userData.first_name,
+                                availability_time: jobDetail.availability_time,
                                 email: userEmail.email,
                                 admin_base_url: process.env.ASSETS_URL_BASE,
                                 app_name: process.env.APP_NAME,
@@ -842,11 +863,15 @@ class jobService {
                     mailOptions = {
                         from: process.env.SMTP_FROM_MAIL, // Sender address 
                         to: userEmail.email, // Receiver email
-                        subject: 'Job status - ' + process.env.APP_NAME,
+                        subject: 'Job tracking- ' + process.env.APP_NAME,
                         template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
                         context: {
-                            description: this.commonConstants.JOB_TRACK_ACTION.REACHED,
-                            // title: fetchSupport.title,
+                            job_status: this.commonConstants.JOB_TRACK_ACTION.REACHED,
+                            source_location: jobDetail.source_location,
+                            destination_location: jobDetail.destination_location,
+                            availability_date: jobDetail.availability_date,
+                            user_name: userData.first_name,
+                            availability_time: jobDetail.availability_time,
                             email: userEmail.email,
                             admin_base_url: process.env.ASSETS_URL_BASE,
                             app_name: process.env.APP_NAME,
@@ -859,6 +884,7 @@ class jobService {
                     break;
             }
 
+            mailOptions.context.job_status == this.commonConstants.JOB_TRACK_ACTION.ONTHEWAY ? 'on the way' : mailOptions.context.job_status;
             await this.commonHelpers.setNotification(notificationData);
             await this.Email.sendEmail(mailOptions);
 

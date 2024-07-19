@@ -20,7 +20,8 @@ class masterDataController {
 
     // Vehicle type list controller
     async vehicleTypeList(req, res, next) {
-        const returnData = await this.masterDataService.vehicleTypeList(req.user);
+    
+        const returnData = await this.masterDataService.vehicleTypeList(req.user, req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 

@@ -15414,6 +15414,17 @@
         "produces": [
           "application/json"
         ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "list_type",
+            "required": false,
+            "description": "list_type active ( to fetch data with active status)",
+            "schema": {
+              "type": "active"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "When vehicle category/type list get successfully",
@@ -16117,6 +16128,16 @@
               "type": "string",
               "example": "colours,property_types"
             }
+          },
+          {
+            "in": "query",
+            "name": "list_type",
+            "required": true,
+            "description": "<b>list_type</b>: active",
+            "schema": {
+              "type": "string",
+              "example": "active"
+            }
           }
         ],
         "responses": {
@@ -16601,6 +16622,15 @@
             "description": "is_level true ( to fetch data with it's level or sub-category)",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "list_type",
+            "required": false,
+            "description": "list_type active ( to fetch data with active status)",
+            "schema": {
+              "type": "active"
             }
           }
         ],
@@ -18298,7 +18328,7 @@
             "in": "query",
             "name": "list_type",
             "required": false,
-            "description": "To get deleted account give here 'deleted_account' any other value or empty would be considered normal account",
+            "description": "To get deleted account give here 'deleted_account' or 'active' to get active any other value or empty would be considered normal account",
             "schema": {
               "type": "string"
             }
