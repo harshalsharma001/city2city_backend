@@ -1,5 +1,6 @@
 import knexConfig from "~/config/knexfile";
 import commonConstants from "../constants/commonConstants";
+import tableConstants from "../constants/tableConstants";
 const db = knexConfig;
 
 /**
@@ -543,6 +544,18 @@ class BaseModel {
             }
         });
     }
+
+    updateSession(properties, query = {}, tableName = this.table, andQuery = {}) {
+        return db(tableName)
+            .update(properties)
+            .where(query)
+            .andWhere(andQuery)
+            .innerJoin(`${tableConstants.C2C_USERS} as u`, "u.id", `${tableName}.user_id`)
+            .then((res) => {
+                return res;
+            });
+    }
+
 }
 export default BaseModel;
 // module.exports = BaseModel
