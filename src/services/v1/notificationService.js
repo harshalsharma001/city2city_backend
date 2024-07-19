@@ -109,10 +109,10 @@ class notificationService {
             const [fetchNotificationCount, fetchNotificationList, getUnreadCount] = await Promise.all([
 
                 // Fetch notification count.
-                this.baseModel.fetchNotificationData(fetchUser != undefined ? fetchUser.created_at : 0, where, orWhere, receiver_type1, this.commonConstants.FETCH_TYPE.COUNT, limit, offset, this.tableConstants.C2C_NOTIFICATIONS, typeAll),
+                this.baseModel.fetchNotificationData(fetchUser != undefined ? fetchUser.created_at : 0, fetchUser.notification_clear_date, where, orWhere, receiver_type1, this.commonConstants.FETCH_TYPE.COUNT, limit, offset, this.tableConstants.C2C_NOTIFICATIONS, typeAll),
 
                 // Fetch notification list.
-                this.baseModel.fetchNotificationData(fetchUser != undefined ? fetchUser.created_at : 0, where, orWhere, receiver_type1, this.commonConstants.FETCH_TYPE.LIST, limit, offset, this.tableConstants.C2C_NOTIFICATIONS, typeAll),
+                this.baseModel.fetchNotificationData(fetchUser != undefined ? fetchUser.created_at : 0, fetchUser.notification_clear_date, where, orWhere, receiver_type1, this.commonConstants.FETCH_TYPE.LIST, limit, offset, this.tableConstants.C2C_NOTIFICATIONS, typeAll),
 
                 this.baseModel.getCount(this.tableConstants.C2C_NOTIFICATIONS, whereUnread)
             ])
@@ -343,6 +343,7 @@ class notificationService {
             }
 
             await this.baseModel.deleteObj({ 'receiver_id': id }, this.tableConstants.C2C_NOTIFICATIONS);
+            await this.baseModel.updateObj({ 'notification_clear_date': this.DateTimeUtil.getCurrentTimeObjForDB() }, { id: id }, this.tableConstants.C2C_USERS);
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
 
