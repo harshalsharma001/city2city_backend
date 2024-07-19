@@ -161,7 +161,7 @@ class jobModel extends BaseModel {
 
                                 res[index].amount = requestData.amount;
                             }
-                            else if (requestData.id) {
+                            else if (requestData.id && for_admin === 1) {
                                 requestData.payment_summary = JSON.parse(requestData.payment_summary)
                                 res[index].amount = requestData.payment_summary[0].admin_amount ? requestData.payment_summary[0].admin_amount : requestData.payment_summary[0].amount;
                                 requestData.payment_summary = JSON.stringify(requestData.payment_summary)
@@ -172,7 +172,7 @@ class jobModel extends BaseModel {
                             if (requestData.custom_job == 'true' || requestData.custom_job === true && requestData.commission) {
                                 admin_commission_amount = 0;
                             }
-                            else if (requestData.id || for_admin === 3) {
+                            else if ((requestData.id && for_admin === 1) || for_admin === 3) {
                                 admin_commission_amount = 0;
                             }
                             else {
@@ -268,7 +268,8 @@ class jobModel extends BaseModel {
 
                         if (requestData.custom_job == 'true' || requestData.custom_job === true && requestData.amount) {
                             row.amount = requestData.amount;
-                        } else if (requestData.id) {
+                        }
+                        else if (requestData.id && for_admin === 1) {
                             requestData.payment_summary = JSON.parse(requestData.payment_summary)
                             row.amount = requestData.payment_summary[0].admin_amount ? requestData.payment_summary[0].admin_amount : requestData.payment_summary[0].amount;
                             requestData.payment_summary = JSON.stringify(requestData.payment_summary)
@@ -277,7 +278,7 @@ class jobModel extends BaseModel {
                         var admin_commission_amount;
                         if (requestData.custom_job == 'true' || requestData.custom_job === true && requestData.commission) {
                             admin_commission_amount = parseFloat((row.amount * requestData.commission) / 100).toFixed(2);
-                        } else if (requestData.id || for_admin === 3) {
+                        } else if ((requestData.id && for_admin === 1) || for_admin === 3) {
                             admin_commission_amount = 0;
                         }
                         else {
