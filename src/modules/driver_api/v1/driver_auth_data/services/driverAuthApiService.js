@@ -53,7 +53,7 @@ class authApiService {
                 bank_account_no = req.body.bank_account_no,
                 sort_code = req.body.sort_code;
 
-                const currentYear = this.DateTimeUtil.getCurrentYear(),
+            const currentYear = this.DateTimeUtil.getCurrentYear(),
                 nextYear = this.DateTimeUtil.getNextYear();
             /** ============================== Vehicle image error start =========================== **/
 
@@ -505,7 +505,7 @@ class authApiService {
 
             /** Check signup type */
             if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
-                
+
                 /**  Check user data */
                 userData = await this.baseModel.fetchFirstObj({ 'social_id': req.body.social_id, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
 
@@ -520,14 +520,14 @@ class authApiService {
 
             } else { /** Normal login */
 
-                userData = await this.baseModel.fetchFirstObj({ 'email': req.body.email, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED  }, this.tableConstants.C2C_USERS);
+                userData = await this.baseModel.fetchFirstObj({ 'email': req.body.email, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
 
                 if (!userData) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USER_NOT_FOUND')
 
                 } else {
 
-                    if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL ) {
+                    if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL) {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_LINKED_WITH_SOCIAL')
                     }
 
@@ -539,7 +539,7 @@ class authApiService {
 
                 /**  Match hash password and request body password */
                 const isMatch = this.passwordHash.compareSync(req.body.password, userData.password);
-                
+
                 if (!isMatch) {
                     /** Return response is password not match */
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_LOGIN_CREDENTIALS')
@@ -595,6 +595,9 @@ class authApiService {
                 whereQuery = {
                     'device_id': req.headers["device-id"]
                 },
+                andWhereQuery = {
+                    'user_role': userData.user_role
+                },
                 orWhereQuery = {
                     'device_token': req.headers["device-token"]
                 };
@@ -604,8 +607,8 @@ class authApiService {
             };
 
 
-            /** Update device id and token if already used */
-            const updateResult = await this.baseModel.updateObj(updateHeaderData, whereQuery, this.tableConstants.C2C_USER_DEVICES, orWhereQuery);
+            // update device id and token if already used
+            const updateResult = await this.baseModel.updateSession(updateHeaderData, whereQuery, this.tableConstants.C2C_USER_DEVICES, andWhereQuery);
 
             let saveData = {
                 'device_token': req.headers["device-token"],
@@ -615,10 +618,8 @@ class authApiService {
 
             }
 
-
-
             /**  Update device id and token in login user detail */
-          const abc =  await this.baseModel.updateObj(saveData, userDeviceQuery, this.tableConstants.C2C_USER_DEVICES);
+            const abc = await this.baseModel.updateObj(saveData, userDeviceQuery, this.tableConstants.C2C_USER_DEVICES);
 
             /** Get user details */
             var userDetails = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userData.id }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);

@@ -345,9 +345,6 @@ class authApiService {
             // update device id and token in login user detail
             await this.baseModel.updateObj(saveUserData, userQuery, this.tableConstants.C2C_USERS);
 
-
-
-
             let updateHeaderData = {
                 'device_token': '',
                 'device_id': ''
@@ -355,12 +352,15 @@ class authApiService {
                 whereQuery = {
                     'device_id': req.headers["device-id"]
                 },
+                andWhereQuery = {
+                    'user_role': userData.user_role
+                },
                 orWhereQuery = {
                     'device_token': req.headers["device-token"]
                 };
 
             // update device id and token if already used
-            const updateResult = await this.baseModel.updateObj(updateHeaderData, whereQuery, this.tableConstants.C2C_USER_DEVICES, orWhereQuery);
+            const updateResult = await this.baseModel.updateSession(updateHeaderData, whereQuery, this.tableConstants.C2C_USER_DEVICES, andWhereQuery);
 
             let saveData = {
                 'device_token': req.headers["device-token"],
