@@ -163,7 +163,8 @@ class jobApiService {
                     `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.VEHICLE_TYPE.FILE_UPLOAD_PATH}/', vehicle_image), vehicle_image) AS vehicle_image`
                 ]
                 const vehicelType = await this.jobApiModel.fetchObjWithSingleRecord({ id: insertJobData.vehicle_type_id }, selectedColoumm, this.tableConstants.C2C_VEHICLE_INFOS);
-                insertJobData.availability_date = await this.DateTimeUtil.changeFormat(jobDetail.availability_date, "YYYY-MM-DD");
+
+                insertJobData.availability_date = await this.DateTimeUtil.changeFormat(insertJobData.availability_date, "YYYY-MM-DD");
 
 console.log("recieverData", recieverData);
 console.log("userData", userData);
