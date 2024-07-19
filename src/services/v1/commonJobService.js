@@ -178,7 +178,11 @@ class commonJobService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "AVAIBILITY_DATE_CAN_NOT_LESS_THAN");
             }
 
-            var jobData = await this.commonJobModel.getDriverList(requestData, requestData.id);
+            if (req.user && req.user.user_role == 'admin') {
+                var jobData = await this.commonJobModel.getDriverList(requestData, requestData.id, 3);
+            } else {
+                var jobData = await this.commonJobModel.getDriverList(requestData, requestData.id);
+            }
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobData)
 
