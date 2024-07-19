@@ -157,9 +157,26 @@ class jobModel extends BaseModel {
                             res[index].amount = await this.driverCalculation(res[index], requestData);
                             var adminCommissionData = await this.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], tableConstants.C2C_OPTIONS);
 
-                            var admin_commission_amount = parseFloat((res[index].amount * adminCommissionData.option_value) / 100).toFixed(2);
+                            if ((requestData.custom_job == 'true' || requestData.custom_job === true) && requestData.amount) {
 
-                            res[index].amount = Number(res[index].amount) + Number(admin_commission_amount);
+                                res[index].amount = requestData.amount;
+                            }
+                            else if (requestData.id) {
+                                res[index].amount = requestData.amount;
+                            }
+
+                            var admin_commission_amount;
+                            if (requestData.custom_job == 'true' || requestData.custom_job === true && requestData.commission) {
+                                admin_commission_amount = parseFloat((res[index].amount * requestData.commission) / 100).toFixed(2);
+                            }
+                            else if (requestData.id) {
+                                admin_commission_amount = 0;
+                            }
+                            else {
+                                admin_commission_amount = parseFloat((res[index].amount * adminCommissionData.option_value) / 100).toFixed(2);
+                            }
+
+                            res[index].amount = (Number(res[index].amount) + Number(admin_commission_amount)).toFixed(2);
                             res[index].discount = 0.0;
                             res[index].coupon_code = "";
                             res[index].coupon_code_value = "";
@@ -242,9 +259,27 @@ class jobModel extends BaseModel {
 
                         var adminCommissionData = await this.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], tableConstants.C2C_OPTIONS);
 
-                        var admin_commission_amount = parseFloat((row.amount * adminCommissionData.option_value) / 100).toFixed(2);
+                        // var admin_commission_amount = parseFloat((row.amount * adminCommissionData.option_value) / 100).toFixed(2);
 
-                        row.amount = Number(row.amount) + Number(admin_commission_amount);
+                        // row.amount = Number(row.amount) + Number(admin_commission_amount);
+
+                        if (requestData.custom_job == 'true' || requestData.custom_job === true && requestData.amount) {
+                            row.amount = requestData.amount;
+                        } else if (requestData.id) {
+                            row.amount = requestData.amount;
+                        }
+
+                        var admin_commission_amount;
+                        if (requestData.custom_job == 'true' || requestData.custom_job === true && requestData.commission) {
+                            admin_commission_amount = parseFloat((row.amount * requestData.commission) / 100).toFixed(2);
+                        } else if (requestData.id) {
+                            admin_commission_amount = 0;
+                        }
+                        else {
+                            admin_commission_amount = parseFloat((row.amount * adminCommissionData.option_value) / 100).toFixed(2);
+                        }
+
+                        row.amount = (Number(row.amount) + Number(admin_commission_amount)).toFixed(2);
                         row.discount = 0.0;
                         row.coupon_code = "";
                         row.coupon_code_value = "";
@@ -306,7 +341,6 @@ class jobModel extends BaseModel {
             }
 
         } catch (error) {
-            console.log(error);
             // this.logger(error);
             return error;
         }
@@ -467,7 +501,7 @@ class jobModel extends BaseModel {
             // if ((requestData.availability_time >= '19:00:00' || requestData.availability_time <= '07:00:00') && hasMatchingSlot) {
             //     totalOutOfHoursAmount = out_of_hours_charge.toFixed(2);
             // }
-            if (requestData.availability_time >= '19:00:00' || requestData.availability_time <= '07:00:00'){
+            if (requestData.availability_time >= '19:00:00' || requestData.availability_time <= '07:00:00') {
                 totalOutOfHoursAmount = out_of_hours_charge.toFixed(2);
             }
 
