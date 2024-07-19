@@ -127,7 +127,7 @@ class profileService {
                             context: {
                                 first_name: driverData.first_name,
                                 last_name: driverData.last_name,
-                                document_type: requestData.document_type,
+                                document_type: requestData.document_type.replace(/_/g, " "),
                                 appName: process.env.APP_NAME,
                                 logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
                                 admin_base_url: process.env.ASSETS_URL_BASE,
@@ -188,7 +188,7 @@ class profileService {
                         context: {
                             first_name: driverData.first_name,
                             last_name: driverData.last_name,
-                            document_type: requestData.document_type,
+                            document_type: requestData.document_type.replace(/_/g, " "),
                             appName: process.env.APP_NAME,
                             logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
                             currentYear: currentYear,

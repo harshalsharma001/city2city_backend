@@ -155,7 +155,7 @@ class driverService {
                     context: {
                         first_name: driverData.first_name,
                         last_name: driverData.last_name,
-                        document_type: docData.document_type,
+                        document_type: docData.document_type.replace(/_/g, " "),
                         status: status,
                         appName: process.env.APP_NAME,
                         logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,

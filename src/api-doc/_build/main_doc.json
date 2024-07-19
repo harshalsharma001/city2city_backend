@@ -703,15 +703,6 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "in": "query",
-            "name": "list_type",
-            "required": false,
-            "description": "list_type active ( to fetch data with active status)",
-            "schema": {
-              "type": "active"
-            }
           }
         ],
         "responses": {
@@ -884,15 +875,6 @@
             "schema": {
               "type": "string",
               "example": "colours,property_types"
-            }
-          },
-          {
-            "in": "query",
-            "name": "list_type",
-            "required": false,
-            "description": "list_type active ( to fetch data with active status)",
-            "schema": {
-              "type": "active"
             }
           }
         ],
@@ -7048,15 +7030,6 @@
               "type": "string",
               "example": "true"
             }
-          },
-          {
-            "in": "query",
-            "name": "list_type",
-            "required": false,
-            "description": "list_type active ( to fetch data with active status)",
-            "schema": {
-              "type": "active"
-            }
           }
         ],
         "responses": {
@@ -7229,15 +7202,6 @@
             "schema": {
               "type": "string",
               "example": "colours,property_types"
-            }
-          },
-          {
-            "in": "query",
-            "name": "list_type",
-            "required": false,
-            "description": "list_type active ( to fetch data with active status)",
-            "schema": {
-              "type": "active"
             }
           }
         ],
