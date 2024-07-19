@@ -401,10 +401,14 @@ class jobService {
             const where = { 'id': jobId };
 
             // Fetch job details from the database
-            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["id", "payment_summary"], this.tableConstants.C2C_JOBS);
+            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["id", "payment_summary", "job_status"], this.tableConstants.C2C_JOBS);
 
             if (!jobData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            if ((jobData.job_status != this.commonConstants.JOB.JOB_STATUS.PENDING) || (jobData.job_status != this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER)) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CANT_UPATE_AMOUNT')
             }
 
             var updateData = JSON.parse(jobData.payment_summary);
@@ -607,7 +611,7 @@ class jobService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
 
-            if ((jobData.job_status == this.commonConstants.JOB.JOB_STATUS.INPROGRESS) || (jobData.job_status == this.commonConstants.JOB.JOB_STATUS.COMPLETE) || (jobData.job_status == this.commonConstants.JOB.JOB_STATUS.CANCLE_BY_ADMIN)) {
+            if ((jobData.job_status != this.commonConstants.JOB.JOB_STATUS.PENDING) || (jobData.job_status != this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER)) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CANT_UPDATE_JOB_DATE_TIME')
             }
 

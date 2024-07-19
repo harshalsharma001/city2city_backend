@@ -28,8 +28,9 @@ class supportModel extends BaseModel {
                 .where(where)
                 .limit(limit)
                 .offset(offset)
+                .orderBy('id', 'DESC')
         }
-        
+
         return result.then((res) => {
             if (count === 1) {
                 return res.length == 0 ? 0 : res[0].support_count
@@ -43,7 +44,7 @@ class supportModel extends BaseModel {
         return this.db(tableName)
 
             .leftJoin(`${this.tableConstants.C2C_USERS} as users`, 'users.id', `${tableName}.user_id`)
-            .select('users.email','title')
+            .select('users.email', 'title')
             .where(where)
             .first()
             .then((res) => {
