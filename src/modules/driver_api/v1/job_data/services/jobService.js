@@ -805,6 +805,8 @@ class jobService {
                             template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
                             context: {
                                 job_status: this.commonConstants.JOB_TRACK_ACTION.REACHED,
+                                stop_status:this.commonConstants.STOP_TYPE.REACHED,
+                                stop_no:insertData.stop_number,
                                 source_location: jobDetail.source_location,
                                 destination_location: jobDetail.destination_location,
                                 availability_date: jobDetail.availability_date,
@@ -835,6 +837,8 @@ class jobService {
                             template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
                             context: {
                                 job_status: this.commonConstants.JOB_TRACK_ACTION.STOP,
+                                stop_status:this.commonConstants.STOP_TYPE.RESUME,
+                                stop_no:insertData.stop_number,
                                 source_location: jobDetail.source_location,
                                 destination_location: jobDetail.destination_location,
                                 availability_date: jobDetail.availability_date,

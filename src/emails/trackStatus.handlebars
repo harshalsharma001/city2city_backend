@@ -29,11 +29,13 @@
                             style="font-family:'Poppins', sans-serif;color:#595959;font-size:16px;line-height:36px;font-weight:400;letter-spacing:0px;padding: 30px;  text-align: left;">
                             <p>Hi {{user_name}},</p>
 
-                              <p> This email is to update you on the status of your City2City moving job.
+                            <p> This email is to update you on the status of your City2City moving job.
 
                                 Your move is currently <b> {{job_status}}</b>.
-
-                                </p>
+                                {{#if stop_no}}
+                                Driver has {{stop_status}} from stop {{stop_no}}.
+                                {{/if}}
+                            </p>
 
                         </td>
                     </tr>
