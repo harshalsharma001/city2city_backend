@@ -198,17 +198,13 @@ class BaseModel {
  * @param {Object} order
  * @returns {Array} An array holding resultant models.
  */
-    fetchObjWithSelectedFieldsRow(query = {}, opts = {}, tableName = this.table, orderby, order, list_type = 'inactive') {
+    fetchObjWithSelectedFieldsRow(query = {}, opts = {}, tableName = this.table, orderby, order) {
         let prepareQuery = db(tableName)
         prepareQuery.select(db.raw(opts))
         prepareQuery.where(query);
 
         if (orderby !== undefined && order !== undefined) {
             prepareQuery = prepareQuery.orderBy(orderby, order);
-        }
-
-        if (list_type == 'active') {
-            prepareQuery.where('is_active', commonConstants.STATUS.ACTIVE)
         }
         
         prepareQuery = prepareQuery.then((res) => {

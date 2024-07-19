@@ -79,13 +79,12 @@ class masterApiService {
         try {
             const folderPath = this.commonConstants.CATEGORY.ICONS.FILE_UPLOAD_PATH;
             // get parent id 
-            let parent_id = requestData.query.id && requestData.query.id == "" ? 0 : requestData.query.id,
-            list_type = requestData.query.list_type;
+            let parent_id = requestData.query.id && requestData.query.id == "" ? 0 : requestData.query.id;
 
             let parent_id_decrypt = await this.commonHelpers.decrypt(parent_id);
 
             // get category list data
-            let category_list = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': parent_id_decrypt }, ['id', 'parent_id', 'name', 'time', `IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon`, 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'ASC', list_type)
+            let category_list = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': this.commonConstants.STATUS.ACTIVE, 'parent_id': parent_id_decrypt }, ['id', 'parent_id', 'name', 'time', `IF(icon != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', icon), icon) AS icon`, 'created_at'], this.tableConstants.C2C_CATEGORIES, 'id', 'ASC')
 
             if (category_list.length > 0) { // check category length 
 
