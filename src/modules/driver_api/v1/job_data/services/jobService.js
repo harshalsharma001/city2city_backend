@@ -627,6 +627,8 @@ class jobService {
 
             }
 
+            jobDetail.availability_date = await this.DateTimeUtil.changeFormat(jobDetail.availability_date, "YYYY-MM-DD");
+
             switch (action) {
                 case this.commonConstants.JOB_TRACK_ACTION.START:
 
@@ -882,6 +884,7 @@ class jobService {
                     break;
             }
 
+            mailOptions.context.job_status == this.commonConstants.JOB_TRACK_ACTION.ONTHEWAY ? 'on the way' : mailOptions.context.job_status;
             await this.commonHelpers.setNotification(notificationData);
             await this.Email.sendEmail(mailOptions);
 
