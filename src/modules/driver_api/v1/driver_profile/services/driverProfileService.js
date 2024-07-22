@@ -391,7 +391,10 @@ class profileService {
             const objectsArray = [],
                 categoryNameArr = []
 
-            decryptedCategoryIdsArray.map(async element => {
+                for (let index = 0; index < decryptedCategoryIdsArray.length; index++) {
+                    const element = decryptedCategoryIdsArray[index];
+                    
+                
                 //add driver_id, created_at and category_id keys in driver service object
                 const serviceDataObj = {
                     driver_id: userId,
@@ -401,7 +404,7 @@ class profileService {
                 objectsArray.push(serviceDataObj);
                 var categoryName = await this.profileModel.fetchObjWithSelectedFields({ id: element }, ['name'], this.tableConstants.C2C_CATEGORIES);
                 categoryNameArr.push(categoryName);
-            });
+            }
 
             //Save driver service data into db
             const saveDriverServiceData = await this.profileModel.batchinsertObjWithIds(objectsArray, this.tableConstants.C2C_DRIVER_SERVICES);
@@ -411,14 +414,15 @@ class profileService {
                 let driverData = await this.profileModel.fetchFirstObj({ 'id': userId }, this.tableConstants.C2C_USERS),
                     adminData = await this.profileModel.fetchFirstObj({ 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
 
-                const showCategory = categoryNameArr.join(',');
+                // const showCategory = categoryNameArr.join(',');
+                const showCategory = categoryNameArr.flat().map(item => item.name).join(', ');
 
                 /** Code for email to driver */
                 const mailOptions = {
                     from: process.env.SMTP_FROM_MAIL, // Sender address 
                     to: adminData.email, // Receiver email
                     subject: 'Driver service updated ' + process.env.APP_NAME,
-                    template: 'driverServiceUpdated', // The name of the template file i.e driverDocumentsUpdated.handlebars
+                    template: 'driverServiceUpdated', // The name of the template file i.e driverServiceUpdated.handlebars
                     context: {
                         first_name: driverData.first_name,
                         last_name: driverData.last_name,
@@ -648,7 +652,7 @@ class profileService {
                         from: process.env.SMTP_FROM_MAIL, // Sender address 
                         to: adminData.email, // Receiver email
                         subject: 'Driver vehicle updated ' + process.env.APP_NAME,
-                        template: 'driverVehicleUpdated', // The name of the template file i.e driverDocumentsUpdated.handlebars
+                        template: 'driverVehicleUpdated', // The name of the template file i.e driverVehicleUpdated.handlebars
                         context: {
                             first_name: driverData.first_name,
                             last_name: driverData.last_name,
