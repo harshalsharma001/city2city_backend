@@ -38,15 +38,14 @@ class jobModel extends BaseModel {
             .leftJoin(`${tableConstants.C2C_JOB_ASSIGNMENTS} as ja`, "ja.job_id", "job.id")
 
             .innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as vi`, "vi.id", "job.vehicle_type_id")
-            // .leftJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "job.driver_id")
+        // .leftJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "job.driver_id")
 
-            .where(query);
-
-        if (orWhere && andWhere) {
-            prepareQuery.orWhere(function (q) {
+        prepareQuery.where(function (q) {
+            q.where(query);
+            if (orWhere && andWhere) {
                 q.orWhere(orWhere);
-            });
-        }
+            }
+        })
 
         if (wherein.length > 0) {
             prepareQuery = prepareQuery.whereIn(whereinkey, wherein);
@@ -62,7 +61,7 @@ class jobModel extends BaseModel {
         }
 
         if (source_latitude !== undefined && source_latitude !== "" && source_longitude !== undefined && source_longitude !== "" && redius != undefined && redius != "") {
-            const distanceColumn = `HaversineDistance(job.source_latitude, job.source_latitude, '${source_longitude}', '${source_longitude}') AS distance`;
+            const distanceColumn = `HaversineDistance(job.source_latitude, job.source_longitude, '${source_latitude}', '${source_longitude}') AS distance`;
             prepareQuery.select(this.db.raw(distanceColumn))
             prepareQuery.havingRaw(`distance <= ${redius}`)
         }
@@ -86,6 +85,7 @@ class jobModel extends BaseModel {
         if (search && search != "") {
             prepareQuery.andWhere(this.db.raw(search));
         }
+        console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
