@@ -477,7 +477,7 @@ class jobService {
                 action = req.body.action;
 
             // Fetch job driver id from the database
-            const jobDetail = await this.jobModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id", "driver_id", "user_id", "add_stop", "source_location", "destination_location", "availability_time", "availability_date"], this.tableConstants.C2C_JOBS),
+            const jobDetail = await this.jobModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id", "driver_id", "user_id", "add_stop", "source_location", "destination_location", "availability_time", "availability_date", "vehicle_type_id", "payment_summary"], this.tableConstants.C2C_JOBS),
                 currentYear = this.DateTimeUtil.getCurrentYear(),
                 nextYear = this.DateTimeUtil.getNextYear();
 
@@ -602,7 +602,8 @@ class jobService {
 
             // Update action 
             let updateResult = await this.jobModel.createObj(insertData, this.tableConstants.C2C_JOB_TRACKS);
-            const userEmail = await this.jobModel.fetchObjWithSingleRecord({ 'id': jobDetail.user_id }, ["email"], this.tableConstants.C2C_USERS);
+            const userEmail = await this.jobModel.fetchObjWithSingleRecord({ 'id': jobDetail.user_id }, ["first_name", "last_name", "email"], this.tableConstants.C2C_USERS);
+            const driverEmail = await this.jobModel.fetchObjWithSingleRecord({ 'id': userId }, ["first_name", "last_name", "email"], this.tableConstants.C2C_USERS);
 
             let mailOptions = {};
             let attachmentImages = [];
@@ -689,7 +690,6 @@ class jobService {
                             availability_date: jobDetail.availability_date,
                             availability_time: jobDetail.availability_time,
                             user_name: userData.first_name,
-                            user_name: userData.first_name,
                             email: userEmail.email,
                             admin_base_url: process.env.ASSETS_URL_BASE,
                             app_name: process.env.APP_NAME,
@@ -699,6 +699,63 @@ class jobService {
                         },
                         attachments: attachmentImages
                     }
+
+                    const vehicelType = await this.jobModel.fetchObjWithSingleRecord({ id: jobDetail.vehicle_type_id }, ["vehicle_name",
+                        `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.VEHICLE_TYPE.FILE_UPLOAD_PATH}/', vehicle_image), vehicle_image) AS vehicle_image`], this.tableConstants.C2C_VEHICLE_INFOS);
+
+                    //Parse the payment summary data
+                    jobDetail.payment_summary = JSON.parse(jobDetail.payment_summary);
+
+                    /** Code for email  */
+                    var mailOptionsForCompleteJob = {
+                        from: process.env.SMTP_FROM_MAIL, // Sender address 
+                        to: driverEmail.email, // Receiver email
+                        subject: 'Job Completed - ' + process.env.APP_NAME,
+                        template: 'jobCompleted', // The name of the template file i.e jobCompleted.handlebars,
+                        context: {
+                            source_location: jobDetail.source_location,
+                            destination_location: jobDetail.destination_location,
+                            availability_date: jobDetail.availability_date,
+                            driverDetail: userData,
+                            customerDetail: userEmail,
+                            vehicelType: vehicelType,
+                            payment_summary: jobDetail.payment_summary[0],
+                            availability_time: jobDetail.availability_time,
+                            email: driverEmail.email,
+                            admin_base_url: process.env.ASSETS_URL_BASE,
+                            app_name: process.env.APP_NAME,
+                            currentYear: currentYear,
+                            nextYear: nextYear,
+                            logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`
+                        }
+                    }
+                    await this.Email.sendEmail(mailOptionsForCompleteJob);
+
+                    /** Code for email  */
+                    var mailOptionsForCompleteJobToCustomer = {
+                        from: process.env.SMTP_FROM_MAIL, // Sender address 
+                        to: userEmail.email, // Receiver email
+                        subject: 'Job Completed - ' + process.env.APP_NAME,
+                        template: 'requestRating', // The name of the template file i.e requestRating.handlebars,
+                        context: {
+                            source_location: jobDetail.source_location,
+                            destination_location: jobDetail.destination_location,
+                            availability_date: jobDetail.availability_date,
+                            driverDetail: userData,
+                            customerDetail: userEmail,
+                            vehicelType: vehicelType,
+                            payment_summary: jobDetail.payment_summary[0],
+                            availability_time: jobDetail.availability_time,
+                            email: userEmail.email,
+                            admin_base_url: process.env.ASSETS_URL_BASE,
+                            app_name: process.env.APP_NAME,
+                            currentYear: currentYear,
+                            nextYear: nextYear,
+                            logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`
+                        }
+                    }
+
+                    await this.Email.sendEmail(mailOptionsForCompleteJobToCustomer);
 
                     break;
 
@@ -805,8 +862,8 @@ class jobService {
                             template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
                             context: {
                                 job_status: this.commonConstants.JOB_TRACK_ACTION.REACHED,
-                                stop_status:this.commonConstants.STOP_TYPE.REACHED,
-                                stop_no:insertData.stop_number,
+                                stop_status: this.commonConstants.STOP_TYPE.REACHED,
+                                stop_no: insertData.stop_number,
                                 source_location: jobDetail.source_location,
                                 destination_location: jobDetail.destination_location,
                                 availability_date: jobDetail.availability_date,
@@ -837,8 +894,8 @@ class jobService {
                             template: 'trackStatus', // The name of the template file i.e trackStatus.handlebars,
                             context: {
                                 job_status: this.commonConstants.JOB_TRACK_ACTION.STOP,
-                                stop_status:this.commonConstants.STOP_TYPE.RESUME,
-                                stop_no:insertData.stop_number,
+                                stop_status: this.commonConstants.STOP_TYPE.RESUME,
+                                stop_no: insertData.stop_number,
                                 source_location: jobDetail.source_location,
                                 destination_location: jobDetail.destination_location,
                                 availability_date: jobDetail.availability_date,
@@ -1021,7 +1078,7 @@ class jobService {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_ALREADY_CANCELLED')
                 }
 
-                await this.jobModel.updateObj({ job_status: this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER }, { id: jobId }, this.tableConstants.C2C_JOBS);
+                await this.jobModel.updateObj({ job_status: this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER, request_status: this.commonConstants.JOB.REQUEST_STATUS.PENDING }, { id: jobId }, this.tableConstants.C2C_JOBS);
 
                 await this.jobModel.createObj({ 'job_id': jobId, 'driver_id': jobData.driver_id, 'type': this.commonConstants.JOB_HISTORY_TYPE.CANCELJOB, 'reason': reason, 'created_at': currentTime }, this.tableConstants.C2C_JOB_HISTORY);
 
