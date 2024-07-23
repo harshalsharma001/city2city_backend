@@ -763,7 +763,9 @@ class jobApiService {
             let rating = req.body.rating,
                 review = req.body.review,
                 job_id = this.commonHelpers.decrypt(req.body.job_id),
-                user_id = req.user.user_id;
+                user_id = req.user.user_id,
+                currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear();
 
             // Fetch job id from the database
             const jobDriverId = await this.jobApiModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id", "driver_id"], this.tableConstants.C2C_JOBS);
@@ -792,6 +794,7 @@ class jobApiService {
             await this.jobApiModel.createObj(insertData, this.tableConstants.C2C_REVIEWS_RATINGS);
 
             let userData = await this.baseModel.fetchFirstObj({ id: user_id }, this.tableConstants.C2C_USERS);
+            let driverData = await this.baseModel.fetchFirstObj({ id: jobDriverId.driver_id }, this.tableConstants.C2C_USERS);
 
             var notificationData = {
                 "sender_id": user_id,
@@ -805,6 +808,28 @@ class jobApiService {
                 "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_RATING")}`,
             }
             await this.commonHelpers.setNotification(notificationData);
+
+            /** Code for email  */
+            var mailOptions = {
+                from: process.env.SMTP_FROM_MAIL, // Sender address 
+                to: driverData.email, // Receiver email
+                subject: 'Review & rating - ' + process.env.APP_NAME,
+                template: 'ratingSent', // The name of the template file i.e ratingSent.handlebars,
+                context: {
+                    rating: rating,
+                    review: review,
+                    customerDetail: userData,
+                    driverDetail: driverData,
+                    email: driverData.email,
+                    admin_base_url: process.env.ASSETS_URL_BASE,
+                    app_name: process.env.APP_NAME,
+                    currentYear: currentYear,
+                    nextYear: nextYear,
+                    logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`
+                }
+            }
+
+            await this.Email.sendEmail(mailOptions);
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
 
