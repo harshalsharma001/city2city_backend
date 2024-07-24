@@ -16,6 +16,16 @@ class jobModel extends BaseModel {
         if (count === 1) {
             result
                 .count(`${tableName}.id as job_count`)
+                .select(
+                    `${tableName}.source_location as source_location`,
+                    `${tableName}.destination_location as destination_location`,
+                    `customer.first_name as customer_first_name`,
+                    `customer.last_name as customer_last_name`,
+                    `driver.first_name as driver_first_name`,
+                    `driver.last_name as driver_last_name`
+                )
+                .leftJoin(`${this.tableConstants.C2C_USERS} as driver`, `driver.id`, `${tableName}.driver_id`)
+                .leftJoin(`${this.tableConstants.C2C_USERS} as customer`, `customer.id`, `${tableName}.user_id`)
                 .leftJoin(
                     this.db.raw(`(SELECT job_id, MAX(id) as latest_track_id FROM ${self.tableConstants.C2C_JOB_TRACKS} GROUP BY job_id) as latest_track`),
                     'latest_track.job_id',
@@ -34,8 +44,8 @@ class jobModel extends BaseModel {
         } else {
             result.select(
                 `${tableName}.id`,
-                `${tableName}.source_location`,
-                `${tableName}.destination_location`,
+                `${tableName}.source_location as source_location`,
+                `${tableName}.destination_location as destination_location`,
                 `source_city`,
                 `source_postal_code`,
                 `destination_city`,
@@ -66,7 +76,6 @@ class jobModel extends BaseModel {
                     q.on(`job_track.id`, '=', self.db.raw(`(SELECT MAX(id) FROM ${self.tableConstants.C2C_JOB_TRACKS} WHERE job_id = ${tableName}.id)`));
                 })
                 .orderBy(`${tableName}.id`, 'desc')
-                .groupBy(`${tableName}.id`)
                 .limit(limit)
                 .offset(offset)
 
@@ -76,38 +85,38 @@ class jobModel extends BaseModel {
 
         }
 
+        result.groupBy(`${tableName}.id`)
+
         //For driver job list
         if (list_for == 1) {
             result.where('driver_id', driver_id);
             if (search) {
-                result.where(builder => {
-                    builder.where(`${tableName}.source_location`, 'like', `%${search}%`)
-                        .orWhere(`${tableName}.destination_location`, 'like', `%${search}%`)
-                        .orHaving(`customer_first_name`, 'like', `%${search}%`)
-                        .orHaving(`customer_last_name`, 'like', `%${search}%`)
-                })
+                result.havingRaw('source_location like ?', [`%${search}%`])
+                    .orHavingRaw('destination_location like ?', [`%${search}%`])
+                    .orHavingRaw('customer_first_name like ?', [`%${search}%`])
+                    .orHavingRaw('customer_last_name like ?', [`%${search}%`]);
             }
         } //For customer job list
         else if (list_for == 2) {
             result.where('user_id', customer_id);
             if (search) {
-                result.where(builder => {
-                    builder.where(`${tableName}.source_location`, 'like', `%${search}%`)
-                        .orWhere(`${tableName}.destination_location`, 'like', `%${search}%`)
-                        .orHaving(`driver_first_name`, 'like', `%${search}%`)
-                        .orHaving(`driver_last_name`, 'like', `%${search}%`)
-                })
+                if (search) {
+                    result.havingRaw('source_location like ?', [`%${search}%`])
+                        .orHavingRaw('destination_location like ?', [`%${search}%`])
+                        .orHavingRaw('driver_first_name like ?', [`%${search}%`])
+                        .orHavingRaw('driver_last_name like ?', [`%${search}%`]);
+                }
             }
         } else {
             if (search) {
-                result.where(builder => {
-                    builder.where(`${tableName}.source_location`, 'like', `%${search}%`)
-                        .orWhere(`${tableName}.destination_location`, 'like', `%${search}%`)
-                        .orHaving(`customer_first_name`, 'like', `%${search}%`)
-                        .orHaving(`customer_last_name`, 'like', `%${search}%`)
-                        .orHaving(`driver_first_name`, 'like', `%${search}%`)
-                        .orHaving(`driver_last_name`, 'like', `%${search}%`)
-                })
+                if (search) {
+                    result.havingRaw('source_location like ?', [`%${search}%`])
+                        .orHavingRaw('destination_location like ?', [`%${search}%`])
+                        .orHavingRaw('customer_first_name like ?', [`%${search}%`])
+                        .orHavingRaw('customer_last_name like ?', [`%${search}%`])
+                        .orHavingRaw('driver_first_name like ?', [`%${search}%`])
+                        .orHavingRaw('driver_last_name like ?', [`%${search}%`]);
+                }
             }
         }
 
@@ -125,7 +134,7 @@ class jobModel extends BaseModel {
 
         return result.then((res) => {
             if (count === 1) {
-                return res.length == 0 ? 0 : res[0].job_count
+                return res.length == 0 ? 0 : res.length
             } else {
                 return res
             }

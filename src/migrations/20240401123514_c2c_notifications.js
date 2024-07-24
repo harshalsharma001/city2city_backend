@@ -12,7 +12,7 @@ exports.up = function (knex) {
             table.foreign('receiver_id').references('id').inTable('c2c_users').onDelete('CASCADE').onUpdate('NO ACTION');
             table.tinyint('sender_type', 1).defaultTo(0).comment('0:admin,1:driver, 2:customer');
             table.tinyint('receiver_type', 1).defaultTo(0).comment('0:admin,1:driver, 2:customer,3:all');
-            table.tinyint('type', 1).defaultTo(1).comment('1:job 2:user 3:broadcast 4:vehicle 5:payment');
+            table.tinyint('type', 1).defaultTo(1).comment('1:job 2:user 3:broadcast 4:vehicle 5:payment,6:other');
             table.integer('type_id', 11).defaultTo(null);
             table.string('title', 100).notNullable();
             table.string('action', 50).notNullable();

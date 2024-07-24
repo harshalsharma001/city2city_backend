@@ -24,5 +24,12 @@
 	"NOTIFY_CUSTOMER_CANCELLED_JOB": "has cancelled this job.",
 	"NOTIFY_JOB_AMOUNT_REFUNDED": "has refunded your job amount.",
 	"NOTIFY_JOB_RESCHEDULED": "has rescheduled you job.",
-	"NOTIFY_JOB_UNASSIGNED": "has unassigned job."
+	"NOTIFY_JOB_UNASSIGNED": "has unassigned job.",
+	"NOTIFY_NEW_DRIVER_SIGNUP": "has created account as driver.",
+	"NOTIFY_NEW_CUSTOMER_SIGNUP": "has created account as customer.",
+	"NOTIFY_NEW_JOB_CREATED": "has created new job.",
+	"NOTIFY_NEW_B2B_ENQUIRY": "has new b2b enquiry.",
+	"NOTIFY_NEW_SUPPORT": "has new support request.",
+	"NOTIFY_NEW_JOB_RATING": "has given review & rating to driver.",
+	"NOTIFY_JOB_CANCELLED": "has cancelled job."
 }
