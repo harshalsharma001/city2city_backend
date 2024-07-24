@@ -1164,7 +1164,7 @@ class profileService {
                     "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
                     "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
                     "type": this.commonConstants.NOTIFICATION_TYPE.OTHER,
-                    "type_id": resultData[0],
+                    "type_id": null,
                     "title": "New Support",
                     "action": "new_support",
                     "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_NEW_SUPPORT")}`,

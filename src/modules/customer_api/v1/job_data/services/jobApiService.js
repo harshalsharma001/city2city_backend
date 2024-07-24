@@ -640,7 +640,7 @@ class jobApiService {
                 "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
                 "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
                 "type": this.commonConstants.NOTIFICATION_TYPE.OTHER,
-                "type_id": userId[0],
+                "type_id": null,
                 "title": "New B2B Enquiry",
                 "action": "new_b2b_enquiry",
                 "description": `<strong>${req.body.full_name}</strong> ${localeService.translate("NOTIFY_NEW_B2B_ENQUIRY")}`,
