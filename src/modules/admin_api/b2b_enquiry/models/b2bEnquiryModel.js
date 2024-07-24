@@ -26,6 +26,7 @@ class b2bEnquiryModel extends BaseModel {
                 `${tableName}.phone_number`,
                 `${tableName}.company_name`,
                 `${tableName}.estimated_stops`,
+                `${tableName}.created_at`,
                 `md.value_name as category`,
                 this.db.raw(`CASE WHEN EXISTS (SELECT 1 FROM c2c_replies WHERE c2c_replies.enquiry_id = c2c_B2B_enquires.id) THEN true ELSE false END AS is_reply`)
             )

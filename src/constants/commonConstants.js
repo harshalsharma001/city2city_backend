@@ -297,6 +297,7 @@ const commonConstants = {
         BROADCAST: 3,
         VEHICLE: 4,
         PAYMENT: 5,
+        OTHER: 6,
         ACTION_BROADCAST: "broadcast_notification",
         READ: 1,
         UNREAD: 0

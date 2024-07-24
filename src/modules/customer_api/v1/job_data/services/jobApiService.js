@@ -153,6 +153,21 @@ class jobApiService {
                 }
                 await this.commonHelpers.setNotification(notificationData);
 
+                let adminDetail = await this.baseModel.fetchFirstObj({ is_active: this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+                var notificationData = {
+                    "sender_id": userId,
+                    "receiver_id": adminDetail.id,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                    "type_id": jobData,
+                    "title": "New job created",
+                    "action": "new_job_created",
+                    "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_NEW_JOB_CREATED")}`,
+                }
+                await this.commonHelpers.setNotification(notificationData);
+
                 //Get driver info
                 const recieverData = await this.jobApiModel.fetchObjWithSingleRecord({ id: fetchExistingTempId.driver_id }, ["first_name", "last_name", "email", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/', image), image) AS profile_image`)], this.tableConstants.C2C_USERS);
 
@@ -617,6 +632,21 @@ class jobApiService {
                 }
             })
 
+            let adminDetail = await this.jobApiModel.fetchFirstObj({ is_active: this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+            var notificationData = {
+                "sender_id": null,
+                "receiver_id": adminDetail.id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                "type": this.commonConstants.NOTIFICATION_TYPE.OTHER,
+                "type_id": null,
+                "title": "New B2B Enquiry",
+                "action": "new_b2b_enquiry",
+                "description": `<strong>${req.body.full_name}</strong> ${localeService.translate("NOTIFY_NEW_B2B_ENQUIRY")}`,
+            }
+            await this.commonHelpers.setNotification(notificationData);
+
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
 
         } catch (error) {
@@ -795,6 +825,20 @@ class jobApiService {
 
             let userData = await this.baseModel.fetchFirstObj({ id: user_id }, this.tableConstants.C2C_USERS);
             let driverData = await this.baseModel.fetchFirstObj({ id: jobDriverId.driver_id }, this.tableConstants.C2C_USERS);
+            let adminDetail = await this.baseModel.fetchFirstObj({ is_active: this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+            var notificationData = {
+                "sender_id": user_id,
+                "receiver_id": adminDetail.id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                "type_id": job_id,
+                "title": "New job rating",
+                "action": "new_job_rating",
+                "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_NEW_JOB_RATING")}`,
+            }
+            await this.commonHelpers.setNotification(notificationData);
 
             var notificationData = {
                 "sender_id": user_id,
@@ -913,6 +957,19 @@ class jobApiService {
         await this.commonHelpers.setNotification(notificationData);
 
         let adminData = await this.baseModel.fetchFirstObj({ is_active: this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+        var notificationData = {
+            "sender_id": userId,
+            "receiver_id": adminData.id,
+            "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+            "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+            "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+            "type_id": jobId,
+            "title": "Job Cancelled",
+            "action": "job_cancelled",
+            "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_JOB_CANCELLED")}`,
+        }
+        await this.commonHelpers.setNotification(notificationData);
 
         var notificationData = {
             "sender_id": userId,

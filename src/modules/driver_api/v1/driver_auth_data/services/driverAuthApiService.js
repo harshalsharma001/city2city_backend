@@ -1,5 +1,11 @@
 import Path from "path";
 import { StatusCodes } from "http-status-codes";
+import i18n from "~/config/i18n.config";
+import {
+    LocaleService
+} from "~/utils/localeService";
+
+var localeService = new LocaleService(i18n);
 
 //masterData service
 class authApiService {
@@ -477,6 +483,21 @@ class authApiService {
                 }
 
             })
+
+            let adminDetail = await this.baseModel.fetchFirstObj({ is_active: this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+            var notificationData = {
+                "sender_id": userId[0],
+                "receiver_id": adminDetail.id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                "type": this.commonConstants.NOTIFICATION_TYPE.USER,
+                "type_id": userId[0],
+                "title": "New driver",
+                "action": "new_driver",
+                "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_NEW_DRIVER_SIGNUP")}`,
+            }
+            await this.commonHelpers.setNotification(notificationData);
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', response)
         }

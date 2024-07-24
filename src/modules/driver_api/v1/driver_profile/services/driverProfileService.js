@@ -391,10 +391,10 @@ class profileService {
             const objectsArray = [],
                 categoryNameArr = []
 
-                for (let index = 0; index < decryptedCategoryIdsArray.length; index++) {
-                    const element = decryptedCategoryIdsArray[index];
-                    
-                
+            for (let index = 0; index < decryptedCategoryIdsArray.length; index++) {
+                const element = decryptedCategoryIdsArray[index];
+
+
                 //add driver_id, created_at and category_id keys in driver service object
                 const serviceDataObj = {
                     driver_id: userId,
@@ -1155,6 +1155,21 @@ class profileService {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
                     }
                 })
+
+                let adminDetail = await this.profileModel.fetchFirstObj({ is_active: this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+                var notificationData = {
+                    "sender_id": userId,
+                    "receiver_id": adminDetail.id,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.OTHER,
+                    "type_id": null,
+                    "title": "New Support",
+                    "action": "new_support",
+                    "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_NEW_SUPPORT")}`,
+                }
+                await this.commonHelpers.setNotification(notificationData);
 
                 // return success response
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')

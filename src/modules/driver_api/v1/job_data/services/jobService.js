@@ -1098,6 +1098,20 @@ class jobService {
 
                 this.commonHelpers.setNotification(notificationData);
 
+                let adminDetail = await this.jobModel.fetchFirstObj({ is_active: this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+                var notificationData = {
+                    "sender_id": jobData.driver_id,
+                    "receiver_id": adminDetail.id,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                    "type_id": jobId,
+                    "title": "Cancelled job",
+                    "action": "job_cancelled",
+                    "description": `<strong>${userDetail.first_name} ${userDetail.last_name}</strong> ${localeService.translate("NOTIFY_JOB_CANCELLED")}`,
+                }
+
                 // return success response
                 return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 

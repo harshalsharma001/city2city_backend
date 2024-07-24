@@ -1,5 +1,10 @@
 import { StatusCodes } from "http-status-codes";
+import i18n from "~/config/i18n.config";
+import {
+    LocaleService
+} from "~/utils/localeService";
 
+var localeService = new LocaleService(i18n);
 
 class customerProfileService {
     constructor({
@@ -48,7 +53,7 @@ class customerProfileService {
                 "title": requestData.title,
                 "description": requestData.description,
                 "user_role": this.commonConstants.USER_TYPE.CUSTOMER,
-                "support_category_id":support_category_id, 
+                "support_category_id": support_category_id,
                 "created_at": currentTime
             };
 
@@ -60,7 +65,7 @@ class customerProfileService {
                 const adminData = await this.profileModel.fetchAll(this.tableConstants.C2C_ADMIN)
                 //Get user name
                 const userData = await this.profileModel.fetchObjWithSingleRecord({ id: userId }, ['first_name', 'last_name'], this.tableConstants.C2C_USERS)
-               
+
                 /** Code for email  */
                 const mailOptions = {
                     from: process.env.SMTP_FROM_MAIL, // Sender address 
@@ -86,6 +91,22 @@ class customerProfileService {
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
                     }
                 })
+
+                let adminDetail = await this.profileModel.fetchFirstObj({ is_active: this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+                var notificationData = {
+                    "sender_id": userId,
+                    "receiver_id": adminDetail.id,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.OTHER,
+                    "type_id": null,
+                    "title": "New Support",
+                    "action": "new_support",
+                    "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_NEW_SUPPORT")}`,
+                }
+                await this.commonHelpers.setNotification(notificationData);
+
                 // return success response
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 
