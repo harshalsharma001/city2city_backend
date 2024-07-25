@@ -67,7 +67,8 @@ class supportService {
                     last_name: element.last_name,
                     profile_image: element.profile_image,
                     is_reply: element.is_reply,
-                    category: tempStr
+                    category: tempStr,
+                    date: element.created_at
                 });
             }
 

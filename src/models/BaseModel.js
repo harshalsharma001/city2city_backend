@@ -207,7 +207,7 @@ class BaseModel {
         if (orderby !== undefined && order !== undefined) {
             prepareQuery = prepareQuery.orderBy(orderby, order);
         }
-        
+
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
@@ -256,7 +256,7 @@ class BaseModel {
         if (list_type == 'active') {
             prepareQuery.where('is_active', commonConstants.STATUS.ACTIVE)
         }
-        
+
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });

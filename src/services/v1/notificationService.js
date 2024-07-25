@@ -81,7 +81,7 @@ class notificationService {
                     type = this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN
             }
 
-            const where = {
+            let where = {
                 "receiver_id": userId,
                 "receiver_type": type
             },
@@ -105,6 +105,14 @@ class notificationService {
                 "is_read": 0
             },
                 fetchUser = await this.baseModel.fetchFirstObj({ 'id': req.user.user_id }, this.tableConstants.C2C_USERS);
+
+            if (req.user.user_role == this.commonConstants.USER_TYPE.ADMIN) {
+                where = {
+                    "receiver_type": type
+                }
+                orWhere = {}
+                typeAll = 0;
+            }
 
             const [fetchNotificationCount, fetchNotificationList, getUnreadCount] = await Promise.all([
 
@@ -333,17 +341,26 @@ class notificationService {
     async clearAllNotification(req) {
 
         try {
-            // Decrypt the id from the request parameters
-            let id = this.commonHelpers.decrypt(req.params.id),
-                userDetail = await this.baseModel.fetchObjWithSingleRecord({ id: id }, ["id"], this.tableConstants.C2C_USERS);
 
-            if (!userDetail) {
+            if (req.user.user_role != this.commonConstants.USER_TYPE.ADMIN) {
 
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_GATEWAY, 'INVALID_ID');
+                // Decrypt the id from the request parameters
+                let id = this.commonHelpers.decrypt(req.params.id);
+                var userDetail = await this.baseModel.fetchObjWithSingleRecord({ id: id }, ["id"], this.tableConstants.C2C_USERS);
+
+                if (!userDetail) {
+
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_GATEWAY, 'INVALID_ID');
+                }
+
+                await this.baseModel.deleteObj({ 'receiver_id': id }, this.tableConstants.C2C_NOTIFICATIONS);
+                await this.baseModel.updateObj({ 'notification_clear_date': this.DateTimeUtil.getCurrentTimeObjForDB() }, { id: id }, this.tableConstants.C2C_USERS);
+
+            } else {
+
+                await this.baseModel.deleteObj({ 'receiver_type': this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN }, this.tableConstants.C2C_NOTIFICATIONS);
+
             }
-
-            await this.baseModel.deleteObj({ 'receiver_id': id }, this.tableConstants.C2C_NOTIFICATIONS);
-            await this.baseModel.updateObj({ 'notification_clear_date': this.DateTimeUtil.getCurrentTimeObjForDB() }, { id: id }, this.tableConstants.C2C_USERS);
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
 

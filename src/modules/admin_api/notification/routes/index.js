@@ -17,8 +17,11 @@ notification.get("/notification-list", checkApiHeaders, jwtVerifyToken, verifyAc
 // Create routes for read notification method in adminNotificationController
 notification.get("/read-notification", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { adminNotificationController.readNotification(req, res, next); });
 
-notification.get("/broadcast-user-list", checkApiHeaders, jwtVerifyToken, (req, res, next) => {adminNotificationController.broadcastUserList(req, res, next); });
+notification.get("/broadcast-user-list", checkApiHeaders, jwtVerifyToken, (req, res, next) => { adminNotificationController.broadcastUserList(req, res, next); });
 
-notification.post("/send-broadcast-notification", checkApiHeaders, jwtVerifyToken, broadcastNotificationValidator, (req, res, next) => {adminNotificationController.broadcastNotification(req, res, next); });
+notification.post("/send-broadcast-notification", checkApiHeaders, jwtVerifyToken, broadcastNotificationValidator, (req, res, next) => { adminNotificationController.broadcastNotification(req, res, next); });
+
+// Create routes for read notification method in adminNotificationController
+notification.delete("/clear-all-notification", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { adminNotificationController.clearAllNotification(req, res, next); });
 
 export { notification };

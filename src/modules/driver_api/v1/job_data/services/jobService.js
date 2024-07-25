@@ -135,6 +135,25 @@ class jobService {
                 if (totalData < jobCount) {
                     loadMore = true;
                 }
+
+                var whereInReqForAmount = [this.commonConstants.JOB.JOB_STATUS.COMPLETE];
+
+                // Fetch job list based on the query conditions
+                const totalDriverEarningList = await this.jobModel.jobList(where, whereInKey, whereInReqForAmount, categoryArray, requestData.date, filter_by_start_date, filter_by_end_date, offset, requestData.source_latitude, requestData.source_longitude, requestData.location, requestData.distance, search_query, orWhere, andWhere, 'none', '');
+
+                var totalAmount = 0;
+                for (let index = 0; index < totalDriverEarningList.length; index++) {
+
+                    const element = JSON.parse(totalDriverEarningList[index].payment_summary);
+
+                    if (element[0].admin_amount) {
+                        totalAmount += Number(element[0].admin_amount);
+                    } else {
+                        totalAmount += Number(element[0].amount);
+                    }
+
+                }
+
             }
 
             // Fetch job list based on the query conditions
@@ -184,7 +203,7 @@ class jobService {
 
             //For job list manage response
             if (listType == this.commonConstants.JOB_LIST_TYPE.ALL) {
-                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: jobListData, loadMore: loadMore })
+                return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: jobListData, driverEarning: totalAmount.toFixed(2), loadMore: loadMore })
             } else { // for other case
                 // return success response
                 return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { jobList: jobListData })

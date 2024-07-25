@@ -971,21 +971,6 @@ class jobApiService {
         }
         await this.commonHelpers.setNotification(notificationData);
 
-        var notificationData = {
-            "sender_id": userId,
-            "receiver_id": adminData.id,
-            "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
-            "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
-            "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
-            "type_id": jobId,
-            "title": "Job cancelled",
-            "action": "customer_cancelled_job",
-            "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_CUSTOMER_CANCELLED_JOB")}`,
-
-        }
-
-        await this.commonHelpers.setNotification(notificationData);
-
         /** Code for email **/
         const mailOptions = {
             from: process.env.SMTP_FROM_MAIL, // Sender address 
