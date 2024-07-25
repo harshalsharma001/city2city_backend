@@ -94,7 +94,8 @@ class jobModel extends BaseModel {
                 result.havingRaw('source_location like ?', [`%${search}%`])
                     .orHavingRaw('destination_location like ?', [`%${search}%`])
                     .orHavingRaw('customer_first_name like ?', [`%${search}%`])
-                    .orHavingRaw('customer_last_name like ?', [`%${search}%`]);
+                    .orHavingRaw('customer_last_name like ?', [`%${search}%`])
+                    .orHavingRaw('CONCAT(customer_first_name, " ", customer_last_name) like ?', [`%${search}%`]);
             }
         } //For customer job list
         else if (list_for == 2) {
@@ -104,7 +105,8 @@ class jobModel extends BaseModel {
                     result.havingRaw('source_location like ?', [`%${search}%`])
                         .orHavingRaw('destination_location like ?', [`%${search}%`])
                         .orHavingRaw('driver_first_name like ?', [`%${search}%`])
-                        .orHavingRaw('driver_last_name like ?', [`%${search}%`]);
+                        .orHavingRaw('driver_last_name like ?', [`%${search}%`])
+                        .orHavingRaw('CONCAT(driver_first_name, " ", driver_last_name) like ?', [`%${search}%`]);
                 }
             }
         } else {
@@ -115,7 +117,9 @@ class jobModel extends BaseModel {
                         .orHavingRaw('customer_first_name like ?', [`%${search}%`])
                         .orHavingRaw('customer_last_name like ?', [`%${search}%`])
                         .orHavingRaw('driver_first_name like ?', [`%${search}%`])
-                        .orHavingRaw('driver_last_name like ?', [`%${search}%`]);
+                        .orHavingRaw('driver_last_name like ?', [`%${search}%`])
+                        .orHavingRaw('CONCAT(customer_first_name, " ", customer_last_name) like ?', [`%${search}%`])
+                        .orHavingRaw('CONCAT(driver_first_name, " ", driver_last_name) like ?', [`%${search}%`]);
                 }
             }
         }

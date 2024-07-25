@@ -21,9 +21,13 @@ class jobModel extends BaseModel {
         const formattedTime = this.DateTimeUtil.getCurrentTime();
 
         // Define the columns to be selected
-        const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.source_city", "job.source_postal_code", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.destination_city", "job.destination_postal_code", "job.availability_date", "job.availability_time",
+        var column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.source_city", "job.source_postal_code", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.destination_city", "job.destination_postal_code", "job.availability_date", "job.availability_time",
             "job.job_status", "job.request_status", "job.category_id", "md.value_name as helper", "c.name as category_name", "vi.vehicle_name",
             this.db.raw(`JSON_LENGTH(add_stop) as stopCount`), "amount", "payment_release", "u.first_name as customer_first_name", "u.last_name as customer_last_name", "job.is_admin_assign", "job.is_admin_created", "payment_summary"];
+
+        if (listType == 'none') {
+            column = ["payment_summary"];
+        }
 
         let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
             .select(column)
@@ -85,7 +89,7 @@ class jobModel extends BaseModel {
         if (search && search != "") {
             prepareQuery.andWhere(this.db.raw(search));
         }
-        console.log(prepareQuery.toString());
+
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
