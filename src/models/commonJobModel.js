@@ -284,7 +284,7 @@ class jobModel extends BaseModel {
                         else {
                             admin_commission_amount = parseFloat((row.amount * adminCommissionData.option_value) / 100).toFixed(2);
                         }
-                        console.log('admin_commission_amount', admin_commission_amount);
+
                         row.amount = (Number(row.amount) + Number(admin_commission_amount)).toFixed(2);
                         row.discount = 0.0;
                         row.coupon_code = "";

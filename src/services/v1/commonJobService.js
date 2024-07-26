@@ -831,6 +831,11 @@ class commonJobService {
 
                     jsonObjectForAdmin[0].admin_commission_amount = parseFloat((jsonObjectForAdmin[0].amount * jsonObjectForAdmin[0].admin_commission) / 100).toFixed(2);
 
+                    if (custom_job == 'true' || custom_job === true) {
+                        jsonObjectForAdmin[0].amount = Number(jsonObjectForAdmin[0].amount) - Number(jsonObjectForAdmin[0].admin_commission_amount);
+                        insertJobData.amount = jsonObjectForAdmin[0].amount;
+                    }
+
                     let subAmount = Number(jsonObjectForAdmin[0].amount) + Number(jsonObjectForAdmin[0].admin_commission_amount);
                     jsonObjectForAdmin[0].sub_amount = subAmount.toFixed(2);
 
