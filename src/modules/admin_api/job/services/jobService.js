@@ -199,7 +199,7 @@ class jobService {
             // Define conditions for fetching job data details
             //const where = { id: jobId, request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER };
             const where = { id: jobId };
-            const whereNot = { request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT };
+            const whereNot = {};
 
             // Fetch job details from the database
             const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["request_status"], this.tableConstants.C2C_JOBS, whereNot);
