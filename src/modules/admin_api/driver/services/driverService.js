@@ -85,7 +85,7 @@ class driverService {
             let driverData = await this.driverModel.fetchDriverDetails(driver_id, this.tableConstants.C2C_USERS);
             driverData.rating = JSON.parse(driverData.rating);
 
-            [driverData.user_doc, driverData.user_services, driverData.user_vehicle, driverData.priceSettingList, driverData.scheduleList, driverData.bankInfo] = await Promise.all([
+            [driverData.user_doc, driverData.user_services, driverData.user_vehicle, driverData.priceSettingList, driverData.scheduleList, driverData.bankInfo, driverData.driverServiceStatus] = await Promise.all([
 
                 this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['id', 'document_type', 'expiry_date', `IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathDoc}/', ducument), ducument) AS document_image`, 'status'], this.tableConstants.C2C_USER_DOCUMENTS),
 
@@ -100,7 +100,9 @@ class driverService {
 
                 this.driverModel.fetchObjWithSelectedFields({ 'driver_id': driver_id }, ["days", "time_slots", "is_available"], this.tableConstants.C2C_DRIVER_AVAILABILITY),
 
-                this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['bank_name', 'bank_account_no', 'sort_code'], this.tableConstants.C2C_USER_BANK_DETAILS)
+                this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['bank_name', 'bank_account_no', 'sort_code'], this.tableConstants.C2C_USER_BANK_DETAILS),
+
+                this.driverModel.fetchAllObjWithConditions({ "driver_id": driver_id }, ['service_type', 'service_enable'], this.tableConstants.C2C_DRIVER_SERVICES, { "service_type": this.commonConstants.SERVICE_TYPE.CATEGORY })
 
             ]);
 

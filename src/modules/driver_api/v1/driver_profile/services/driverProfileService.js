@@ -1263,12 +1263,13 @@ class profileService {
     async updateDriverServiceStatus(req) {
 
         let userId = req.user.user_id,
-            status_type = req.query.status_type,
-            statusData = await this.profileModel.fetchFirstObj({ 'driver_id': userId, 'service_type': status_type }, this.tableConstants.C2C_DRIVER_SERVICES);
+            status_type = req.query.status_type;
 
         if (status_type != this.commonConstants.SERVICE_TYPE.HELPER && status_type != this.commonConstants.SERVICE_TYPE.PACKING) {
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "INVALID_DRIVER_SERVICE")
         }
+
+        var statusData = await this.profileModel.fetchFirstObj({ 'driver_id': userId, 'service_type': status_type }, this.tableConstants.C2C_DRIVER_SERVICES);
 
         if (!statusData) {
             await this.profileModel.createObj({ 'driver_id': userId, 'service_type': status_type, 'service_enable': 0, 'created_at': await this.DateTimeUtil.getCurrentTimeObjForDB() }, this.tableConstants.C2C_DRIVER_SERVICES);
