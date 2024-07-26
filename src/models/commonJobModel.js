@@ -277,7 +277,7 @@ class jobModel extends BaseModel {
 
                         var admin_commission_amount;
                         if (requestData.custom_job == 'true' || requestData.custom_job === true && requestData.commission) {
-                            admin_commission_amount = parseFloat((row.amount * requestData.commission) / 100).toFixed(2);
+                            admin_commission_amount = -parseFloat((row.amount * requestData.commission) / 100).toFixed(2);
                         } else if ((requestData.id && for_admin === 1) || for_admin === 3) {
                             admin_commission_amount = 0;
                         }
