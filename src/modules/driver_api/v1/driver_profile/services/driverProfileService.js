@@ -363,7 +363,7 @@ class profileService {
             }
 
             // Prepare query
-            const where = { driver_id: userId };
+            const where = { driver_id: userId, service_type: this.commonConstants.SERVICE_TYPE.CATEGORY };
 
             //Check data exits in db or not
             const driverServiceData = await this.profileModel.fetchObjWithSelectedFields(where, ['id', 'category_id'], this.tableConstants.C2C_DRIVER_SERVICES);
@@ -384,7 +384,7 @@ class profileService {
                 }
 
                 //Deleted existing record 
-                await this.profileModel.deleteData(this.tableConstants.C2C_DRIVER_SERVICES, serviceIds, "id");
+                await this.profileModel.deleteData(this.tableConstants.C2C_DRIVER_SERVICES, serviceIds, "id", { 'service_type': this.commonConstants.SERVICE_TYPE.CATEGORY });
             }
 
             //Create array 
@@ -399,6 +399,7 @@ class profileService {
                 const serviceDataObj = {
                     driver_id: userId,
                     created_at: currentTime,
+                    service_type: this.commonConstants.SERVICE_TYPE.CATEGORY,
                     category_id: element
                 }
                 objectsArray.push(serviceDataObj);
