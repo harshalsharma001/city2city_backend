@@ -363,7 +363,7 @@ class profileService {
             }
 
             // Prepare query
-            const where = { driver_id: userId };
+            const where = { driver_id: userId, service_type: this.commonConstants.SERVICE_TYPE.CATEGORY };
 
             //Check data exits in db or not
             const driverServiceData = await this.profileModel.fetchObjWithSelectedFields(where, ['id', 'category_id'], this.tableConstants.C2C_DRIVER_SERVICES);
@@ -384,7 +384,7 @@ class profileService {
                 }
 
                 //Deleted existing record 
-                await this.profileModel.deleteData(this.tableConstants.C2C_DRIVER_SERVICES, serviceIds, "id");
+                await this.profileModel.deleteData(this.tableConstants.C2C_DRIVER_SERVICES, serviceIds, "id", { 'service_type': this.commonConstants.SERVICE_TYPE.CATEGORY });
             }
 
             //Create array 
@@ -399,6 +399,7 @@ class profileService {
                 const serviceDataObj = {
                     driver_id: userId,
                     created_at: currentTime,
+                    service_type: this.commonConstants.SERVICE_TYPE.CATEGORY,
                     category_id: element
                 }
                 objectsArray.push(serviceDataObj);
@@ -470,34 +471,51 @@ class profileService {
     Function to fetch driver service data
     @requestData request user id
   */
-    async driverServiceList(userData) {
+    async driverServiceList(userData, req) {
         try {
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
             }
 
-            // Define query conditions
-            const where = {
-                "driver_id": userData.user_id,
-                "c.is_active": this.commonConstants.CATEGORY.STATUS.ACTIVE
-            };
+            if (req.query.other_service) {
+                // Define query conditions
+                const where = {
+                    "driver_id": userData.user_id
+                }, whereNot = {
+                    "service_type": this.commonConstants.SERVICE_TYPE.CATEGORY
+                }
 
-            // Fetch driver service list based on the query conditions
-            const serviceListData = await this.profileModel.getServiceList(where);
-            let serviceList = {};
-            // Encrypt service id
-            if (serviceListData) {
-                serviceList = serviceListData.map((item) => ({
-                    ...item,
-                    // Encrypt service id using commonHelpers
-                    id: this.commonHelpers.encrypt(item.id),
-                    category_id: this.commonHelpers.encrypt(item.category_id)
-                }));
+                const data = await this.profileModel.fetchAllObjWithConditions(where, ['service_type', 'service_enable'], this.tableConstants.C2C_DRIVER_SERVICES, whereNot);
+
+                // return success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { serviceList: data })
+
+            } else {
+
+                // Define query conditions
+                const where = {
+                    "driver_id": userData.user_id,
+                    "c.is_active": this.commonConstants.CATEGORY.STATUS.ACTIVE,
+                    "service_type": this.commonConstants.SERVICE_TYPE.CATEGORY
+                };
+
+                // Fetch driver service list based on the query conditions
+                const serviceListData = await this.profileModel.getServiceList(where);
+                let serviceList = {};
+                // Encrypt service id
+                if (serviceListData) {
+                    serviceList = serviceListData.map((item) => ({
+                        ...item,
+                        // Encrypt service id using commonHelpers
+                        id: this.commonHelpers.encrypt(item.id),
+                        category_id: this.commonHelpers.encrypt(item.category_id)
+                    }));
+                }
+
+                // return success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { serviceList: serviceList })
             }
-
-            // return success response
-            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { serviceList: serviceList })
 
         } catch (error) {
             // Log any errors that occur
@@ -1240,6 +1258,28 @@ class profileService {
         } catch (error) {
             await this.logger(error);
         }
+    }
+
+    async updateDriverServiceStatus(req) {
+
+        let userId = req.user.user_id,
+            status_type = req.query.status_type,
+            statusData = await this.profileModel.fetchFirstObj({ 'driver_id': userId, 'service_type': status_type }, this.tableConstants.C2C_DRIVER_SERVICES);
+
+        if (status_type != this.commonConstants.SERVICE_TYPE.HELPER && status_type != this.commonConstants.SERVICE_TYPE.PACKING) {
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "INVALID_DRIVER_SERVICE")
+        }
+
+        if (!statusData) {
+            await this.profileModel.createObj({ 'driver_id': userId, 'service_type': status_type, 'service_enable': 0, 'created_at': await this.DateTimeUtil.getCurrentTimeObjForDB() }, this.tableConstants.C2C_DRIVER_SERVICES);
+
+            statusData = await this.profileModel.fetchFirstObj({ 'driver_id': userId, 'service_type': status_type }, this.tableConstants.C2C_DRIVER_SERVICES);
+        }
+
+        await this.profileModel.updateObj({ 'service_enable': statusData.service_enable == 1 ? 0 : 1, updated_at: await this.DateTimeUtil.getCurrentTimeObjForDB() }, { 'driver_id': userId, 'service_type': status_type }, this.tableConstants.C2C_DRIVER_SERVICES);
+
+        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
+
     }
 
 }

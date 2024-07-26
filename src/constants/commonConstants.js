@@ -315,6 +315,11 @@ const commonConstants = {
     JOB_HISTORY_TYPE: {
         CANCELJOB: "cancel-job",
         PRICE_UPDATE: "price-update"
+    },
+    SERVICE_TYPE: {
+        CATEGORY: "category",
+        HELPER: "helper",
+        PACKING: "packing"
     }
 
 };

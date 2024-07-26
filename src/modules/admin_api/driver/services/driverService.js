@@ -85,15 +85,15 @@ class driverService {
             let driverData = await this.driverModel.fetchDriverDetails(driver_id, this.tableConstants.C2C_USERS);
             driverData.rating = JSON.parse(driverData.rating);
 
-            [driverData.user_doc, driverData.user_services, driverData.user_vehicle, driverData.priceSettingList, driverData.scheduleList,driverData.bankInfo] = await Promise.all([
+            [driverData.user_doc, driverData.user_services, driverData.user_vehicle, driverData.priceSettingList, driverData.scheduleList, driverData.bankInfo] = await Promise.all([
 
                 this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['id', 'document_type', 'expiry_date', `IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathDoc}/', ducument), ducument) AS document_image`, 'status'], this.tableConstants.C2C_USER_DOCUMENTS),
 
-                this.driverModel.fetchJoinObjWithSelectedFields({ 'driver_id': driver_id }, [`${this.tableConstants.C2C_DRIVER_SERVICES}.id`, 'name', 'status'], 'id', this.tableConstants.C2C_CATEGORIES, 'category_id', this.tableConstants.C2C_DRIVER_SERVICES),
+                this.driverModel.fetchJoinObjWithSelectedFields({ 'driver_id': driver_id, 'service_type': this.commonConstants.SERVICE_TYPE.CATEGORY }, [`${this.tableConstants.C2C_DRIVER_SERVICES}.id`, 'name', 'status'], 'id', this.tableConstants.C2C_CATEGORIES, 'category_id', this.tableConstants.C2C_DRIVER_SERVICES),
 
                 // this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['id', 'licence_plate_number', 'vehicle_description', `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathVeh}/', vehicle_image), vehicle_image) AS vehicle_image`, 'status', 'is_active', 'is_deleted'], this.tableConstants.C2C_USER_VEHICLES, 'id', 'desc'),
 
-                this.driverModel.fetchJoinObjWithSelectedFields({ 'user_id': driver_id, 'is_deleted':this.commonConstants.STATUS.NOT_DELETED }, [`${this.tableConstants.C2C_USER_VEHICLES}.id`, 'licence_plate_number', `${this.tableConstants.C2C_USER_VEHICLES}.vehicle_description`, `IF(${this.tableConstants.C2C_USER_VEHICLES}.vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathVeh}/', ${this.tableConstants.C2C_USER_VEHICLES}.vehicle_image), ${this.tableConstants.C2C_USER_VEHICLES}.vehicle_image) AS vehicle_image`, 'vehicle_name as vehicle_type_name', `IF(${this.tableConstants.C2C_VEHICLE_INFOS}.vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathVehType}/', ${this.tableConstants.C2C_VEHICLE_INFOS}.vehicle_image), ${this.tableConstants.C2C_VEHICLE_INFOS}.vehicle_image) AS vehicle_type_image`, 'status', `${this.tableConstants.C2C_USER_VEHICLES}.is_active`, 'is_deleted'], 'id', this.tableConstants.C2C_VEHICLE_INFOS, 'vehicle_type_id', this.tableConstants.C2C_USER_VEHICLES),
+                this.driverModel.fetchJoinObjWithSelectedFields({ 'user_id': driver_id, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED }, [`${this.tableConstants.C2C_USER_VEHICLES}.id`, 'licence_plate_number', `${this.tableConstants.C2C_USER_VEHICLES}.vehicle_description`, `IF(${this.tableConstants.C2C_USER_VEHICLES}.vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathVeh}/', ${this.tableConstants.C2C_USER_VEHICLES}.vehicle_image), ${this.tableConstants.C2C_USER_VEHICLES}.vehicle_image) AS vehicle_image`, 'vehicle_name as vehicle_type_name', `IF(${this.tableConstants.C2C_VEHICLE_INFOS}.vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathVehType}/', ${this.tableConstants.C2C_VEHICLE_INFOS}.vehicle_image), ${this.tableConstants.C2C_VEHICLE_INFOS}.vehicle_image) AS vehicle_type_image`, 'status', `${this.tableConstants.C2C_USER_VEHICLES}.is_active`, 'is_deleted'], 'id', this.tableConstants.C2C_VEHICLE_INFOS, 'vehicle_type_id', this.tableConstants.C2C_USER_VEHICLES),
 
                 // Fetch price setting list based on the query conditions
                 this.driverModel.fetchJoinObjWithSelectedFields({ 'driver_id': driver_id }, ['vehicle_type_id', 'vehicle_name', 'price_type', 'price_value'], 'id', this.tableConstants.C2C_VEHICLE_INFOS, 'vehicle_type_id', this.tableConstants.C2C_DRIVER_PRICE_SETTING),
@@ -203,11 +203,11 @@ class driverService {
             const deviceData = {
                 'device_token': '',
                 'device_id': '',
-                'updated_at':currentTime
+                'updated_at': currentTime
             },
-            whereQuery = {
-                'user_id': user_id
-            };
+                whereQuery = {
+                    'user_id': user_id
+                };
 
             if (userData) {
 

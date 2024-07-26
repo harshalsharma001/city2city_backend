@@ -123,4 +123,9 @@ profile.get('/fetch-bank-info', checkApiHeaders, jwtVerifyToken, verifyAccess, (
 */
 profile.patch('/update-bank-info', checkApiHeaders, jwtVerifyToken, verifyAccess, updateBankInfo, (req, res, next) => { profileController.updateBankInfo(req, res, next); });
 
+/**
+ * Create route for update driver status
+*/
+profile.put('/update-driver-service-status', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { profileController.updateDriverServiceStatus(req, res, next); });
+
 export { profile };

@@ -345,6 +345,11 @@
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/update-bank-info"
             }
         },
+        "/driver-api/v1/update-driver-service-status": {
+            "put": {
+                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/update-driver-service-status"
+            }
+        },
         "/driver-api/v1/vehicle/{driver_vehicle_id}": {
             "delete": {
                 "$ref": "././driver_api/profile_api/profileApiPath.json#/components/delete-vehicle"

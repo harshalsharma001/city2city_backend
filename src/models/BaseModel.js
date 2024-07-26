@@ -129,6 +129,15 @@ class BaseModel {
         return prepareQuery;
     }
 
+    fetchAllObjWithConditions(query = {}, opts = {}, tableName = this.table, queryNot = {}) {
+        let prepareQuery = db(tableName)
+        prepareQuery.select(db.raw(opts))
+        prepareQuery.where(query)
+        prepareQuery.whereNot(queryNot)
+
+        return prepareQuery;
+    }
+
     fetchLastObj(query = {}, tableName = this.table) {
         let prepareQuery = db(tableName)
         prepareQuery.select()
@@ -340,8 +349,8 @@ class BaseModel {
      * @param {string} columnName - The name of the column representing the identifier in the database table.
      * @returns {Promise} - A promise representing the completion of the delete operation.
     */
-    async deleteData(tableName, ids, columnName) {
-        return this.db(tableName).whereIn(columnName, ids).del();
+    async deleteData(tableName, ids, columnName, where = {}) {
+        return this.db(tableName).whereIn(columnName, ids).where(where).del();
     }
 
     /**
