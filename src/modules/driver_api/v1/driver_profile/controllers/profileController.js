@@ -43,7 +43,7 @@ class profileController {
 
     // get service data controller
     async driverServiceList(req, res, next) {
-        const returnData = await this.driverProfileService.driverServiceList(req.user);
+        const returnData = await this.driverProfileService.driverServiceList(req.user, req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
@@ -159,6 +159,12 @@ class profileController {
     // Updated bank info controller
     async updateBankInfo(req, res, next) {
         const returnData = await this.driverProfileService.updateBankInfo(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    // Updated driver service status controller
+    async updateDriverServiceStatus(req, res, next) {
+        const returnData = await this.driverProfileService.updateDriverServiceStatus(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 }

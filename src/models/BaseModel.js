@@ -129,6 +129,15 @@ class BaseModel {
         return prepareQuery;
     }
 
+    fetchAllObjWithConditions(query = {}, opts = {}, tableName = this.table, queryNot = {}) {
+        let prepareQuery = db(tableName)
+        prepareQuery.select(db.raw(opts))
+        prepareQuery.where(query)
+        prepareQuery.whereNot(queryNot)
+
+        return prepareQuery;
+    }
+
     fetchLastObj(query = {}, tableName = this.table) {
         let prepareQuery = db(tableName)
         prepareQuery.select()
