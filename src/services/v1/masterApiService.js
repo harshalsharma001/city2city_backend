@@ -45,7 +45,7 @@ class masterApiService {
             ];
 
             // get vehicle list data
-            let varicle_info = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': 1 }, column, this.tableConstants.C2C_VEHICLE_INFOS, 'id', 'DESC')
+            let varicle_info = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': 1 }, column, this.tableConstants.C2C_VEHICLE_INFOS, 'id', 'ASC')
 
 
             // code for encrypt id (primary key)
@@ -166,7 +166,7 @@ class masterApiService {
         try {
             const str = requestData.ref_key.replace(", ", ",");
             const refKey = str.split(','),
-            list_type = requestData.list_type;
+                list_type = requestData.list_type;
 
             if (userData && userData.user_role == this.commonConstants.USER_TYPE.ADMIN) {
                 // get data from baseModel
