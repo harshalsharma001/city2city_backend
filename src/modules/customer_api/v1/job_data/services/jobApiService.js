@@ -509,8 +509,7 @@ class jobApiService {
                     delete jobDetail.source_property_type_id,
                     delete jobDetail.destination_property_type_id,
                     delete jobDetail.helper_id,
-                    delete jobDetail.vehicle_type_id,
-                    delete jobDetail.driver_id
+                    delete jobDetail.vehicle_type_id;
 
                 const itemsData = await this.jobApiModel.getItemData([jobId], "job_id");
 
@@ -530,6 +529,7 @@ class jobApiService {
                 jobDetail.items = items;
 
             }
+            jobDetail.driver_id = this.commonHelpers.encrypt(jobDetail.driver_id);
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobDetail)
         } catch (error) {
