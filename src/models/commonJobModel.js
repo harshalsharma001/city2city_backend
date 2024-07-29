@@ -44,7 +44,6 @@ class jobModel extends BaseModel {
             const folderPathDefault = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
 
             var deleteStatus = this.commonConstants.STATUS.DELETED;
-
             var source_latitude = requestData.source_latitude;
             var source_longitude = requestData.source_longitude;
 
@@ -95,6 +94,20 @@ class jobModel extends BaseModel {
                         .andOn('uv.is_deleted', '!=', deleteStatus);
                 }
             )
+
+            if (requestData.is_packing == true) {
+                prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_SERVICES} as ds1`, function () {
+                    this.on('ds1.driver_id', 'users.id')
+                })
+                query = { ...query, "ds1.service_type": 'packing', "ds1.service_enable": '1' }
+            }
+
+            if (requestData.helper_value_code != 'no_help_required' && requestData.helper_value_code != 'driver_helper') {
+                prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_SERVICES} as ds2`, function () {
+                    this.on('ds2.driver_id', 'users.id')
+                })
+                query = { ...query, "ds2.service_type": 'helper', "ds2.service_enable": '1' }
+            }
 
             prepareQuery.where(query)
             prepareQuery.andWhere({ "days": currentDayName })

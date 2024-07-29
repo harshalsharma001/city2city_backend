@@ -1130,6 +1130,7 @@ class jobService {
                     "action": "job_cancelled",
                     "description": `<strong>${userDetail.first_name} ${userDetail.last_name}</strong> ${localeService.translate("NOTIFY_JOB_CANCELLED")}`,
                 }
+                this.commonHelpers.setNotification(notificationData);
 
                 // return success response
                 return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')

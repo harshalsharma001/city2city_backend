@@ -155,7 +155,10 @@ class jobService {
             const fetchExistingVehicleTypeId = await this.commonJobModel.fetchFirstObj({ "id": jobData.vehicle_type_id, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_VEHICLE_INFOS);
 
             jobData.size = fetchExistingVehicleTypeId.size;
+            /** Check helper id */
+            const fetchExistingHelperId = await this.commonJobModel.fetchFirstObj({ "id": jobData.helper_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.HEPLERS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
+            jobData.helper_value_code = fetchExistingHelperId.value_code;
             jobData.vehicle_type_id = this.commonHelpers.encrypt(jobData.vehicle_type_id)
             jobData.category_type_id = this.commonHelpers.encrypt(jobData.category_id)
             jobData.helper_id = this.commonHelpers.encrypt(jobData.helper_id)
