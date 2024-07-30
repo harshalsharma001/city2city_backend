@@ -31,5 +31,6 @@
 	"NOTIFY_NEW_B2B_ENQUIRY": "has new b2b enquiry.",
 	"NOTIFY_NEW_SUPPORT": "has new support request.",
 	"NOTIFY_NEW_JOB_RATING": "has given review & rating to driver.",
-	"NOTIFY_JOB_CANCELLED": "has cancelled job."
+	"NOTIFY_JOB_CANCELLED": "has cancelled job.",
+	"NOTIFY_ADMIN_JOB_FOR_CUSTOMER": "Admin has created your job ."
 }

@@ -155,7 +155,10 @@ class jobService {
             const fetchExistingVehicleTypeId = await this.commonJobModel.fetchFirstObj({ "id": jobData.vehicle_type_id, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_VEHICLE_INFOS);
 
             jobData.size = fetchExistingVehicleTypeId.size;
+            /** Check helper id */
+            const fetchExistingHelperId = await this.commonJobModel.fetchFirstObj({ "id": jobData.helper_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.HEPLERS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
 
+            jobData.helper_value_code = fetchExistingHelperId.value_code;
             jobData.vehicle_type_id = this.commonHelpers.encrypt(jobData.vehicle_type_id)
             jobData.category_type_id = this.commonHelpers.encrypt(jobData.category_id)
             jobData.helper_id = this.commonHelpers.encrypt(jobData.helper_id)
@@ -199,7 +202,7 @@ class jobService {
             // Define conditions for fetching job data details
             //const where = { id: jobId, request_status: this.commonConstants.JOB.REQUEST_STATUS.REJECT_DRIVER };
             const where = { id: jobId };
-            const whereNot = { request_status: this.commonConstants.JOB.REQUEST_STATUS.ACCEPT };
+            const whereNot = {};
 
             // Fetch job details from the database
             const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["request_status"], this.tableConstants.C2C_JOBS, whereNot);

@@ -1097,7 +1097,7 @@ class jobService {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_ALREADY_CANCELLED')
                 }
 
-                await this.jobModel.updateObj({ job_status: this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER, request_status: this.commonConstants.JOB.REQUEST_STATUS.PENDING }, { id: jobId }, this.tableConstants.C2C_JOBS);
+                await this.jobModel.updateObj({ job_status: this.commonConstants.JOB.JOB_STATUS.CANCEL_DRIVER }, { id: jobId }, this.tableConstants.C2C_JOBS);
 
                 await this.jobModel.createObj({ 'job_id': jobId, 'driver_id': jobData.driver_id, 'type': this.commonConstants.JOB_HISTORY_TYPE.CANCELJOB, 'reason': reason, 'created_at': currentTime }, this.tableConstants.C2C_JOB_HISTORY);
 
@@ -1130,6 +1130,7 @@ class jobService {
                     "action": "job_cancelled",
                     "description": `<strong>${userDetail.first_name} ${userDetail.last_name}</strong> ${localeService.translate("NOTIFY_JOB_CANCELLED")}`,
                 }
+                this.commonHelpers.setNotification(notificationData);
 
                 // return success response
                 return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')

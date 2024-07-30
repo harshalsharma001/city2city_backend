@@ -318,7 +318,10 @@ const commonConstants = {
     },
     SERVICE_TYPE: {
         CATEGORY: "category",
-        HELPER: "helper",
+        NO_HELP_REQUIRED: "no_help_required",
+        DRIVER_HELPER: "driver_helper",
+        DRIVER_ASSISTANCE: "driver_assistance",
+        DRIVER_2_HELPER: "driver_2_helper",
         PACKING: "packing"
     }
 

@@ -125,6 +125,7 @@ class commonJobService {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'HELPER_ID_NOT_FOUND')
 
             }
+            requestData.helper_value_code = fetchExistingHelperId.value_code;
 
             /** Check if category json is valid JSON */
             let isJson = await this.commonHelpers.isValidJson(category_json);
@@ -713,6 +714,19 @@ class commonJobService {
                             }
                             await this.commonHelpers.setNotification(notificationData);
 
+                            var notificationData = {
+                                "sender_id": userId,
+                                "receiver_id": customer_id,
+                                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                                "type_id": jobData,
+                                "title": "Job created",
+                                "action": "job_created",
+                                "description": `${localeService.translate("NOTIFY_ADMIN_JOB_FOR_CUSTOMER")}`,
+                            }
+                            await this.commonHelpers.setNotification(notificationData);
+
                         });
                         return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
                     }
@@ -895,16 +909,34 @@ class commonJobService {
 
                             let userData = await this.baseModel.fetchFirstObj({ id: userId }, this.tableConstants.C2C_ADMIN);
 
+                            for (let index = 0; index < decrypted_multiple_driver_id.length; index++) {
+                                const element = decrypted_multiple_driver_id[index];
+
+                                var notificationData = {
+                                    "sender_id": userId,
+                                    "receiver_id": element,
+                                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                                    "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                                    "type_id": jobData,
+                                    "title": "Job offer",
+                                    "action": "job_offer",
+                                    "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
+                                }
+                                await this.commonHelpers.setNotification(notificationData);
+
+                            }
+
                             var notificationData = {
                                 "sender_id": userId,
-                                "receiver_id": driver_id,
+                                "receiver_id": customer_id,
                                 "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
-                                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
                                 "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
                                 "type_id": jobData,
-                                "title": "Job offer",
-                                "action": "job_offer",
-                                "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
+                                "title": "Job created",
+                                "action": "job_created",
+                                "description": `${localeService.translate("NOTIFY_ADMIN_JOB_FOR_CUSTOMER")}`,
                             }
                             await this.commonHelpers.setNotification(notificationData);
 
