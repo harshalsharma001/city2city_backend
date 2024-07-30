@@ -4,8 +4,8 @@
  */
 exports.up = function (knex) {
     return knex.schema.alterTable('c2c_driver_services', function (table) {
-        table.enum('service_type', ['category', 'helper', 'packing']).defaultTo('category').comment('category,helper,packing').after('status');
-        table.boolean('service_enable').comment('1- For service type helper/packing').defaultTo(null).after('service_type');
+        table.enum('service_type', ['category', 'no_help_required', 'driver_helper', 'driver_assistance', 'driver_2_helper', 'packing']).defaultTo('category').comment('category, no_help_required, driver_helper, driver_assistance, driver_2_helper, packing').after('status');
+        table.boolean('service_enable').comment('1- For service type helpers/packing').defaultTo(null).after('service_type');
     });
 };
 

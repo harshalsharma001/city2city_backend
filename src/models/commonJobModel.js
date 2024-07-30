@@ -102,11 +102,32 @@ class jobModel extends BaseModel {
                 query = { ...query, "ds1.service_type": 'packing', "ds1.service_enable": '1' }
             }
 
-            if (requestData.helper_value_code != 'no_help_required' && requestData.helper_value_code != 'driver_helper') {
+            if (requestData.helper_value_code == 'no_help_required') {
                 prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_SERVICES} as ds2`, function () {
                     this.on('ds2.driver_id', 'users.id')
                 })
-                query = { ...query, "ds2.service_type": 'helper', "ds2.service_enable": '1' }
+                query = { ...query, "ds2.service_type": 'no_help_required', "ds2.service_enable": '1' }
+            }
+
+            if (requestData.helper_value_code == 'driver_helper') {
+                prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_SERVICES} as ds3`, function () {
+                    this.on('ds3.driver_id', 'users.id')
+                })
+                query = { ...query, "ds3.service_type": 'driver_helper', "ds3.service_enable": '1' }
+            }
+
+            if (requestData.helper_value_code == 'driver_assistance') {
+                prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_SERVICES} as ds4`, function () {
+                    this.on('ds4.driver_id', 'users.id')
+                })
+                query = { ...query, "ds4.service_type": 'driver_assistance', "ds4.service_enable": '1' }
+            }
+
+            if (requestData.helper_value_code == 'driver_2_helper') {
+                prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_SERVICES} as ds5`, function () {
+                    this.on('ds5.driver_id', 'users.id')
+                })
+                query = { ...query, "ds5.service_type": 'driver_2_helper', "ds5.service_enable": '1' }
             }
 
             prepareQuery.where(query)
