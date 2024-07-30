@@ -4204,7 +4204,7 @@
                 {
                     "in": "query",
                     "name": "status_type",
-                    "description": "Use this to updated status of service(category, no_help_required, driver_helper, driver_assistance, driver_2_helper, packing)",
+                    "description": "Use this to updated status of service(no_help_required, driver_helper, driver_assistance, driver_2_helper, packing)",
                     "schema": {
                         "type": "string",
                         "example": "no_help_required"
