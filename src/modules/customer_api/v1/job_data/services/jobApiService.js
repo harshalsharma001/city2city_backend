@@ -169,7 +169,7 @@ class jobApiService {
                 await this.commonHelpers.setNotification(notificationData);
 
                 //Get driver info
-                const recieverData = await this.jobApiModel.fetchObjWithSingleRecord({ id: fetchExistingTempId.driver_id }, ["first_name", "last_name", "email", (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/', image), image) AS profile_image`)], this.tableConstants.C2C_USERS);
+                const recieverData = await this.jobApiModel.fetchObjWithSingleRecord({ id: fetchExistingTempId.driver_id }, ["first_name", "last_name", "email", "image"], this.tableConstants.C2C_USERS);
 
                 //Get vehicel Type info
                 const selectedColoumm = [
@@ -181,8 +181,8 @@ class jobApiService {
 
                 insertJobData.availability_date = await this.DateTimeUtil.changeFormat(insertJobData.availability_date, "YYYY-MM-DD");
 
-                var driver_image = recieverData.profile_image == null ? `${process.env.S3_BASE_PATH}/${this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE}` : `${process.env.S3_BASE_PATH}/${recieverData.profile_image}`,
-                    customer_image = userData.profile_image == null ? `${process.env.S3_BASE_PATH}/${this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE}` : `${process.env.S3_BASE_PATH}/${userData.profile_image}`;
+                var driver_image = recieverData.image == null ? `${process.env.S3_BASE_PATH}/${this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE}` : `${recieverData.image}`,
+                    customer_image = userData.image == null ? `${process.env.S3_BASE_PATH}/${this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE}` : `${userData.image}`;
 
                 /** Code for email **/
                 const mailOptions = {

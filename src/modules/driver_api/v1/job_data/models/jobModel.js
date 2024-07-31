@@ -23,7 +23,7 @@ class jobModel extends BaseModel {
         // Define the columns to be selected
         var column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.source_city", "job.source_postal_code", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.destination_city", "job.destination_postal_code", "job.availability_date", "job.availability_time",
             "job.job_status", "job.request_status", "job.category_id", "md.value_name as helper", "c.name as category_name", "vi.vehicle_name",
-            this.db.raw(`JSON_LENGTH(add_stop) as stopCount`), "amount", "payment_release", "u.first_name as customer_first_name", "u.last_name as customer_last_name", "job.is_admin_assign", "job.is_admin_created", "payment_summary"];
+            this.db.raw(`JSON_LENGTH(add_stop) as stopCount`), this.db.raw(`COALESCE(md2.value_code, 0) + COALESCE(md3.value_code, 0) AS floors`), "amount", "payment_release", "u.first_name as customer_first_name", "u.last_name as customer_last_name", "job.is_admin_assign", "job.is_admin_created", "payment_summary"];
 
         if (listType == 'none') {
             column = ["payment_summary"];
@@ -33,6 +33,13 @@ class jobModel extends BaseModel {
             .select(column)
 
             .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md`, "md.id", "job.helper_id")
+
+            .leftJoin(`${tableConstants.C2C_MASTER_DATA} as md2`, function () {
+                this.on("md2.id", "job.source_floor_id"); // Source floor join
+            })
+            .leftJoin(`${tableConstants.C2C_MASTER_DATA} as md3`, function () {
+                this.on("md3.id", "job.destination_floor_id"); // Destination floor join
+            })
 
             .innerJoin(`${tableConstants.C2C_CATEGORIES} as c`, "c.id", "job.category_id")
 
@@ -263,6 +270,7 @@ class jobModel extends BaseModel {
         md.value_name as helper, 
         c1.name as category_name, 
         JSON_LENGTH(add_stop) as stopCount, 
+        COALESCE(md2.value_code, 0) + COALESCE(md3.value_code, 0) AS floors,
         amount, 
         payment_release, 
         u1.first_name as customer_first_name, 
@@ -288,7 +296,12 @@ class jobModel extends BaseModel {
             .select(this.db.raw(column))
 
             .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md`, "md.id", "job.helper_id")
-
+            .leftJoin(`${tableConstants.C2C_MASTER_DATA} as md2`, function () {
+                this.on("md2.id", "job.source_floor_id"); // Source floor join
+            })
+            .leftJoin(`${tableConstants.C2C_MASTER_DATA} as md3`, function () {
+                this.on("md3.id", "job.destination_floor_id"); // Destination floor join
+            })
             .innerJoin(`${tableConstants.C2C_CATEGORIES} as c1`, function () {
                 this.on("c1.id", "job.category_id");
             })
