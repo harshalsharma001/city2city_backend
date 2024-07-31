@@ -24,4 +24,8 @@ notification.post("/send-broadcast-notification", checkApiHeaders, jwtVerifyToke
 // Create routes for read notification method in adminNotificationController
 notification.delete("/clear-all-notification", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { adminNotificationController.clearAllNotification(req, res, next); });
 
+notification.get("/broadcast-notification-list", checkApiHeaders, jwtVerifyToken, (req, res, next) => { adminNotificationController.broadcastNotificationList(req, res, next); });
+
+notification.delete("/broadcast-notification/:id", checkApiHeaders, jwtVerifyToken, (req, res, next) => { adminNotificationController.deleteBroadcastNotification(req, res, next); });
+
 export { notification };

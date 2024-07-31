@@ -565,6 +565,46 @@ class BaseModel {
             });
     }
 
+    fetchBroadcastList(query = {}, tableName = this.table, limit, offset) {
+        let prepareQuery = db(tableName);
+
+        // Selecting fields with a case statement for receiver_name
+        prepareQuery.select([
+            'id',
+            db.raw(`CASE 
+                WHEN receiver_type = 1 THEN 'Driver' 
+                WHEN receiver_type = 2 THEN 'Customer' 
+                WHEN receiver_type = 3 THEN 'All users' 
+                ELSE 'unknown' 
+            END AS receiver_name`),
+            'title',
+            'description',
+            'created_at'
+        ]);
+
+        // Adding the query filters
+        prepareQuery.where(query);
+
+        prepareQuery.orderBy('id', "DESC");
+
+        // Checking if limit and offset are provided
+        if (limit !== undefined && offset !== undefined) {
+            prepareQuery.limit(limit).offset(offset);
+        } else {
+            // If limit and offset are not provided, count the total records
+            prepareQuery = prepareQuery.then((rows) => {
+                return db(tableName).where(query).count('id as total').then((count) => {
+                    return count[0].total;
+                });
+            });
+        }
+
+        // Returning the query promise
+        return prepareQuery.then((res) => {
+            return res;
+        });
+    }
+
 }
 export default BaseModel;
 // module.exports = BaseModel

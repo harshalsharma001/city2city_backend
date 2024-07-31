@@ -37,6 +37,20 @@ class notificationController {
         await this.responseHandler.handleServiceResponse(req, res, returnData)
     }
 
+    //broadcast Notification list controller
+    async broadcastNotificationList(req, res, next) {
+
+        const returnData = await this.notificationService.broadcastNotificationList(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData)
+    }
+
+    //Delete broadcast Notification controller
+    async deleteBroadcastNotification(req, res, next) {
+
+        const returnData = await this.notificationService.deleteBroadcastNotification(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData)
+    }
+
 }
 
 module.exports = notificationController;
