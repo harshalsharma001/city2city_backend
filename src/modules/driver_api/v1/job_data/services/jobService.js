@@ -459,12 +459,12 @@ class jobService {
                 notificationData.action = "job_declined"
                 notificationData.description = `<strong>${userDetail.first_name} ${userDetail.last_name}</strong> ${localeService.translate("NOTIFY_JOB_DECLINED")}`
 
+                let adminDetail = await this.jobModel.fetchFirstObj({ is_active: this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN),
+                    assignedUser = await this.jobModel.fetchFirstObj({ job_id: jobId, driver_id: userData.user_id }, this.tableConstants.C2C_JOB_ASSIGNMENTS);
+
                 await this.jobModel.deleteObj({ 'type_id': jobId, 'receiver_type': this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER, 'type': this.commonConstants.NOTIFICATION_TYPE.JOB, 'receiver_id': userData.user_id }, this.tableConstants.C2C_NOTIFICATIONS);
 
                 await this.jobModel.deleteObj({ 'job_id': jobId, 'driver_id': userData.user_id }, this.tableConstants.C2C_JOB_ASSIGNMENTS);
-
-                let adminDetail = await this.jobModel.fetchFirstObj({ is_active: this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN),
-                    assignedUser = await this.jobModel.fetchFirstObj({ job_id: jobId, driver_id: userData.user_id }, this.tableConstants.C2C_JOB_ASSIGNMENTS)
 
                 if (assignedUser || userData.user_id == jobData.driver_id) {
 
