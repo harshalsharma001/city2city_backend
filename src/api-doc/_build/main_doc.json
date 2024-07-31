@@ -26192,6 +26192,241 @@
         }
       }
     },
+    "/admin/broadcast-notification-list": {
+      "get": {
+        "summary": "Broadcase notification list",
+        "description": "By using this API displayed broadcast notification list.",
+        "tags": [
+          "Admin- Notification"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "description": "Enter page number",
+            "example": 1,
+            "name": "page_no",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When broadcast botification list displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {
+                        "broadcastList": [
+                          {
+                            "id": "oeE9ke",
+                            "receiver_name": "All users",
+                            "title": "All driver",
+                            "description": "Dummy desc",
+                            "created_at": "2024-06-10T13:29:31.000Z"
+                          },
+                          {
+                            "id": "nel56a",
+                            "receiver_name": "All users",
+                            "title": "All driver",
+                            "description": "Dummy desc",
+                            "created_at": "2024-06-10T13:16:30.000Z"
+                          }
+                        ],
+                        "broadcastListCount": 122,
+                        "loadMore": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Header is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        }
+                      }
+                    },
+                    {
+                      "description": "Access token is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 103
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/broadcast-notification/{id}": {
+      "delete": {
+        "summary": "Delete broadcast notification",
+        "description": "By using this API admin delete broadcast notification.",
+        "tags": [
+          "Admin- Notification"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "id (encrypted)",
+            "schema": {
+              "type": "string",
+              "example": "lejRej"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When broadcast notifications deleted successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid id.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 197
+                        }
+                      }
+                    },
+                    {
+                      "description": "Header is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        }
+                      }
+                    },
+                    {
+                      "description": "Access token is missing.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 103
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token.",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/admin/v1/read-notification": {
       "get": {
         "summary": "Admin read notifications",

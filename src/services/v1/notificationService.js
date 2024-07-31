@@ -350,7 +350,7 @@ class notificationService {
 
                 if (!userDetail) {
 
-                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_GATEWAY, 'INVALID_ID');
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_ID');
                 }
 
                 await this.baseModel.deleteObj({ 'receiver_id': id }, this.tableConstants.C2C_NOTIFICATIONS);
@@ -361,6 +361,61 @@ class notificationService {
                 await this.baseModel.deleteObj({ 'receiver_type': this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN }, this.tableConstants.C2C_NOTIFICATIONS);
 
             }
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
+
+        } catch (error) {
+            console.log(error);
+            this.logger.error(error);
+        }
+
+    }
+
+    async broadcastNotificationList(req) {
+        try {
+            let page_no = req.query.page_no;
+            if (page_no <= 0 || page_no == undefined) {
+                page_no = 1;
+            }
+
+            let limit = this.commonConstants.ADMIN.LIST_LIMIT,
+                offset = (page_no - 1) * limit;
+            let totalData = offset + limit,
+                loadMore = false;
+
+            var broadcastList = await this.baseModel.fetchBroadcastList({ type: this.commonConstants.NOTIFICATION_TYPE.BROADCAST }, this.tableConstants.C2C_NOTIFICATIONS, limit, offset),
+                broadcastListCount = await this.baseModel.fetchBroadcastList({ type: this.commonConstants.NOTIFICATION_TYPE.BROADCAST }, this.tableConstants.C2C_NOTIFICATIONS)
+
+            // Encrypt id.
+            broadcastList.forEach(element => {
+                element.id = this.commonHelpers.encrypt(element.id);
+            });
+
+            if (totalData < broadcastListCount) {
+                loadMore = true;
+            }
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { broadcastList: broadcastList, broadcastListCount: broadcastListCount, loadMore: loadMore });
+
+        } catch (error) {
+            console.log(error);
+            console.log(error);
+            this.logger.error(error);
+        }
+    }
+
+    async deleteBroadcastNotification(req) {
+
+        try {
+            // Decrypt the id from the request parameters
+            let id = this.commonHelpers.decrypt(req.params.id);
+            var notificationDetail = await this.baseModel.fetchObjWithSingleRecord({ id: id }, ["id"], this.tableConstants.C2C_NOTIFICATIONS);
+
+            if (!notificationDetail) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_ID');
+            }
+
+            await this.baseModel.deleteObj({ 'id': id }, this.tableConstants.C2C_NOTIFICATIONS);
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
 

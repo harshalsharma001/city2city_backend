@@ -462,6 +462,26 @@ class jobService {
                 await this.jobModel.deleteObj({ 'type_id': jobId, 'receiver_type': this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER, 'type': this.commonConstants.NOTIFICATION_TYPE.JOB, 'receiver_id': userData.user_id }, this.tableConstants.C2C_NOTIFICATIONS);
 
                 await this.jobModel.deleteObj({ 'job_id': jobId, 'driver_id': userData.user_id }, this.tableConstants.C2C_JOB_ASSIGNMENTS);
+
+                let adminDetail = await this.jobModel.fetchFirstObj({ is_active: this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN),
+                    assignedUser = await this.jobModel.fetchFirstObj({ job_id: jobId, driver_id: userData.user_id }, this.tableConstants.C2C_JOB_ASSIGNMENTS)
+
+                if (assignedUser || userData.user_id == jobData.driver_id) {
+
+                    var notificationDataForAdmin = {
+                        "sender_id": notificationData.sender_id,
+                        "receiver_id": adminDetail.id,
+                        "sender_type": notificationData.sender_type,
+                        "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                        "type": notificationData.type,
+                        "type_id": notificationData.type_id,
+                        "title": notificationData.title,
+                        "action": notificationData.action,
+                        "description": notificationData.description,
+                    }
+                    await this.commonHelpers.setNotification(notificationDataForAdmin);
+
+                }
             }
 
             if (userData.user_id == jobData.driver_id && requestData.request_status != this.commonConstants.JOB.REQUEST_STATUS.ACCEPT) {

@@ -764,6 +764,16 @@
                 "$ref": "././admin_api/notification/notificationPath.json#/components/clear-all-notification"
             }
         },
+        "/admin/broadcast-notification-list": {
+            "get": {
+                "$ref": "././admin_api/notification/notificationPath.json#/components/broadcast-notification-list"
+            }
+        },
+        "/admin/broadcast-notification/{id}": {
+            "delete": {
+                "$ref": "././admin_api/notification/notificationPath.json#/components/broadcast-notification"
+            }
+        },
         "/admin/v1/read-notification": {
             "get": {
                 "$ref": "././admin_api/notification/notificationPath.json#/components/read-notification"
