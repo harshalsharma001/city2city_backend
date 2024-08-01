@@ -181,8 +181,8 @@ class jobApiService {
 
                 insertJobData.availability_date = await this.DateTimeUtil.changeFormat(insertJobData.availability_date, "YYYY-MM-DD");
 
-                var driver_image = recieverData.image == null ? `${process.env.S3_BASE_PATH}/${this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE}` : `${recieverData.image}`,
-                    customer_image = userData.image == null ? `${process.env.S3_BASE_PATH}/${this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE}` : `${userData.image}`;
+                var driver_image = recieverData.image == null ? `${this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE}` : `${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/${recieverData.image}`,
+                    customer_image = userData.image == null ? `${this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE}` : `${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/${userData.image}`;
 
                 /** Code for email **/
                 const mailOptions = {
