@@ -699,6 +699,9 @@ class commonJobService {
 
                             await this.baseModel.createObj(InsertcategoriesJson, this.tableConstants.C2C_JOB_ITEMS);
 
+                        });
+
+                            //send notification
                             let userData = await this.baseModel.fetchFirstObj({ id: userId }, this.tableConstants.C2C_ADMIN);
 
                             var notificationData = {
@@ -727,7 +730,6 @@ class commonJobService {
                             }
                             await this.commonHelpers.setNotification(notificationData);
 
-                        });
                         return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
                     }
                 } else {
@@ -907,6 +909,9 @@ class commonJobService {
 
                             await this.baseModel.createObj(InsertcategoriesJson, this.tableConstants.C2C_JOB_ITEMS);
 
+                        });
+
+                        //send notification
                             let userData = await this.baseModel.fetchFirstObj({ id: userId }, this.tableConstants.C2C_ADMIN);
 
                             for (let index = 0; index < decrypted_multiple_driver_id.length; index++) {
@@ -940,7 +945,6 @@ class commonJobService {
                             }
                             await this.commonHelpers.setNotification(notificationData);
 
-                        });
                         return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
                     }
                 } else {
