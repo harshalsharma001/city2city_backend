@@ -183,7 +183,7 @@
                         <td>{{payment_summary.amount}}</td>
                     </tr>
                     <tr>
-                        <td>Applied Coupon ({{payment_summary.coupon_code_value}})</td>
+                        <td>Applied Coupon {{#if payment_summary.coupon_code_value}}({{payment_summary.coupon_code_value}}){{else}}{{/if}}  </td>
                         <td style="color: #D32027;">{{payment_summary.discount}}</td>
                     </tr>
                     <tr>
