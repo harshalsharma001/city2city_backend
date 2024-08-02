@@ -302,7 +302,7 @@ class jobService {
                     (floor) => floor.id === jobDetail.destination_floor_id
                 )?.value_code;
 
-                jobDetail.floors = Number(source_floor_code) + Number(destination_floor_code);
+                jobDetail.floors = Number(!source_floor_code ? 0 : source_floor_code) + Number(!destination_floor_code ? 0 : destination_floor_code);
 
                 //Get source property type name
                 const source_property = response.property_types.find(
@@ -653,7 +653,7 @@ class jobService {
 
             // Update action 
             let updateResult = await this.jobModel.createObj(insertData, this.tableConstants.C2C_JOB_TRACKS);
-            const userEmail = await this.jobModel.fetchObjWithSingleRecord({ 'id': jobDetail.user_id }, ["first_name", "last_name", "email"], this.tableConstants.C2C_USERS);
+            const userEmail = await this.jobModel.fetchObjWithSingleRecord({ 'id': jobDetail.user_id }, ["first_name", "last_name", "email", "image"], this.tableConstants.C2C_USERS);
             const driverEmail = await this.jobModel.fetchObjWithSingleRecord({ 'id': userId }, ["first_name", "last_name", "email"], this.tableConstants.C2C_USERS);
 
             let mailOptions = {};
@@ -756,6 +756,7 @@ class jobService {
 
                     //Parse the payment summary data
                     jobDetail.payment_summary = JSON.parse(jobDetail.payment_summary);
+                    var customer_image = userEmail.image == null ? `${this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE}` : `${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/${userEmail.image}`;
 
                     /** Code for email  */
                     var mailOptionsForCompleteJob = {
@@ -768,12 +769,13 @@ class jobService {
                             destination_location: jobDetail.destination_location,
                             availability_date: jobDetail.availability_date,
                             driverDetail: userData,
+                            customer_image: customer_image,
                             customerDetail: userEmail,
                             vehicelType: vehicelType,
                             payment_summary: jobDetail.payment_summary[0],
                             availability_time: jobDetail.availability_time,
                             email: driverEmail.email,
-                            admin_base_url: process.env.ASSETS_URL_BASE,
+                            adminBaseUrl: `${process.env.ASSETS_URL_BASE}/`,
                             app_name: process.env.APP_NAME,
                             currentYear: currentYear,
                             nextYear: nextYear,
@@ -781,6 +783,8 @@ class jobService {
                         }
                     }
                     await this.Email.sendEmail(mailOptionsForCompleteJob);
+
+                    var driver_image = userData.image == null ? `${this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE}` : `${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/${userData.image}`;
 
                     /** Code for email  */
                     var mailOptionsForCompleteJobToCustomer = {
@@ -792,13 +796,14 @@ class jobService {
                             source_location: jobDetail.source_location,
                             destination_location: jobDetail.destination_location,
                             availability_date: jobDetail.availability_date,
+                            driver_image: driver_image,
                             driverDetail: userData,
                             customerDetail: userEmail,
                             vehicelType: vehicelType,
                             payment_summary: jobDetail.payment_summary[0],
                             availability_time: jobDetail.availability_time,
                             email: userEmail.email,
-                            admin_base_url: process.env.ASSETS_URL_BASE,
+                            adminBaseUrl: `${process.env.ASSETS_URL_BASE}/`,
                             app_name: process.env.APP_NAME,
                             currentYear: currentYear,
                             nextYear: nextYear,

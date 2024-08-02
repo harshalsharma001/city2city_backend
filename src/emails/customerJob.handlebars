@@ -180,10 +180,12 @@
                 <table class="summary-table">
                     <tr>
                         <td>Amount</td>
-                        <td>{{payment_summary.amount}}</td>
+                        <td>{{payment_summary.sub_amount}}</td>
                     </tr>
                     <tr>
-                        <td>Applied Coupon {{#if payment_summary.coupon_code_value}}({{payment_summary.coupon_code_value}}){{else}}{{/if}}  </td>
+                        <td>Applied Coupon {{#if
+                            payment_summary.coupon_code_value}}({{payment_summary.coupon_code_value}}){{else}}{{/if}}
+                        </td>
                         <td style="color: #D32027;">{{payment_summary.discount}}</td>
                     </tr>
                     <tr>
