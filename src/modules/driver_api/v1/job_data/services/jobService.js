@@ -287,10 +287,22 @@ class jobService {
                     (floor) => floor.id === jobDetail.source_floor_id
                 )?.value_name;
 
+                // Get source floor code
+                var source_floor_code = response.floors.find(
+                    (floor) => floor.id === jobDetail.source_floor_id
+                )?.value_code;
+
                 //Get destination floor name
                 jobDetail.destination_floor = response.floors.find(
                     (floor) => floor.id === jobDetail.destination_floor_id
                 )?.value_name;
+
+                // Get destination floor code
+                var destination_floor_code = response.floors.find(
+                    (floor) => floor.id === jobDetail.destination_floor_id
+                )?.value_code;
+
+                jobDetail.floors = Number(source_floor_code) + Number(destination_floor_code);
 
                 //Get source property type name
                 const source_property = response.property_types.find(
@@ -477,7 +489,7 @@ class jobService {
                         "type_id": notificationData.type_id,
                         "title": notificationData.title,
                         "action": notificationData.action,
-                        "description": notificationData.description,
+                        "description": `<strong>${userDetail.first_name} ${userDetail.last_name}</strong> ${localeService.translate("NOTIFY_JOB_DECLINED_TO_ADMIN")}`,
                     }
                     await this.commonHelpers.setNotification(notificationDataForAdmin);
 

@@ -439,10 +439,22 @@ class jobApiService {
                     (floor) => floor.id === jobDetail.source_floor_id
                 )?.value_name;
 
+                // Get source floor code
+                var source_floor_code = response.floors.find(
+                    (floor) => floor.id === jobDetail.source_floor_id
+                )?.value_code;
+
                 //Get destination floor name
                 jobDetail.destination_floor = response.floors.find(
                     (floor) => floor.id === jobDetail.destination_floor_id
                 )?.value_name;
+
+                // Get destination floor code
+                var destination_floor_code = response.floors.find(
+                    (floor) => floor.id === jobDetail.destination_floor_id
+                )?.value_code;
+
+                jobDetail.floors = Number(source_floor_code) + Number(destination_floor_code);
 
                 //Get source property type name
                 const source_property = response.property_types.find(
