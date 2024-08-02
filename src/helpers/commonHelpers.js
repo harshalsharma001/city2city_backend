@@ -202,11 +202,20 @@ const setNotification = async (notificationData, sendPushNotification = true, no
                     "id": notificationData.receiver_id
                 };
 
-            // fetch receiver detail receiver_info device_token, notification_enabled
-            const receiver_info = await baseModelObj.fetchObj(whereUserId, tableConstants.C2C_USERS);
-            const receiver_device_info = await baseModelObj.fetchObj({ 'user_id': notificationData.receiver_id }, tableConstants.C2C_USER_DEVICES);
-            const device_token = receiver_device_info[0].device_token,
-                notification_enabled = receiver_info[0].notification_enable;
+            if (notificationData.receiver_type == commonConstants.NOTIFICATION_USER_TYPE.ADMIN) {
+                // fetch receiver detail receiver_info device_token, notification_enabled
+                var receiver_info = await baseModelObj.fetchObj(whereUserId, tableConstants.C2C_ADMIN);
+
+                var device_token = receiver_info[0].device_token,
+                    notification_enabled = commonConstants.NOTIFICATION_ENABLED;
+            } else {
+                // fetch receiver detail receiver_info device_token, notification_enabled
+                var receiver_info = await baseModelObj.fetchObj(whereUserId, tableConstants.C2C_USERS);
+                var receiver_device_info = await baseModelObj.fetchObj({ 'user_id': notificationData.receiver_id }, tableConstants.C2C_USER_DEVICES);
+
+                var device_token = receiver_device_info[0].device_token,
+                    notification_enabled = receiver_info[0].notification_enable;
+            }
 
             if (notification_enabled == commonConstants.NOTIFICATION_ENABLED && device_token != null && device_token != "") {
                 let responseData = await FirebaseLibObj.sendNotification(device_token, notificationPayload);

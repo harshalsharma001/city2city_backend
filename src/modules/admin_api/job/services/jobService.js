@@ -239,7 +239,7 @@ class jobService {
                     "type_id": jobId,
                     "title": "Job offer",
                     "action": "job_offer",
-                    "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
+                    "description": `<strong>Admin</strong> ${localeService.translate("NOTIFY_JOB_OFFER")}`,
                 };
 
                 await this.commonHelpers.setNotification(notificationData);
@@ -306,7 +306,7 @@ class jobService {
                 "type_id": jobId,
                 "title": "Job cancel",
                 "action": "job_cancel",
-                "description": `${localeService.translate("NOTIFY_JOB_CANCELLED_BY_ADMIN")}`,
+                "description": `<strong>Admin</strong> ${localeService.translate("NOTIFY_JOB_CANCELLED_BY_ADMIN")}`,
             };
 
             await this.commonHelpers.setNotification(notificationData);
@@ -321,7 +321,7 @@ class jobService {
                     "type_id": jobId,
                     "title": "Job cancel",
                     "action": "job_cancel",
-                    "description": `${localeService.translate("NOTIFY_JOB_CANCELLED_BY_ADMIN")}`,
+                    "description": `<strong>Admin</strong> ${localeService.translate("NOTIFY_JOB_CANCELLED_BY_ADMIN")}`,
                 };
 
                 await this.commonHelpers.setNotification(notificationData);
@@ -373,7 +373,7 @@ class jobService {
                 "type_id": getData.job_id,
                 "title": "Job unassigned",
                 "action": "job_unassigned",
-                "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_UNASSIGNED")}`,
+                "description": `<strong>Admin</strong> ${localeService.translate("NOTIFY_JOB_UNASSIGNED")}`,
             };
 
             await this.commonHelpers.setNotification(notificationData);
@@ -482,7 +482,7 @@ class jobService {
                     "type_id": element,
                     "title": "Payment released",
                     "action": "payment_released",
-                    "description": `${localeService.translate("NOTIFY_PAYMENT_RELEASED")}`,
+                    "description": `<strong>Admin</strong> ${localeService.translate("NOTIFY_PAYMENT_RELEASED")}`,
                 }
                 await this.commonHelpers.setNotification(notificationData);
 
@@ -531,7 +531,7 @@ class jobService {
                 "type_id": jobId,
                 "title": "Job unassigned",
                 "action": "job_unassigned",
-                "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_UNASSIGNED")}`,
+                "description": `<strong>Admin</strong> ${localeService.translate("NOTIFY_JOB_UNASSIGNED")}`,
             };
 
             await this.commonHelpers.setNotification(notificationData);
@@ -584,7 +584,7 @@ class jobService {
                 "type_id": jobId,
                 "title": "Job amount refunded",
                 "action": "job_amount_refunded",
-                "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_AMOUNT_REFUNDED")}`,
+                "description": `<strong>Admin</strong> ${localeService.translate("NOTIFY_JOB_AMOUNT_REFUNDED")}`,
             };
 
             await this.commonHelpers.setNotification(notificationData);
@@ -631,7 +631,7 @@ class jobService {
                 "type_id": jobId,
                 "title": "Job rescheduled",
                 "action": "job_rescheduled",
-                "description": `<strong>${userData.fullname}</strong> ${localeService.translate("NOTIFY_JOB_RESCHEDULED")}`,
+                "description": `<strong>Admin</strong> ${localeService.translate("NOTIFY_JOB_RESCHEDULED")}`,
             };
 
             await this.commonHelpers.setNotification(notificationData);
