@@ -155,7 +155,8 @@
             <div class="section">
                 <h3>Driver Info</h3>
                 <ul>
-                    <li></li>
+                    <li><img src="{{driver_image}}" alt="Driver Image"
+                            style="border-radius: 50%; width: 44px; height: 44px;"></li>
                     <li>
                         <b>{{driverDetail.first_name}} {{driverDetail.last_name}}</b>
                         <p style="color: #828282;">{{driverDetail.email}}</p>
@@ -180,10 +181,12 @@
                 <table class="summary-table">
                     <tr>
                         <td>Amount</td>
-                        <td>{{payment_summary.amount}}</td>
+                        <td>{{payment_summary.sub_amount}}</td>
                     </tr>
                     <tr>
-                        <td>Applied Coupon ({{payment_summary.coupon_code_value}})</td>
+                        <td>Applied Coupon {{#if
+                            payment_summary.coupon_code_value}}({{payment_summary.coupon_code_value}}){{else}}{{/if}}
+                        </td>
                         <td style="color: #D32027;">{{payment_summary.discount}}</td>
                     </tr>
                     <tr>
