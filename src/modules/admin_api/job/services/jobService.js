@@ -270,7 +270,7 @@ class jobService {
             const where = { 'id': jobId };
 
             // Fetch job details from the database
-            let jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["job_status", "amount", "user_id", "driver_id", "payment_summary", "payment_intent", "request_status"], this.tableConstants.C2C_JOBS);
+            let jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["job_status", "amount", "user_id", "driver_id", "payment_summary", "payment_intent", "request_status", "is_admin_created"], this.tableConstants.C2C_JOBS);
 
             if (!jobData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
@@ -279,6 +279,7 @@ class jobService {
             if (jobData.job_status != this.commonConstants.JOB.JOB_STATUS.PENDING && jobData.job_status != this.commonConstants.JOB.JOB_STATUS.INPROGRESS) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CANT_CANCEL_THIS_JOB')
             }
+            console.log('jobData', jobData);
 
             if (jobData.is_admin_created != this.commonConstants.STATUS.YES) {
 
