@@ -21,9 +21,7 @@ class jobModel extends BaseModel {
         const formattedTime = this.DateTimeUtil.getCurrentTime();
 
         // Define the columns to be selected
-        var column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.source_city", "job.source_postal_code", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.destination_city", "job.destination_postal_code", "job.availability_date", "job.availability_time",
-            "job.job_status", "job.request_status", "job.category_id", "md.value_name as helper", "c.name as category_name", "vi.vehicle_name",
-            this.db.raw(`JSON_LENGTH(add_stop) as stopCount`), this.db.raw(`COALESCE(md2.value_code, 0) + COALESCE(md3.value_code, 0) AS floors`), "amount", "payment_release", "u.first_name as customer_first_name", "u.last_name as customer_last_name", "job.is_admin_assign", "job.is_admin_created", "payment_summary"];
+        var column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.source_city", "job.source_postal_code", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.destination_city", "job.destination_postal_code", "job.new_location", "job.new_latitude", "job.new_longitude", "job.availability_date", "job.availability_time", "job.job_status", "job.request_status", "job.category_id", "md.value_name as helper", "c.name as category_name", "vi.vehicle_name", this.db.raw(`JSON_LENGTH(add_stop) as stopCount`), this.db.raw(`COALESCE(md2.value_code, 0) + COALESCE(md3.value_code, 0) AS floors`), "amount", "payment_release", "u.first_name as customer_first_name", "u.last_name as customer_last_name", "job.is_admin_assign", "job.is_admin_created", "payment_summary"];
 
         if (listType == 'none') {
             column = ["payment_summary"];
@@ -245,6 +243,9 @@ class jobModel extends BaseModel {
         job.destination_longitude, 
         job.destination_city,
         job.destination_postal_code,
+        job.new_location,
+        job.new_latitude,
+        job.new_longitude,
         job.availability_date, 
         job.availability_time, 
         ${this.db.raw(`

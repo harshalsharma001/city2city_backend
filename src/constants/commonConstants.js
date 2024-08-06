@@ -73,12 +73,12 @@ const commonConstants = {
 
 
     VEHICLE: {
-        MAX_ALLOW_SIZE: 10485760, // 10MB
+        MAX_ALLOW_SIZE: 5242880, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp"],
         FILE_UPLOAD_PATH: "vehicle"
     },
     ADMIN_CONSTANT: {
-        MAX_ALLOW_SIZE: 10485760, // 10MB
+        MAX_ALLOW_SIZE: 5242880, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp"],
         FILE_UPLOAD_PATH: "admin"
     },
@@ -99,7 +99,7 @@ const commonConstants = {
 
 
     DOCUMENTS: {
-        MAX_ALLOW_SIZE: 10485760, // 10MB
+        MAX_ALLOW_SIZE: 5242880, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp", ".pdf"],
         FILE_UPLOAD_PATH: "documents",
         ALLOW_FILES: ['driving_lincence', 'goods_in_transit_insurance', 'hire_reward_insurance', 'public_liability_insurance'],
@@ -222,7 +222,7 @@ const commonConstants = {
         }
     },
     USER_PROFILE: {
-        MAX_ALLOW_SIZE: 10485760, // 10MB
+        MAX_ALLOW_SIZE: 5242880, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
         FILE_UPLOAD_PATH: "profile"
     },
@@ -268,7 +268,7 @@ const commonConstants = {
     },
 
     JOB_TRACK: {
-        MAX_ALLOW_SIZE: 10485760, // 10MB
+        MAX_ALLOW_SIZE: 5242880, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
         IMAGE_LIMIT: 5,
         FILE_UPLOAD_PATH: "job_track"

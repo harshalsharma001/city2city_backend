@@ -84,6 +84,18 @@ class jobController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    /** Create driver shuffling list api  */
+    async driverShufflingList(req, res, next) {
+        const returnData = await this.jobAdminService.driverShufflingList(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    /** Create driver shuffling process api  */
+    async driverShufflingProcess(req, res, next) {
+        const returnData = await this.jobAdminService.driverShufflingProcess(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 
 }
 

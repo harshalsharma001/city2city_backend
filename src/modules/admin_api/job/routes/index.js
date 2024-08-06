@@ -5,6 +5,7 @@ import { createJobValidator } from "~/validators/v1/createJobValidator";
 import { assignJobValidator } from "../validator/assignJobValidator";
 import { updateAmountValidator } from "../validator/updateAmountValidator";
 import { rescheduleJobValidator } from "../validator/rescheduleJobValidator";
+import { driverShufflingListValidator } from "../validator/driverShufflingListValidator";
 
 
 // create object for job controller routes
@@ -55,5 +56,11 @@ job.patch("/refund-job-amount/:job_id", checkApiHeaders, jwtVerifyToken, verifyA
 
 // Create routes for reschedule job jobAdminController
 job.patch("/reschedule-job/:job_id", checkApiHeaders, jwtVerifyToken, verifyAccess, rescheduleJobValidator, (req, res, next) => { jobAdminController.rescheduleJob(req, res, next); });
+
+// Create routes for driver shuffling list jobAdminController
+job.post("/driver-shuffling-list/:job_id", checkApiHeaders, jwtVerifyToken, verifyAccess, driverShufflingListValidator, (req, res, next) => { jobAdminController.driverShufflingList(req, res, next); });
+
+// Create routes for driver shuffling process jobAdminController
+job.post("/driver-shuffling-process/:job_id", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { jobAdminController.driverShufflingProcess(req, res, next); });
 
 export { job };
