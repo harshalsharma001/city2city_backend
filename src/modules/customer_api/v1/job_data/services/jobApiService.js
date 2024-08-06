@@ -390,8 +390,7 @@ class jobApiService {
                 'user_id': userData.user_id,
                 'id': jobId
             },
-                selectedColoumm = ["source_location", "source_latitude", "source_longitude", "source_city", "source_postal_code", "destination_location", "destination_latitude", "destination_longitude", "destination_city", "destination_postal_code", "availability_date", "availability_time", "source_floor_id", "destination_floor_id",
-                    "job_status", "request_status", "ROUND(amount, 2) as amount", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "payment_status", "total_distance", "estimated_time", "add_stop as stops", "driver_id", "payment_summary", "CalculateUserRating(driver_id) AS rating"];
+                selectedColoumm = ["source_location", "source_latitude", "source_longitude", "source_city", "source_postal_code", "destination_location", "destination_latitude", "destination_longitude", "destination_city", "destination_postal_code", "new_location", "new_latitude", "new_longitude", "availability_date", "availability_time", "source_floor_id", "destination_floor_id", "job_status", "request_status", "ROUND(amount, 2) as amount", "category_id", "source_property_type_id", "destination_property_type_id", "vehicle_type_id", "helper_id", "is_source_lift", "is_destination_lift", "payment_status", "total_distance", "estimated_time", "add_stop as stops", "driver_id", "payment_summary", "CalculateUserRating(driver_id) AS rating"];
 
             // Fetch job details based on the query conditions
             const jobData = await this.jobApiModel.fetchObjWithSelectedFieldsRow(where, selectedColoumm, this.tableConstants.C2C_JOBS);

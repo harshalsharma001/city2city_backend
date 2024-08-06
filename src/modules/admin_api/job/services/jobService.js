@@ -279,7 +279,6 @@ class jobService {
             if (jobData.job_status != this.commonConstants.JOB.JOB_STATUS.PENDING && jobData.job_status != this.commonConstants.JOB.JOB_STATUS.INPROGRESS) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CANT_CANCEL_THIS_JOB')
             }
-            console.log('jobData', jobData);
 
             if (jobData.is_admin_created != this.commonConstants.STATUS.YES) {
 
@@ -643,6 +642,116 @@ class jobService {
             // Log any errors that occur
             this.logger.error(error);
             // Return the error object
+            return error;
+        }
+    }
+
+    async driverShufflingList(req) {
+        try {
+
+            var jobId = this.commonHelpers.decrypt(req.params.job_id),
+                jobData = await this.jobAdminModel.fetchFirstObj({ 'id': jobId }, this.tableConstants.C2C_JOBS),
+                new_location = req.body.new_location,
+                new_latitude = req.body.new_latitude,
+                new_longitude = req.body.new_longitude,
+                currentDate = new Date();
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            /** Check vehicle type id */
+            const fetchExistingVehicleTypeId = await this.commonJobModel.fetchFirstObj({ "id": jobData.vehicle_type_id, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_VEHICLE_INFOS);
+
+            jobData.size = fetchExistingVehicleTypeId.size;
+            /** Check helper id */
+            const fetchExistingHelperId = await this.commonJobModel.fetchFirstObj({ "id": jobData.helper_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.HEPLERS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);
+
+            jobData.helper_value_code = fetchExistingHelperId.value_code;
+            jobData.vehicle_type_id = this.commonHelpers.encrypt(jobData.vehicle_type_id)
+            jobData.category_type_id = this.commonHelpers.encrypt(jobData.category_id)
+            jobData.helper_id = this.commonHelpers.encrypt(jobData.helper_id)
+            jobData.source_floor_id = this.commonHelpers.encrypt(jobData.source_floor_id)
+            jobData.destination_floor_id = this.commonHelpers.encrypt(jobData.destination_floor_id)
+            jobData.source_location = new_location
+            jobData.source_latitude = Number(new_latitude)
+            jobData.source_longitude = Number(new_longitude)
+            jobData.availability_date = currentDate
+            jobData.availability_time = this.DateTimeUtil.getCurrentTime()
+
+            var driverList = await this.commonJobModel.getDriverList(jobData, '', 1);
+
+            if (driverList) {
+                for (let index = 0; index < driverList.length; index++) {
+                    const element = driverList[index];
+
+                    delete element.time_slots;
+                    delete element.radius;
+                    delete element.distance;
+                    delete element.user_doc_status;
+                }
+            }
+
+            await this.commonJobModel.deleteObj({ job_id: jobId, driver_id: null }, this.tableConstants.C2C_JOB_SHUFFLING);
+
+            let insertData = {
+                job_id: jobId,
+                new_location: new_location,
+                new_latitude: new_latitude,
+                new_longitude: new_longitude,
+                created_at: this.DateTimeUtil.getCurrentTimeObjForDB()
+            }
+
+            await this.commonJobModel.createObj(insertData, this.tableConstants.C2C_JOB_SHUFFLING);
+
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', driverList);
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+    }
+
+    async driverShufflingProcess(req) {
+        try {
+            var jobId = this.commonHelpers.decrypt(req.params.job_id),
+                jobData = await this.jobAdminModel.fetchFirstObj({ 'id': jobId }, this.tableConstants.C2C_JOBS),
+                driverId = this.commonHelpers.decrypt(req.body.driver_id),
+                driverData = await this.jobAdminModel.fetchFirstObj({ 'id': driverId }, this.tableConstants.C2C_USERS);
+
+            if (!jobData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
+            }
+
+            if (jobData.job_status != this.commonConstants.JOB.JOB_STATUS.INPROGRESS) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'JOB_HAVENT_STARTED_YET')
+            }
+
+            if (!driverData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVER_ID_NOT_FOUND')
+            }
+
+            var jobDriverData = await this.jobAdminModel.fetchLastObj({ 'job_id': jobId }, this.tableConstants.C2C_JOB_SHUFFLING);
+
+            if (!jobDriverData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CANT_PROCEED_WITH_THIS_DRIVER')
+            }
+            else if (jobDriverData.driver_id && jobDriverData.driver_id == driverId) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVER_ALREADY_ASSIGNED')
+            }
+            else if (jobDriverData.driver_id && jobDriverData.driver_id != driverId) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'ANOTHER_DRIVER_ALREADY_ASSIGNED')
+            }
+
+            var lastJobTrackData = await this.jobAdminModel.fetchLastObj({ 'job_id': jobId }, this.tableConstants.C2C_JOB_TRACKS);
+
+            await this.jobAdminModel.updateObj({ 'job_track_id': !lastJobTrackData ? null : lastJobTrackData.id, 'driver_id': jobData.driver_id }, { 'job_id': jobId }, this.tableConstants.C2C_JOB_SHUFFLING);
+            await this.jobAdminModel.updateObj({ 'driver_id': driverId, 'new_location': jobDriverData.new_location, 'new_latitude': jobDriverData.new_latitude, 'new_longitude': jobDriverData.new_longitude }, { 'id': jobId }, this.tableConstants.C2C_JOBS);
+
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
+
+        } catch (error) {
+            this.logger.error(error);
             return error;
         }
     }

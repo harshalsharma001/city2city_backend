@@ -744,6 +744,16 @@
                 "$ref": "././admin_api/job/jobPath.json#/components/reschedule-job"
             }
         },
+        "/admin/driver-shuffling-list/{job_id}": {
+            "post": {
+                "$ref": "././admin_api/job/jobPath.json#/components/driver-shuffling-list"
+            }
+        },
+        "/admin/driver-shuffling-process/{job_id}": {
+            "post": {
+                "$ref": "././admin_api/job/jobPath.json#/components/driver-shuffling-process"
+            }
+        },
         "/admin/notification-list": {
             "get": {
                 "$ref": "././admin_api/notification/notificationPath.json#/components/notification-list"

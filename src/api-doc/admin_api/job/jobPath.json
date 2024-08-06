@@ -2871,6 +2871,356 @@
 					}
 				}
 			}
+		},
+		"driver-shuffling-list": {
+			"summary": "Driver shuffling list",
+			"description": "This API used to get driver shuffling list.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "path",
+					"name": "job_id",
+					"required": true,
+					"description": "job_id (encrypted)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					}
+				}
+			],
+			"requestBody": {
+				"content": {
+					"multipart/form-data": {
+						"schema": {
+							"type": "object",
+							"required": [
+								"new_location",
+								"new_latitude",
+								"new_longitude"
+							],
+							"properties": {
+								"new_location": {
+									"type": "string",
+									"minLength": 2,
+									"example": "pipliyahana indore",
+									"errorMessage": {
+										"type": "The new location field must be a string",
+										"minLength": "new location should have minimum 2 characters"
+									}
+								},
+								"new_latitude": {
+									"type": "string",
+									"example": "22.7196",
+									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+									"errorMessage": {
+										"type": "The new latitude field must be a string",
+										"pattern": "new latitude not valid"
+									}
+								},
+								"new_longitude": {
+									"type": "string",
+									"example": "75.8577",
+									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+									"errorMessage": {
+										"type": "The new longitude field must be a string",
+										"pattern": "new longitude not valid"
+									}
+								}
+							}
+						}
+					}
+				},
+				"required": true
+			},
+			"responses": {
+				"200": {
+					"description": "When driver shuffling list displayed successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									},
+									"data": {
+										"type": "object",
+										"example": [
+											{
+												"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/HsWIozkt2r.webp",
+												"email": "suXXXXXXXXXXXXXXXXXX@gmail.com",
+												"id": "QbYKez",
+												"first_name": "suraj",
+												"last_name": "Ample",
+												"dial_code": "44",
+												"phone_number": "xx8494",
+												"vehicle_name": "Luton Van",
+												"rating": {
+													"average_rating": "0",
+													"rating_count": "0"
+												},
+												"assigned_driver": 0,
+												"amount": "255.70",
+												"discount": 0,
+												"coupon_code": "",
+												"coupon_code_value": "",
+												"total_amount": 255.7,
+												"extra_per_hours_price": "127.85",
+												"currency_code": "GBP",
+												"currency_symbol": "£",
+												"jobs_booked": 0
+											}
+										]
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid job id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"driver-shuffling-process": {
+			"summary": "Driver shuffling process",
+			"description": "This API used to get driver shuffling process.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "path",
+					"name": "job_id",
+					"required": true,
+					"description": "job_id (encrypted)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					}
+				}
+			],
+			"requestBody": {
+				"content": {
+					"multipart/form-data": {
+						"schema": {
+							"type": "object",
+							"required": [
+								"driver_id"
+							],
+							"properties": {
+								"driver_id": {
+									"type": "string",
+									"example": "lejRej",
+									"description": "Please enter driver id (encrypted)"
+								}
+							}
+						}
+					}
+				},
+				"required": true
+			},
+			"responses": {
+				"200": {
+					"description": "When driver shuffling process done successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid job id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Invalid driver id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 150
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 }
