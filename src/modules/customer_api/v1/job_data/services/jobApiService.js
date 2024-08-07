@@ -205,7 +205,6 @@ class jobApiService {
                         nextYear: nextYear
                     }
                 };
-                console.log("mailOptions", mailOptions);
                 /** Send email code for driver */
                 await this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
                     if (!emailReturn.status) {
@@ -215,7 +214,6 @@ class jobApiService {
 
                 mailOptions.to = userData.email
                 mailOptions.template = 'customerJob'
-                console.log("mailOptions for customer", mailOptions);
 
                 /** Send email code for customer */
                 await this.Email.sendEmail(mailOptions).then(async (emailReturn) => {

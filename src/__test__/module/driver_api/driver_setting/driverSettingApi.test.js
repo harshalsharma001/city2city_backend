@@ -25,7 +25,6 @@ describe('Driver setting api test cases', () => {
         await BaseModel.truncateTable(tableConstants.C2C_USER_DOCUMENTS);
         vehicle_colour_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'colours', 'is_active': 1 }, tableConstants.C2C_MASTER_DATA);
 
-        console.log("vehicle_colour_id", vehicle_colour_id);
     });
     /*******************************************************************************************/
     // Driver login
@@ -777,7 +776,6 @@ describe('Driver setting api test cases', () => {
             vehicle_description: "test vehicle description",
             vehicle_year: "2004",
         };
-        console.log("data >>>>>", data);
         const response = await request(app).post('/driver-api/v1/vehicle').set(apiHeader).send(data);
         expect(response.body.code).toBe(124);
     });

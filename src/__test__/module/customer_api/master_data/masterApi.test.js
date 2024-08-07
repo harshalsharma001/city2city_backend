@@ -17,7 +17,6 @@ describe('Master api test cases', () => {
    // Test cases for vehicle info list API
    test('test endpoint /customer-api/v1/vehicle-info-list when any header missing or entered wrong', async () => {
       const response = await request(app).get('/customer-api/v1/vehicle-info-list'); // set header send body data 
-      console.log("response customer side", response.body);
       expect(response.body.code).toBe(100);
    });
 

@@ -61,7 +61,6 @@ describe('Admin support test cases', () => {
 
         const response = await request(app).get('/admin/support-list').set(apiHeader).query({ 'list_type': 'driver', 'page_no': 1 });
 
-        console.log("response of support list", response.body);
         support_id = response.body.data.supportList[0].id
         expect(response.body.code).toBe(200);
     });

@@ -9,7 +9,7 @@ var localeService = new LocaleService(i18n);
 //Job service
 class jobService {
 
-    constructor({ jobAdminModel, DateTimeUtil, logger, commonHelpers, commonConstants, folderConstants, tableConstants, StripeLib, db, commonJobModel }) {
+    constructor({ jobAdminModel, DateTimeUtil, logger, commonHelpers, commonConstants, folderConstants, tableConstants, StripeLib, db, commonJobModel, Email }) {
         this.jobAdminModel = jobAdminModel;
         this.DateTimeUtil = DateTimeUtil;
         this.logger = logger;
@@ -20,6 +20,7 @@ class jobService {
         this.StripeLib = StripeLib;
         this.db = db;
         this.commonJobModel = commonJobModel;
+        this.Email = Email;
     }
 
     async jobList(req) {
@@ -685,6 +686,13 @@ class jobService {
                 for (let index = 0; index < driverList.length; index++) {
                     const element = driverList[index];
 
+                    if (element.id == this.commonHelpers.encrypt(jobData.driver_id)) {
+                        driverList.splice(index, 1);
+                        // Since we are deleting the element, adjust the index
+                        index--;
+                        continue;
+                    }
+
                     delete element.time_slots;
                     delete element.radius;
                     delete element.distance;
@@ -717,7 +725,9 @@ class jobService {
             var jobId = this.commonHelpers.decrypt(req.params.job_id),
                 jobData = await this.jobAdminModel.fetchFirstObj({ 'id': jobId }, this.tableConstants.C2C_JOBS),
                 driverId = this.commonHelpers.decrypt(req.body.driver_id),
-                driverData = await this.jobAdminModel.fetchFirstObj({ 'id': driverId }, this.tableConstants.C2C_USERS);
+                driverData = await this.jobAdminModel.fetchFirstObj({ 'id': driverId }, this.tableConstants.C2C_USERS),
+                currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear();
 
             if (!jobData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
@@ -747,6 +757,94 @@ class jobService {
 
             await this.jobAdminModel.updateObj({ 'job_track_id': !lastJobTrackData ? null : lastJobTrackData.id, 'driver_id': jobData.driver_id }, { 'job_id': jobId }, this.tableConstants.C2C_JOB_SHUFFLING);
             await this.jobAdminModel.updateObj({ 'driver_id': driverId, 'new_location': jobDriverData.new_location, 'new_latitude': jobDriverData.new_latitude, 'new_longitude': jobDriverData.new_longitude }, { 'id': jobId }, this.tableConstants.C2C_JOBS);
+
+            let userData = await this.jobAdminModel.fetchFirstObj({ id: req.user.user_id }, this.tableConstants.C2C_ADMIN);
+
+            const notificationDataD = {
+                "sender_id": userData.id,
+                "receiver_id": driverId,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                "type_id": jobId,
+                "title": "Direct job",
+                "action": "direct_job",
+                "description": `<strong>Admin</strong> ${localeService.translate("NOTIFY_DIRECT_JOB")}`,
+            };
+
+            await this.commonHelpers.setNotification(notificationDataD);
+
+            const notificationDataC = {
+                "sender_id": userData.id,
+                "receiver_id": jobData.user_id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                "type_id": jobId,
+                "title": "Driver changed",
+                "action": "driver_changed",
+                "description": `<strong>Admin</strong> ${localeService.translate("NOTIFY_DRIVER_CHANGED")}`,
+            };
+
+            await this.commonHelpers.setNotification(notificationDataC);
+
+            const notificationDataOd = {
+                "sender_id": userData.id,
+                "receiver_id": jobData.driver_id,
+                "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                "type_id": jobId,
+                "title": "Job transfer",
+                "action": "job_transfer",
+                "description": `${localeService.translate("NOTIFY_JOB_TRANSFER")}`,
+            };
+
+            await this.commonHelpers.setNotification(notificationDataOd);
+
+            let customerData = await this.jobAdminModel.fetchFirstObj({ id: jobData.user_id }, this.tableConstants.C2C_USERS);
+
+            //Get vehicel Type info
+            const selectedColoumm = [
+                "vehicle_name",
+                "vehicle_description",
+                `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${this.commonConstants.VEHICLE_TYPE.FILE_UPLOAD_PATH}/', vehicle_image), vehicle_image) AS vehicle_image`
+            ]
+            const vehicelType = await this.jobAdminModel.fetchObjWithSingleRecord({ id: jobData.vehicle_type_id }, selectedColoumm, this.tableConstants.C2C_VEHICLE_INFOS);
+
+            jobData.availability_date = await this.DateTimeUtil.changeFormat(jobData.availability_date, "YYYY-MM-DD");
+
+            var driver_image = driverData.image == null ? `${this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE}` : `${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/${driverData.image}`,
+                customer_image = customerData.image == null ? `${this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE}` : `${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/${customerData.image}`;
+            jobData.payment_summary = JSON.parse(jobData.payment_summary);
+            /** Code for email **/
+            const mailOptions = {
+                from: process.env.SMTP_FROM_MAIL, // Sender address 
+                to: driverData.email, // Receiver email
+                subject: 'Job detail ' + process.env.APP_NAME,
+                template: 'jobDetail', // The name of the template file i.e jobDetail.handlebars
+                context: {
+                    driverDetail: driverData,
+                    driver_image: driver_image,
+                    customer_image: customer_image,
+                    customerDetail: customerData,
+                    appName: process.env.APP_NAME,
+                    logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                    adminBaseUrl: `${process.env.ASSETS_URL_BASE}/`,
+                    jobData: jobData,
+                    payment_summary: jobData.payment_summary[0],
+                    vehicelType: vehicelType,
+                    new_location: jobData.new_location,
+                    currentYear: currentYear,
+                    nextYear: nextYear
+                }
+            };
+            /** Send email code for driver */
+            await this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+                if (!emailReturn.status) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
+                }
+            })
 
             return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
 
