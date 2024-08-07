@@ -35,7 +35,6 @@
 	"NOTIFY_ADMIN_JOB_FOR_CUSTOMER": "has created your job.",
 	"NOTIFY_JOB_DECLINED_TO_ADMIN": "has declined job request.",
 	"NOTIFY_DIRECT_JOB": "has assigned you the job directly, start job from new location.",
-	"NOTIFY_DRIVER_REPLACED": "has changed driver for your job for some reason, it will continue your current jo.",
 	"NOTIFY_JOB_TRANSFER": "Your job has been assigned to someone else as per your request",
-	"NOTIFY_DRIVER_CHANGED": "NOTIFY_DRIVER_CHANGED"
+	"NOTIFY_DRIVER_CHANGED": "has changed driver for your job for some reason, it will continue your current job."
 }
