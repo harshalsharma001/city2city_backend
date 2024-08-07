@@ -28,6 +28,7 @@ class FirebaseLib {
                 const message = {
                     notification: validNotificationPayload,
                     data: {
+                        title: notificationPayload.title,
                         description: notificationPayload.description ? notificationPayload.description.toString() : notificationPayload.description,
                         action: notificationPayload.action ? notificationPayload.action.toString() : notificationPayload.action,
                         type_id: notificationPayload.type_id ? notificationPayload.type_id.toString() : '',

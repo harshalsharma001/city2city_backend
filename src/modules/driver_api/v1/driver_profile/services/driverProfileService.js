@@ -1264,7 +1264,6 @@ class profileService {
 
         let userId = req.user.user_id,
             status_type = req.query.status_type;
-        console.log(status_type);
         if (status_type != this.commonConstants.SERVICE_TYPE.NO_HELP_REQUIRED && status_type != this.commonConstants.SERVICE_TYPE.PACKING && status_type != this.commonConstants.SERVICE_TYPE.DRIVER_HELPER && status_type != this.commonConstants.SERVICE_TYPE.DRIVER_ASSISTANCE && status_type != this.commonConstants.SERVICE_TYPE.DRIVER_2_HELPER) {
 
             return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "INVALID_DRIVER_SERVICE")
