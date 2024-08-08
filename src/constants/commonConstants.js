@@ -252,7 +252,7 @@ const commonConstants = {
         STRIPE: 1,
         PAYPAL: 2
     },
-
+    PAYMENT_STATUS_SUCCEEDED: 'succeeded',
     JOB_TRACK_ACTION: {
         START: 'start',
         PICKUP: 'pickup',
