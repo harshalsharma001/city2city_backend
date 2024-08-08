@@ -54,12 +54,29 @@ class jobApiService {
 
             //Check payment intent already exists in db or not
             let fetchData = await this.baseModel.fetchFirstObj({ "payment_intent": intent_id }, this.tableConstants.C2C_JOBS);
+            const payment_json = JSON.parse(fetchExistingTempId.payment_summary);
 
             if (fetchData) { /** If temp id not found then return error */
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PAYMENT_INTENT_ID_ALREADY')
             }
 
-            const payment_json = JSON.parse(fetchExistingTempId.payment_summary);
+            if (!paymentResult.status) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "INVALID_INTENT_ID");
+            }
+
+            // converting cent to doller
+            const amountFromStripe = (paymentResult.data.amount / 100);
+
+            // checking valid amount
+            if (amountFromStripe !== fetchData.total) {
+                return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "INVALID_TOTAL_AMOUNT");
+            }
+
+            // Check if payment confirmed or not.
+            if (paymentResult.data.status != this.commonConstants.PAYMENT_STATUS_SUCCEEDED) {
+                // If payment not confirmed then return from here
+                return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "PAYMENT_NOT_CONFIRMED");
+            }
 
             /** Data for insert  **/
             var insertJobData = {
