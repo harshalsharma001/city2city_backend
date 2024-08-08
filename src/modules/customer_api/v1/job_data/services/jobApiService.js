@@ -68,7 +68,7 @@ class jobApiService {
             const amountFromStripe = (paymentResult.data.amount / 100);
 
             // checking valid amount
-            if (amountFromStripe !== fetchExistingTempId.amount) {
+            if (amountFromStripe != payment_json[0].total_amount) {
                 return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "INVALID_TOTAL_AMOUNT");
             }
 
