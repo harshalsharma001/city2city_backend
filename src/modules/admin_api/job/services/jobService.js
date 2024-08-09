@@ -758,6 +758,8 @@ class jobService {
             await this.jobAdminModel.updateObj({ 'job_track_id': !lastJobTrackData ? null : lastJobTrackData.id, 'driver_id': jobData.driver_id }, { 'job_id': jobId }, this.tableConstants.C2C_JOB_SHUFFLING);
             await this.jobAdminModel.updateObj({ 'driver_id': driverId, 'new_location': jobDriverData.new_location, 'new_latitude': jobDriverData.new_latitude, 'new_longitude': jobDriverData.new_longitude }, { 'id': jobId }, this.tableConstants.C2C_JOBS);
 
+            await this.jobAdminModel.deleteObj({ 'type_id': jobId, 'type': this.commonConstants.NOTIFICATION_TYPE.JOB }, this.tableConstants.C2C_NOTIFICATIONS);
+
             let userData = await this.jobAdminModel.fetchFirstObj({ id: req.user.user_id }, this.tableConstants.C2C_ADMIN);
 
             const notificationDataD = {
@@ -797,7 +799,7 @@ class jobService {
                 "type_id": jobId,
                 "title": "Job transfer",
                 "action": "job_transfer",
-                "description": `${localeService.translate("NOTIFY_JOB_TRANSFER")}`,
+                "description": `<strong>Admin</strong> ${localeService.translate("NOTIFY_JOB_TRANSFER")}`,
             };
 
             await this.commonHelpers.setNotification(notificationDataOd);

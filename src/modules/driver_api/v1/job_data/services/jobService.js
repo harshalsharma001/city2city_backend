@@ -767,6 +767,7 @@ class jobService {
                         context: {
                             source_location: jobDetail.source_location,
                             destination_location: jobDetail.destination_location,
+                            new_location: jobDetail.new_location,
                             availability_date: jobDetail.availability_date,
                             driverDetail: userData,
                             customer_image: customer_image,
@@ -795,6 +796,7 @@ class jobService {
                         context: {
                             source_location: jobDetail.source_location,
                             destination_location: jobDetail.destination_location,
+                            new_location: jobDetail.new_location,
                             availability_date: jobDetail.availability_date,
                             driver_image: driver_image,
                             driverDetail: userData,
