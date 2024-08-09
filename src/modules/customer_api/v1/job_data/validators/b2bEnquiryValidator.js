@@ -27,11 +27,11 @@ const schema = {
         },
         full_name: {
             type: "string",
-            minLength: 3,
+            minLength: 2,
             maxLength: 50,
             errorMessage: {
                 type: "The full name field must be a string",
-                minLength: "full name should have minimum 3 characters.",
+                minLength: "full name should have minimum 2 characters.",
                 maxLength: "full name may have maximum 50 characters."
             }
         },
