@@ -109,13 +109,13 @@ class commonJobService {
             /** Check vehicle type id */
             const fetchExistingVehicleTypeId = await this.baseModel.fetchFirstObj({ "id": vehicle_type_id, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_VEHICLE_INFOS);
 
-            requestData.size = fetchExistingVehicleTypeId.size;
-
             if (fetchExistingVehicleTypeId == undefined) {
                 /** If vehicle type id not found then return error */
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_TYPE_ID_NOT_FOUND')
 
             }
+
+            requestData.size = fetchExistingVehicleTypeId.size;
 
             /** Check helper id */
             const fetchExistingHelperId = await this.baseModel.fetchFirstObj({ "id": helper_id, "data_ref_key": this.commonConstants.MASTER_DATA_TYPE.HEPLERS, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_MASTER_DATA);

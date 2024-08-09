@@ -238,7 +238,7 @@ const commonConstants = {
         ALL: "all"
     },
     DEFAULT_REDIUS: 300,
-
+    DEFAULT_RADIUS_FOR_DRIVER: 30,
     TIME_FRAME: 30,
 
     JOB_DIRECT_STATUS: {

@@ -136,6 +136,15 @@
                         <p>{{destination_location}}</p>
                     </li>
                 </ul>
+                {{#if new_location}}
+                <ul>
+                    <li><img src="{{adminBaseUrl}}image/location.png" alt="Location"></li>
+                    <li>
+                        <b>New Location</b>
+                        <p>{{new_location}}</p>
+                    </li>
+                </ul>
+                {{/if}}
                 <ul>
                     <li><img src="{{adminBaseUrl}}image/timetable.png" alt="Date"></li>
                     <li>

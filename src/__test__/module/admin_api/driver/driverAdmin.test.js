@@ -19,6 +19,7 @@ var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/local
     doc_id1,
     doc_id2,
     doc_id3,
+    service_id1,
     driver_id;
 
 describe('Admin driver test cases', () => {
@@ -80,6 +81,7 @@ describe('Admin driver test cases', () => {
         doc_id1 = response.body.data.driverData.user_doc[1].id
         doc_id2 = response.body.data.driverData.user_doc[2].id
         doc_id3 = response.body.data.driverData.user_doc[3].id
+        service_id1 = response.body.data.driverData.user_services[0].id
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
 
@@ -134,7 +136,7 @@ describe('Admin driver test cases', () => {
             resBody = response.body;
         expect(response.body.code).toBe(200);
     }, 7000);
-    
+
     test('test endpoint /admin/change-driver-document-status when successfully', async () => {
         let data = {
             doc_id: doc_id3,
@@ -213,18 +215,19 @@ describe('Admin driver test cases', () => {
     test('test endpoint /admin/change-driver-service-status when successfully', async () => {
 
         let data = {
-            id: "lejRej",
+            id: service_id1,
             status: "approved"
         }
 
         const response = await request(app).patch('/admin/change-driver-service-status').set(apiHeader).send(data);
+
         expect(response.body.code).toBe(200);
     }, 7000);
 
     test('test endpoint /admin/change-driver-service-status when already approved', async () => {
 
         let data = {
-            id: "lejRej",
+            id: service_id1,
             status: "approved"
         }
 
