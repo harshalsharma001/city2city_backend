@@ -678,7 +678,7 @@ class jobService {
             jobData.source_latitude = Number(new_latitude)
             jobData.source_longitude = Number(new_longitude)
             jobData.availability_date = currentDate
-            jobData.availability_time = this.DateTimeUtil.getCurrentTime()
+            jobData.availability_time = this.DateTimeUtil.getLocalCurrentTime()
 
             var driverList = await this.commonJobModel.getDriverList(jobData, '', 1);
 
