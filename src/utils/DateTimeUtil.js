@@ -1,4 +1,4 @@
-const moment = require( "moment-timezone" );
+const moment = require("moment-timezone");
 
 /**
  * Static DateTimeUtil class.
@@ -13,9 +13,9 @@ class DateTimeUtil {
         const currentTime = new Date(),
             format = "YYYY-MM-DD HH:mm:ss";
 
-        return moment( currentTime, format )
+        return moment(currentTime, format)
             .utc()
-            .format( format );
+            .format(format);
     }
 
     /**
@@ -24,14 +24,14 @@ class DateTimeUtil {
      * @param {Object} minutesData
      * @returns {Object} The resultant snake_case object.
      */
-    getCurrentWithAddMinutes( minutesData ) {
+    getCurrentWithAddMinutes(minutesData) {
         const currentTime = new Date(),
             format = "YYYY-MM-DD HH:mm:ss";
 
-        return moment( currentTime, format )
-            .add( minutesData, "minutes" )
+        return moment(currentTime, format)
+            .add(minutesData, "minutes")
             .utc()
-            .format( format );
+            .format(format);
     }
 
     /**
@@ -40,14 +40,14 @@ class DateTimeUtil {
      * @param {Object} minutesData
      * @returns {Object} The resultant snake_case object.
      */
-    getCurrentWithAddMonths( minutesData ) {
+    getCurrentWithAddMonths(minutesData) {
         const currentTime = new Date(),
             format = "YYYY-MM-DD HH:mm:ss";
 
-        return moment( currentTime, format )
-            .add( minutesData, "months" )
+        return moment(currentTime, format)
+            .add(minutesData, "months")
             .utc()
-            .format( format );
+            .format(format);
     }
 
     /**
@@ -59,9 +59,9 @@ class DateTimeUtil {
         const currentTime = new Date(),
             format = "YYYY-MM-DD HH:mm:ss A";
 
-        return moment( currentTime, format )
+        return moment(currentTime, format)
             .utc()
-            .format( format );
+            .format(format);
     }
 
     /**
@@ -73,9 +73,9 @@ class DateTimeUtil {
         const year = new Date(),
             format = "YYYY";
 
-        return moment( year, format )
+        return moment(year, format)
             .utc()
-            .format( format );
+            .format(format);
     }
 
     /**
@@ -88,9 +88,9 @@ class DateTimeUtil {
             format = "YYYY-MM-DD";
 
 
-        return moment( date, format )
+        return moment(date, format)
             .utc()
-            .format( format );
+            .format(format);
     }
 
     /**
@@ -103,10 +103,22 @@ class DateTimeUtil {
             format = "HH:mm:ss";
 
 
-        return moment( date, format )
+        return moment(date, format)
             .utc()
-            .format( format );
+            .format(format);
     }
+
+    /**
+    * Helper method to get the current local time.
+    *
+    * @returns {string} 
+    */
+    getLocalCurrentTime() {
+        const date = new Date();
+        const format = "HH:mm:ss";
+        return moment(date).format(format);
+    }
+
 
     /**
      * Get a formatted date.
@@ -115,8 +127,8 @@ class DateTimeUtil {
      * @param  {String}  format
      * @returns {String}
      */
-    changeFormat( inputDate, format ) {
-        return moment( inputDate ).format( format );
+    changeFormat(inputDate, format) {
+        return moment(inputDate).format(format);
     }
 
     /**
@@ -128,19 +140,19 @@ class DateTimeUtil {
         const nextYear = new Date(),
             format = "YYYY";
 
-        return moment( nextYear, format )
-            .add( 1, "y" )
+        return moment(nextYear, format)
+            .add(1, "y")
             .utc()
-            .format( format );
+            .format(format);
     }
 
-     /**
-     * Get differnce between time
-     *
-     * @returns {Object} 
-     */
+    /**
+    * Get differnce between time
+    *
+    * @returns {Object} 
+    */
     getTimeDiffernce(times, dates) {
-      
+
         // Current date and time
         const currentTime = moment();
 
@@ -163,7 +175,7 @@ class DateTimeUtil {
 
         // Convert milliseconds to minutes
         const differenceInMinutes = moment.duration(differenceInMilliseconds).asMinutes();
-        
+
         return Math.round(differenceInMinutes);
     }
 

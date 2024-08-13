@@ -926,7 +926,7 @@ describe('Driver setting api test cases', () => {
         expect(response.body.code).toBe(200);
     }, 8000);
     /*******************************************************************************************/
-    // Schedule list
+    // Service list
     test('test endpoint /driver-api/v1/service when any header missing or entered wrong', async () => {
         const response = await request(app).get('/driver-api/v1/service').set({});
         expect(response.body.code).toBe(100);
@@ -939,6 +939,30 @@ describe('Driver setting api test cases', () => {
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty('data');
     });
+
+    /*******************************************************************************************/
+    test('test endpoint /driver-api/v1/update-driver-service-status for failed', async () => {
+
+        const response = await request(app).put(`/driver-api/v1/update-driver-service-status`).set(apiHeader);
+
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/update-driver-service-status for test success response', async () => {
+
+        const response = await request(app).put(`/driver-api/v1/update-driver-service-status`).set(apiHeader).query({ 'status_type': 'driver_helper' });
+
+        expect(response.body.code).toBe(200);
+    });
+
+    test('test endpoint /driver-api/v1/service for test success response for other service', async () => {
+
+        const response = await request(app).get(`/driver-api/v1/service`).set(apiHeader).query({ 'other_service': true });
+
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+
     /*******************************************************************************************/
     // Vehicle list
     test('test endpoint /driver-api/v1/vehicle when any header missing or entered wrong', async () => {
@@ -973,6 +997,38 @@ describe('Driver setting api test cases', () => {
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty('data');
     });
+
+    // Bank detail
+    test('test endpoint /driver-api/v1/fetch-bank-info when any header missing or entered wrong', async () => {
+        const response = await request(app).get('/driver-api/v1/fetch-bank-info').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/fetch-bank-info for test success response', async () => {
+
+        const response = await request(app).get(`/driver-api/v1/fetch-bank-info`).set(apiHeader).query({ vehicle_id: driver_vehicle_id });
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+
+    // Update bank detail
+    test('test endpoint /driver-api/v1/update-bank-info when any header missing or entered wrong', async () => {
+        const response = await request(app).patch('/driver-api/v1/update-bank-info').set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/update-bank-info for test success response', async () => {
+
+        const response = await request(app).patch(`/driver-api/v1/update-bank-info`).set(apiHeader).send({
+            'bank_name': 'ABX',
+            'bank_account_no': '242342432423',
+            'sort_code': 'ABX123'
+        });
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
+    });
+
+
     /*******************************************************************************************/
     // Price setting list
     test('test endpoint /driver-api/v1/price-setting-list when any header missing or entered wrong', async () => {

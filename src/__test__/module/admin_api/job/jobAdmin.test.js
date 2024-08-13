@@ -231,6 +231,7 @@ describe('Admin job test cases', () => {
             'page_no': 1,
             'coupon_code': ''
         };
+        console.log("data he", data);
 
         const response = await request(app).post('/admin/driver-quotation-list').set(apiHeader).send(data);
         driver_id = response.body.data[0].id
