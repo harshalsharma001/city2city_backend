@@ -33,30 +33,12 @@ describe('Initial test configuration', () => {
             {
               "days": "monday",
               "is_available": "1",
-              "time_slots": [
-                {
-                  "start_time": "09:00:00",
-                  "end_time": "10:30:00"
-                },
-                {
-                  "start_time": "13:00:00",
-                  "end_time": "14:30:00"
-                }
-              ]
+              "time_slots": [{ "end_time": "19:00:00", "start_time": "07:00:00" }]
             },
             {
               "days": "tuesday",
               "is_available": "1",
-              "time_slots": [
-                {
-                  "start_time": "09:00:00",
-                  "end_time": "11:30:00"
-                },
-                {
-                  "start_time": "14:00:00",
-                  "end_time": "15:30:00"
-                }
-              ]
+              "time_slots": [{ "end_time": "19:00:00", "start_time": "07:00:00" }]
             },
             {
               "days": "wednesday",
@@ -66,57 +48,21 @@ describe('Initial test configuration', () => {
             {
               "days": "thursday",
               "is_available": "1",
-              "time_slots": [
-                {
-                  "start_time": "09:00:00",
-                  "end_time": "11:30:00"
-                },
-                {
-                  "start_time": "12:00:00",
-                  "end_time": "14:30:00"
-                }
-              ]
+              "time_slots": [{ "end_time": "19:00:00", "start_time": "07:00:00" }]
             },
             {
               "days": "friday",
               "is_available": "1",
-              "time_slots": [
-                {
-                  "start_time": "09:00:00",
-                  "end_time": "11:30:00"
-                },
-                {
-                  "start_time": "12:00:00",
-                  "end_time": "14:30:00"
-                }
-              ]
+              "time_slots": [{ "end_time": "19:00:00", "start_time": "07:00:00" }]
             },
             {
               "days": "saturday",
               "is_available": "1",
-              "time_slots": [
-                {
-                  "start_time": "09:00:00",
-                  "end_time": "11:30:00"
-                },
-                {
-                  "start_time": "12:00:00",
-                  "end_time": "14:30:00"
-                }
-              ]
+              "time_slots": [{ "end_time": "19:00:00", "start_time": "07:00:00" }]
             },
             {
               "days": "sunday",
-              "time_slots": [
-                {
-                  "start_time": "09:00:00",
-                  "end_time": "11:30:00"
-                },
-                {
-                  "start_time": "12:00:00",
-                  "end_time": "14:30:00"
-                }
-              ],
+              "time_slots": [{ "end_time": "19:00:00", "start_time": "07:00:00" }],
               "is_available": "1"
             }
           ]
