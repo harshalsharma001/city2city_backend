@@ -943,9 +943,16 @@ describe('Driver setting api test cases', () => {
     /*******************************************************************************************/
     test('test endpoint /driver-api/v1/update-driver-service-status for failed', async () => {
 
-        const response = await request(app).put(`/driver-api/v1/update-driver-service-status`).set(apiHeader);
+        const response = await request(app).put(`/driver-api/v1/update-driver-service-status`).set({});
 
         expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/update-driver-service-status When status type is wrong', async () => {
+
+        const response = await request(app).put(`/driver-api/v1/update-driver-service-status`).set(apiHeader).query({ 'status_type': 'driver_helper1' });
+
+        expect(response.body.code).toBe(266);
     });
 
     test('test endpoint /driver-api/v1/update-driver-service-status for test success response', async () => {
@@ -1191,7 +1198,9 @@ describe('Driver setting api test cases', () => {
 
         const response = await request(app).delete(`/driver-api/v1/vehicle/${driver_vehicle_id}`).set(apiHeader);
         expect(response.body.code).toBe(200);
+        await BaseModel.updateObj({ 'is_deleted': 0 }, { 'user_id': 4 }, tableConstants.C2C_USER_VEHICLES)
     });
+
     /*******************************************************************************************/
 
     // Test cases notification list API
