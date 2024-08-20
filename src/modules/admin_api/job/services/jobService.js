@@ -109,6 +109,10 @@ class jobService {
                 this.jobAdminModel.fetchObjWithSelectedFields({ 'job_id': job_id, 'type': this.commonConstants.JOB_HISTORY_TYPE.PRICE_UPDATE }, ["amount", "commission"], this.tableConstants.C2C_JOB_HISTORY)
             ]);
 
+            if (jobDetail.job_status == this.commonConstants.JOB.JOB_STATUS.INPROGRESS) {
+                jobDetail.driver_last_location = await this.jobAdminModel.fetchObjWithSelectedFields({ 'user_id': jobDetail.driver_id }, ["location", "latitude", "longitude"], this.tableConstants.C2C_USER_LOCATION)
+            }
+
             jobDetail.jobTrackList.forEach(element => {
                 element.id = this.commonHelpers.encrypt(element.id)
                 element.image = JSON.parse(element.image);
