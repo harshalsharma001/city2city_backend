@@ -555,6 +555,10 @@ class jobApiService {
 
                 jobDetail.items = items;
 
+                if (jobDetail.job_status == this.commonConstants.JOB.JOB_STATUS.INPROGRESS) {
+                    jobDetail.driver_last_location = await this.jobApiModel.fetchObjWithSelectedFields({ 'user_id': jobDetail.driver_id }, ["location", "latitude", "longitude"], this.tableConstants.C2C_USER_LOCATION)
+                }
+
             }
             jobDetail.driver_id = this.commonHelpers.encrypt(jobDetail.driver_id);
 
@@ -785,7 +789,7 @@ class jobApiService {
             let job_id = this.commonHelpers.decrypt(req.query.job_id);
             const folderPath = this.commonConstants.JOB_TRACK.FILE_UPLOAD_PATH;
             // Fetch job id from the database
-            const jobDriverId = await this.jobApiModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id"], this.tableConstants.C2C_JOBS);
+            const jobDriverId = await this.jobApiModel.fetchObjWithSingleRecord({ 'id': job_id }, ["id", "job_status", "driver_id"], this.tableConstants.C2C_JOBS);
 
             if (!jobDriverId) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
@@ -804,6 +808,10 @@ class jobApiService {
                 }
 
             });
+
+            // if (jobDriverId.job_status == this.commonConstants.JOB.JOB_STATUS.INPROGRESS) {
+            //     var driver_last_location = await this.jobApiModel.fetchObjWithSelectedFields({ 'user_id': jobDriverId.driver_id }, ["location", "latitude", "longitude"], this.tableConstants.C2C_USER_LOCATION)
+            // }
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', jobTrackList);
 
