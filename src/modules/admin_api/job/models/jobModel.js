@@ -193,6 +193,7 @@ class jobModel extends BaseModel {
                 this.db.raw(`CASE WHEN driver.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', driver.image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS driver_profile_image`),
                 `${tableName}.amount`,
                 `estimated_time`,
+                `driver_id`,
                 `total_distance`,
                 `payment_summary`,
                 `payment_release`,
