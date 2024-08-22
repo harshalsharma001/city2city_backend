@@ -569,7 +569,7 @@ describe('Admin job test cases', () => {
             // 'destination_floor_id': await commonHelpers.encrypt(source_floor_id.id),
             'is_destination_lift': 'true',
             'add_stop': '[{"location": "vijay nagar indore","latitude": "22.7196","longitide": "22.7196"},{"location": "dewas bypass","latitude": "22.7196","longitide": "22.7196"}]',
-            'category_json': '[{"is_custom_item": "0","category_id": "oeEPKd","item_id": "rb29Pa","item_name": "sofa","quantity": "1","width": null,"height": null,"depth": null,"unit_id":null,"estimated_weight": null,"estimated_weight_unit_id": null}]',
+            'category_json': '[{"is_custom_item": "1","category_id": null,"item_id": null,"item_name": "lamp","quantity": "3","width": "10","height": "20","depth": "10","unit_id": null,"estimated_weight": "30","estimated_weight_unit_id": null}]',
             'vehicle_type_id': await commonHelpers.encrypt(vehicle_type_id.id),
             'helper_id': await commonHelpers.encrypt(helper_id.id),
             'availability_date': '2025-03-28',
