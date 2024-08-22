@@ -33,8 +33,7 @@ describe('Admin b2b enquiry test cases', () => {
     test('test endpoint /admin/b2bEnquiry-list when vehicle list displayed successfully', async () => {
 
         const response = await request(app).get('/admin/b2bEnquiry-list').set(apiHeader).query({ 'ref_key': 'colours' });
-        console.log("enquiry_idenquiry_idenquiry_id", response.body);
-        enquiry_id = response.body.data.b2bEnquiryList[0].id;
+        // enquiry_id = response.body.data.b2bEnquiryList[0].id;
         expect(response.body.code).toBe(200);
     });
     /********************************************************************************************/

@@ -669,6 +669,7 @@ class commonJobService {
                     insertJobData.payment_summary = JSON.stringify(jsonObjectForAdmin)
                     insertJobData.is_admin_created = this.commonConstants.STATUS.YES;
                     insertJobData.user_id = customer_id;
+                    insertJobData.payment_status = this.commonConstants.JOB.PAYMENT_STATUS.COMPLETE;
                     const jobData = await this.baseModel.createObj(insertJobData, this.tableConstants.C2C_JOBS);
 
                     if (jobData) {
@@ -797,6 +798,7 @@ class commonJobService {
                     'is_packing': is_packing,
                     'driver_id': null,
                     'amount': amount,
+                    'payment_status': this.commonConstants.JOB.PAYMENT_STATUS.COMPLETE,
                     'created_at': this.DateTimeUtil.getCurrentTimeObjForDB(),
                     'total_distance': total_distance,
                     'arrival_distance': arrivalDistance[0].distance

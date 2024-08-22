@@ -74,7 +74,7 @@ class driverModel extends BaseModel {
                 this.db.raw('COUNT(DISTINCT jobs.id) AS jobs_count'),
                 this.db.raw(`CalculateUserRating(${tableName}.id) as rating`)
             )
-                .leftJoin(`${self.tableConstants.C2C_JOBS} as jobs`, `jobs.user_id`, `${tableName}.id`)
+                .leftJoin(`${self.tableConstants.C2C_JOBS} as jobs`, `jobs.driver_id`, `${tableName}.id`)
                 .leftJoin(`${self.tableConstants.C2C_USER_DOCUMENTS} as user_doc`, `user_doc.user_id`, `${tableName}.id`)
                 .where(query)
                 .groupBy(`${tableName}.id`)
