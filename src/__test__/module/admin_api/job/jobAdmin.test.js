@@ -16,7 +16,8 @@ var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/local
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
     vehicleData = JSON.parse(localStorage.getItem('AdminData')).vehicleData,
     job_id,
-    driver_id;
+    driver_id,
+    new_driver_id;
 
 describe('Admin job test cases', () => {
 
@@ -634,6 +635,85 @@ describe('Admin job test cases', () => {
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
     });
+
+    /*****************************************************************************************/
+    test('test endpoint /admin/update-job-amount when any header missing or entered wrong', async () => {
+        const response = await request(app).patch(`/admin/update-job-amount/${job_id}`).set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /admin/update-job-amount when job id is invalid', async () => {
+        let new_job_id = job_id + 'a',
+            data = {
+                'amount': '1000',
+                'commission': '5'
+            }
+        const response = await request(app).patch(`/admin/update-job-amount/${new_job_id}`).set(apiHeader).send(data);
+        expect(response.body.code).toBe(187);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    test('test endpoint /admin/update-job-amount when job amount is updated successfully', async () => {
+        let data = {
+            'amount': '1000',
+            'commission': '5'
+        }
+        const response = await request(app).patch(`/admin/update-job-amount/${job_id}`).set(apiHeader).send(data);
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+    });
+
+    /*****************************************************************************************/
+    test('test endpoint /admin/reschedule-job when any header missing or entered wrong', async () => {
+        const response = await request(app).patch(`/admin/reschedule-job/${job_id}`).set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /admin/reschedule-job when job id is invalid', async () => {
+        let new_job_id = job_id + 'a',
+            data = {
+                'availability_date': '2028-03-28',
+                'availability_time': '11:30:00'
+            }
+        const response = await request(app).patch(`/admin/reschedule-job/${new_job_id}`).set(apiHeader).send(data);
+        expect(response.body.code).toBe(187);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    test('test endpoint /admin/reschedule-job when job is rescheduled successfully', async () => {
+        let data = {
+            'availability_date': '2028-03-28',
+            'availability_time': '11:30:00'
+        }
+        const response = await request(app).patch(`/admin/reschedule-job/${job_id}`).set(apiHeader).send(data);
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+    });
+
+    /*****************************************************************************************/
+    test('test endpoint /admin/remove-assigned-user when any header missing or entered wrong', async () => {
+        const response = await request(app).delete(`/admin/remove-assigned-user/${job_id}`).set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /admin/remove-assigned-user when job id is invalid', async () => {
+        let new_job_id = job_id + 'a'
+        const response = await request(app).delete(`/admin/remove-assigned-user/${new_job_id}`).set(apiHeader);
+        expect(response.body.code).toBe(197);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    test('test endpoint /admin/remove-assigned-user when job is unassigned to driver successfully', async () => {
+        console.log(job_id);
+        let id = job_id;
+        const response = await request(app).delete(`/admin/remove-assigned-user/${id}`).set(apiHeader);
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+    });
+
     /*****************************************************************************************/
     test('test endpoint /admin/assign-driver-list when any header missing or entered wrong', async () => {
         const response = await request(app).post('/admin/assign-driver-list').set({});
@@ -659,7 +739,34 @@ describe('Admin job test cases', () => {
         const response = await request(app).post('/admin/assign-driver-list').set(apiHeader).send(data);
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
+        new_driver_id = response.body.data[0].id
+
     });
+
     /*****************************************************************************************/
+    test('test endpoint /admin/assign-job when any header missing or entered wrong', async () => {
+        const response = await request(app).put(`/admin/assign-job/${job_id}`).set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /admin/assign-job when job id is invalid', async () => {
+        let new_job_id = job_id + 'a',
+            data = {
+                'driver_id': new_driver_id
+            };
+        const response = await request(app).put(`/admin/assign-job/${new_job_id}`).set(apiHeader).send(data);
+        expect(response.body.code).toBe(187);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    test('test endpoint /admin/assign-job when job is assign to another driver successfully', async () => {
+        let data = {
+            'driver_id': new_driver_id
+        };
+        const response = await request(app).put(`/admin/assign-job/${job_id}`).set(apiHeader).send(data);
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+    });
 
 });

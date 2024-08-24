@@ -45,7 +45,7 @@ describe('Admin coupon test cases', () => {
 
     test('test endpoint /admin/add-coupon when any keys are missing in from body ', async () => {
         const response = await request(app).post('/admin/add-coupon').set(apiHeader).send();
-        
+
         expect(response.body.code).toBe(105);
     });
 
@@ -53,6 +53,8 @@ describe('Admin coupon test cases', () => {
         let data = { ...addCouponData }
         const response = await request(app).post('/admin/add-coupon').set(apiHeader).send(data),
             resBody = response.body;
+        console.log(resBody);
+
         expect(response.body.code).toBe(225);
     });
 
@@ -86,7 +88,7 @@ describe('Admin coupon test cases', () => {
         data.action = 2
         data.coupon_code = 'FLAT70';
         data.coupon_id = await commonHelpers.encrypt(2000)
-        
+
         const response = await request(app).post('/admin/add-coupon').set(apiHeader).send(data);
         expect(response.body.code).toBe(193);
     });
@@ -126,7 +128,7 @@ describe('Admin coupon test cases', () => {
 
     test('test endpoint /admin/change-coupon-status when any keys are missing in from body ', async () => {
         const response = await request(app).patch('/admin/change-coupon-status').set(apiHeader).send();
-        
+
         expect(response.body.code).toBe(105);
     });
 
@@ -154,7 +156,7 @@ describe('Admin coupon test cases', () => {
 
     test('test endpoint /admin/delete-coupon when any keys are missing in from body ', async () => {
         const response = await request(app).delete('/admin/delete-coupon').set(apiHeader).send();
-        
+
         expect(response.body.code).toBe(105);
     });
 
