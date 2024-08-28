@@ -74,6 +74,12 @@ class jobApiController {
         const returnData = await this.jobApiService.cancelJob(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
+
+    /** Driver last location api  */
+    async driverLastLocation(req, res, next) {
+        const returnData = await this.jobApiService.driverLastLocation(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 }
 
 module.exports = jobApiController;
