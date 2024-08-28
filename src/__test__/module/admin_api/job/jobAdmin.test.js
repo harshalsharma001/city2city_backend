@@ -17,13 +17,16 @@ var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/local
     vehicleData = JSON.parse(localStorage.getItem('AdminData')).vehicleData,
     job_id,
     driver_id,
-    new_driver_id;
+    new_driver_id,
+    remove_driver_id;
 
 describe('Admin job test cases', () => {
 
     beforeAll(async () => {
         await BaseModel.truncateTable(tableConstants.C2C_JOB_ITEMS);
         await BaseModel.truncateTable(tableConstants.C2C_JOBS);
+        await BaseModel.truncateTable(tableConstants.C2C_JOB_ASSIGNMENTS);
+        await BaseModel.truncateTable(tableConstants.C2C_JOB_TRACKS);
         // await BaseModel.truncateTable(tableConstants.C2C_VEHICLE_INFOS);
 
     });
@@ -693,23 +696,22 @@ describe('Admin job test cases', () => {
     });
 
     /*****************************************************************************************/
-    test('test endpoint /admin/remove-assigned-user when any header missing or entered wrong', async () => {
-        const response = await request(app).delete(`/admin/remove-assigned-user/${job_id}`).set({});
+    test('test endpoint /admin/unassign-job when any header missing or entered wrong', async () => {
+        const response = await request(app).patch(`/admin/unassign-job/${job_id}`).set({});
         expect(response.body.code).toBe(100);
     });
 
-    test('test endpoint /admin/remove-assigned-user when job id is invalid', async () => {
+    test('test endpoint /admin/unassign-job when job id is invalid', async () => {
         let new_job_id = job_id + 'a'
-        const response = await request(app).delete(`/admin/remove-assigned-user/${new_job_id}`).set(apiHeader);
-        expect(response.body.code).toBe(197);
+        const response = await request(app).patch(`/admin/unassign-job/${new_job_id}`).set(apiHeader);
+        expect(response.body.code).toBe(187);
         expect(response.body).toHaveProperty("data");
 
     });
 
-    test('test endpoint /admin/remove-assigned-user when job is unassigned to driver successfully', async () => {
-        console.log(job_id);
+    test('test endpoint /admin/unassign-job when job is unassigned to driver successfully', async () => {
         let id = job_id;
-        const response = await request(app).delete(`/admin/remove-assigned-user/${id}`).set(apiHeader);
+        const response = await request(app).patch(`/admin/unassign-job/${id}`).set(apiHeader);
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
     });
@@ -719,12 +721,6 @@ describe('Admin job test cases', () => {
         const response = await request(app).post('/admin/assign-driver-list').set({});
         expect(response.body.code).toBe(100);
     });
-
-    // test('test endpoint /admin/assign-driver-list when any keys are missing in from body ', async () => {
-    //     // var dummyApiHeader = { ...apiHeader }
-    //     const response = await request(app).post('/admin/assign-driver-list').set(apiHeader).send();
-    //     expect(response.body.code).toBe(105);
-    // });
 
     test('test endpoint /admin/assign-driver-list when job id is invalid', async () => {
         const data = { job_id: "123456" };
@@ -767,6 +763,128 @@ describe('Admin job test cases', () => {
         const response = await request(app).put(`/admin/assign-job/${job_id}`).set(apiHeader).send(data);
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
+    });
+
+    test('test endpoint /admin/job-detail when job detail fetched successfully', async () => {
+        const data = { 'job_id': job_id };
+        const response = await request(app).post('/admin/job-detail').set(apiHeader).send(data);
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+        remove_driver_id = response.body.data.driverList[0].id
+    });
+
+    /*****************************************************************************************/
+    test('test endpoint /admin/remove-assigned-user when any header missing or entered wrong', async () => {
+        const response = await request(app).delete(`/admin/remove-assigned-user/${remove_driver_id}`).set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /admin/remove-assigned-user when job id is invalid', async () => {
+        let new_remove_driver_id = remove_driver_id + 'a'
+        const response = await request(app).delete(`/admin/remove-assigned-user/${new_remove_driver_id}`).set(apiHeader);
+        expect(response.body.code).toBe(197);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    test('test endpoint /admin/remove-assigned-user when admin remove assigned user successfully', async () => {
+        const response = await request(app).delete(`/admin/remove-assigned-user/${remove_driver_id}`).set(apiHeader);
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+    });
+
+    test('test endpoint /admin/assign-job when job is assign to another driver successfully', async () => {
+        let data = {
+            'driver_id': new_driver_id
+        };
+        const response = await request(app).put(`/admin/assign-job/${job_id}`).set(apiHeader).send(data);
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+    });
+
+    /*****************************************************************************************/
+    test('test endpoint /admin/cancel-job when any header missing or entered wrong', async () => {
+        const response = await request(app).patch(`/admin/cancel-job/${job_id}`).set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /admin/cancel-job when job id is invalid', async () => {
+        let new_job_id = job_id + 'a'
+        const response = await request(app).patch(`/admin/cancel-job/${new_job_id}`).set(apiHeader);
+        expect(response.body.code).toBe(187);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    test('test endpoint /admin/cancel-job when job is cancelled by admin successfully', async () => {
+        const response = await request(app).patch(`/admin/cancel-job/${job_id}`).set(apiHeader);
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+    });
+
+    /*****************************************************************************************/
+    test('test endpoint /admin/refund-job-amount when any header missing or entered wrong', async () => {
+        const response = await request(app).patch(`/admin/refund-job-amount/${job_id}`).set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /admin/refund-job-amount when job id is invalid', async () => {
+        let new_job_id = job_id + 'a'
+        const response = await request(app).patch(`/admin/refund-job-amount/${new_job_id}`).set(apiHeader);
+        expect(response.body.code).toBe(187);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    test('test endpoint /admin/refund-job-amount when job is cancelled by admin and cant be refunded', async () => {
+        const response = await request(app).patch(`/admin/refund-job-amount/${job_id}`).set(apiHeader);
+        expect(response.body.code).toBe(263);
+        expect(response.body).toHaveProperty("data");
+    });
+
+    /*****************************************************************************************/
+    test('test endpoint /admin/create-job when job created successfully', async () => {
+        const category_type_id = await BaseModel.fetchFirstObj({ 'parent_id': 0, 'is_active': 1 }, tableConstants.C2C_CATEGORIES),
+            vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
+            customer_id = await BaseModel.fetchFirstObj({ 'user_role': "customer", 'is_active': 1, 'is_deleted': 0 }, tableConstants.C2C_USERS),
+            // source_floor_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'floors' }, tableConstants.C2C_MASTER_DATA),
+            source_property_type_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'property_types' }, tableConstants.C2C_MASTER_DATA),
+            helper_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'helpers' }, tableConstants.C2C_MASTER_DATA);
+
+        var data = {
+            'category_type_id': await commonHelpers.encrypt(category_type_id.id),
+            'source_location': 'pipliyahana indore',
+            'source_latitude': '22.7196',
+            'source_longitude': '75.8577',
+            // 'source_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_source_lift': 'true',
+            'destination_location': 'ujjain',
+            'destination_latitude': '22.7196',
+            'destination_longitude': '75.8577',
+            // 'destination_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_destination_lift': 'true',
+            'add_stop': '[{"location": "vijay nagar indore","latitude": "22.7196","longitide": "22.7196"},{"location": "dewas bypass","latitude": "22.7196","longitide": "22.7196"}]',
+            'category_json': '[{"is_custom_item": "1","category_id": null,"item_id": null,"item_name": "lamp","quantity": "3","width": "10","height": "20","depth": "10","unit_id": null,"estimated_weight": "30","estimated_weight_unit_id": null}]',
+            'vehicle_type_id': await commonHelpers.encrypt(vehicle_type_id.id),
+            'helper_id': await commonHelpers.encrypt(helper_id.id),
+            'availability_date': '2025-03-28',
+            'availability_time': '08:30:00',
+            'estimated_time': '180',
+            'is_packing': 'true',
+            'driver_id': driver_id,
+            'amount': 700,
+            'customer_id': await commonHelpers.encrypt(customer_id.id),
+            'source_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'destination_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'total_distance': '60',
+            'page_no': 1,
+            'coupon_code': ''
+        };
+
+        const response = await request(app).post('/admin/create-job').set(apiHeader).send(data);
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+
     });
 
 });
