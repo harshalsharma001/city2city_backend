@@ -137,43 +137,117 @@ describe('Driver job test cases', () => {
         expect(response.body.code).toBe(216);
         expect(response.body).toHaveProperty("data");
 
-    }, 10000);
+    });
 
     test('test endpoint /driver-api/v1/track-job-status when job is pickedup successfully', async () => {
 
         const imageBuffer = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
-        const response = await request(app).patch(`/driver-api/v1/track-job-status`).set(apiHeader).field({ 'job_id': job_id, 'action': 'pickup' }).attach('images', imageBuffer, 'test_image.png');
+        const response = await request(app).patch(`/driver-api/v1/track-job-status`).set(apiHeader).field({ 'job_id': job_id, 'action': 'pickup' }).attach('image', imageBuffer, 'test_image.png');
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
     }, 10000);
 
-    test('test endpoint /driver-api/v1/track-job-status when job is on the way successfully', async () => {
+    test('test endpoint /driver-api/v1/track-job-status when stop action is required', async () => {
         const response = await request(app).patch(`/driver-api/v1/track-job-status`).set(apiHeader).send({ 'job_id': job_id, 'action': 'on-the-way' });
+        expect(response.body.code).toBe(262);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    test('test endpoint /driver-api/v1/track-job-status when job is stop reached successfully', async () => {
+        const response = await request(app).patch(`/driver-api/v1/track-job-status`).set(apiHeader).send({ 'job_id': job_id, 'action': 'stop' });
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
 
-    }, 10000);
+    }, 15000);
 
-    test('test endpoint /driver-api/v1/track-job-status when job is reached but image is required', async () => {
-        const response = await request(app).patch(`/driver-api/v1/track-job-status`).set(apiHeader).send({ 'job_id': job_id, 'action': 'reached' });
+    test('test endpoint /driver-api/v1/track-job-status when job is stop but image is required', async () => {
+        const response = await request(app).patch(`/driver-api/v1/track-job-status`).set(apiHeader).send({ 'job_id': job_id, 'action': 'stop' });
         expect(response.body.code).toBe(216);
         expect(response.body).toHaveProperty("data");
 
-    }, 10000);
+    });
 
-    test('test endpoint /driver-api/v1/track-job-status when job is reached successfully', async () => {
+    test('test endpoint /driver-api/v1/track-job-status when job is stop resumed successfully', async () => {
 
         const imageBuffer = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
-        const response = await request(app).patch(`/driver-api/v1/track-job-status`).set(apiHeader).field({ 'job_id': job_id, 'action': 'reached' }).attach('images', imageBuffer, 'test_image.png');
+        const response = await request(app).patch(`/driver-api/v1/track-job-status`).set(apiHeader).field({ 'job_id': job_id, 'action': 'stop' }).attach('image', imageBuffer, 'test_image.png');
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
+    }, 10000);
+
+    test('test endpoint /driver-api/v1/track-job-status when job is stop reached successfully', async () => {
+        const response = await request(app).patch(`/driver-api/v1/track-job-status`).set(apiHeader).send({ 'job_id': job_id, 'action': 'stop' });
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+
+    }, 15000);
+
+    test('test endpoint /driver-api/v1/track-job-status when job is stop but image is required', async () => {
+        const response = await request(app).patch(`/driver-api/v1/track-job-status`).set(apiHeader).send({ 'job_id': job_id, 'action': 'stop' });
+        expect(response.body.code).toBe(216);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    test('test endpoint /driver-api/v1/track-job-status when job is stop resumed successfully', async () => {
+
+        const imageBuffer = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).patch(`/driver-api/v1/track-job-status`).set(apiHeader).field({ 'job_id': job_id, 'action': 'stop' }).attach('image', imageBuffer, 'test_image.png');
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+    }, 15000);
+
+    test('test endpoint /driver-api/v1/track-job-status when job is reached successfully', async () => {
+        const response = await request(app).patch(`/driver-api/v1/track-job-status`).set(apiHeader).send({ 'job_id': job_id, 'action': 'reached' });
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+    }, 15000);
+
+    test('test endpoint /driver-api/v1/track-job-status when job is delivered but image is required', async () => {
+        const response = await request(app).patch(`/driver-api/v1/track-job-status`).set(apiHeader).send({ 'job_id': job_id, 'action': 'delivered' });
+        expect(response.body.code).toBe(216);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    /*****************************************************************************************/
+    test('test endpoint /driver-api/v1/request-for-payout when any header missing or entered wrong', async () => {
+        const response = await request(app).patch(`/driver-api/v1/request-for-payout/${job_id}`).set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /driver-api/v1/request-for-payout when job id is invalid', async () => {
+        const response = await request(app).patch(`/driver-api/v1/request-for-payout/${job_id}a`).set(apiHeader);
+        expect(response.body.code).toBe(187);
+    });
+
+    test('test endpoint /driver-api/v1/request-for-payout when job is not complete and requesting for payout', async () => {
+        const response = await request(app).patch(`/driver-api/v1/request-for-payout/${job_id}`).set(apiHeader);
+        expect(response.body.code).toBe(221);
+    });
+
+    test('test endpoint /driver-api/v1/request-for-payout when any header missing or entered wrong', async () => {
+        const response = await request(app).patch(`/driver-api/v1/request-for-payout/${job_id}`).set({});
+        expect(response.body.code).toBe(100);
     });
 
     test('test endpoint /driver-api/v1/track-job-status when job is delivered successfully', async () => {
-        const response = await request(app).patch(`/driver-api/v1/track-job-status`).set(apiHeader).send({ 'job_id': job_id, 'action': 'delivered' });
+
+        const imageBuffer = fs.readFileSync(path.join(process.cwd(), '/src/__test__/test_pictures/test_image.png'));
+        const response = await request(app).patch(`/driver-api/v1/track-job-status`).set(apiHeader).field({ 'job_id': job_id, 'action': 'delivered' }).attach('image', imageBuffer, 'test_image.png');
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
+    }, 20000);
 
-    }, 10000);
+    test('test endpoint /driver-api/v1/request-for-payout when job is complete and requesting for payout', async () => {
+        const response = await request(app).patch(`/driver-api/v1/request-for-payout/${job_id}`).set(apiHeader);
+        expect(response.body.code).toBe(200);
+    });
+
+    test('test endpoint /driver-api/v1/request-for-payout when job is complete and already requested for payout', async () => {
+        const response = await request(app).patch(`/driver-api/v1/request-for-payout/${job_id}`).set(apiHeader);
+        expect(response.body.code).toBe(188);
+    });
 
 });
