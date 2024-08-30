@@ -468,7 +468,7 @@ class authApiService {
                 from: process.env.SMTP_FROM_MAIL, // sender address 
                 to: userData.email, // receiver email
                 subject: `Welcome to ${process.env.APP_NAME}`,
-                template: 'welcomeEmail', // the name of the template file i.e welcomeEmail.handlebars
+                template: 'welcomeEmailDriver', // the name of the template file i.e welcomeEmailDriver.handlebars
                 context: {
                     fullname: `${userData.first_name} ${userData.last_name}`,
                     admin_base_url: process.env.ASSETS_URL_BASE,
@@ -480,7 +480,9 @@ class authApiService {
             };
 
             this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
+                console.log('emailReturn', emailReturn);
                 if (emailReturn.emailReturn == true) {
+
                 }
 
             })
