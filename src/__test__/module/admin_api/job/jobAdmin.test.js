@@ -27,6 +27,7 @@ describe('Admin job test cases', () => {
         await BaseModel.truncateTable(tableConstants.C2C_JOBS);
         await BaseModel.truncateTable(tableConstants.C2C_JOB_ASSIGNMENTS);
         await BaseModel.truncateTable(tableConstants.C2C_JOB_TRACKS);
+        await BaseModel.truncateTable(tableConstants.C2C_REVIEWS_RATINGS);
         // await BaseModel.truncateTable(tableConstants.C2C_VEHICLE_INFOS);
 
     });
