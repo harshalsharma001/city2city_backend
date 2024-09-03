@@ -887,4 +887,49 @@ describe('Admin job test cases', () => {
 
     });
 
+    /*****************************************************************************************/
+    test('test endpoint /admin/create-job when job created successfully', async () => {
+        const category_type_id = await BaseModel.fetchFirstObj({ 'parent_id': 0, 'is_active': 1 }, tableConstants.C2C_CATEGORIES),
+            vehicle_type_id = await BaseModel.fetchFirstObj({ 'is_active': 1 }, tableConstants.C2C_VEHICLE_INFOS),
+            customer_id = await BaseModel.fetchFirstObj({ 'user_role': "customer", 'is_active': 1, 'is_deleted': 0 }, tableConstants.C2C_USERS),
+            // source_floor_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'floors' }, tableConstants.C2C_MASTER_DATA),
+            source_property_type_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'property_types' }, tableConstants.C2C_MASTER_DATA),
+            helper_id = await BaseModel.fetchFirstObj({ 'data_ref_key': 'helpers' }, tableConstants.C2C_MASTER_DATA);
+
+        var data = {
+            'category_type_id': await commonHelpers.encrypt(category_type_id.id),
+            'source_location': 'Indore',
+            'source_latitude': '22.7196',
+            'source_longitude': '75.8577',
+            // 'source_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_source_lift': 'true',
+            'destination_location': 'Ujjain',
+            'destination_latitude': '22.7196',
+            'destination_longitude': '75.8577',
+            // 'destination_floor_id': await commonHelpers.encrypt(source_floor_id.id),
+            'is_destination_lift': 'true',
+            'add_stop': '[]',
+            'category_json': '[{"is_custom_item": "1","category_id": null,"item_id": null,"item_name": "lamp","quantity": "3","width": "10","height": "20","depth": "10","unit_id": null,"estimated_weight": "30","estimated_weight_unit_id": null}]',
+            'vehicle_type_id': await commonHelpers.encrypt(vehicle_type_id.id),
+            'helper_id': await commonHelpers.encrypt(helper_id.id),
+            'availability_date': '2026-03-28',
+            'availability_time': '08:30:00',
+            'estimated_time': '180',
+            'is_packing': 'true',
+            'driver_id': driver_id,
+            'amount': 700,
+            'customer_id': await commonHelpers.encrypt(customer_id.id),
+            'source_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'destination_property_type_id': await commonHelpers.encrypt(source_property_type_id.id),
+            'total_distance': '60',
+            'page_no': 1,
+            'coupon_code': ''
+        };
+
+        const response = await request(app).post('/admin/create-job').set(apiHeader).send(data);
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
 });

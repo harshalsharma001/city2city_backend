@@ -20,11 +20,12 @@ describe('Customer job test cases', () => {
 
     /*****************************************************************************************/
     // Customer login
-    test('test endpoint /Customer-api/v1/login when enter correct email and login successfully', async () => {
+    test('test endpoint /customer-api/v1/login when enter correct email and login successfully', async () => {
         var data = { ...normalUserDetail }
-        let sendData = { signup_type: data.signup_type, email: 'aneha@mailinator.com', password: data.password };
 
-        const response = await request(app).post('/Customer-api/v1/login').set(apiHeader).send(sendData),
+        let sendData = { signup_type: data.signup_type, email: data.email, password: data.password };
+
+        const response = await request(app).post('/customer-api/v1/login').set(apiHeader).send(sendData),
             resBody = response.body;
         expect(resBody.code).toBe(200);
         apiHeader['access-token'] = response.body.data.token;
@@ -65,6 +66,71 @@ describe('Customer job test cases', () => {
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
 
+    });
+
+    /*****************************************************************************************/
+    test('test endpoint /customer-api/v1/track-job when any header missing or entered wrong', async () => {
+        const response = await request(app).get(`/customer-api/v1/track-job`).set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /customer-api/v1/track-job when job id is invalid', async () => {
+        const response = await request(app).get(`/customer-api/v1/track-job`).set(apiHeader).query({ 'job_id': job_id + 'a' })
+        expect(response.body.code).toBe(187);
+
+    });
+
+    test('test endpoint /customer-api/v1/track-job when job tracked successfully', async () => {
+        const response = await request(app).get(`/customer-api/v1/track-job`).set(apiHeader).query({ 'job_id': job_id })
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    /*****************************************************************************************/
+    test('test endpoint  /customer-api/v1/driver-last-location when any header missing or entered wrong', async () => {
+        const response = await request(app).get(` /customer-api/v1/driver-last-location`).set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint  /customer-api/v1/driver-last-location when job id is invalid', async () => {
+        const response = await request(app).get(` /customer-api/v1/driver-last-location`).set(apiHeader).query({ 'job_id': job_id })
+        expect(response.body.code).toBe(187);
+
+    });
+
+    test('test endpoint  /customer-api/v1/driver-last-location when customer fetch drivers last location for job successfully', async () => {
+        const response = await request(app).get(` /customer-api/v1/driver-last-location`).set(apiHeader).query({ 'job_id': job_id })
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    /*****************************************************************************************/
+    test('test endpoint /customer-api/v1/cancel-job when any header missing or entered wrong', async () => {
+        const response = await request(app).patch(`/customer-api/v1/cancel-job/${job_id}`).set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint /customer-api/v1/cancel-job when job id is invalid', async () => {
+        const response = await request(app).patch(`/customer-api/v1/cancel-job/${job_id}a`).set(apiHeader)
+        expect(response.body.code).toBe(187);
+
+    });
+
+    test('test endpoint /customer-api/v1/cancel-job when is cancelled by customer successfully', async () => {
+        const response = await request(app).patch(`/customer-api/v1/cancel-job/${job_id}`).set(apiHeader)
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    test('test endpoint /Customer-api/v1/job-list for pending list test success response', async () => {
+        const response = await request(app).get(`/Customer-api/v1/job-list`).set(apiHeader).query({ 'type': 'all' });
+
+        job_id = response.body.data.jobList[0].id;
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty('data');
     });
 
 });
