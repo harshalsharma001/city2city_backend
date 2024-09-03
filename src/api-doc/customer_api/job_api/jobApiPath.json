@@ -2849,6 +2849,174 @@
 					}
 				}
 			}
+		},
+		"driver-last-location": {
+			"summary": "Driver last location.",
+			"description": "Driver last location",
+			"tags": [
+				"Customer- Jobs"
+			],
+			"consumes": [
+				"application/json"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "query",
+					"name": "driver_id",
+					"description": "Please enter encrypted driver id.",
+					"example": "lejReJ",
+					"schema": {
+						"type": "string"
+					}
+				}
+			],
+			"responses": {
+				"200": {
+					"description": "When driver last location fetched successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
+											"data": {
+												"type": "object",
+												"example": {
+													"location": "bangali",
+													"latitude": 22.4579876,
+													"longitude": 75.9786456
+												}
+											}
+										}
+									},
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
+											"data": {
+												"type": "object",
+												"example": {
+													"location": "bangali",
+													"latitude": 22.4579876,
+													"longitude": 75.9786456
+												}
+											}
+										}
+									},
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
+											"data": {
+												"type": "object",
+												"example": {}
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api key is missing.",
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Driver does not exist",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 150
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 }
