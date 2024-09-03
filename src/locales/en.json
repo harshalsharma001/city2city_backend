@@ -24,6 +24,7 @@
 	"NOTIFY_CUSTOMER_CANCELLED_JOB": "has cancelled this job.",
 	"NOTIFY_JOB_AMOUNT_REFUNDED": "has refunded your job amount.",
 	"NOTIFY_JOB_RESCHEDULED": "has rescheduled your job.",
+	"NOTIFY_JOB_AMOUNT_UPDATED": "has changed your job amount.",
 	"NOTIFY_JOB_UNASSIGNED": "has unassigned job.",
 	"NOTIFY_NEW_DRIVER_SIGNUP": "has created account as driver.",
 	"NOTIFY_NEW_CUSTOMER_SIGNUP": "has created account as customer.",
