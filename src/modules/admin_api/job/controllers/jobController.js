@@ -56,7 +56,7 @@ class jobController {
 
     /** Create update job amount api  */
     async updateJobAmount(req, res, next) {
-        const returnData = await this.jobAdminService.updateJobAmount(req.params, req.body);
+        const returnData = await this.jobAdminService.updateJobAmount(req.params, req.body, req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 

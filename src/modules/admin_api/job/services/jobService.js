@@ -397,7 +397,7 @@ class jobService {
    Function to update job amount
    @requestData request req body
   */
-    async updateJobAmount(reqParam, requestData) {
+    async updateJobAmount(reqParam, requestData, reqUser) {
         try {
 
             // Decrypt the job_id from the request parameters
@@ -436,7 +436,7 @@ class jobService {
 
             await this.jobAdminModel.createObj(insertData, this.tableConstants.C2C_JOB_HISTORY);
 
-            let userData = await this.jobAdminModel.fetchFirstObj({ id: req.user.user_id }, this.tableConstants.C2C_ADMIN);
+            let userData = await this.jobAdminModel.fetchFirstObj({ id: reqUser.user_id }, this.tableConstants.C2C_ADMIN);
 
             if (jobData.driver_id) {
                 const notificationDataForDriver = {
