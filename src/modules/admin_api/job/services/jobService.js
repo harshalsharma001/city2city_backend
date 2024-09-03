@@ -397,7 +397,7 @@ class jobService {
    Function to update job amount
    @requestData request req body
   */
-    async updateJobAmount(reqParam, requestData) {
+    async updateJobAmount(reqParam, requestData, req) {
         try {
 
             // Decrypt the job_id from the request parameters
