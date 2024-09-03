@@ -28,9 +28,10 @@ class masterDataService {
         try {
 
             const refKey = requestData.ref_key.split(','),
-                for_admin = requestData.for_admin;
+                for_admin = requestData.for_admin,
+                list_type = requestData.list_type;
 
-            var masterData = await this.masterDataModel.fetchMasterDataList(refKey, for_admin, this.tableConstants.C2C_MASTER_DATA)
+            var masterData = await this.masterDataModel.fetchMasterDataList(refKey, for_admin, this.tableConstants.C2C_MASTER_DATA, list_type)
 
             const groupedObjects = {};
 
@@ -70,6 +71,7 @@ class masterDataService {
             const currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
                 vehicle_name = requestData.vehicle_name,
                 time = requestData.time,
+                size = requestData.size,
                 vehicle_description = requestData.vehicle_description;
 
             // Check user type
@@ -80,6 +82,7 @@ class masterDataService {
             /** Data for insert  **/
             let vehicleDataObj = {
                 'time': time,
+                'size': size,
                 'vehicle_description': vehicle_description,
                 'vehicle_name': vehicle_name
             };
@@ -199,28 +202,47 @@ class masterDataService {
        Function to fetch vehicle type data
        @userData
    */
-    async vehicleTypeList(userData) {
+    async vehicleTypeList(userData, req) {
         try {
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.ADMIN) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_DOES_NOT_PERMISSION")
             }
 
-            // Fetch vehicle type list based on the query conditions
-            const vehicleListData = await this.masterDataModel.getVehicleTypeList();
+            const list_type = req.query.list_type;
 
-            let vehicleList = {};
-            // Encrypt vehicle id
-            if (vehicleListData) {
-                vehicleList = vehicleListData.map((item) => ({
-                    ...item,
-                    // Encrypt vehicle id using commonHelpers
-                    id: this.commonHelpers.encrypt(item.id)
-                }));
-            }
+            // Fetch vehicle type list based on the query conditions
+            const vehicleListData = await this.masterDataModel.getVehicleTypeList({}, list_type);
+
+            for (let index = 0; index < vehicleListData.length; index++) {
+                const element = vehicleListData[index];
+                element.id = await this.commonHelpers.encrypt(element.id);
+
+                switch (element.size) {
+                    case 1:
+                        element.size = "Small";
+                        break;
+                    case 2:
+                        element.size = "Medium";
+                        break;
+                    case 3:
+                        element.size = "Large";
+                        break;
+                    case 4:
+                        element.size = "Extra Large";
+                        break;
+                    case 5:
+                        element.size = "Super Large";
+                        break;
+                    default:
+                        // Handle cases where the size is not 1-5, if necessary
+                        break;
+                }
+
+            };
 
             // return success response
-            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { vehicleList: vehicleList })
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { vehicleList: vehicleListData })
 
         } catch (error) {
             // Log any errors that occur
@@ -357,6 +379,7 @@ class masterDataService {
 
             // If any unexpected keys are present, return an error
             if (!allowedKeyName.includes(refKey)) {
+
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_KEY_NAME')
             }
 

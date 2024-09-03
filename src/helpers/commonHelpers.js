@@ -142,29 +142,47 @@ async function isValidJson(jsonData) {
   @param {} notificationData 
   @param {} sendPushNotification 
  */
-const setNotification = async (notificationData, sendPushNotification = true) => {
+const setNotification = async (notificationData, sendPushNotification = true, notificationType = false, notifyId) => {
 
     try {
+
         const currentTime = await DateTimeUtilObj.getCurrentTimeObjForDB(),
             whereUserId = {
                 "id": notificationData.sender_id
             };
+        var notificationId;
+        if (notificationType == false) {
 
-        // insert into users_notification insertData
-        const insertData = {
-            "sender_id": notificationData.sender_id,
-            "receiver_id": notificationData.receiver_id,
-            "sender_type": notificationData.sender_type,
-            "receiver_type": notificationData.receiver_type,
-            "type": notificationData.type,
-            "type_id": notificationData.type_id,
-            "title": notificationData.title,
-            "action": notificationData.action,
-            "description": notificationData.description,
-            "created_at": currentTime
-        };
-        const insertNotification = await baseModelObj.createObj(insertData, tableConstants.C2C_NOTIFICATIONS);
-        const notificationId = insertNotification[0];
+            // insert into users_notification insertData
+            const insertData = {
+                "sender_id": notificationData.sender_id,
+                "receiver_id": notificationData.receiver_id,
+                "sender_type": notificationData.sender_type,
+                "receiver_type": notificationData.receiver_type,
+                "type": notificationData.type,
+                "type_id": notificationData.type_id,
+                "title": notificationData.title,
+                "action": notificationData.action,
+                "description": notificationData.description,
+                "is_read": notificationData.is_read ? notificationData.is_read : commonConstants.NOTIFICATION_TYPE.UNREAD,
+                "created_at": currentTime
+            };
+
+            let receiverId = insertData.receiver_id;
+            if (notifyId == true) {
+                // notifyId == true;
+                delete insertData.receiver_id;
+                const insertNotification = await baseModelObj.createObj(insertData, tableConstants.C2C_NOTIFICATIONS);
+
+                notificationId = insertNotification[0];
+                insertData.receiver_id = receiverId
+            }
+            else {
+                const insertNotification = await baseModelObj.createObj(insertData, tableConstants.C2C_NOTIFICATIONS);
+                notificationId = insertNotification[0];
+            }
+
+        }
 
         //To send notification
         if (sendPushNotification) {
@@ -184,14 +202,24 @@ const setNotification = async (notificationData, sendPushNotification = true) =>
                     "id": notificationData.receiver_id
                 };
 
-            // fetch receiver detail receiver_info device_token, notification_enabled
-            const receiver_info = await baseModelObj.fetchObj(whereUserId, tableConstants.C2C_USERS);
-            const receiver_device_info = await baseModelObj.fetchObj({ 'user_id': notificationData.receiver_id }, tableConstants.C2C_USER_DEVICES);
-            const device_token = receiver_device_info[0].device_token,
-                notification_enabled = receiver_info[0].notification_enable;
+            if (notificationData.receiver_type == commonConstants.NOTIFICATION_USER_TYPE.ADMIN) {
+                // fetch receiver detail receiver_info device_token, notification_enabled
+                var receiver_info = await baseModelObj.fetchObj(whereUserId, tableConstants.C2C_ADMIN);
 
-            if (notification_enabled == commonConstants.NOTIFICATION_ENABLED && device_token != null && device_token != "" && notificationData.receiver_type != commonConstants.NOTIFICATION_USER_TYPE_ADMIN) {
+                var device_token = receiver_info[0].device_token,
+                    notification_enabled = commonConstants.NOTIFICATION_ENABLED;
+            } else {
+                // fetch receiver detail receiver_info device_token, notification_enabled
+                var receiver_info = await baseModelObj.fetchObj(whereUserId, tableConstants.C2C_USERS);
+                var receiver_device_info = await baseModelObj.fetchObj({ 'user_id': notificationData.receiver_id }, tableConstants.C2C_USER_DEVICES);
+
+                var device_token = receiver_device_info[0].device_token,
+                    notification_enabled = receiver_info[0].notification_enable;
+            }
+
+            if (notification_enabled == commonConstants.NOTIFICATION_ENABLED && device_token != null && device_token != "") {
                 let responseData = await FirebaseLibObj.sendNotification(device_token, notificationPayload);
+
             } else {
                 return notificationId;
             }
@@ -200,8 +228,34 @@ const setNotification = async (notificationData, sendPushNotification = true) =>
             return notificationId;
         }
     } catch (error) {
-        console.log(error);
         return error;
+    }
+}
+
+/**
+ * Generate a random numeric string based on the current time
+ * @param {number} length - Desired length of the output numeric string
+ * @param {string} [prefix=""] - Optional prefix to add to the beginning of the string
+ * @returns {string} A random numeric string derived from the current time
+ */
+async function generateRandomNumericStringFromTime(length, prefix = "") {
+    // Get the current time in milliseconds
+    const currentTime = new Date().getTime();
+
+    // Convert the current time to a string
+    let timeString = currentTime.toString();
+    timeString = timeString.split('').sort(() => Math.random() - 0.5).join('');
+
+    while (timeString.length < length) {
+        timeString += Math.floor(Math.random() * 10).toString();
+    }
+    let uniqueId = prefix + timeString.slice(0, length - prefix.length);
+
+    const uniqueIdCheck = await baseModelObj.fetchObjWithSingleRecord({ 'unique_id': uniqueId }, ['id'], tableConstants.C2C_USERS);
+    if (uniqueIdCheck) {
+        await generateRandomNumericStringFromTime(length, prefix);
+    } else {
+        return await uniqueId;
     }
 }
 
@@ -216,7 +270,8 @@ const commonHelpers = {
     prepareResponse,
     isValidJson,
     getRandomString,
-    setNotification
+    setNotification,
+    generateRandomNumericStringFromTime
 }
 
 export default commonHelpers

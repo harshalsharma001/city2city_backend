@@ -20,8 +20,6 @@ class tutorialModel extends BaseModel {
     //         result.where('name', where)
     //             .first()
     //     }
-
-    //     // console.log("result", result.toString());
     //     return result.then((res) => {
     //         return res;
     //     })
@@ -34,7 +32,7 @@ class tutorialModel extends BaseModel {
             .whereRaw(`JSON_CONTAINS(videos, ${jsonSearch}, '$')`)
             .andWhere(where)
             .first()
-        console.log("result", result.toString());
+       
         return result.then((res) => {
             return res;
         })

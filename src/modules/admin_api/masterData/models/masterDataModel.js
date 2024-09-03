@@ -9,12 +9,16 @@ class masterDataModel extends BaseModel {
         this.tableConstants = tableConstants;
     }
 
-    async fetchMasterDataList(refKey, for_admin, tableName) {
+    async fetchMasterDataList(refKey, for_admin, tableName, list_type = 'inactive') {
         var prepQuery = this.db(tableName)
             .select('id', 'data_ref_key', 'value_name', 'time', 'value_code')
             .whereIn('data_ref_key', refKey);
+            
         if (for_admin == 'true') {
             prepQuery.orderBy('id', 'desc')
+            // if (list_type == 'active') {
+            //     prepQuery.where('is_active', this.commonConstants.STATUS.ACTIVE)
+            // }
         } else {
             prepQuery.andWhere('is_active', this.commonConstants.STATUS.ACTIVE)
                 .orderBy('value_name', 'asc')
@@ -29,7 +33,7 @@ class masterDataModel extends BaseModel {
         function to fetch vehicle list
         @query  where condition
     */
-    async getVehicleTypeList(query = {}) {
+    async getVehicleTypeList(query = {}, list_type = 'inactive') {
         const folderPath = this.commonConstants.VEHICLE_TYPE.FILE_UPLOAD_PATH;
 
         // Define the columns to be selected
@@ -38,6 +42,7 @@ class masterDataModel extends BaseModel {
             "vehicle_name",
             "vehicle_description",
             "time",
+            "size",
             "is_active",
             this.db.raw(`IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', vehicle_image), vehicle_image) AS vehicle_image`)
         ];
@@ -45,7 +50,11 @@ class masterDataModel extends BaseModel {
         const res = this.db(`${this.tableConstants.C2C_VEHICLE_INFOS}`)
             .select(column)
             .where(query)
-            .orderBy("created_at", "DESC");
+            .orderBy("created_at", "DESC")
+            
+            if (list_type == 'active') {
+                res.where('is_active', this.commonConstants.STATUS.ACTIVE)
+            }
 
         const result = await res;
         return result;

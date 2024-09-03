@@ -22,7 +22,8 @@
                                 "last_name",
                                 "dial_code",
                                 "phone_number",
-                                "country_code"
+                                "country_code",
+                                "email"
                             ],
                             "properties": {
                                 "first_name": {
@@ -77,6 +78,20 @@
                                     "type": "string",
                                     "format": "binary",
                                     "description": "Please upload a file with one of the following extensions: .jpg, .jpeg, .gif, .png, .webp(MAX-10MB)"
+                                },
+                                "email": {
+                                    "type": "string",
+                                    "description": "Enter email (minLength : 50, maxLength : 100 )",
+                                    "example": "customer@mailinator.com",
+                                    "minLength": 5,
+                                    "maxLength": 100,
+                                    "format": "email",
+                                    "errorMessage": {
+                                        "type": "The email field must be a string",
+                                        "minLength": "Email should have minimum 5 characters.",
+                                        "maxLength": "Email may have maximum 100 characters.",
+                                        "format": "Invalid email format."
+                                    }
                                 },
                                 "country_code": {
                                     "type": "string",
@@ -1062,6 +1077,16 @@
                                 "description"
                             ],
                             "properties": {
+                                "support_category_id": {
+                                    "type": "string",
+                                    "minLength": 5,
+                                    "maxLength": 10,
+                                    "errorMessage": {
+                                        "type": "The category id field must be a string",
+                                        "minLength": "Category id should have minimum 5 characters.",
+                                        "maxLength": "Category id may have maximum 10 characters."
+                                    }
+                                },
                                 "title": {
                                     "type": "string",
                                     "description": "Enter title (minLength : 2, maxLength: 50)",

@@ -93,7 +93,7 @@
 				{
 					"in": "query",
 					"name": "filter_by_job_status",
-					"description": "Select job status (pending,inprogress,complete,cancel_driver,cancel_customer)",
+					"description": "Select job status (pending,inprogress,complete,cancel_driver,cancel_customer,cancel_by_admin)",
 					"required": false,
 					"schema": {
 						"type": "enum",
@@ -737,6 +737,27 @@
 									"errorMessage": {
 										"type": "The coupon_code field must be a string"
 									}
+								},
+								"custom_job": {
+									"type": "boolean",
+									"description": "If admin update amount & commission and send request to multiple drivers then send true",
+									"errorMessage": {
+										"type": "Custom job field must be a boolean"
+									}
+								},
+								"amount": {
+									"type": "number",
+									"example": "700",
+									"errorMessage": {
+										"type": "The amount field must be a number"
+									}
+								},
+								"commission": {
+									"type": "number",
+									"example": "2",
+									"errorMessage": {
+										"type": "The commission field must be a number"
+									}
 								}
 							}
 						}
@@ -1040,10 +1061,11 @@
 								"availability_time",
 								"estimated_time",
 								"is_packing",
-								"driver_id",
+								"custom_job",
 								"helper_id",
 								"amount",
-								"total_distance"
+								"total_distance",
+								"customer_id"
 							],
 							"properties": {
 								"category_type_id": {
@@ -1063,6 +1085,24 @@
 									"errorMessage": {
 										"type": "The source location field must be a string",
 										"minLength": "Source location should have minimum 2 characters"
+									}
+								},
+								"source_city": {
+									"type": "string",
+									"minLength": 2,
+									"example": "Pune",
+									"errorMessage": {
+										"type": "The source city field must be a string",
+										"minLength": "Source city should have minimum 2 characters"
+									}
+								},
+								"source_postal_code": {
+									"type": "string",
+									"minLength": 2,
+									"example": "452012",
+									"errorMessage": {
+										"type": "The source postal code field must be a string",
+										"minLength": "Source postal code should have minimum 2 characters"
 									}
 								},
 								"source_latitude": {
@@ -1105,6 +1145,24 @@
 									"errorMessage": {
 										"type": "The  destination location field must be a string",
 										"minLength": "Destination location should have minimum 2 characters"
+									}
+								},
+								"destination_city": {
+									"type": "string",
+									"minLength": 2,
+									"example": "Pune",
+									"errorMessage": {
+										"type": "The destination city field must be a string",
+										"minLength": "Destination city should have minimum 2 characters"
+									}
+								},
+								"destination_postal_code": {
+									"type": "string",
+									"minLength": 2,
+									"example": "452012",
+									"errorMessage": {
+										"type": "The destination postal code field must be a string",
+										"minLength": "Destination postal code should have minimum 2 characters"
 									}
 								},
 								"destination_latitude": {
@@ -1249,11 +1307,41 @@
 										"type": "The driver id field must be a string"
 									}
 								},
+								"custom_job": {
+									"type": "boolean",
+									"description": "If admin update amount & commission and send request to multiple drivers then send true",
+									"errorMessage": {
+										"type": "Custom job field must be a boolean"
+									}
+								},
 								"amount": {
 									"type": "number",
 									"example": "700",
 									"errorMessage": {
 										"type": "The amount field must be a number"
+									}
+								},
+								"commission": {
+									"type": "number",
+									"example": "2",
+									"errorMessage": {
+										"type": "The commission field must be a number"
+									}
+								},
+								"multiple_driver_id": {
+									"example": "lejRej,mejreH",
+									"type": "string",
+									"description": "Enter multiple driver id ",
+									"errorMessage": {
+										"type": "The multiple driver id field must be a string"
+									}
+								},
+								"customer_id": {
+									"example": "lejRej",
+									"type": "string",
+									"description": "Enter customer id (get from customer list api)",
+									"errorMessage": {
+										"type": "The customer id field must be a string"
 									}
 								},
 								"source_property_type_id": {
@@ -1944,7 +2032,8 @@
 						"schema": {
 							"type": "object",
 							"required": [
-								"amount"
+								"amount",
+								"commission"
 							],
 							"properties": {
 								"amount": {
@@ -1952,6 +2041,13 @@
 									"example": "0.5",
 									"errorMessage": {
 										"type": "The amount field must be a number"
+									}
+								},
+								"commission": {
+									"type": "number",
+									"example": "2",
+									"errorMessage": {
+										"type": "The commission field must be a number"
 									}
 								}
 							}
@@ -2327,6 +2423,794 @@
 											"code": {
 												"type": "integer",
 												"example": 230
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"unassign-job": {
+			"summary": "Unassign job",
+			"description": "This API used to unassign job to driver.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "path",
+					"name": "job_id",
+					"required": true,
+					"description": "job_id (encrypted)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					}
+				}
+			],
+			"responses": {
+				"200": {
+					"description": "When job unassigned to driver successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid job id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Job is inprogress now you cant unassign job.",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 253
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"refund-job-amount": {
+			"summary": "Refund job amount",
+			"description": "This API used to refund job amount to customer.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "path",
+					"name": "job_id",
+					"required": true,
+					"description": "job_id (encrypted)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					}
+				}
+			],
+			"responses": {
+				"200": {
+					"description": "When refunded job amount successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid job id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Job is not cancelled by customer.",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 263
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"reschedule-job": {
+			"summary": "reschedule job",
+			"description": "This API used to reschedule job.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "path",
+					"name": "job_id",
+					"required": true,
+					"description": "job_id (encrypted)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					}
+				}
+			],
+			"requestBody": {
+				"content": {
+					"multipart/form-data": {
+						"schema": {
+							"type": "object",
+							"required": [
+								"availability_date",
+								"availability_time"
+							],
+							"properties": {
+								"availability_date": {
+									"type": "string",
+									"format": "date",
+									"example": "2024-03-28",
+									"errorMessage": {
+										"type": "The availability date field must be a string",
+										"format": "The availability date field must match format YYYY-MM-DD"
+									}
+								},
+								"availability_time": {
+									"type": "string",
+									"example": "11:30:00",
+									"minLength": 1,
+									"maxLength": 20,
+									"errorMessage": {
+										"type": "The estimated arrival time field must be a string",
+										"minLength": "Estimated arrival time should have minimum 1 characters.",
+										"maxLength": "Estimated arrival time may have maximum 20 characters."
+									}
+								}
+							}
+						}
+					}
+				},
+				"required": true
+			},
+			"responses": {
+				"200": {
+					"description": "When rescheduled job successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid job id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Can't reschedule this job.",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 264
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"driver-shuffling-list": {
+			"summary": "Driver shuffling list",
+			"description": "This API used to get driver shuffling list.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "path",
+					"name": "job_id",
+					"required": true,
+					"description": "job_id (encrypted)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					}
+				}
+			],
+			"requestBody": {
+				"content": {
+					"multipart/form-data": {
+						"schema": {
+							"type": "object",
+							"required": [
+								"new_location",
+								"new_latitude",
+								"new_longitude"
+							],
+							"properties": {
+								"new_location": {
+									"type": "string",
+									"minLength": 2,
+									"example": "pipliyahana indore",
+									"errorMessage": {
+										"type": "The new location field must be a string",
+										"minLength": "new location should have minimum 2 characters"
+									}
+								},
+								"new_latitude": {
+									"type": "string",
+									"example": "22.7196",
+									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+									"errorMessage": {
+										"type": "The new latitude field must be a string",
+										"pattern": "new latitude not valid"
+									}
+								},
+								"new_longitude": {
+									"type": "string",
+									"example": "75.8577",
+									"pattern": "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+									"errorMessage": {
+										"type": "The new longitude field must be a string",
+										"pattern": "new longitude not valid"
+									}
+								}
+							}
+						}
+					}
+				},
+				"required": true
+			},
+			"responses": {
+				"200": {
+					"description": "When driver shuffling list displayed successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									},
+									"data": {
+										"type": "object",
+										"example": [
+											{
+												"image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/HsWIozkt2r.webp",
+												"email": "suXXXXXXXXXXXXXXXXXX@gmail.com",
+												"id": "QbYKez",
+												"first_name": "suraj",
+												"last_name": "Ample",
+												"dial_code": "44",
+												"phone_number": "xx8494",
+												"vehicle_name": "Luton Van",
+												"rating": {
+													"average_rating": "0",
+													"rating_count": "0"
+												},
+												"assigned_driver": 0,
+												"amount": "255.70",
+												"discount": 0,
+												"coupon_code": "",
+												"coupon_code_value": "",
+												"total_amount": 255.7,
+												"extra_per_hours_price": "127.85",
+												"currency_code": "GBP",
+												"currency_symbol": "£",
+												"jobs_booked": 0
+											}
+										]
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid job id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"driver-shuffling-process": {
+			"summary": "Driver shuffling process",
+			"description": "This API used to get driver shuffling process.",
+			"tags": [
+				"Admin- Job"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "path",
+					"name": "job_id",
+					"required": true,
+					"description": "job_id (encrypted)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					}
+				}
+			],
+			"requestBody": {
+				"content": {
+					"multipart/form-data": {
+						"schema": {
+							"type": "object",
+							"required": [
+								"driver_id"
+							],
+							"properties": {
+								"driver_id": {
+									"type": "string",
+									"example": "lejRej",
+									"description": "Please enter driver id (encrypted)"
+								}
+							}
+						}
+					}
+				},
+				"required": true
+			},
+			"responses": {
+				"200": {
+					"description": "When driver shuffling process done successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid job id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Invalid driver id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 150
 											},
 											"data": {}
 										}

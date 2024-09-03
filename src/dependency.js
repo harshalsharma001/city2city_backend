@@ -76,7 +76,7 @@ container.register({
 container.register({
   adminProfileController: asClass(require('./modules/admin_api/profile/controllers/profileController')).singleton(),
   adminProfileService: asClass(require('./modules/admin_api/profile/services/profileService')).singleton(),
-  profileModel: asClass(require('./modules/admin_api/profile/models/profileModel')).singleton()
+  adminProfileModel: asClass(require('./modules/admin_api/profile/models/profileModel')).singleton()
 });
 
 // Job api related classes 
@@ -88,7 +88,10 @@ container.register({
 
 // Notification api related classes 
 container.register({
-  adminNotificationController: asClass(require('./modules/admin_api/notification/controllers/notificationController')).singleton()
+  adminNotificationController: asClass(require('./modules/admin_api/notification/controllers/notificationController')).singleton(),
+  notificationController: asClass(require('./modules/admin_api/notification/controllers/notificationController')).singleton(),
+  notificationService: asClass(require('./modules/admin_api/notification/services/notificationService')).singleton(),
+  // notificationModel: asClass(require('./modules/admin_api/notification/models/notificationModel')).singleton()
 });
 
 // customer master api related classes 
@@ -129,9 +132,9 @@ container.register({
 
 // profile data module related classes
 container.register({
-  profileController: asClass(require('./modules/customer_api/v1/profile/controllers/profileController')).singleton(),
+  customerProfileController: asClass(require('./modules/customer_api/v1/profile/controllers/profileController')).singleton(),
   customerProfileService: asClass(require('./modules/customer_api/v1/profile/services/customerProfileService')).singleton(),
-  profileModel: asClass(require('./modules/customer_api/v1/profile/models/profileModel')).singleton()
+  customerProfileModel: asClass(require('./modules/customer_api/v1/profile/models/profileModel')).singleton()
 });
 
 // Notification api related classes 

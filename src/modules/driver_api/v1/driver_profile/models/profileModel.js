@@ -76,7 +76,7 @@ class profileModel extends BaseModel {
          function to fetch driver vehicle list
          @query  where condition
      */
-    async getVehicleList(query, offset, limit = 10) {
+    async getVehicleList(query, offset, limit = 10, detail = 0) {
         const folderPath = this.commonConstants.VEHICLE.FILE_UPLOAD_PATH;
 
         // Define the columns to be selected
@@ -98,9 +98,15 @@ class profileModel extends BaseModel {
             .innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as v`, "v.id", "uv.vehicle_type_id")
             .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md`, "md.id", "uv.colour_id")
             .where(query)
-            .offset(offset)
-            .limit(limit)
-            .orderBy("uv.created_at", "DESC");
+        if (detail == 0) {
+
+            res.offset(offset)
+            res.limit(limit)
+        }
+        if (detail == 1) {
+            res.first()
+        }
+        res.orderBy("uv.created_at", "DESC")
 
 
         const result = await res;

@@ -17,6 +17,12 @@ class b2bEnquiryController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    // Reply B2bEnquiry controller
+    async replyEnquiry(req, res, next) {
+        const returnData = await this.b2bEnquiryService.replyEnquiry(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 }
 
 module.exports = b2bEnquiryController;

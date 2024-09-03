@@ -27,11 +27,11 @@ const schema = {
         },
         full_name: {
             type: "string",
-            minLength: 3,
+            minLength: 2,
             maxLength: 50,
             errorMessage: {
                 type: "The full name field must be a string",
-                minLength: "full name should have minimum 3 characters.",
+                minLength: "full name should have minimum 2 characters.",
                 maxLength: "full name may have maximum 50 characters."
             }
         },
@@ -75,6 +75,22 @@ const schema = {
                 type: 'The phone number field must be a string',
                 minLength: 'Phone number should have minimum 5 digits.',
                 maxLength: 'Phone number may have maximum 15 digits.'
+            },
+        },
+        company_name: {
+            type: "string",
+            maxLength: 50,
+            errorMessage: {
+                type: 'The company name field must be a string',
+                maxLength: 'Company name may have maximum 50 digits.'
+            },
+        },
+        estimated_stops: {
+            type: "string",
+            maxLength: 25,
+            errorMessage: {
+                type: 'The estimated stops field must be a string',
+                maxLength: 'Estimated stops may have maximum 25 digits.'
             },
         },
     },

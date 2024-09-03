@@ -16,6 +16,16 @@ class jobModel extends BaseModel {
         if (count === 1) {
             result
                 .count(`${tableName}.id as job_count`)
+                .select(
+                    `${tableName}.source_location as source_location`,
+                    `${tableName}.destination_location as destination_location`,
+                    `customer.first_name as customer_first_name`,
+                    `customer.last_name as customer_last_name`,
+                    `driver.first_name as driver_first_name`,
+                    `driver.last_name as driver_last_name`
+                )
+                .leftJoin(`${this.tableConstants.C2C_USERS} as driver`, `driver.id`, `${tableName}.driver_id`)
+                .leftJoin(`${this.tableConstants.C2C_USERS} as customer`, `customer.id`, `${tableName}.user_id`)
                 .leftJoin(
                     this.db.raw(`(SELECT job_id, MAX(id) as latest_track_id FROM ${self.tableConstants.C2C_JOB_TRACKS} GROUP BY job_id) as latest_track`),
                     'latest_track.job_id',
@@ -34,8 +44,13 @@ class jobModel extends BaseModel {
         } else {
             result.select(
                 `${tableName}.id`,
-                `${tableName}.source_location`,
-                `${tableName}.destination_location`,
+                `${tableName}.source_location as source_location`,
+                `${tableName}.destination_location as destination_location`,
+                `new_location`,
+                `source_city`,
+                `source_postal_code`,
+                `destination_city`,
+                `destination_postal_code`,
                 `${tableName}.availability_date as date`,
                 `${tableName}.payment_status`,
                 `${tableName}.add_stop as stops`,
@@ -62,7 +77,6 @@ class jobModel extends BaseModel {
                     q.on(`job_track.id`, '=', self.db.raw(`(SELECT MAX(id) FROM ${self.tableConstants.C2C_JOB_TRACKS} WHERE job_id = ${tableName}.id)`));
                 })
                 .orderBy(`${tableName}.id`, 'desc')
-                .groupBy(`${tableName}.id`)
                 .limit(limit)
                 .offset(offset)
 
@@ -72,38 +86,42 @@ class jobModel extends BaseModel {
 
         }
 
+        result.groupBy(`${tableName}.id`)
+
         //For driver job list
         if (list_for == 1) {
             result.where('driver_id', driver_id);
             if (search) {
-                result.where(builder => {
-                    builder.where(`${tableName}.source_location`, 'like', `%${search}%`)
-                        .orWhere(`${tableName}.destination_location`, 'like', `%${search}%`)
-                        .orHaving(`customer_first_name`, 'like', `%${search}%`)
-                        .orHaving(`customer_last_name`, 'like', `%${search}%`)
-                })
+                result.havingRaw('source_location like ?', [`%${search}%`])
+                    .orHavingRaw('destination_location like ?', [`%${search}%`])
+                    .orHavingRaw('customer_first_name like ?', [`%${search}%`])
+                    .orHavingRaw('customer_last_name like ?', [`%${search}%`])
+                    .orHavingRaw('CONCAT(customer_first_name, " ", customer_last_name) like ?', [`%${search}%`]);
             }
         } //For customer job list
         else if (list_for == 2) {
             result.where('user_id', customer_id);
             if (search) {
-                result.where(builder => {
-                    builder.where(`${tableName}.source_location`, 'like', `%${search}%`)
-                        .orWhere(`${tableName}.destination_location`, 'like', `%${search}%`)
-                        .orHaving(`driver_first_name`, 'like', `%${search}%`)
-                        .orHaving(`driver_last_name`, 'like', `%${search}%`)
-                })
+                if (search) {
+                    result.havingRaw('source_location like ?', [`%${search}%`])
+                        .orHavingRaw('destination_location like ?', [`%${search}%`])
+                        .orHavingRaw('driver_first_name like ?', [`%${search}%`])
+                        .orHavingRaw('driver_last_name like ?', [`%${search}%`])
+                        .orHavingRaw('CONCAT(driver_first_name, " ", driver_last_name) like ?', [`%${search}%`]);
+                }
             }
         } else {
             if (search) {
-                result.where(builder => {
-                    builder.where(`${tableName}.source_location`, 'like', `%${search}%`)
-                        .orWhere(`${tableName}.destination_location`, 'like', `%${search}%`)
-                        .orHaving(`customer_first_name`, 'like', `%${search}%`)
-                        .orHaving(`customer_last_name`, 'like', `%${search}%`)
-                        .orHaving(`driver_first_name`, 'like', `%${search}%`)
-                        .orHaving(`driver_last_name`, 'like', `%${search}%`)
-                })
+                if (search) {
+                    result.havingRaw('source_location like ?', [`%${search}%`])
+                        .orHavingRaw('destination_location like ?', [`%${search}%`])
+                        .orHavingRaw('customer_first_name like ?', [`%${search}%`])
+                        .orHavingRaw('customer_last_name like ?', [`%${search}%`])
+                        .orHavingRaw('driver_first_name like ?', [`%${search}%`])
+                        .orHavingRaw('driver_last_name like ?', [`%${search}%`])
+                        .orHavingRaw('CONCAT(customer_first_name, " ", customer_last_name) like ?', [`%${search}%`])
+                        .orHavingRaw('CONCAT(driver_first_name, " ", driver_last_name) like ?', [`%${search}%`]);
+                }
             }
         }
 
@@ -119,10 +137,9 @@ class jobModel extends BaseModel {
             result.where(`${tableName}.job_status`, filter_by_job_status);
         }
 
-        console.log(result.toString());
         return result.then((res) => {
             if (count === 1) {
-                return res.length == 0 ? 0 : res[0].job_count
+                return res.length == 0 ? 0 : res.length
             } else {
                 return res
             }
@@ -141,12 +158,19 @@ class jobModel extends BaseModel {
                 `${tableName}.source_location`,
                 `${tableName}.source_latitude`,
                 `${tableName}.source_longitude`,
+                `new_location`,
+                `new_latitude`,
+                `new_longitude`,
+                `source_city`,
+                `source_postal_code`,
                 `md1.value_name as source_property`,
                 `md2.value_name as source_floor_name`,
                 `${tableName}.is_source_lift`,
                 `${tableName}.destination_location`,
                 `${tableName}.destination_latitude`,
                 `${tableName}.destination_longitude`,
+                `destination_city`,
+                `destination_postal_code`,
                 `md3.value_name as destination_property`,
                 `md4.value_name as destination_floor_name`,
                 `${tableName}.is_destination_lift`,
@@ -168,6 +192,9 @@ class jobModel extends BaseModel {
                 `driver.email as driver_email`,
                 this.db.raw(`CASE WHEN driver.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', driver.image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS driver_profile_image`),
                 `${tableName}.amount`,
+                `estimated_time`,
+                `driver_id`,
+                `total_distance`,
                 `payment_summary`,
                 `payment_release`,
                 `request_status`,
@@ -177,8 +204,8 @@ class jobModel extends BaseModel {
                 .where(`${tableName}.id`, job_id)
                 .leftJoin(`${this.tableConstants.C2C_MASTER_DATA} as md1`, `md1.id`, `${tableName}.source_property_type_id`)
                 .leftJoin(`${this.tableConstants.C2C_MASTER_DATA} as md2`, `md2.id`, `${tableName}.source_floor_id`)
-                .leftJoin(`${this.tableConstants.C2C_MASTER_DATA} as md3`, `md1.id`, `${tableName}.destination_property_type_id`)
-                .leftJoin(`${this.tableConstants.C2C_MASTER_DATA} as md4`, `md2.id`, `${tableName}.destination_floor_id`)
+                .leftJoin(`${this.tableConstants.C2C_MASTER_DATA} as md3`, `md3.id`, `${tableName}.destination_property_type_id`)
+                .leftJoin(`${this.tableConstants.C2C_MASTER_DATA} as md4`, `md4.id`, `${tableName}.destination_floor_id`)
                 .leftJoin(`${this.tableConstants.C2C_MASTER_DATA} as helper`, `helper.id`, `${tableName}.helper_id`)
                 .leftJoin(`${this.tableConstants.C2C_VEHICLE_INFOS} as veh`, `veh.id`, `${tableName}.vehicle_type_id`)
                 .leftJoin(`${this.tableConstants.C2C_CATEGORIES} as ct`, `ct.id`, `${tableName}.category_id`)

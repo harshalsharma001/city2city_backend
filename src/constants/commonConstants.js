@@ -13,11 +13,15 @@ const commonConstants = {
     DB_DATE_FORMAT: "YYYY-MM-DD HH:mm:ss", // Used in dateTime library
     EMAIL_TEMPLATE_URL: process.env.EMAIL_TEMPLATES || "./src/emails/", // Dynamic email templates path
     PASSWORD_SALT_ROUNDS: 10, // Ensure secure handling
+    LIST_LIMIT: 10,
     SIGNUP_TYPE: {
         NORMAL: 'normal',
         SOCIAL: 'social',
     },
-
+    REPLY_TYPE: {
+        SUPPORT: 'support',
+        ENQUIRY: 'enquiry'
+    },
 
     USER_TYPE: {
         CUSTOMER: 'customer',
@@ -40,7 +44,8 @@ const commonConstants = {
     },
 
     PARENTID: 0,
-
+    DELETED_ACCOUNT: "deleted_account",
+    ACTIVE_ACCOUNT: "active",
     STATUS: {
         NO: 0,
         YES: 1,
@@ -68,12 +73,12 @@ const commonConstants = {
 
 
     VEHICLE: {
-        MAX_ALLOW_SIZE: 10485760, // 10MB
+        MAX_ALLOW_SIZE: 5242880, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp"],
         FILE_UPLOAD_PATH: "vehicle"
     },
     ADMIN_CONSTANT: {
-        MAX_ALLOW_SIZE: 10485760, // 10MB
+        MAX_ALLOW_SIZE: 5242880, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp"],
         FILE_UPLOAD_PATH: "admin"
     },
@@ -94,7 +99,7 @@ const commonConstants = {
 
 
     DOCUMENTS: {
-        MAX_ALLOW_SIZE: 10485760, // 10MB
+        MAX_ALLOW_SIZE: 5242880, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".png", ".webp", ".pdf"],
         FILE_UPLOAD_PATH: "documents",
         ALLOW_FILES: ['driving_lincence', 'goods_in_transit_insurance', 'hire_reward_insurance', 'public_liability_insurance'],
@@ -217,7 +222,7 @@ const commonConstants = {
         }
     },
     USER_PROFILE: {
-        MAX_ALLOW_SIZE: 10485760, // 10MB
+        MAX_ALLOW_SIZE: 5242880, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
         FILE_UPLOAD_PATH: "profile"
     },
@@ -233,7 +238,7 @@ const commonConstants = {
         ALL: "all"
     },
     DEFAULT_REDIUS: 300,
-
+    DEFAULT_RADIUS_FOR_DRIVER: 30,
     TIME_FRAME: 30,
 
     JOB_DIRECT_STATUS: {
@@ -247,17 +252,23 @@ const commonConstants = {
         STRIPE: 1,
         PAYPAL: 2
     },
-
+    PAYMENT_STATUS_SUCCEEDED: 'succeeded',
     JOB_TRACK_ACTION: {
         START: 'start',
         PICKUP: 'pickup',
         ONTHEWAY: 'on-the-way',
         REACHED: 'reached',
-        DELIVERED: 'delivered'
+        DELIVERED: 'delivered',
+        STOP: 'stop'
+    },
+
+    STOP_TYPE: {
+        REACHED: 'reached',
+        RESUME: 'resume'
     },
 
     JOB_TRACK: {
-        MAX_ALLOW_SIZE: 10485760, // 10MB
+        MAX_ALLOW_SIZE: 5242880, // 10MB
         ALLOW_EXTENSIONS: [".jpg", ".jpeg", ".gif", ".png", ".webp"],
         IMAGE_LIMIT: 5,
         FILE_UPLOAD_PATH: "job_track"
@@ -276,12 +287,20 @@ const commonConstants = {
     NOTIFICATION_USER_TYPE: {
         ADMIN: 0,
         DRIVER: 1,
-        CUSTOMER: 2
+        CUSTOMER: 2,
+        TYPE_ALL: 3,
+        BROADCAST: 3
     },
     NOTIFICATION_TYPE: {
         JOB: 1,
-        PAYMENT: 2,
+        USER: 2,
         BROADCAST: 3,
+        VEHICLE: 4,
+        PAYMENT: 5,
+        OTHER: 6,
+        ACTION_BROADCAST: "broadcast_notification",
+        READ: 1,
+        UNREAD: 0
     },
     COUPON_TYPE_FLAT: 1,
     COUPON_TYPE_PERCENT: 2,
@@ -292,7 +311,19 @@ const commonConstants = {
     TUTORIAL_PATH: "tutorial_videos",
     VIDEO_EXTENTIONS: [".mp4", ".avi", ".mov", ".wmv", ".mkv", ".flv", ".m4v", ".mpg", ".mpeg", ".3gp", ".webm", ".rmvb", ".ogg", ".vob", ".m2ts", ".mts", ".divx"],
     MAX_VIDEO_LIMIT: 3,
-    MINIMUM_VIDEO_LIMIT: 2
+    MINIMUM_VIDEO_LIMIT: 2,
+    JOB_HISTORY_TYPE: {
+        CANCELJOB: "cancel-job",
+        PRICE_UPDATE: "price-update"
+    },
+    SERVICE_TYPE: {
+        CATEGORY: "category",
+        NO_HELP_REQUIRED: "no_help_required",
+        DRIVER_HELPER: "driver_helper",
+        DRIVER_ASSISTANCE: "driver_assistance",
+        DRIVER_2_HELPER: "driver_2_helper",
+        PACKING: "packing"
+    }
 
 };
 

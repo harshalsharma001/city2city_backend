@@ -31,6 +31,15 @@
                     "schema": {
                         "type": "string"
                     }
+                },
+                {
+                    "in": "query",
+                    "name": "list_type",
+                    "required": false,
+                    "description": "To get deleted account give here 'deleted_account' or 'active' to get active any other value or empty would be considered normal account",
+                    "schema": {
+                        "type": "string"
+                    }
                 }
             ],
             "responses": {
@@ -270,6 +279,224 @@
                 }
             }
         },
+        "create-guest-customer": {
+            "summary": "Create guest customer API.",
+            "description": "Create guest customer",
+            "tags": [
+                "Admin- Customer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "first_name",
+                                "last_name",
+                                "email",
+                                "dial_code",
+                                "phone_country_code",
+                                "phone_num"
+                            ],
+                            "properties": {
+                                "first_name": {
+                                    "type": "string",
+                                    "description": "Enter first name (minLength : 2, maxLength : 50 )",
+                                    "example": "customer",
+                                    "minLength": 2,
+                                    "maxLength": 50,
+                                    "errorMessage": {
+                                        "type": "The name field must be a string",
+                                        "minLength": "First name should have minimum 2 characters",
+                                        "maxLength": "Name may have maximum 50 characters."
+                                    }
+                                },
+                                "last_name": {
+                                    "type": "string",
+                                    "description": "Enter last name (minLength : 2, maxLength : 50 )",
+                                    "example": "singh",
+                                    "minLength": 2,
+                                    "maxLength": 50,
+                                    "errorMessage": {
+                                        "type": "The name field must be a string",
+                                        "minLength": "Last name should have minimum 2 characters",
+                                        "maxLength": "Name may have maximum 50 characters."
+                                    }
+                                },
+                                "email": {
+                                    "type": "string",
+                                    "description": "Enter email (minLength : 50, maxLength : 100 )",
+                                    "example": "customer@mailinator.com",
+                                    "minLength": 5,
+                                    "maxLength": 100,
+                                    "format": "email",
+                                    "errorMessage": {
+                                        "type": "The email field must be a string",
+                                        "minLength": "Email should have minimum 5 characters.",
+                                        "maxLength": "Email may have maximum 100 characters.",
+                                        "format": "Invalid email format."
+                                    }
+                                },
+                                "dial_code": {
+                                    "type": "string",
+                                    "description": "Enter dial code (minLength : 2, maxLength : 5 )",
+                                    "example": "+91",
+                                    "minLength": 2,
+                                    "maxLength": 5,
+                                    "errorMessage": {
+                                        "type": "The dial code field must be a string",
+                                        "minLength": "Dial code should have minimum 2 digits",
+                                        "maxLength": "Dial code may have maximum 5 digits."
+                                    }
+                                },
+                                "phone_country_code": {
+                                    "type": "string",
+                                    "description": "Enter country code (minLength : 2, maxLength : 4 )",
+                                    "example": "IN",
+                                    "minLength": 2,
+                                    "maxLength": 4,
+                                    "errorMessage": {
+                                        "type": "The phone country code field must be a string",
+                                        "minLength": "Phone country code should have minimum 2 characters",
+                                        "maxLength": "Phone country code may have maximum 4 characters."
+                                    }
+                                },
+                                "phone_num": {
+                                    "type": "string",
+                                    "description": "Enter phone number (minLength : 5, maxLength : 15 )",
+                                    "example": "997702134",
+                                    "minLength": 5,
+                                    "maxLength": 15,
+                                    "errorMessage": {
+                                        "type": "The phone number field must be a string",
+                                        "minLength": "Phone number should have minimum 5 digits.",
+                                        "maxLength": "Phone number may have maximum 15 digits."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When guest customer created successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "code": 200,
+                                            "data": {
+                                                "userId": "7ax9by"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 102
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "device id is missing.",
+                                                    "device type is missing.",
+                                                    "device token is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 105
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Invalid email format."
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "fields": {
+                                                        "email": [
+                                                            "Invalid email format."
+                                                        ],
+                                                        "dialcd": [
+                                                            "undefined"
+                                                        ],
+                                                        "phn": [
+                                                            "undefined"
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "When email already used",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 117
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "b2bEnquiry-list": {
             "summary": "B2b Enquiry list",
             "description": "This API used to display B2b Enquiry list.",
@@ -329,6 +556,8 @@
                                                             "dial_code": "+91",
                                                             "country_code": "IN",
                                                             "phone_number": "989675643",
+                                                            "company_name": null,
+                                                            "estimated_stops": null,
                                                             "category": "Prescription & medicinal Delivery Service"
                                                         }
                                                     ],
@@ -506,6 +735,158 @@
                                     },
                                     {
                                         "description": "Invalid b2b enquiry id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 222
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "reply-enquiry": {
+            "summary": "Reply enquiry",
+            "description": "Reply enquiry API",
+            "tags": [
+                "Admin- Customer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "reply",
+                                "enquiry_id"
+                            ],
+                            "properties": {
+                                "reply": {
+                                    "type": "string",
+                                    "minLength": 5,
+                                    "maxLength": 500,
+                                    "errorMessage": {
+                                        "type": "The reply field must be a string",
+                                        "minLength": "Reply should have minimum 5 characters.",
+                                        "maxLength": "Reply may have maximum 500 characters."
+                                    },
+                                    "description": "Max reply limit is 500"
+                                },
+                                "enquiry_id": {
+                                    "type": "string",
+                                    "minLength": 5,
+                                    "maxLength": 10,
+                                    "errorMessage": {
+                                        "type": "The enquiry id field must be a string",
+                                        "minLength": "Enquiry id should have minimum 5 characters.",
+                                        "maxLength": "Enquiry id may have maximum 10 characters."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "Enquiry replyed successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid enquiry id",
                                         "type": "object",
                                         "properties": {
                                             "code": {

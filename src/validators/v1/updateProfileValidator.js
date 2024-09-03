@@ -63,10 +63,48 @@ const updateProfileSchema = {
                 minLength: 'Company name should have minimum 2 characters.',
                 maxLength: 'Company name may have maximum 100 characters.'
             },
+        },
+        location: {
+            type: "string",
+            minLength: 2,
+            errorMessage: {
+                type: 'The location field must be a string',
+                minLength: 'Location should have minimum 2 characters.',
+            }
+        },
+        latitude: {
+            type: "string",
+            pattern: "^(-?([1-8]?\\d(\\.\\d+)?|90(\\.0+)?))$",
+            errorMessage: {
+                type: 'The latitude field must be a string',
+                pattern: 'Latitude not valid '
+
+            },
+        },
+        longitude: {
+            type: "string",
+            pattern: "^(-?(1[0-7]?\\d(\\.\\d+)?|180(\\.0+)?|[0-9]?\\d(\\.\\d+)?))$",
+            errorMessage: {
+                type: 'The longitude field must be a string',
+                pattern: 'Longitude not valid '
+
+            },
+        },
+        email: {
+            type: "string",
+            minLength: 5,
+            maxLength: 100,
+            format: "email",
+            errorMessage: {
+                type: 'The email field must be a string',
+                minLength: 'Email should have minimum 5 characters.',
+                maxLength: 'Email may have maximum 100 characters.',
+                format: 'Invalid email format.'
+            },
         }
     },
 
-    required: ["first_name", "last_name", "dial_code", "phone_number", "country_code"], /** Set required paramenter */
+    required: ["first_name", "last_name", "dial_code", "phone_number", "country_code", "email"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true */
 }
 
@@ -75,6 +113,15 @@ export const updateProfileValidator = function (req, res, next) {
 
     if (req.body.company_name !== undefined && req.body.company_name.trim() == '') {
         delete req.body.company_name;
+    }
+    if (req.body.latitude !== undefined && req.body.latitude.trim() == '') {
+        delete req.body.latitude;
+    }
+    if (req.body.longitude !== undefined && req.body.longitude.trim() == '') {
+        delete req.body.longitude;
+    }
+    if (req.body.location !== undefined && req.body.location.trim() == '') {
+        delete req.body.location;
     }
 
     const isValid = validateSchema(req, updateProfileSchema);

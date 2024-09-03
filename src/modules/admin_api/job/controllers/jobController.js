@@ -38,19 +38,19 @@ class jobController {
 
     /** Create assign job api  */
     async assignJob(req, res, next) {
-        const returnData = await this.jobAdminService.assignJob(req.params, req.body);
+        const returnData = await this.jobAdminService.assignJob(req.params, req.body, req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
     /** Create cancel job api  */
     async cancelJob(req, res, next) {
-        const returnData = await this.jobAdminService.cancelJob(req.params, req.body);
+        const returnData = await this.jobAdminService.cancelJob(req.params, req.body, req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
     /** Create remove assigned user api  */
     async removeAssignedUser(req, res, next) {
-        const returnData = await this.jobAdminService.removeAssignedUser(req.params, req.body);
+        const returnData = await this.jobAdminService.removeAssignedUser(req.params, req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
@@ -62,9 +62,40 @@ class jobController {
 
     /** Create payment release api  */
     async paymentRelease(req, res, next) {
-        const returnData = await this.jobAdminService.paymentRelease(req.body);
+        const returnData = await this.jobAdminService.paymentRelease(req.body, req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
+
+    /** Create unassign job api  */
+    async unassignJob(req, res, next) {
+        const returnData = await this.jobAdminService.unassignJob(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    /** Create refund job amount api  */
+    async refundJobAmount(req, res, next) {
+        const returnData = await this.jobAdminService.refundJobAmount(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    /** Create reschedule job api  */
+    async rescheduleJob(req, res, next) {
+        const returnData = await this.jobAdminService.rescheduleJob(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    /** Create driver shuffling list api  */
+    async driverShufflingList(req, res, next) {
+        const returnData = await this.jobAdminService.driverShufflingList(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    /** Create driver shuffling process api  */
+    async driverShufflingProcess(req, res, next) {
+        const returnData = await this.jobAdminService.driverShufflingProcess(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 
 }
 

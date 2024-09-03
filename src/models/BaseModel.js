@@ -1,5 +1,6 @@
 import knexConfig from "~/config/knexfile";
-
+import commonConstants from "../constants/commonConstants";
+import tableConstants from "../constants/tableConstants";
 const db = knexConfig;
 
 /**
@@ -12,9 +13,10 @@ class BaseModel {
      *
      * @param {String} tableName The query to match against.
      */
-    fetchAll(tableName = this.table) {
+    fetchAll(tableName = this.table, orderBy = 'asc') {
         return db(tableName)
             .select()
+            .orderBy('id', orderBy)
             .then((res) => {
                 return res;
             });
@@ -27,13 +29,19 @@ class BaseModel {
      * @param {String} tableName The query to match against.
      * @returns {Array} An array holding resultant models.
      */
-    fetchObj(query = {}, tableName = this.table, orderBy = 'asc') {
-        return db(tableName)
+    fetchObj(query = {}, tableName = this.table, orderBy = 'asc', search) {
+        var result = db(tableName)
             .select()
             .where(query)
-            .then((res) => {
-                return res;
-            });
+        if (search) {
+            result.where(builder => {
+                builder.where(`${tableName}.first_name`, 'like', `%${search}%`)
+                    .orWhere(`${tableName}.email`, 'like', `%${search}%`)
+                    .orWhere(`${tableName}.last_name`, 'like', `%${search}%`)
+            })
+        }
+
+        return result
     }
 
 
@@ -44,16 +52,19 @@ class BaseModel {
      * @param {String} tableName The query to match against.
      * @returns {Array} An array holding resultant models.
      */
-    fetchJoinObj(query = {}, joinKey, joinTable, tableKey, tableName = this.table) {
-        return db(tableName)
+    fetchJoinObj(query = {}, joinKey, joinTable, tableKey, tableName = this.table, first = true) {
+        var result = db(tableName)
             .select(db.raw(`*`))
             .join(joinTable, `${tableName}.${tableKey}`, `${joinTable}.${joinKey}`)
             .where(query)
-            .first()
+        if (first == true) {
 
-            .then((res) => {
-                return res;
-            });
+            result.first()
+        }
+        return result;
+        // .then((res) => {
+        //     return res;
+        // });
 
     }
 
@@ -90,7 +101,6 @@ class BaseModel {
     //         prepareQuery.where(query)
     //         prepareQuery.whereNot(queryNot)
     //         prepareQuery.first()
-    //          // console.log(prepareQuery.toString());
     //          prepareQuery.then((res) => {
     //         return res;
     //     });
@@ -115,11 +125,16 @@ class BaseModel {
         prepareQuery.orWhere(orQuery)
         prepareQuery.whereNot(queryNot)
         prepareQuery.first();
-        // console.log(prepareQuery.toString());
 
-        // prepareQuery.then((res) => {
-        //     return res;
-        // });
+        return prepareQuery;
+    }
+
+    fetchAllObjWithConditions(query = {}, opts = {}, tableName = this.table, queryNot = {}) {
+        let prepareQuery = db(tableName)
+        prepareQuery.select(db.raw(opts))
+        prepareQuery.where(query)
+        prepareQuery.whereNot(queryNot)
+
         return prepareQuery;
     }
 
@@ -129,11 +144,7 @@ class BaseModel {
         prepareQuery.where(query)
         prepareQuery.orderBy('id', 'desc')
         prepareQuery.first();
-        // console.log(prepareQuery.toString());
 
-        // prepareQuery.then((res) => {
-        //     return res;
-        // });
         return prepareQuery;
     }
 
@@ -146,11 +157,12 @@ class BaseModel {
      * @param {String} tableName The query to match against.
      * @returns {Array} An array holding resultant models.
      */
-    fetchObjWithSingleRecord(query = {}, opts = {}, tableName = this.table) {
+    fetchObjWithSingleRecord(query = {}, opts = {}, tableName = this.table, queryNot = {}) {
 
         return db(tableName)
             .select(db.raw(opts))
             .where(query)
+            .whereNot(queryNot)
             .first()
             .then((row) => {
 
@@ -177,7 +189,6 @@ class BaseModel {
             prepareQuery = prepareQuery.orderBy(orderby, order);
         }
 
-        // console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
@@ -206,7 +217,6 @@ class BaseModel {
             prepareQuery = prepareQuery.orderBy(orderby, order);
         }
 
-        // console.log(prepareQuery.toString());
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
@@ -242,7 +252,7 @@ class BaseModel {
      * @param {String} tableName The query to match against.
      * @returns {Array} An array holding resultant models.
      */
-    fetchObjWhereIn(query = {}, whereinkey, wherein = [], tableName = this.table) {
+    fetchObjWhereIn(query = {}, whereinkey, wherein = [], tableName = this.table, list_type = 'inactive') {
         let prepareQuery = db(tableName)
         prepareQuery.select()
         prepareQuery.where(query);
@@ -251,7 +261,11 @@ class BaseModel {
             prepareQuery = prepareQuery.whereIn(whereinkey, wherein);
 
         }
-        // console.log(prepareQuery.toString());
+
+        if (list_type == 'active') {
+            prepareQuery.where('is_active', commonConstants.STATUS.ACTIVE)
+        }
+
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
@@ -311,6 +325,23 @@ class BaseModel {
     }
 
     /**
+     * Delete the records against query on the model.
+     *
+     * @param {Object} query Where clause for delete data.
+     * @param {String} tableName The Table name to match against.
+     * @returns {Array} A collection of the updated models.
+     */
+    deleteObjWhereNot(query = {}, tableName = this.table) {
+
+        return db(tableName)
+            .whereNot(query)
+            .del()
+            .then((res) => {
+                return res;
+            });
+    }
+
+    /**
      * Asynchronous function to delete records from a specified database table.
      *
      * @param {string} tableName - The name of the database table from which records will be deleted.
@@ -318,8 +349,8 @@ class BaseModel {
      * @param {string} columnName - The name of the column representing the identifier in the database table.
      * @returns {Promise} - A promise representing the completion of the delete operation.
     */
-    async deleteData(tableName, ids, columnName) {
-        return this.db(tableName).whereIn(columnName, ids).del();
+    async deleteData(tableName, ids, columnName, where = {}) {
+        return this.db(tableName).whereIn(columnName, ids).where(where).del();
     }
 
     /**
@@ -450,20 +481,37 @@ class BaseModel {
      * @param {*} tableName 
      * @returns 
      */
-    fetchNotificationData(query = {}, count, limit, offset, tableName = this.table) {
+    fetchNotificationData(created_at, cleared_at, query = {}, orWhere, receiver_type1, count, limit, offset, tableName = this.table, typeAll) {
+
         var result = db(tableName)
         if (count === 1) {
             result.count("id as notification_count")
         } else {
             result.select("id", "type", "type_id", "action", "title", "description", "is_read", "created_at")
         }
-        result.where(query)
-            .orderBy("id", "Desc")
+        result.where(function () {
+            this.where(query)
+                .orWhere(function () {
+                    this.where(orWhere)
+                        .andWhere(function () {
+                            this.where(receiver_type1)
+                                .orWhere({ receiver_type: typeAll })
+                        });
+                });
+        });
+        result.andWhere(function (q) {
+            q.andWhere(`${tableName}.created_at`, '>', created_at)
+            if (cleared_at) {
+                q.andWhere(`${tableName}.created_at`, '>', cleared_at)
+            }
+        })
+        result.orderBy("id", "Desc")
 
         if (count !== 1) {
             result.limit(limit)
                 .offset(offset)
         }
+
         return result.then((res) => {
             if (count === 1) {
                 return res[0].notification_count;
@@ -473,6 +521,89 @@ class BaseModel {
         });
     }
 
+    fetchBroadcastUsers(query = {}, limit, offset, tableName = this.table, search, count, selectColumn) {
+        const folderPathDefault = commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
+        const folderPath = commonConstants.USER_PROFILE.FILE_UPLOAD_PATH;
+        var result = db(tableName)
+        if (count === 1) {
+            result.count("id as user_count")
+        } else {
+            result.select(selectColumn)
+                .select(db.raw(`CASE WHEN ${tableName}.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS profile_image`))
+        }
+        result.where(query)
+            .orderBy("id", "Desc")
+        if (search) {
+            result.where(builder => {
+                builder.where(`${tableName}.first_name`, 'like', `%${search}%`)
+                    .orWhere(`${tableName}.email`, 'like', `%${search}%`)
+                    .orWhere(`${tableName}.last_name`, 'like', `%${search}%`)
+            })
+        }
+        if (count !== 1) {
+            result.limit(limit)
+                .offset(offset)
+        }
+
+        return result.then((res) => {
+            if (count === 1) {
+                return res[0].user_count;
+            } else {
+                return res;
+            }
+        });
+    }
+
+    updateSession(properties, query = {}, tableName = this.table, andQuery = {}) {
+        return db(tableName)
+            .update(properties)
+            .where(query)
+            .andWhere(andQuery)
+            .innerJoin(`${tableConstants.C2C_USERS} as u`, "u.id", `${tableName}.user_id`)
+            .then((res) => {
+                return res;
+            });
+    }
+
+    fetchBroadcastList(query = {}, tableName = this.table, limit, offset) {
+        let prepareQuery = db(tableName);
+
+        // Selecting fields with a case statement for receiver_name
+        prepareQuery.select([
+            'id',
+            db.raw(`CASE 
+                WHEN receiver_type = 1 THEN 'Driver' 
+                WHEN receiver_type = 2 THEN 'Customer' 
+                WHEN receiver_type = 3 THEN 'All users' 
+                ELSE 'unknown' 
+            END AS receiver_name`),
+            'title',
+            'description',
+            'created_at'
+        ]);
+
+        // Adding the query filters
+        prepareQuery.where(query);
+
+        prepareQuery.orderBy('id', "DESC");
+
+        // Checking if limit and offset are provided
+        if (limit !== undefined && offset !== undefined) {
+            prepareQuery.limit(limit).offset(offset);
+        } else {
+            // If limit and offset are not provided, count the total records
+            prepareQuery = prepareQuery.then((rows) => {
+                return db(tableName).where(query).count('id as total').then((count) => {
+                    return count[0].total;
+                });
+            });
+        }
+
+        // Returning the query promise
+        return prepareQuery.then((res) => {
+            return res;
+        });
+    }
 
 }
 export default BaseModel;

@@ -24,7 +24,11 @@ class b2bEnquiryModel extends BaseModel {
                 `${tableName}.dial_code`,
                 `${tableName}.country_code`,
                 `${tableName}.phone_number`,
-                `md.value_name as category`
+                `${tableName}.company_name`,
+                `${tableName}.estimated_stops`,
+                `${tableName}.created_at`,
+                `md.value_name as category`,
+                this.db.raw(`CASE WHEN EXISTS (SELECT 1 FROM c2c_replies WHERE c2c_replies.enquiry_id = c2c_B2B_enquires.id) THEN true ELSE false END AS is_reply`)
             )
                 .leftJoin(`${this.tableConstants.C2C_MASTER_DATA} as md`, `md.id`, `${tableName}.B2B_category_id`)
                 .orderBy(`${tableName}.id`, 'desc')

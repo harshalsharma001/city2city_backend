@@ -28,6 +28,24 @@ function cronRun() {
 
     });
 
+    // At every 1 hour
+    cron.schedule('0 * * * *', async function () {
+
+        const currentTime = DateTimeUtilObj.getCurrentTimeObjForDB();
+
+        await cronServiceObj.sendJobStartReminder();
+        
+        const cronRecord = {
+            'name': 'Todays job notify',
+            'function': 'sendJobStartReminder',
+            'comment': 'Notify todays job to driver.',
+            'created_at': currentTime
+        }
+
+        await baseModellObj.createObj(cronRecord, tableConstants.C2C_CRON_JOBS);
+
+    });
+
 }
 
 module.exports = {

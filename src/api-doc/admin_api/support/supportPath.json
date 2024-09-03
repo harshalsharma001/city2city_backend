@@ -25,6 +25,17 @@
                             "driver"
                         ]
                     }
+                },
+                {
+                    "in": "query",
+                    "description": "Enter page number",
+                    "example": 1,
+                    "name": "page_no",
+                    "required": false,
+                    "schema": {
+                        "type": "integer",
+                        "minLength": 1
+                    }
                 }
             ],
             "responses": {
@@ -44,56 +55,48 @@
                                             "data": {
                                                 "type": "object",
                                                 "example": {
-                                                    "supportList": [
-                                                        {
-                                                            "id": "lejRej",
-                                                            "user_id": "nel5aK",
-                                                            "support_category_id": "7e5Ba2",
-                                                            "title": "Test",
-                                                            "description": "Test desc",
-                                                            "email": "anshul@gmail.com",
-                                                            "first_name": "Anshul",
-                                                            "last_name": "payasi",
-                                                            "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
-                                                            "category": "It’s happening now>Home removals>About a booking"
-                                                        },
-                                                        {
-                                                            "id": "9avmeG",
-                                                            "user_id": "nel5aK",
-                                                            "support_category_id": "Rb41dB",
-                                                            "title": "Other",
-                                                            "description": "Test desc",
-                                                            "email": "anshul@gmail.com",
-                                                            "first_name": "Anshul",
-                                                            "last_name": "payasi",
-                                                            "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
-                                                            "category": "Other>Home removals>About a booking"
-                                                        },
-                                                        {
-                                                            "id": "DdwRb1",
-                                                            "user_id": "nel5aK",
-                                                            "support_category_id": "lejRej",
-                                                            "title": "About a booking",
-                                                            "description": "Test desc",
-                                                            "email": "anshul@gmail.com",
-                                                            "first_name": "Anshul",
-                                                            "last_name": "payasi",
-                                                            "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
-                                                            "category": "About a booking"
-                                                        },
-                                                        {
-                                                            "id": "Pdy7aQ",
-                                                            "user_id": "nel5aK",
-                                                            "support_category_id": "Le31Mb",
-                                                            "title": "About a booking",
-                                                            "description": "Test desc",
-                                                            "email": "anshul@gmail.com",
-                                                            "first_name": "Anshul",
-                                                            "last_name": "payasi",
-                                                            "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
-                                                            "category": "Collection time/date is wrong>Business to business>About a booking"
-                                                        }
-                                                    ]
+                                                    "supportList": {
+                                                        "supportList": [
+                                                            {
+                                                                "id": "9avmeG",
+                                                                "user_id": "nel5aK",
+                                                                "support_category_id": "Rb41dB",
+                                                                "title": "Other",
+                                                                "description": "Test desc",
+                                                                "email": "anshul@gmail.com",
+                                                                "first_name": "Anshul",
+                                                                "last_name": "payasi",
+                                                                "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
+                                                                "category": "Other>Home removals>About a booking"
+                                                            },
+                                                            {
+                                                                "id": "DdwRb1",
+                                                                "user_id": "nel5aK",
+                                                                "support_category_id": "lejRej",
+                                                                "title": "About a booking",
+                                                                "description": "Test desc",
+                                                                "email": "anshul@gmail.com",
+                                                                "first_name": "Anshul",
+                                                                "last_name": "payasi",
+                                                                "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
+                                                                "category": "About a booking"
+                                                            },
+                                                            {
+                                                                "id": "Pdy7aQ",
+                                                                "user_id": "nel5aK",
+                                                                "support_category_id": "Le31Mb",
+                                                                "title": "About a booking",
+                                                                "description": "Test desc",
+                                                                "email": "anshul@gmail.com",
+                                                                "first_name": "Anshul",
+                                                                "last_name": "payasi",
+                                                                "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
+                                                                "category": "Collection time/date is wrong>Business to business>About a booking"
+                                                            }
+                                                        ],
+                                                        "loadMore": false,
+                                                        "supportListCount": 3
+                                                    }
                                                 }
                                             }
                                         }
@@ -188,7 +191,7 @@
                                                             "id": "vbmOeY",
                                                             "parent_id": "nel5aK",
                                                             "name": "child of 3",
-                                                            "description":"Test description",
+                                                            "description": "Test description",
                                                             "created_at": "2024-05-06T15:30:22.000Z",
                                                             "subcategory": []
                                                         }
@@ -380,6 +383,157 @@
                                             "errors": {
                                                 "type": "array",
                                                 "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid support id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 246
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "reply-support": {
+            "summary": "Reply support",
+            "description": "Reply support API",
+            "tags": [
+                "Admin- Support"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "reply",
+                                "support_id"
+                            ],
+                            "properties": {
+                                "reply": {
+                                    "type": "string",
+                                    "minLength": 5,
+                                    "maxLength": 500,
+                                    "errorMessage": {
+                                        "type": "The reply field must be a string",
+                                        "minLength": "Reply should have minimum 5 characters.",
+                                        "maxLength": "Reply may have maximum 500 characters."
+                                    }
+                                },
+                                "support_id": {
+                                    "type": "string",
+                                    "minLength": 5,
+                                    "maxLength": 10,
+                                    "errorMessage": {
+                                        "type": "The support id field must be a string",
+                                        "minLength": "Support id should have minimum 5 characters.",
+                                        "maxLength": "Support id may have maximum 10 characters."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "Support replyed successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
                                                     "api access key is missing."
                                                 ]
                                             }

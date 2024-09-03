@@ -121,5 +121,7 @@ src/__test__/reports/
 # test cases snapshot files
 _snapshots_
 
+#firebase 
+firebase_service_account.json
 
 pull_request_template.md

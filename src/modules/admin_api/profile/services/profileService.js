@@ -4,8 +4,8 @@ import { StatusCodes } from "http-status-codes";
 //profile service
 class profileService {
 
-    constructor({ profileModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants }) {
-        this.profileModel = profileModel;
+    constructor({ adminProfileModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants }) {
+        this.profileModel = adminProfileModel;
         this.DateTimeUtil = DateTimeUtil;
         this.passwordHash = passwordHash;
         this.logger = logger;
@@ -28,6 +28,7 @@ class profileService {
             const folderPathDefault = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
             const folderPath = this.commonConstants.ADMIN_CONSTANT.FILE_UPLOAD_PATH;
             profileData.forEach(element => {
+                delete element.password;
                 element.id = this.commonHelpers.encrypt(element.id);
                 element.profile_img = element.profile_img == null ? `${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg` : `${process.env.S3_BASE_PATH}${folderPath}/${element.profile_img}`
             });

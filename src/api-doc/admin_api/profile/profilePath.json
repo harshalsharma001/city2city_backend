@@ -32,7 +32,7 @@
                                                     {
                                                         "id": "7ax9by",
                                                         "fullname": "Admin owner",
-                                                        "email": "admin@swiftvan.com",
+                                                        "email": "admin@city2city.com",
                                                         "password": "$2a$10$AyHPZm.ajtfx9oqyZfAZYeA4l56SzvwHW55gkg8OCQBmeSrfuLkq.",
                                                         "profile_img": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/admin/HoC3Z0VNH9.webp",
                                                         "is_active": 1,
@@ -97,8 +97,8 @@
                         "schema": {
                             "type": "object",
                             "required": [
-                                "password", 
-                                "confirm_password", 
+                                "password",
+                                "confirm_password",
                                 "old_password"
                             ],
                             "properties": {

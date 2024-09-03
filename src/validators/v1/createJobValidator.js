@@ -22,9 +22,33 @@ const schema = {
 
         },
 
+        source_city: {
+            type: "string",
+            minLength: 2,
+            maxLength: 25,
+            errorMessage: {
+                type: 'The source city field must be a string',
+                minLength: 'Source city should have minimum 2 characters',
+                maxLength: 'Source city should have maximum 25 characters',
+            },
+
+        },
+
+        source_postal_code: {
+            type: "string",
+            minLength: 2,
+            maxLength: 25,
+            errorMessage: {
+                type: 'The source postal code field must be a string',
+                minLength: 'Source postal code should have minimum 2 characters',
+                maxLength: 'Source postal code should have maximum 25 characters',
+            },
+
+        },
+
         source_latitude: {
             type: "string",
-            pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+            pattern: "^(-?([1-8]?\\d(\\.\\d+)?|90(\\.0+)?))$",
             errorMessage: {
                 type: 'The source latitude field must be a string',
                 pattern: 'Source latitude not valid '
@@ -35,7 +59,7 @@ const schema = {
 
         source_longitude: {
             type: "string",
-            pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+            pattern: "^(-?(1[0-7]?\\d(\\.\\d+)?|180(\\.0+)?|[0-9]?\\d(\\.\\d+)?))$",
             errorMessage: {
                 type: 'The source longitude field must be a string',
                 pattern: 'Source longitude not valid '
@@ -68,9 +92,33 @@ const schema = {
 
         },
 
+        destination_city: {
+            type: "string",
+            minLength: 2,
+            maxLength: 25,
+            errorMessage: {
+                type: 'The destination city field must be a string',
+                minLength: 'Destination city should have minimum 2 characters',
+                maxLength: 'Destination city should have maximum 25 characters',
+            },
+
+        },
+
+        destination_postal_code: {
+            type: "string",
+            minLength: 2,
+            maxLength: 25,
+            errorMessage: {
+                type: 'The destination postal code field must be a string',
+                minLength: 'Destination postal code should have minimum 2 characters',
+                maxLength: 'Destination postal code should have maximum 25 characters',
+            },
+
+        },
+
         destination_latitude: {
             type: "string",
-            pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+            pattern: "^(-?([1-8]?\\d(\\.\\d+)?|90(\\.0+)?))$",
             errorMessage: {
                 type: 'The destination latitude field must be a string',
                 pattern: 'Destination latitude not valid '
@@ -81,7 +129,7 @@ const schema = {
 
         destination_longitude: {
             type: "string",
-            pattern: "^([+-])?(?:90(?:\\.0{1,6})?|((?:|[1-8])[0-9])(?:\\.[0-9]{1,9})?)$",
+            pattern: "^(-?(1[0-7]?\\d(\\.\\d+)?|180(\\.0+)?|[0-9]?\\d(\\.\\d+)?))$",
             errorMessage: {
                 type: 'The destination longitude field must be a string',
                 pattern: 'Destination longitude not valid '
@@ -267,6 +315,14 @@ const schema = {
 
         },
 
+        customer_id: {
+            type: "string",
+            errorMessage: {
+                type: 'The customer id field must be a string',
+            },
+
+        },
+
         amount: {
             type: "number",
             // maximum: 1000000, // Maximum value allowed for the amount (adjust as needed)
@@ -280,7 +336,31 @@ const schema = {
                 type: 'The total distance field must be a required',
 
             }
-        }
+        },
+        custom_job: {
+            type: "boolean",
+            errorMessage: {
+                type: 'Is custom job field must be a boolean',
+            },
+
+        },
+        commission: {
+            type: "number",
+            maximum: 100,
+            minimum: 0,
+            errorMessage: {
+                type: 'The commission field must be a number',
+                maximum: 'Commission can not be greater then 100',
+                minimum: 'Commission can not be less then 0',
+            },
+        },
+        multiple_driver_id: {
+            type: "string",
+            errorMessage: {
+                type: 'The multiple driver id field must be a string',
+            },
+
+        },
     },
 
     if: {
@@ -292,8 +372,25 @@ const schema = {
         required: ["source_property_type_id", "destination_property_type_id"]
     },
 
+    // if: {
+    //     properties: {
+    //         custom_job: { "const": true }
+    //     },
+    // },
+    // then: {
+    //     required: ["multiple_driver_id", "commission", "amount"]
+    // },
 
-    required: ["category_type_id", "source_location", "source_latitude", "source_longitude", "destination_location", "destination_latitude", "destination_longitude", "category_json", "vehicle_type_id", "helper_id", "availability_date", "availability_time", "estimated_time", "is_packing", "driver_id", "amount", "total_distance"], /** Set required paramenter */
+    // if: {
+    //     properties: {
+    //         custom_job: { "const": false }
+    //     },
+    // },
+    // then: {
+    //     required: ["driver_id"]
+    // },
+
+    required: ["category_type_id", "source_location", "source_latitude", "source_longitude", "destination_location", "destination_latitude", "destination_longitude", "category_json", "vehicle_type_id", "helper_id", "availability_date", "availability_time", "estimated_time", "is_packing", "total_distance"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true  */
 }
 
@@ -369,6 +466,26 @@ export const createJobValidator = async function (req, res, next) {
         req.body.category_json = JSON.parse(req.body.category_json)
     }
 
+    if (req.body.customer_id !== undefined && req.body.customer_id.trim() == '') {
+        delete req.body.customer_id;
+    }
+
+    if (req.body.source_city !== undefined && req.body.source_city.trim() == '') {
+        delete req.body.source_city;
+    }
+
+    if (req.body.source_postal_code !== undefined && req.body.source_postal_code.trim() == '') {
+        delete req.body.source_postal_code;
+    }
+
+    if (req.body.destination_city !== undefined && req.body.destination_city.trim() == '') {
+        delete req.body.destination_city;
+    }
+
+    if (req.body.destination_postal_code !== undefined && req.body.destination_postal_code.trim() == '') {
+        delete req.body.destination_postal_code;
+    }
+
     const isValid = validateSchema(req, schema);
     /** Check if isvalid status false return validation response */
 
@@ -378,7 +495,6 @@ export const createJobValidator = async function (req, res, next) {
     }
 
     // if(req.body.add_stop != undefined){
-    //     console.log('checkValidJson', req.body.add_stop)
 
     //     const isValidAddStop = validateSchema(req, addStopSchema);
     //     if (!isValidAddStop.status) {

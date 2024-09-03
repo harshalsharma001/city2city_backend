@@ -36,13 +36,14 @@ class jobModel extends BaseModel {
         let vehicle_type_id = await this.commonHelpers.decrypt(requestData.vehicle_type_id);
         let categories_type_id = await this.commonHelpers.decrypt(requestData.category_type_id);
 
-        let query = { "categories.id": categories_type_id, "dps.vehicle_type_id": vehicle_type_id, "ds.status": this.commonConstants.DRIVER_SERVICE_STATUS.APPROVED, "uv.status": this.commonConstants.DRIVER_SERVICE_STATUS.APPROVED };
+        let query = { "users.is_active": this.commonConstants.STATUS.YES, "users.is_deleted": this.commonConstants.STATUS.NO, "categories.id": categories_type_id, "dps.vehicle_type_id": vehicle_type_id, "ds.status": this.commonConstants.DRIVER_SERVICE_STATUS.APPROVED, "uv.status": this.commonConstants.DRIVER_SERVICE_STATUS.APPROVED };
 
         try {
 
             const folderPath = this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH;
             const folderPathDefault = this.commonConstants.USERPLACEHOLDER.FILE_UPLOAD_PATH;
 
+            var deleteStatus = this.commonConstants.STATUS.DELETED;
             var source_latitude = requestData.source_latitude;
             var source_longitude = requestData.source_longitude;
 
@@ -53,7 +54,7 @@ class jobModel extends BaseModel {
             const rating = `CalculateUserRating(ds.driver_id) AS rating`
 
             const column = `(CASE WHEN(image != "" ) THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg'
-                END ) AS image,driver_avail.time_slots,users.email,users.id,users.first_name,users.last_name,users.radius,users.dial_code,users.phone_number,${distanceColumn}, ${rating}, 
+                END ) AS image,driver_avail.time_slots,users.email,users.id,users.first_name,users.last_name,users.radius,users.dial_code,users.phone_number,vi.vehicle_name, ${distanceColumn}, ${rating}, 
                 (
                     CASE
                         WHEN COUNT(DISTINCT user_doc.status) = 1 AND MAX(user_doc.status) = 'approved' THEN 'approved'
@@ -72,21 +73,75 @@ class jobModel extends BaseModel {
 
             prepareQuery.innerJoin(`${tableConstants.C2C_USER_VEHICLES} as uv`, "uv.user_id", "users.id")
 
-            prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_PRICE_SETTING} as dps`, "dps.driver_id", "users.id")
+            prepareQuery.innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as vi`, "vi.id", "uv.vehicle_type_id")
 
-            prepareQuery.innerJoin(`${tableConstants.C2C_USER_LOCATION} as user_location`, "user_location.user_id", "users.id");
+            prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_PRICE_SETTING} as dps`, "dps.driver_id", "users.id")
 
             prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_AVAILABILITY} as driver_avail`, "driver_avail.driver_id", "users.id");
 
             prepareQuery.innerJoin(`${tableConstants.C2C_USER_DOCUMENTS} as user_doc`, `user_doc.user_id`, `users.id`)
+
+            prepareQuery.innerJoin(
+                this.db.select('uv.user_id', this.db.raw('MIN(vi.size) as min_size'))
+                    .where('vi.size', '>=', requestData.size)
+                    .from(`${tableConstants.C2C_USER_VEHICLES} as uv`)
+                    .innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as vi`, 'vi.id', 'uv.vehicle_type_id')
+                    .groupBy('uv.user_id')
+                    .as('min_vi'),
+                function () {
+                    this.on('uv.user_id', '=', 'min_vi.user_id')
+                        .andOn('vi.size', '=', 'min_vi.min_size')
+                        .andOn('uv.is_deleted', '!=', deleteStatus);
+                }
+            )
+
+            if (requestData.is_packing == true) {
+                prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_SERVICES} as ds1`, function () {
+                    this.on('ds1.driver_id', 'users.id')
+                })
+                query = { ...query, "ds1.service_type": 'packing', "ds1.service_enable": '1' }
+            }
+
+            if (requestData.helper_value_code == 'no_help_required') {
+                prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_SERVICES} as ds2`, function () {
+                    this.on('ds2.driver_id', 'users.id')
+                })
+                query = { ...query, "ds2.service_type": 'no_help_required', "ds2.service_enable": '1' }
+            }
+
+            if (requestData.helper_value_code == 'driver_helper') {
+                prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_SERVICES} as ds3`, function () {
+                    this.on('ds3.driver_id', 'users.id')
+                })
+                query = { ...query, "ds3.service_type": 'driver_helper', "ds3.service_enable": '1' }
+            }
+
+            if (requestData.helper_value_code == 'driver_assistance') {
+                prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_SERVICES} as ds4`, function () {
+                    this.on('ds4.driver_id', 'users.id')
+                })
+                query = { ...query, "ds4.service_type": 'driver_assistance', "ds4.service_enable": '1' }
+            }
+
+            if (requestData.helper_value_code == 'driver_2_helper') {
+                prepareQuery.innerJoin(`${tableConstants.C2C_DRIVER_SERVICES} as ds5`, function () {
+                    this.on('ds5.driver_id', 'users.id')
+                })
+                query = { ...query, "ds5.service_type": 'driver_2_helper', "ds5.service_enable": '1' }
+            }
+
             prepareQuery.where(query)
             prepareQuery.andWhere({ "days": currentDayName })
-            // prepareQuery.andWhere('start_time', '<', req.query.availability_time);
-            // prepareQuery.andWhere('end_time', '>', req.query.availability_time);
 
-            // prepareQuery.whereRaw(`JSON_EXTRACT(driver_avail.time_slots, '$[*].start_time') <= ?`, [req.query.availability_time])
-            // prepareQuery.whereRaw(`JSON_EXTRACT(driver_avail.time_slots, '$[*].end_time') >= ?`, [req.query.availability_time])
+            if (for_admin === 1) {
+                prepareQuery.select(this.db.raw('CASE WHEN job_assign.driver_id = users.id THEN 1 ELSE 0 END AS assigned_driver'))
+                prepareQuery
+                    .leftJoin(`${tableConstants.C2C_JOB_ASSIGNMENTS} AS job_assign`, function () {
+                        this.on('job_assign.driver_id', '=', 'users.id')
+                            .andOn('job_assign.job_id', '=', requestData.id);
+                    });
 
+            }
 
             prepareQuery.andWhere(function () {
                 this.where(function () {
@@ -98,31 +153,29 @@ class jobModel extends BaseModel {
                 });
             })
 
-
             prepareQuery.groupBy('users.id')
             prepareQuery.havingRaw('distance <= radius');
             prepareQuery.havingRaw(`user_doc_status = '${this.commonConstants.DOCUMENTS.STATUS.APPROVED}'`);
 
-            // console.log(prepareQuery.toString());
-
             if (id == undefined || id == "") {
                 let resultData = await prepareQuery.then(async (res) => {
-                    console.log('res', res);
+
                     if (res != undefined) {
                         for (let index = 0; index < res.length; index++) {
 
-                            //Manage email visible like that xxx@mailinator.com
                             if (res[index].email != undefined && res[index].email != "") {
                                 const emailIndex = res[index].email.indexOf('@');
                                 if (emailIndex !== -1) {
                                     const beforeText = res[index].email.slice(0, emailIndex);
-                                    const replacText = 'x'.repeat(beforeText.length);
+                                    const visibleText = beforeText.slice(0, 2);
+                                    const replacText = 'X'.repeat(beforeText.length - 2);
                                     const domainPart = res[index].email.slice(emailIndex);
-                                    res[index].email = replacText + domainPart;
+                                    res[index].email = visibleText + replacText + domainPart;
                                 } else {
                                     res[index].email = res[index].email; // Return the original email if '@' is not found
                                 }
                             }
+
 
                             //manage phone number like that xxxxxxx2134
                             if (res[index].phone_number != undefined && res[index].phone_number != "") {
@@ -136,6 +189,31 @@ class jobModel extends BaseModel {
                             const hour = Number(requestData.estimated_time) / Number(this.commonConstants.PER_HOUR_VALUE)
 
                             res[index].amount = await this.driverCalculation(res[index], requestData);
+                            var adminCommissionData = await this.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], tableConstants.C2C_OPTIONS);
+
+                            if ((requestData.custom_job == 'true' || requestData.custom_job === true) && requestData.amount) {
+
+                                res[index].amount = requestData.amount;
+                            }
+                            else if (requestData.id && for_admin === 1) {
+                                requestData.payment_summary = JSON.parse(requestData.payment_summary)
+                                res[index].amount = requestData.payment_summary[0].admin_amount ? requestData.payment_summary[0].admin_amount : requestData.payment_summary[0].amount;
+                                requestData.payment_summary = JSON.stringify(requestData.payment_summary)
+
+                            }
+
+                            var admin_commission_amount;
+                            if (requestData.custom_job == 'true' || requestData.custom_job === true && requestData.commission) {
+                                admin_commission_amount = -parseFloat((res[index].amount * requestData.commission) / 100).toFixed(2);
+                            }
+                            else if ((requestData.id && for_admin === 1) || for_admin === 3) {
+                                admin_commission_amount = 0;
+                            }
+                            else {
+                                admin_commission_amount = parseFloat((res[index].amount * adminCommissionData.option_value) / 100).toFixed(2);
+                            }
+
+                            res[index].amount = (Number(res[index].amount) + Number(admin_commission_amount)).toFixed(2);
                             res[index].discount = 0.0;
                             res[index].coupon_code = "";
                             res[index].coupon_code_value = "";
@@ -194,9 +272,10 @@ class jobModel extends BaseModel {
                             const emailIndex = row.email.indexOf('@');
                             if (emailIndex !== -1) {
                                 const beforeText = row.email.slice(0, emailIndex);
-                                const replacText = 'x'.repeat(beforeText.length);
+                                const visibleText = beforeText.slice(0, 2);
+                                const replacText = 'X'.repeat(beforeText.length - 2);
                                 const domainPart = row.email.slice(emailIndex);
-                                row.email = replacText + domainPart;
+                                row.email = visibleText + replacText + domainPart;
                             } else {
                                 row.email = row.email; // Return the original email if '@' is not found
                             }
@@ -214,6 +293,33 @@ class jobModel extends BaseModel {
                         const hour = Number(requestData.estimated_time) / Number(this.commonConstants.PER_HOUR_VALUE)
 
                         row.amount = await this.driverCalculation(row, requestData);
+
+                        var adminCommissionData = await this.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], tableConstants.C2C_OPTIONS);
+
+                        // var admin_commission_amount = parseFloat((row.amount * adminCommissionData.option_value) / 100).toFixed(2);
+
+                        // row.amount = Number(row.amount) + Number(admin_commission_amount);
+
+                        if (requestData.custom_job == 'true' || requestData.custom_job === true && requestData.amount) {
+                            row.amount = requestData.amount;
+                        }
+                        else if (requestData.id && for_admin === 1) {
+                            requestData.payment_summary = JSON.parse(requestData.payment_summary)
+                            row.amount = requestData.payment_summary[0].admin_amount ? requestData.payment_summary[0].admin_amount : requestData.payment_summary[0].amount;
+                            requestData.payment_summary = JSON.stringify(requestData.payment_summary)
+                        }
+
+                        var admin_commission_amount;
+                        if (requestData.custom_job == 'true' || requestData.custom_job === true && requestData.commission) {
+                            admin_commission_amount = -parseFloat((row.amount * requestData.commission) / 100).toFixed(2);
+                        } else if ((requestData.id && for_admin === 1) || for_admin === 3) {
+                            admin_commission_amount = 0;
+                        }
+                        else {
+                            admin_commission_amount = parseFloat((row.amount * adminCommissionData.option_value) / 100).toFixed(2);
+                        }
+
+                        row.amount = (Number(row.amount) + Number(admin_commission_amount)).toFixed(2);
                         row.discount = 0.0;
                         row.coupon_code = "";
                         row.coupon_code_value = "";
@@ -254,7 +360,7 @@ class jobModel extends BaseModel {
                         const totalData = offset + limit;
 
                         let loadMore = false;
-                        if (totalData <= reviewData.review_count) {
+                        if (totalData < reviewData.review_count) {
                             loadMore = true;
                         }
                         row.loadMore = loadMore;
@@ -276,6 +382,7 @@ class jobModel extends BaseModel {
 
         } catch (error) {
             console.log(error);
+            // this.logger(error);
             return error;
         }
 
@@ -403,11 +510,14 @@ class jobModel extends BaseModel {
                 }
             });
 
-            //Get the arrival distance 
-            Arrivalmiles = Number(sourceToDrivermiles).toFixed(2) - miles_before_running_mileage.toFixed(2);
+            if (sourceToDrivermiles > miles_before_running_mileage) {
+                //Get the arrival distance 
+                Arrivalmiles = Number(sourceToDrivermiles).toFixed(2) - miles_before_running_mileage.toFixed(2);
 
-            /** Get amount of arrival miles */
-            arrivalMilesAmount = Arrivalmiles.toFixed(2) * arrvival_running_milleage.toFixed(2);
+                /** Get amount of arrival miles */
+                arrivalMilesAmount = Arrivalmiles.toFixed(2) * arrvival_running_milleage.toFixed(2);
+            }
+
 
             /** Get Amount of per milleage */
             totalmilleageAmount = Number(totalmilleageData).toFixed(2) * milleage.toFixed(2);
@@ -419,13 +529,20 @@ class jobModel extends BaseModel {
             let timeSlots = JSON.parse(result.time_slots);
 
             /** Check if any time slot satisfies the condition */
-            let hasMatchingSlot = timeSlots.some(slot => {
-                return slot.start_time > '19:00:00';
-            });
+            // let hasMatchingSlot = timeSlots.some(slot => {
+            //     return slot.start_time > '19:00:00' || slot.end_time < '07:00:00';
+            // });
+
+            /** Check if all time slot satisfies the condition */
+            // let hasMatchingSlot = timeSlots.every(slot => {
+            //     return slot.start_time >= '19:00:00' || slot.end_time <= '07:00:00';
+            // });
 
             /** Out of hours charge 07:00 AM to after 19:00 PM */
-            if (requestData.availability_time > '19:00:00' && hasMatchingSlot) {
-
+            // if ((requestData.availability_time >= '19:00:00' || requestData.availability_time <= '07:00:00') && hasMatchingSlot) {
+            //     totalOutOfHoursAmount = out_of_hours_charge.toFixed(2);
+            // }
+            if (requestData.availability_time >= '19:00:00' || requestData.availability_time <= '07:00:00') {
                 totalOutOfHoursAmount = out_of_hours_charge.toFixed(2);
             }
 
@@ -502,20 +619,11 @@ class jobModel extends BaseModel {
                 packingAmount = packing_price;
             }
 
-            console.log('Arrivalmiles', Arrivalmiles);
-            console.log('arrivalMilesAmount', arrivalMilesAmount);
-            console.log('totalmilleageAmount', totalmilleageAmount);
-            console.log('totalStoppageAmount', totalStoppageAmount);
-            console.log('totalOutOfHoursAmount.....................', totalOutOfHoursAmount);
-            console.log("getDriverHelpAmount", getDriverHelpAmount)
-            console.log("totalStairsAmount", totalStairsAmount)
-            console.log('packingAmount', packingAmount);
-
             totalAmount = Number(arrivalMilesAmount) + Number(totalmilleageAmount) + Number(totalOutOfHoursAmount) + Number(totalStoppageAmount) + Number(getDriverHelpAmount) + Number(totalStairsAmount) + Number(packingAmount);
 
         }
-        console.log('totalAmount', totalAmount);
-        return totalAmount.toFixed(2);
+
+        return (Number(totalAmount.toFixed(2)));
 
     }
 
@@ -527,12 +635,12 @@ class jobModel extends BaseModel {
             const column = [
                 "latitude",
                 "longitude",
-                this.db.raw(`HaversineDistance('${source_latitude}', '${source_longitude}', location.latitude, location.longitude) AS distance`)
+                this.db.raw(`HaversineDistance('${source_latitude}', '${source_longitude}', users.latitude, users.longitude) AS distance`)
             ];
 
-            const res = this.db(`${tableConstants.C2C_USER_LOCATION} as location`)
+            const res = this.db(`${tableConstants.C2C_USERS} as users`)
                 .select(column)
-                .where({ "user_id": driver_id })
+                .where({ "id": driver_id })
 
             return res;
 

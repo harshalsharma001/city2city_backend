@@ -37,6 +37,7 @@ class masterApiService {
                 "id",
                 "vehicle_image",
                 "vehicle_name",
+                "size",
                 "vehicle_description",
                 "time",
                 "created_at",
@@ -44,7 +45,7 @@ class masterApiService {
             ];
 
             // get vehicle list data
-            let varicle_info = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': 1 }, column, this.tableConstants.C2C_VEHICLE_INFOS, 'id', 'DESC')
+            let varicle_info = await this.baseModel.fetchObjWithSelectedFieldsRow({ 'is_active': 1 }, column, this.tableConstants.C2C_VEHICLE_INFOS, 'id', 'ASC')
 
 
             // code for encrypt id (primary key)
@@ -117,7 +118,7 @@ class masterApiService {
 
     // function for get subcategory 
     async subCatList(id, is_level, table = this.tableConstants.C2C_CATEGORIES, type) {
-        
+        table = (type == "support category") ? this.tableConstants.C2C_SUPPORT_CATEGORIES : this.tableConstants.C2C_CATEGORIES;
         const folderPath = this.commonConstants.CATEGORY.ICONS.FILE_UPLOAD_PATH;
 
         try {
@@ -164,11 +165,12 @@ class masterApiService {
 
         try {
             const str = requestData.ref_key.replace(", ", ",");
-            const refKey = str.split(',');
+            const refKey = str.split(','),
+                list_type = requestData.list_type;
 
             if (userData && userData.user_role == this.commonConstants.USER_TYPE.ADMIN) {
                 // get data from baseModel
-                var masterData = await this.baseModel.fetchObjWhereIn({}, 'data_ref_key', refKey, this.tableConstants.C2C_MASTER_DATA);
+                var masterData = await this.baseModel.fetchObjWhereIn({}, 'data_ref_key', refKey, this.tableConstants.C2C_MASTER_DATA, list_type);
             } else {
                 // get data from baseModel
                 var masterData = await this.baseModel.fetchObjWhereIn({ 'is_active': this.commonConstants.STATUS.ACTIVE }, 'data_ref_key', refKey, this.tableConstants.C2C_MASTER_DATA);
@@ -227,7 +229,16 @@ class masterApiService {
     async fetchCommission(req) {
         try {
             const type = req.query.type == undefined || req.query.type == '' ? this.commonConstants.PAGE : req.query.type,
-                fetchCommission = await this.baseModel.fetchObj({ 'option_type': type }, this.tableConstants.C2C_OPTIONS);
+                where = { 'option_type': type };
+
+            if (type == this.commonConstants.PAGE) {
+                if (!req.query.option_name) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'OPTION_NAME_REQUIRED')
+                }
+                where.option_name = req.query.option_name
+            }
+
+            const fetchCommission = await this.baseModel.fetchObj(where, this.tableConstants.C2C_OPTIONS);
 
             for (let index = 0; index < fetchCommission.length; index++) {
                 const element = fetchCommission[index];
@@ -245,16 +256,22 @@ class masterApiService {
     async tutorialList(req) {
         try {
 
-            let category_type = req.query.category_type ? req.query.category_type.trim().replace(", ", ",").split(',') : '',
+            let category_id = req.query.category_id ? req.query.category_id.trim().replace(", ", ",").split(',') : '',
                 tutorialList = [];
 
-            if (category_type && category_type != '') {
+            if (category_id && category_id != '') {
 
-                if (category_type.length > 0) {
-                    for (let index = 0; index < category_type.length; index++) {
-                        const element = category_type[index];
+                if (category_id.length > 0) {
+                    for (let index = 0; index < category_id.length; index++) {
+                        let element = category_id[index];
+                        element = await this.commonHelpers.decrypt(element)
 
-                        var tutorial = await this.masterApiModel.fetchtutorialList(element, this.tableConstants.C2C_TUTORIAL);
+                        var tutorial = await this.masterApiModel.fetchtutorialList(element, this.tableConstants.C2C_TUTORIAL),
+                            fetchCategory = await this.baseModel.fetchFirstObj({ 'id': element }, this.tableConstants.C2C_CATEGORIES);
+                        if (fetchCategory == undefined) {
+                            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CATEGORY_ID_NOT_FOUND')
+                        }
+
                         if (tutorial != null) {
 
                             tutorialList.push(tutorial)
@@ -268,11 +285,14 @@ class masterApiService {
             tutorialList.forEach(element => {
                 element.id = this.commonHelpers.encrypt(element.id)
                 element.category_id = this.commonHelpers.encrypt(element.category_id)
+
                 element.videos = JSON.parse(element.videos);
+
+                if (element.videos == undefined) { delete element.videos };
 
                 for (let index = 0; index < element.videos.length; index++) {
                     const elemnt = element.videos[index];
-                    elemnt.name = `${process.env.S3_BASE_PATH}${this.tableConstants.C2C_TUTORIAL}/${elemnt.name}`;
+                    elemnt.name = `${process.env.S3_BASE_PATH}${this.commonConstants.TUTORIAL_PATH}/${elemnt.name}`;
                 }
             });
 
@@ -307,7 +327,7 @@ class masterApiService {
                     if (requestData.query.is_level == "true") {
 
                         let allSubCatList = await this.subCatList(obj.id, requestData.query.is_level, this.tableConstants.C2C_SUPPORT_CATEGORIES, "support category"); // function for get subcategory  level
-                        console.log("allSubCatList", allSubCatList);
+
                         obj.subcategory = allSubCatList;
                     }
 
@@ -326,6 +346,22 @@ class masterApiService {
 
         } catch (error) {
             this.logger.error(error); // error case 
+            return error;
+        }
+    }
+
+    async faqList(req) {
+        try {
+            const fetchFaq = await this.baseModel.fetchAll(this.tableConstants.C2C_FAQ, 'desc');
+
+            for (let index = 0; index < fetchFaq.length; index++) {
+                const element = fetchFaq[index];
+                element.id = await this.commonHelpers.encrypt(element.id)
+            }
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', fetchFaq)
+
+        } catch (error) {
+            this.logger.error(error);
             return error;
         }
     }

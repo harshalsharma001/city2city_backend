@@ -17,7 +17,26 @@ const signupCommon = {
             },
         },
 
+        company_name: {
+            type: "string",
+            minLength: 2,
+            maxLength: 100,
+            errorMessage: {
+                type: 'The company name field must be a string',
+                minLength: 'Company name should have minimum 2 characters.',
+                maxLength: 'Company name may have maximum 100 characters.'
+            },
+        },
+    },
 
+    required: ["signup_type"], /** Set required paramenter */
+    additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true  */
+}
+
+/**  Validation for normal signup */
+const noramlSignup = {
+    type: 'object',
+    properties: {
         first_name: {
             type: "string",
             minLength: 2,
@@ -39,28 +58,6 @@ const signupCommon = {
                 maxLength: 'Last name may have maximum 50 characters.'
             },
         },
-
-        company_name: {
-            type: "string",
-            minLength: 2,
-            maxLength: 100,
-            errorMessage: {
-                type: 'The company name field must be a string',
-                minLength: 'Company name should have minimum 2 characters.',
-                maxLength: 'Company name may have maximum 100 characters.'
-            },
-        },
-    },
-
-    required: ["signup_type", "first_name", "last_name"], /** Set required paramenter */
-    additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true  */
-}
-
-/**  Validation for normal signup */
-const noramlSignup = {
-    type: 'object',
-    properties: {
-
         email: {
             type: "string",
             minLength: 5,
@@ -149,7 +146,7 @@ const noramlSignup = {
         }
     },
 
-    required: ["email", "cnf_password", "password", "dial_code", "phone_country_code", "phone_num", "dl_expire_date", "gt_expire_date", "hr_expire_date", "pl_expire_date"], /** Set required paramenter */
+    required: ["first_name", "last_name", "email", "cnf_password", "password", "dial_code", "phone_country_code", "phone_num", "dl_expire_date", "gt_expire_date", "hr_expire_date", "pl_expire_date"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true */
 }
 
@@ -178,10 +175,28 @@ const socialSignup = {
                 maxLength: 'Social type may have maximum 50 characters.'
             },
         },
+        first_name: {
+            type: "string",
+            minLength: 2,
+            maxLength: 50,
+            errorMessage: {
+                type: 'The first name field must be a string',
+                minLength: 'First name should have minimum 2 characters.',
+                maxLength: 'First name may have maximum 50 characters.'
+            },
+        },
 
+        last_name: {
+            type: "string",
+            maxLength: 50,
+            errorMessage: {
+                type: 'The last name field must be a string',
+                maxLength: 'Last name may have maximum 50 characters.'
+            },
+        }
     },
 
-    required: ["social_id", "social_type"], /** Set required paramenter */
+    required: ["social_id", "social_type", "first_name"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true */
 }
 
@@ -238,9 +253,39 @@ const signupDriverVehicle = {
                 maxLength: 'Description may have maximum 300 characters.'
             }
         },
+        bank_name: {
+            type: "string",
+            minLength: 3,
+            maxLength: 100,
+            errorMessage: {
+                type: 'The Bank name type field must be a string',
+                minLength: 'Bank name should have minimum 3 characters',
+                maxLength: 'Bank name may have maximum 100 characters.'
+            },
+        },
+        bank_account_no: {
+            type: "string",
+            minLength: 2,
+            maxLength: 25,
+            errorMessage: {
+                type: 'The Bank account number type field must be a string',
+                minLength: 'Bank account number should have minimum 2 characters',
+                maxLength: 'Bank account number may have maximum 25 characters.'
+            },
+        },
+        sort_code: {
+            type: "string",
+            minLength: 2,
+            maxLength: 25,
+            errorMessage: {
+                type: 'The sort code type field must be a string',
+                minLength: 'sort code should have minimum 2 characters',
+                maxLength: 'sort code may have maximum 25 characters.'
+            },
+        },
     },
 
-    required: ["licence_plate_number", "vehicle_type_id", "vehicle_colour_id", "vehicle_year", "vehicle_description"], /** Set required paramenter */
+    required: ["licence_plate_number", "vehicle_type_id", "vehicle_colour_id", "vehicle_year", "vehicle_description", "bank_name", "bank_account_no", "sort_code"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true **/
 }
 
@@ -249,11 +294,11 @@ const signupDriverVehicle = {
 export const driverSignupValidator = function (req, res, next) {
 
 
-    const isValid = validateSchema(req, signupCommon);
-
     if (req.body.company_name !== undefined && req.body.company_name.trim() == '') {
         delete req.body.company_name;
     }
+
+    const isValid = validateSchema(req, signupCommon);
 
     /** Check if isvalid status false return validation response */
     if (!isValid.status) {

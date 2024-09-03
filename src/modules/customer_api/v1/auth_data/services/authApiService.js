@@ -1,5 +1,11 @@
 import Path from "path";
 import { StatusCodes } from "http-status-codes";
+import i18n from "~/config/i18n.config";
+import {
+    LocaleService
+} from "~/utils/localeService";
+
+var localeService = new LocaleService(i18n);
 
 //masterData service
 class authApiService {
@@ -48,11 +54,11 @@ class authApiService {
         // social signup validation for social id 
         if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
-            fetchExistingUser = await this.baseModel.fetchFirstObj({ "social_id": social_id }, this.tableConstants.C2C_USERS);
+            fetchExistingUser = await this.baseModel.fetchFirstObj({ "social_id": social_id, "is_deleted": this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
 
 
             //check social id exists or not
-            if (fetchExistingUser && fetchExistingUser.social_id == social_id) {
+            if (fetchExistingUser) {
                 return {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('SOCIAL_ID_EXIST'),
@@ -66,17 +72,17 @@ class authApiService {
 
         if (email) {
 
-            var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email }, this.tableConstants.C2C_USERS);
+            var fetchExistingUserByEmail = await this.baseModel.fetchFirstObj({ "email": email, "is_deleted": this.commonConstants.STATUS.NO }, this.tableConstants.C2C_USERS);
 
 
-            if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == signup_type && fetchExistingUserByEmail.user_role == this.commonConstants.USER_TYPE.DRIVER) {
+            if (fetchExistingUserByEmail && fetchExistingUserByEmail.signup_type == signup_type && fetchExistingUserByEmail.user_role == this.commonConstants.USER_TYPE.DRIVER) {
 
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'USERS_ALREADY_ASSOSIATED_WITH_DRIVER')
 
             }
 
 
-            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == signup_type && fetchExistingUserByEmail.user_role == this.commonConstants.USER_TYPE.CUSTOMER) {
+            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.signup_type == signup_type && fetchExistingUserByEmail.user_role == this.commonConstants.USER_TYPE.CUSTOMER) {
 
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_EXIST')
 
@@ -84,7 +90,7 @@ class authApiService {
             }
 
 
-            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL) {
+            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL) {
                 return {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('EMAIL_LINKED_WITH_SOCIAL'),
@@ -92,7 +98,7 @@ class authApiService {
             }
 
 
-            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.email == email && fetchExistingUserByEmail.signup_type == this.commonConstants.SIGNUP_TYPE.NORMAL) {
+            else if (fetchExistingUserByEmail && fetchExistingUserByEmail.signup_type == this.commonConstants.SIGNUP_TYPE.NORMAL) {
                 return {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('EMAIL_LINKED_WITH_NORMAL'),
@@ -102,9 +108,9 @@ class authApiService {
 
         // if phone _number not empty then check phone number 
         if (phone_num && dial_code) {
-            var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_num }, this.tableConstants.C2C_USERS);
+            var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_num, "is_deleted": this.commonConstants.STATUS.NO }, this.tableConstants.C2C_USERS);
 
-            if (fetchExistingUserByPhoneNum && (fetchExistingUserByPhoneNum.phone_number == phone_num && fetchExistingUserByPhoneNum.dial_code == dial_code)) {
+            if (fetchExistingUserByPhoneNum) {
                 return {
                     status_code: StatusCodes.BAD_REQUEST,
                     code: await this.commonHelpers.getResponseCode('PHONE_NUMBER_EXIST'),
@@ -118,6 +124,7 @@ class authApiService {
             'last_name': last_name,
             'email': email,
             'dial_code': dial_code,
+            "unique_id": await this.commonHelpers.generateRandomNumericStringFromTime(8, first_name.substring(0, 1).toUpperCase()) + last_name.substring(0, 1).toUpperCase(),
             'phone_number': phone_num,
             'country_code': phone_country_code,
             'signup_type': signup_type,
@@ -139,7 +146,7 @@ class authApiService {
                     from: process.env.SMTP_FROM_MAIL, // sender address 
                     to: email, // receiver email
                     subject: `Your ${process.env.APP_NAME} login credentials`,
-                    template: 'guestUserEmail', // the name of the template file i.e welcomeEmail.handlebars
+                    template: 'guestUserEmail', // the name of the template file i.e guestUserEmail.handlebars
                     context: {
                         email: email,
                         password: randomPassword,
@@ -152,7 +159,6 @@ class authApiService {
                 };
 
                 this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-                    console.log('welcome mail sent', emailReturn);
                     if (emailReturn.emailReturn == true) {
                     }
 
@@ -191,15 +197,15 @@ class authApiService {
                     const updateData = {
                         stripe_customer_id: customer.id,
                     };
-                    await this.authApiModel.updateObj(updateData, { 'id': userID[0] }, this.tableConstants.C2C_USERS);
+                    const updatedData = await this.authApiModel.updateObj(updateData, { 'id': userId[0] }, this.tableConstants.C2C_USERS);
+
                 }
             }
         );
 
-        var userData = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userId[0] }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
+        var userData = await this.baseModel.fetchJoinObj({ 'c2c_users.id': userId[0], "is_deleted": this.commonConstants.STATUS.NOT_DELETED }, 'user_id', this.tableConstants.C2C_USER_DEVICES, 'id', this.tableConstants.C2C_USERS);
         var response = await this.commonHelpers.getLoginResponse(userData);
 
-        console.log('is_guest_user', is_guest_user);
         if (!is_guest_user) {
             const mailOptions = {
                 from: process.env.SMTP_FROM_MAIL, // sender address 
@@ -210,12 +216,13 @@ class authApiService {
                     fullname: `${userData.first_name} ${userData.last_name}`,
                     admin_base_url: process.env.ASSETS_URL_BASE,
                     logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
-                    app_name: process.env.APP_NAME
+                    app_name: process.env.APP_NAME,
+                    currentYear: currentYear,
+                    nextYear: nextYear
                 }
             };
 
             this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-                console.log('emailReturn', emailReturn);
 
                 if (emailReturn.emailReturn == true) {
                     console.log('welcome mail sent', emailReturn);
@@ -224,6 +231,22 @@ class authApiService {
             })
         }
 
+        let adminDetail = await this.baseModel.fetchFirstObj({ is_active: this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+        var notificationData = {
+            "sender_id": userId[0],
+            "receiver_id": adminDetail.id,
+            "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.CUSTOMER,
+            "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+            "type": this.commonConstants.NOTIFICATION_TYPE.USER,
+            "type_id": userId[0],
+            "title": "New customer",
+            "action": "new_customer",
+            "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_NEW_CUSTOMER_SIGNUP")}`,
+        }
+
+        await this.commonHelpers.setNotification(notificationData);
+
         return {
             status_code: StatusCodes.OK,
             code: await this.commonHelpers.getResponseCode('SUCCESS'),
@@ -231,6 +254,7 @@ class authApiService {
         };
 
     } catch(error) {
+        console.log(error);
         this.logger.error(error);
         return error;
 
@@ -251,7 +275,7 @@ class authApiService {
             if (signup_type === this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
                 // check user data 
-                userData = await this.baseModel.fetchFirstObj({ 'social_id': req.body.social_id }, this.tableConstants.C2C_USERS);
+                userData = await this.baseModel.fetchFirstObj({ 'social_id': req.body.social_id, "is_deleted": this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
 
                 // if data not found then return error social user not found
 
@@ -264,11 +288,9 @@ class authApiService {
 
                 }
 
-
-
             } else { // normal login 
 
-                userData = await this.baseModel.fetchFirstObj({ 'email': req.body.email }, this.tableConstants.C2C_USERS);
+                userData = await this.baseModel.fetchFirstObj({ 'email': req.body.email, "is_deleted": this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
 
                 if (!userData) {
                     return {
@@ -278,16 +300,14 @@ class authApiService {
 
                 } else {
 
+                    if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL) {
 
-
-                    if (userData.signup_type == this.commonConstants.SIGNUP_TYPE.SOCIAL && req.body.email == userData.email) {
                         return {
                             status_code: StatusCodes.BAD_REQUEST,
                             code: await this.commonHelpers.getResponseCode('EMAIL_LINKED_WITH_SOCIAL')
                         };
                     }
                 }
-
 
                 // match hash password and request body password
                 const isMatch = this.passwordHash.compareSync(req.body.password, userData.password);
@@ -348,9 +368,6 @@ class authApiService {
             // update device id and token in login user detail
             await this.baseModel.updateObj(saveUserData, userQuery, this.tableConstants.C2C_USERS);
 
-
-
-
             let updateHeaderData = {
                 'device_token': '',
                 'device_id': ''
@@ -358,12 +375,15 @@ class authApiService {
                 whereQuery = {
                     'device_id': req.headers["device-id"]
                 },
+                andWhereQuery = {
+                    'user_role': userData.user_role
+                },
                 orWhereQuery = {
                     'device_token': req.headers["device-token"]
                 };
 
             // update device id and token if already used
-            const updateResult = await this.baseModel.updateObj(updateHeaderData, whereQuery, this.tableConstants.C2C_USER_DEVICES, orWhereQuery);
+            const updateResult = await this.baseModel.updateSession(updateHeaderData, whereQuery, this.tableConstants.C2C_USER_DEVICES, andWhereQuery);
 
             let saveData = {
                 'device_token': req.headers["device-token"],
@@ -432,7 +452,7 @@ class authApiService {
                 context: {
                     code: code,
                     email: email,
-                    admin_base_url: process.env.ASSETS_URL_BASE,
+                    admin_base_url: process.env.ASSETS_URL_BASE + '/',
                     app_name: process.env.APP_NAME
                 }
             };

@@ -83,6 +83,42 @@ const updateSchema = {
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true */
 }
 
+const updateVideoSchema = {
+    type: "object",
+
+    properties: {
+        type: {
+            enum: ["add", "update", "delete"],
+            errorMessage: {
+                enum: "Type must be equal to one of the allowed values ('add', 'update', 'delete')"
+            }
+        },
+        tutorial_id: {
+            type: "string",
+            minLength: 5,
+            maxLength: 10,
+            errorMessage: {
+                type: 'The tutorial id field must be a string',
+                minLength: "Tutorial id should have minimum 5 characters.",
+                maxLength: "Tutorial id may have maximum 10 characters."
+            },
+        },
+        vid_id: {
+            type: "string",
+            minLength: 1,
+            maxLength: 10,
+            errorMessage: {
+                type: 'The vid id field must be a string',
+                minLength: "Vid id should have minimum 1 characters.",
+                maxLength: "Vid id may have maximum 10 characters."
+            },
+        },
+    },
+
+    required: ["type", "tutorial_id", "vid_id"], /** Set required paramenter */
+    additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true */
+}
+
 const deleteSchema = {
     type: "object",
 
@@ -122,33 +158,29 @@ const deleteSchema = {
 // Update password field validation 
 export const tutorialValidator = function (req, res, next) {
     if (req.body.type == "update" && (!req.body.vid_id || req.body.vid_id == '')) {
-       
+        
         const isValid = validateSchema(req, updateSchema);
         /** Check if isvalid status false return validation response */
-
+        
         if (!isValid.status) {
             /**  Return response */
             return res.status(isValid.status_code).json(isValid.error);
         }
+        next();
     } else if (req.body.type == "update") {
-        updateSchema.properties.vid_id = {
-            type: "string",
-            minLength: 1,
-            maxLength: 10,
-            errorMessage: {
-                type: 'The vid id field must be a string',
-                minLength: "Vid id should have minimum 1 characters.",
-                maxLength: "Vid id may have maximum 10 characters."
-            },
-        };
-        updateSchema.required.push("vid_id");
-        const isValid = validateSchema(req, updateSchema);
+       
+        // if (req.body.description == '') {
+        //         delete updateSchema.properties.description;
+        //   }
+        
+        const isValid = validateSchema(req, updateVideoSchema);
         /** Check if isvalid status false return validation response */
 
         if (!isValid.status) {
             /**  Return response */
             return res.status(isValid.status_code).json(isValid.error);
         }
+        next();
     } else if (req.body.type == "delete") {
        
         const isValid = validateSchema(req, deleteSchema);
@@ -158,7 +190,9 @@ export const tutorialValidator = function (req, res, next) {
             /**  Return response */
             return res.status(isValid.status_code).json(isValid.error);
         }
+        next();
     }else{
+        
         const isValid = validateSchema(req, schema);
         /** Check if isvalid status false return validation response */
 
@@ -166,7 +200,8 @@ export const tutorialValidator = function (req, res, next) {
             /**  Return response */
             return res.status(isValid.status_code).json(isValid.error);
         }
+        next();
     }
 
-    next();
+    
 }

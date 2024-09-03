@@ -24,6 +24,14 @@ const schema = {
                 maxLength: 'Description may have maximum 300 characters.'
             }
         },
+        size: {
+            type: "string",
+            enum: ["1", "2", "3", "4", "5"],
+            errorMessage: {
+                type: 'The status field must be a string',
+                enum: 'Size must be 1, 2, 3, 4 or 5'
+            },
+        },
         time: {
             "type": "integer",
             "minimum": 0,
@@ -36,7 +44,7 @@ const schema = {
         },
     },
 
-    required: ["vehicle_name", "vehicle_description", "time"], /** Set required paramenter */
+    required: ["vehicle_name", "vehicle_description", "time", "size"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true **/
 }
 

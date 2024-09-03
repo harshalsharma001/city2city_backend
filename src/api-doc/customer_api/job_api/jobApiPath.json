@@ -56,6 +56,24 @@
 										"minLength": "Source location should have minimum 2 characters"
 									}
 								},
+								"source_city": {
+									"type": "string",
+									"minLength": 2,
+									"example": "Pune",
+									"errorMessage": {
+										"type": "The source city field must be a string",
+										"minLength": "Source city should have minimum 2 characters"
+									}
+								},
+								"source_postal_code": {
+									"type": "string",
+									"minLength": 2,
+									"example": "452012",
+									"errorMessage": {
+										"type": "The source postal code field must be a string",
+										"minLength": "Source postal code should have minimum 2 characters"
+									}
+								},
 								"source_latitude": {
 									"type": "string",
 									"example": "22.7196",
@@ -96,6 +114,24 @@
 									"errorMessage": {
 										"type": "The  destination location field must be a string",
 										"minLength": "Destination location should have minimum 2 characters"
+									}
+								},
+								"destination_city": {
+									"type": "string",
+									"minLength": 2,
+									"example": "Pune",
+									"errorMessage": {
+										"type": "The destination city field must be a string",
+										"minLength": "Destination city should have minimum 2 characters"
+									}
+								},
+								"destination_postal_code": {
+									"type": "string",
+									"minLength": 2,
+									"example": "452012",
+									"errorMessage": {
+										"type": "The destination postal code field must be a string",
+										"minLength": "Destination postal code should have minimum 2 characters"
 									}
 								},
 								"destination_latitude": {
@@ -2206,6 +2242,22 @@
 									"errorMessage": {
 										"type": "The phone number field must be a string"
 									}
+								},
+								"company_name": {
+									"type": "string",
+									"maxLength": 50,
+									"errorMessage": {
+										"type": "The company name field must be a string",
+										"maxLength": "Company name may have maximum 50 digits."
+									}
+								},
+								"estimated_stops": {
+									"type": "string",
+									"maxLength": 25,
+									"errorMessage": {
+										"type": "The estimated stops field must be a string",
+										"maxLength": "Estimated stops may have maximum 25 digits."
+									}
 								}
 							}
 						}
@@ -2653,6 +2705,308 @@
 											"code": {
 												"type": "integer",
 												"example": 187
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"cancel-job": {
+			"summary": "Cancel job",
+			"description": "This API used to cancel job.",
+			"tags": [
+				"Customer- Jobs"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "path",
+					"name": "job_id",
+					"required": true,
+					"description": "job_id (encrypted)",
+					"schema": {
+						"type": "string",
+						"example": "lejRej"
+					}
+				}
+			],
+			"responses": {
+				"200": {
+					"description": "When job is cancelled successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 200
+									}
+								}
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key or token",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Customer does not have permission",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 162
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Invalid job id",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 187
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"driver-last-location": {
+			"summary": "Driver last location.",
+			"description": "Driver last location",
+			"tags": [
+				"Customer- Jobs"
+			],
+			"consumes": [
+				"application/json"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "query",
+					"name": "driver_id",
+					"description": "Please enter encrypted driver id.",
+					"example": "lejReJ",
+					"schema": {
+						"type": "string"
+					}
+				}
+			],
+			"responses": {
+				"200": {
+					"description": "When driver last location fetched successfully",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
+											"data": {
+												"type": "object",
+												"example": {
+													"location": "bangali",
+													"latitude": 22.4579876,
+													"longitude": 75.9786456
+												}
+											}
+										}
+									},
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
+											"data": {
+												"type": "object",
+												"example": {
+													"location": "bangali",
+													"latitude": 22.4579876,
+													"longitude": 75.9786456
+												}
+											}
+										}
+									},
+									{
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 200
+											},
+											"data": {
+												"type": "object",
+												"example": {}
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"401": {
+					"description": "Invalid Api Key",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api key is missing.",
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Driver does not exist",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 150
 											},
 											"data": {}
 										}

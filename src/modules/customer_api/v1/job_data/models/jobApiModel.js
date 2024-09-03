@@ -15,10 +15,10 @@ class jobApiModel extends BaseModel {
       function to fetch job list
       @query  where condition
     */
-    async jobList(query = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", search, andWhere = {}, orWhere = {}) {
+    async jobList(query = {}, orQuery = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, offset = "", search, andWhere = {}, orWhere = {}, listType, limit) {
 
         // Define the columns to be selected
-        const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.availability_date", "job.availability_time",
+        const column = ["job.id", "job.source_location", "job.source_latitude", "job.source_longitude", "job.source_city", "job.source_postal_code", "job.destination_location", "job.destination_latitude", "job.destination_longitude", "job.destination_city", "job.destination_postal_code", "job.new_location", "job.availability_date", "job.availability_time",
             "job.job_status", "job.request_status", "job.amount", "v.vehicle_name as vehicle_type_name", "job.category_id", "md1.value_name as helper", "md2.value_name as source_floor_name", "md3.value_name as destination_floor_name", "c.name as category_name",
             this.db.raw(`JSON_LENGTH(add_stop) as stopCount`),
             this.db.raw(`COALESCE(md2.value_code, 0) + COALESCE(md3.value_code, 0) AS floors`)];
@@ -31,18 +31,18 @@ class jobApiModel extends BaseModel {
             .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md1`, function () {
                 this.on("md1.id", "job.helper_id"); // Helper join
             })
-            .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md2`, function () {
+            .leftJoin(`${tableConstants.C2C_MASTER_DATA} as md2`, function () {
                 this.on("md2.id", "job.source_floor_id"); // Source floor join
             })
-            .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md3`, function () {
+            .leftJoin(`${tableConstants.C2C_MASTER_DATA} as md3`, function () {
                 this.on("md3.id", "job.destination_floor_id"); // Destination floor join
             })
 
             .innerJoin(`${tableConstants.C2C_CATEGORIES} as c`, "c.id", "job.category_id")
 
-            .where(query)
-            .orderBy("job.created_at", "DESC")
-        // .groupBy("job_item.id");
+            .where(function (q) {
+                q.where(query).orWhere(orQuery);
+            });
 
         if (orWhere && andWhere) {
             prepareQuery.where(function (q) {
@@ -68,9 +68,10 @@ class jobApiModel extends BaseModel {
         }
 
         //If offset not empty
-        if (offset) {
-            let limit = 10
-            prepareQuery.offset(offset).limit(limit);
+        if (listType == "all") {
+            prepareQuery.offset(offset).limit(limit).orderBy("job.availability_date", "asc");
+        } else {
+            prepareQuery.orderBy("job.availability_date", "DESC")
         }
 
         if (search && search != "") {
@@ -80,6 +81,65 @@ class jobApiModel extends BaseModel {
         prepareQuery = prepareQuery.then((res) => {
             return res;
         });
+        return prepareQuery;
+    }
+
+    async jobListCount(query = {}, orQuery = {}, whereinkey, wherein = [], categoryArray = "", date, filter_by_start_date, filter_by_end_date, search, andWhere = {}, orWhere = {}) {
+
+        // Remove the columns to be selected, replace with count
+        const column = this.db.raw('COUNT(*) as count');
+
+        let prepareQuery = this.db(`${tableConstants.C2C_JOBS} as job`)
+            .select(column)
+
+            .innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as v`, "v.id", "job.vehicle_type_id")
+
+            .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md1`, function () {
+                this.on("md1.id", "job.helper_id"); // Helper join
+            })
+            .leftJoin(`${tableConstants.C2C_MASTER_DATA} as md2`, function () {
+                this.on("md2.id", "job.source_floor_id"); // Source floor join
+            })
+            .leftJoin(`${tableConstants.C2C_MASTER_DATA} as md3`, function () {
+                this.on("md3.id", "job.destination_floor_id"); // Destination floor join
+            })
+
+            .innerJoin(`${tableConstants.C2C_CATEGORIES} as c`, "c.id", "job.category_id")
+
+            .where(function (q) {
+                q.where(query).orWhere(orQuery);
+            });
+
+        if (orWhere && andWhere) {
+            prepareQuery.where(function (q) {
+                q.orWhere(andWhere).orWhere(orWhere);
+            });
+        }
+        if (wherein.length > 0) {
+            prepareQuery = prepareQuery.whereIn(whereinkey, wherein);
+        }
+        // For date filter
+        if (date !== undefined && date !== "") {
+            prepareQuery.whereRaw(`date(job.availability_date) = '${date}'`);
+        }
+
+        if (filter_by_start_date && filter_by_end_date) {
+            prepareQuery.whereBetween(`job.availability_date`, [filter_by_start_date, filter_by_end_date]);
+        }
+
+        // For category filter
+        if (categoryArray.length > 0) {
+            prepareQuery.whereIn('job.category_id', categoryArray);
+        }
+
+        if (search && search != "") {
+            prepareQuery.andWhere(this.db.raw(search));
+        }
+
+        prepareQuery = prepareQuery.then((res) => {
+            return res[0].count; // Return the count
+        });
+
         return prepareQuery;
     }
 

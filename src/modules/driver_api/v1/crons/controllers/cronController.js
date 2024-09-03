@@ -11,6 +11,12 @@ class cronController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    // save service data controller
+    async sendJobStartReminder(req, res, next) {
+        const returnData = await this.cronService.sendJobStartReminder();
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 }
 
 module.exports = cronController;

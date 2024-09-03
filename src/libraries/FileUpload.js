@@ -263,7 +263,6 @@ class FileUpload {
 			const fileName = `${commonHelpers.getRandomString(10)}.pdf`,
 				fileNameWithPath = `${storageDirectory}/${directory}/${fileName}`;
 
-			console.log('fileNameWithPath', fileNameWithPath);
 			return new Promise((resolve, reject) => {
 
 				const params = {
@@ -277,7 +276,6 @@ class FileUpload {
 
 				s3Obj.putObject(params, (err, data) => {
 					if (err) {
-						console.log("err to upload in s3--", err);
 						reject(err);
 					} else {
 						resolve(fileName);
@@ -301,7 +299,6 @@ class FileUpload {
 
 				s3Obj.putObject(params, (err, data) => {
 					if (err) {
-						console.log("err to upload in s3--", err);
 						reject(err);
 					} else {
 						resolve(fileName);
@@ -311,8 +308,7 @@ class FileUpload {
 		} else {
 			const fileName = `${commonHelpers.getRandomString(10)}.webp`,
 				fileNameWithPath = `${storageDirectory}/${directory}/${fileName}`;
-			console.log('storageDirectory', storageDirectory);
-			console.log('fileNameWithPath', fileNameWithPath);
+
 			return new Promise((resolve, reject) => {
 				//Convert img to webp 
 				sharp(file.data)
@@ -330,7 +326,6 @@ class FileUpload {
 
 						s3Obj.putObject(params, (err, data) => {
 							if (err) {
-								console.log("err to upload in s3--", err);
 								reject(err);
 							} else {
 								resolve(fileName);
@@ -338,8 +333,6 @@ class FileUpload {
 						});
 					}).catch((error) => {
 						reject(error);
-						console.log("error in sharp", error);
-						logger.error(error);
 					});
 
 			});
@@ -353,13 +346,13 @@ class FileUpload {
 						* @returns {Object}
 						*/
 	deleteFile(file) {
-		
+
 		return new Promise((resolve, reject) => {
 			const params = {
 				"Bucket": process.env.AWS_S3_BUCKET_NAME,//process.env.BUCKET_NAME,
 				"Key": file
 			};
-			
+
 			s3Obj.deleteObject(params, (err, data) => {
 
 				if (err) {
@@ -376,12 +369,7 @@ class FileUpload {
 	//   // AWS.config.update({AWS_SDK_LOAD_CONFIG
 	//   //   : 1});
 
-	//     // console.log('q',a);
 	//   // AWS.config.credentials = new AWS.SharedIniFileCredentials({ profile: 'default' });
-
-	//   // console.log('AWS.config.credentials', AWS.config.credentials);
-
-	//   console.log('sts.assumeRole',sts)
 
 	//   // Replace 'your-role-arn' with the ARN of your IAM role
 
@@ -390,14 +378,9 @@ class FileUpload {
 	//     RoleSessionName: 'swiftvan-access-s3',
 	//   };
 
-
-
-	//   console.log('assumeRoleParams', assumeRoleParams);
-
 	//   try {
 	//     const assumedRole = await sts.assumeRole(assumeRoleParams).promise();
 
-	//     console.log('assumedRole', assumedRole);
 	//     // return false;
 
 
@@ -410,7 +393,6 @@ class FileUpload {
 	//     // Example: List objects in an S3 bucket
 	//     const listObjectsParams = { Bucket: 'swiftvan' };
 	//     const objects = await s3.listObjectsV2(listObjectsParams).promise();
-	//     console.log("Objects in bucket:", objects.Contents);
 
 	//   } catch (error) {
 	//     console.error("Error:", error.message);

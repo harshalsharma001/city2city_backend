@@ -62,6 +62,7 @@ class driverModel extends BaseModel {
                 this.db.raw(`CASE WHEN ${tableName}.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS profile_image`),
                 `${tableName}.country_code`,
                 `${tableName}.phone_number`,
+                `${tableName}.unique_id`,
                 `${tableName}.is_active`,
                 this.db.raw(`(
                     CASE
@@ -73,7 +74,7 @@ class driverModel extends BaseModel {
                 this.db.raw('COUNT(DISTINCT jobs.id) AS jobs_count'),
                 this.db.raw(`CalculateUserRating(${tableName}.id) as rating`)
             )
-                .leftJoin(`${self.tableConstants.C2C_JOBS} as jobs`, `jobs.user_id`, `${tableName}.id`)
+                .leftJoin(`${self.tableConstants.C2C_JOBS} as jobs`, `jobs.driver_id`, `${tableName}.id`)
                 .leftJoin(`${self.tableConstants.C2C_USER_DOCUMENTS} as user_doc`, `user_doc.user_id`, `${tableName}.id`)
                 .where(query)
                 .groupBy(`${tableName}.id`)
@@ -89,20 +90,18 @@ class driverModel extends BaseModel {
                     builder.where(`${tableName}.first_name`, 'like', `%${search}%`)
                         .orWhere(`${tableName}.last_name`, 'like', `%${search}%`)
                         .orWhere(`${tableName}.email`, 'like', `%${search}%`)
+                        .orWhere(`${tableName}.unique_id`, 'like', `%${search}%`)
                         .orWhere(`${tableName}.phone_number`, 'like', `%${search}%`);
                 });
             }
 
             if (rating_from !== undefined && rating_to !== undefined && rating_from !== '' && rating_to !== '') {
 
-                console.log(rating_from);
-                console.log(rating_to);
                 result.whereBetween(this.db.raw(`CAST(JSON_UNQUOTE(JSON_EXTRACT(CalculateUserRating(${tableName}.id), "$.average_rating")) AS DECIMAL(3,1))`), [rating_from, rating_to]);
             }
 
         }
 
-        console.log(result.toString());
         if (count === 1) {
             const res = await result;
             return res.length == 0 ? 0 : res[0].driver_count;
@@ -126,6 +125,9 @@ class driverModel extends BaseModel {
             this.db.raw(`CASE WHEN ${tableName}.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS profile_image`),
             `${tableName}.country_code`,
             `${tableName}.phone_number`,
+            'location',
+            'company_name',
+            'unique_id',
             'radius',
             `${tableName}.is_active`,
             this.db.raw(`(

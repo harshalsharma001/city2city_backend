@@ -17,7 +17,18 @@ const signupCommon = {
                 minLength: 'Signup type should have minimum 2 characters',
                 maxLength: 'Signup type may have maximum 50 characters.'
             },
-        },
+        }
+    },
+
+    required: ["signup_type"], //set required paramenter
+    additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
+}
+
+// validation for normal signup
+const noramlSignup = {
+    type: 'object',
+    properties: {
+
         first_name: {
             type: "string",
             minLength: 2,
@@ -39,17 +50,6 @@ const signupCommon = {
                 maxLength: 'Last name may have maximum 50 characters.'
             },
         },
-    },
-
-    required: ["signup_type", "first_name", "last_name"], //set required paramenter
-    additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
-}
-
-// validation for normal signup
-const noramlSignup = {
-    type: 'object',
-    properties: {
-
         email: {
             type: "string",
             minLength: 5,
@@ -94,7 +94,7 @@ const noramlSignup = {
         },
     },
 
-    required: ["email", "dial_code", "phone_country_code", "phone_num"], //set required paramenter
+    required: ["first_name", "last_name", "email", "dial_code", "phone_country_code", "phone_num"], //set required paramenter
     additionalProperties: true, //make addition parameter allow in request body by makeing additionalProperties =true 
 }
 
@@ -141,6 +141,25 @@ const nonGuestSignup = {
 const socialSignup = {
     type: 'object',
     properties: {
+        first_name: {
+            type: "string",
+            minLength: 1,
+            maxLength: 50,
+            errorMessage: {
+                type: 'The first name field must be a string',
+                minLength: 'First name should have minimum 1 characters.',
+                maxLength: 'First name may have maximum 50 characters.'
+            },
+        },
+
+        last_name: {
+            type: "string",
+            maxLength: 50,
+            errorMessage: {
+                type: 'The last name field must be a string',
+                maxLength: 'Last name may have maximum 50 characters.'
+            },
+        },
         social_id: {
             type: "string",
             minLength: 2,
@@ -165,7 +184,7 @@ const socialSignup = {
 
     },
 
-    required: ["social_id", "social_type"], //set required paramenter
+    required: ["social_id", "social_type", "first_name"], //set required paramenter
     additionalProperties: true, //make addition parameter allow in request body by making additionalProperties =true 
 }
 

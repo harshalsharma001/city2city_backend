@@ -1,6 +1,6 @@
 class profileController {
 
-    constructor({driverProfileService, notificationService, responseHandler, deleteUserService, logoutUserService, profileService, userLocationService, masterApiCommonService}) {
+    constructor({ driverProfileService, notificationService, responseHandler, deleteUserService, logoutUserService, profileService, userLocationService, masterApiCommonService }) {
         this.driverProfileService = driverProfileService;
         this.notificationService = notificationService;
         this.responseHandler = responseHandler;
@@ -23,8 +23,8 @@ class profileController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
-     // save driver radius data controller
-     async saveRadiusData(req, res, next) {
+    // save driver radius data controller
+    async saveRadiusData(req, res, next) {
         const returnData = await this.driverProfileService.saveRadiusData(req.body, req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
@@ -35,20 +35,20 @@ class profileController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
-     // save service data controller
-     async saveServiceData(req, res, next) {
+    // save service data controller
+    async saveServiceData(req, res, next) {
         const returnData = await this.driverProfileService.saveServiceData(req.body, req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
     // get service data controller
     async driverServiceList(req, res, next) {
-        const returnData = await this.driverProfileService.driverServiceList(req.user);
+        const returnData = await this.driverProfileService.driverServiceList(req.user, req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
-     // save vehicle data controller
-     async saveVehicleData(req, res, next) {
+    // save vehicle data controller
+    async saveVehicleData(req, res, next) {
         const returnData = await this.driverProfileService.saveVehicleData(req.body, req.files, req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
@@ -61,8 +61,8 @@ class profileController {
 
     // delete vehicle data controller
     async deleteVehicle(req, res, next) {
-    const returnData = await this.driverProfileService.deleteVehicle(req.user, req.params);
-    await this.responseHandler.handleServiceResponse(req, res, returnData);
+        const returnData = await this.driverProfileService.deleteVehicle(req.user, req.params);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
     // save price data controller
@@ -118,32 +118,56 @@ class profileController {
         const returnData = await this.profileService.getProfile(req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
-    
+
     // change password controller
     async changePassword(req, res, next) {
-        const returnData = await this.profileService.changePassword(req.body,req.user);
+        const returnData = await this.profileService.changePassword(req.body, req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
-     // save location data controller
+    // save location data controller
     async saveLocationData(req, res, next) {
-        const returnData = await this.userLocationService.saveLocationData(req.body,req.user);
+        const returnData = await this.userLocationService.saveLocationData(req.body, req.user);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
-    
+
     // save contact support data controller
     async saveContactSupportData(req, res, next) {
         const returnData = await this.driverProfileService.saveContactSupportData(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
-    
+
     // category support list data controller
-    
+
     async supportCategoryList(req, res, next) {
         const returnData = await this.masterApiCommonService.supportCategoryList(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
-    
+
+    // Vehicle detail controller
+    async getVehicleDetail(req, res, next) {
+        const returnData = await this.driverProfileService.getVehicleDetail(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    // Fetch bank info controller
+    async fetchBankInfo(req, res, next) {
+        const returnData = await this.driverProfileService.fetchBankInfo(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    // Updated bank info controller
+    async updateBankInfo(req, res, next) {
+        const returnData = await this.driverProfileService.updateBankInfo(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    // Updated driver service status controller
+    async updateDriverServiceStatus(req, res, next) {
+        const returnData = await this.driverProfileService.updateDriverServiceStatus(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 }
+
 
 module.exports = profileController;

@@ -1,5 +1,12 @@
 import { StatusCodes } from "http-status-codes";
 import Path from "path";
+import i18n from "~/config/i18n.config";
+import {
+    LocaleService
+} from "~/utils/localeService";
+
+var localeService = new LocaleService(i18n);
+
 
 class profileService {
     constructor({
@@ -34,7 +41,9 @@ class profileService {
 
             const currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
                 userId = userData.user_id,
-                folderPath = this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH;
+                folderPath = this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH,
+                currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear();
 
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
@@ -105,6 +114,44 @@ class profileService {
                     const document = await this.profileModel.fetchObjWithSelectedFieldsRow(where, [`IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', ducument), ducument) AS document_image`], this.tableConstants.C2C_USER_DOCUMENTS);
 
                     if (updateResult) {
+
+                        let driverData = await this.profileModel.fetchFirstObj({ 'id': userId }, this.tableConstants.C2C_USERS),
+                            adminData = await this.profileModel.fetchFirstObj({ 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+                        /** Code for email to driver */
+                        const mailOptions = {
+                            from: process.env.SMTP_FROM_MAIL, // Sender address 
+                            to: adminData.email, // Receiver email
+                            subject: 'Driver document updated ' + process.env.APP_NAME,
+                            template: 'driverDocumentsUpdated', // The name of the template file i.e driverDocumentsUpdated.handlebars
+                            context: {
+                                first_name: driverData.first_name,
+                                last_name: driverData.last_name,
+                                document_type: requestData.document_type.replace(/_/g, " "),
+                                appName: process.env.APP_NAME,
+                                logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                                admin_base_url: process.env.ASSETS_URL_BASE,
+                                currentYear: currentYear,
+                                nextYear: nextYear
+                            }
+                        };
+
+                        await this.Email.sendEmail(mailOptions);
+
+                        var notificationData = {
+                            "sender_id": userId,
+                            "receiver_id": adminData.id,
+                            "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                            "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                            "type": this.commonConstants.NOTIFICATION_TYPE.USER,
+                            "type_id": userId,
+                            "title": "Documents updated",
+                            "action": "document_updated",
+                            "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_DOCUMENT_UPDATION")}`,
+                        }
+
+                        await this.commonHelpers.setNotification(notificationData);
+
                         // return success response
                         return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { document_image: document[0].document_image })
                     }
@@ -128,6 +175,43 @@ class profileService {
                 const document = await this.profileModel.fetchObjWithSelectedFieldsRow({ id: documentData[0] }, [`IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', ducument), ducument) AS document_image`], this.tableConstants.C2C_USER_DOCUMENTS);
 
                 if (documentData) {
+
+                    let driverData = await this.profileModel.fetchFirstObj({ 'id': userId }, this.tableConstants.C2C_USERS),
+                        adminData = await this.profileModel.fetchFirstObj({ 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+                    /** Code for email to driver */
+                    const mailOptions = {
+                        from: process.env.SMTP_FROM_MAIL, // Sender address 
+                        to: adminData.email, // Receiver email
+                        subject: 'Driver document updated ' + process.env.APP_NAME,
+                        template: 'driverDocumentsUpdated', // The name of the template file i.e driverDocumentsUpdated.handlebars
+                        context: {
+                            first_name: driverData.first_name,
+                            last_name: driverData.last_name,
+                            document_type: requestData.document_type.replace(/_/g, " "),
+                            appName: process.env.APP_NAME,
+                            logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                            currentYear: currentYear,
+                            nextYear: nextYear
+                        }
+                    };
+
+                    await this.Email.sendEmail(mailOptions);
+
+                    var notificationData = {
+                        "sender_id": userId,
+                        "receiver_id": adminData.id,
+                        "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                        "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                        "type": this.commonConstants.NOTIFICATION_TYPE.USER,
+                        "type_id": userId,
+                        "title": "Documents updated",
+                        "action": "document_updated",
+                        "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_DOCUMENT_UPDATION")}`,
+                    }
+
+                    await this.commonHelpers.setNotification(notificationData);
+
                     // return success response
                     return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { document_image: document[0].document_image })
                 }
@@ -255,7 +339,9 @@ class profileService {
         try {
             const currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
                 userId = userData.user_id,
-                category_ids = requestData.category_ids;
+                category_ids = requestData.category_ids,
+                currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear();
 
             //Convert id's into array
             const str = category_ids != undefined && category_ids != "" ? category_ids.replace(", ", ",") : "";
@@ -277,7 +363,7 @@ class profileService {
             }
 
             // Prepare query
-            const where = { driver_id: userId };
+            const where = { driver_id: userId, service_type: this.commonConstants.SERVICE_TYPE.CATEGORY };
 
             //Check data exits in db or not
             const driverServiceData = await this.profileModel.fetchObjWithSelectedFields(where, ['id', 'category_id'], this.tableConstants.C2C_DRIVER_SERVICES);
@@ -298,26 +384,74 @@ class profileService {
                 }
 
                 //Deleted existing record 
-                await this.profileModel.deleteData(this.tableConstants.C2C_DRIVER_SERVICES, serviceIds, "id");
+                await this.profileModel.deleteData(this.tableConstants.C2C_DRIVER_SERVICES, serviceIds, "id", { 'service_type': this.commonConstants.SERVICE_TYPE.CATEGORY });
             }
 
             //Create array 
-            const objectsArray = [];
+            const objectsArray = [],
+                categoryNameArr = []
 
-            decryptedCategoryIdsArray.map(element => {
+            for (let index = 0; index < decryptedCategoryIdsArray.length; index++) {
+                const element = decryptedCategoryIdsArray[index];
+
+
                 //add driver_id, created_at and category_id keys in driver service object
                 const serviceDataObj = {
                     driver_id: userId,
                     created_at: currentTime,
+                    service_type: this.commonConstants.SERVICE_TYPE.CATEGORY,
                     category_id: element
                 }
                 objectsArray.push(serviceDataObj);
-            });
+                var categoryName = await this.profileModel.fetchObjWithSelectedFields({ id: element }, ['name'], this.tableConstants.C2C_CATEGORIES);
+                categoryNameArr.push(categoryName);
+            }
 
             //Save driver service data into db
             const saveDriverServiceData = await this.profileModel.batchinsertObjWithIds(objectsArray, this.tableConstants.C2C_DRIVER_SERVICES);
 
             if (saveDriverServiceData) {
+
+                let driverData = await this.profileModel.fetchFirstObj({ 'id': userId }, this.tableConstants.C2C_USERS),
+                    adminData = await this.profileModel.fetchFirstObj({ 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+                // const showCategory = categoryNameArr.join(',');
+                const showCategory = categoryNameArr.flat().map(item => item.name).join(', ');
+
+                /** Code for email to driver */
+                const mailOptions = {
+                    from: process.env.SMTP_FROM_MAIL, // Sender address 
+                    to: adminData.email, // Receiver email
+                    subject: 'Driver service updated ' + process.env.APP_NAME,
+                    template: 'driverServiceUpdated', // The name of the template file i.e driverServiceUpdated.handlebars
+                    context: {
+                        first_name: driverData.first_name,
+                        last_name: driverData.last_name,
+                        showCategory: showCategory,
+                        appName: process.env.APP_NAME,
+                        logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                        admin_base_url: process.env.ASSETS_URL_BASE,
+                        currentYear: currentYear,
+                        nextYear: nextYear
+                    }
+                };
+
+                await this.Email.sendEmail(mailOptions);
+
+                var notificationData = {
+                    "sender_id": userId,
+                    "receiver_id": adminData.id,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.USER,
+                    "type_id": userId,
+                    "title": "Service updated",
+                    "action": "service_updated",
+                    "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_SERVICE_UPDATION")}`,
+                }
+
+                await this.commonHelpers.setNotification(notificationData);
+
                 // return success response
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
             } else {
@@ -337,34 +471,51 @@ class profileService {
     Function to fetch driver service data
     @requestData request user id
   */
-    async driverServiceList(userData) {
+    async driverServiceList(userData, req) {
         try {
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION")
             }
 
-            // Define query conditions
-            const where = {
-                "driver_id": userData.user_id,
-                "c.is_active": this.commonConstants.CATEGORY.STATUS.ACTIVE
-            };
+            if (req.query.other_service) {
+                // Define query conditions
+                const where = {
+                    "driver_id": userData.user_id
+                }, whereNot = {
+                    "service_type": this.commonConstants.SERVICE_TYPE.CATEGORY
+                }
 
-            // Fetch driver service list based on the query conditions
-            const serviceListData = await this.profileModel.getServiceList(where);
-            let serviceList = {};
-            // Encrypt service id
-            if (serviceListData) {
-                serviceList = serviceListData.map((item) => ({
-                    ...item,
-                    // Encrypt service id using commonHelpers
-                    id: this.commonHelpers.encrypt(item.id),
-                    category_id: this.commonHelpers.encrypt(item.category_id)
-                }));
+                const data = await this.profileModel.fetchAllObjWithConditions(where, ['service_type', 'service_enable'], this.tableConstants.C2C_DRIVER_SERVICES, whereNot);
+
+                // return success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { serviceList: data })
+
+            } else {
+
+                // Define query conditions
+                const where = {
+                    "driver_id": userData.user_id,
+                    "c.is_active": this.commonConstants.CATEGORY.STATUS.ACTIVE,
+                    "service_type": this.commonConstants.SERVICE_TYPE.CATEGORY
+                };
+
+                // Fetch driver service list based on the query conditions
+                const serviceListData = await this.profileModel.getServiceList(where);
+                let serviceList = {};
+                // Encrypt service id
+                if (serviceListData) {
+                    serviceList = serviceListData.map((item) => ({
+                        ...item,
+                        // Encrypt service id using commonHelpers
+                        id: this.commonHelpers.encrypt(item.id),
+                        category_id: this.commonHelpers.encrypt(item.category_id)
+                    }));
+                }
+
+                // return success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { serviceList: serviceList })
             }
-
-            // return success response
-            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { serviceList: serviceList })
 
         } catch (error) {
             // Log any errors that occur
@@ -388,7 +539,9 @@ class profileService {
                 vehicle_type_id = await this.commonHelpers.decrypt(requestData.vehicle_type_id),
                 vehicle_colour_id = await this.commonHelpers.decrypt(requestData.vehicle_colour_id),
                 vehicle_year = requestData.vehicle_year,
-                vehicle_description = requestData.vehicle_description;
+                vehicle_description = requestData.vehicle_description,
+                currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear();
 
             // Check user type
             if (userData.user_role !== this.commonConstants.USER_TYPE.DRIVER) {
@@ -504,9 +657,48 @@ class profileService {
                 //Assing created_at in vehicleDataObj
                 vehicleDataObj.created_at = currentTime;
                 // Insert vehicle data
-                const vehicleData = await this.profileModel.createObj(vehicleDataObj, this.tableConstants.C2C_USER_VEHICLES);
+                var vehicleData = await this.profileModel.createObj(vehicleDataObj, this.tableConstants.C2C_USER_VEHICLES);
 
                 if (vehicleData) {
+
+                    let driverData = await this.profileModel.fetchFirstObj({ 'id': userId }, this.tableConstants.C2C_USERS),
+                        vehicleDetail = await this.profileModel.fetchFirstObj({ 'id': vehicleData[0] }, this.tableConstants.C2C_USER_VEHICLES),
+                        adminData = await this.profileModel.fetchFirstObj({ 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+                    /** Code for email to driver */
+                    const mailOptions = {
+                        from: process.env.SMTP_FROM_MAIL, // Sender address 
+                        to: adminData.email, // Receiver email
+                        subject: 'Driver vehicle updated ' + process.env.APP_NAME,
+                        template: 'driverVehicleUpdated', // The name of the template file i.e driverVehicleUpdated.handlebars
+                        context: {
+                            first_name: driverData.first_name,
+                            last_name: driverData.last_name,
+                            licence_plate_number: vehicleDetail.licence_plate_number,
+                            appName: process.env.APP_NAME,
+                            logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                            admin_base_url: process.env.ASSETS_URL_BASE,
+                            currentYear: currentYear,
+                            nextYear: nextYear
+                        }
+                    };
+
+                    await this.Email.sendEmail(mailOptions);
+
+                    var notificationData = {
+                        "sender_id": userId,
+                        "receiver_id": adminData.id,
+                        "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                        "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                        "type": this.commonConstants.NOTIFICATION_TYPE.USER,
+                        "type_id": userId,
+                        "title": "Driver vehicle updated",
+                        "action": "driver_vehicle_updated",
+                        "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_VEHICLE_UPDATION")}`,
+                    }
+
+                    await this.commonHelpers.setNotification(notificationData);
+
                     // return success response
                     return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
                 }
@@ -580,7 +772,7 @@ class profileService {
 
             const totalData = offset + limit;
             let loadMore = false;
-            if (totalData <= vehicleCount) {
+            if (totalData < vehicleCount) {
                 loadMore = true;
             }
             //Add vehicle data info
@@ -674,12 +866,13 @@ class profileService {
                 //prepare query for fetch driver vehicle data
                 whereVehicle = { vehicle_type_id: vehicleTypeId, user_id: userId, is_deleted: this.commonConstants.STATUS.NOT_DELETED };
 
-            //Check user vehicle exists or not according to vehicle type
-            const uservehicleData = await this.profileModel.fetchObjWithSingleRecord(whereVehicle, ['id'], this.tableConstants.C2C_USER_VEHICLES);
+            // //Check user vehicle exists or not according to vehicle type
+            // const uservehicleData = await this.profileModel.fetchObjWithSingleRecord(whereVehicle, ['id'], this.tableConstants.C2C_USER_VEHICLES);
 
-            if (!uservehicleData) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PLEASE_ADD_VEHICLE')
-            }
+            // if (!uservehicleData) {
+            //     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PLEASE_ADD_VEHICLE')
+            // }
+
             // Prepare query
             const where = { driver_id: userId, vehicle_type_id: vehicleTypeId };
 
@@ -942,7 +1135,7 @@ class profileService {
             }
 
             if (user_role != this.commonConstants.USER_TYPE.DRIVER) {
-                console.log("user type error");
+
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "CUSTOMER_DOES_NOT_PERMISSION");
             }
 
@@ -960,7 +1153,7 @@ class profileService {
                     from: process.env.SMTP_FROM_MAIL, // Sender address 
                     to: adminData[0].email, // Receiver email
                     subject: 'Customer - support ' + process.env.APP_NAME,
-                    template: 'supportContact', // The name of the template file i.e support.handlebars
+                    template: 'supportContact', // The name of the template file i.e supportContact.handlebars
                     context: {
                         adminName: adminData[0].fullname,
                         userName: `${userData.first_name} ${userData.last_name}`,
@@ -977,9 +1170,24 @@ class profileService {
                 await this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
 
                     if (!emailReturn.status) {
-                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL', code)
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'EMAIL_SEND_FAIL')
                     }
                 })
+
+                let adminDetail = await this.profileModel.fetchFirstObj({ is_active: this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+                var notificationData = {
+                    "sender_id": userId,
+                    "receiver_id": adminDetail.id,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.OTHER,
+                    "type_id": null,
+                    "title": "New Support",
+                    "action": "new_support",
+                    "description": `<strong>${userData.first_name} ${userData.last_name}</strong> ${localeService.translate("NOTIFY_NEW_SUPPORT")}`,
+                }
+                await this.commonHelpers.setNotification(notificationData);
 
                 // return success response
                 return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
@@ -993,6 +1201,88 @@ class profileService {
             return error;
         }
     }
+
+    async getVehicleDetail(req) {
+        try {
+            const vehicle_id = await this.commonHelpers.decrypt(req.query.vehicle_id),
+                fetchVehicle = await this.profileModel.fetchFirstObj({ 'id': vehicle_id, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_USER_VEHICLES);
+
+            if (!fetchVehicle) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "INVALID_VEHICLE_ID")
+            }
+            const where = {
+                "uv.id": vehicle_id,
+            };
+            const getVehicleDetail = await this.profileModel.getVehicleList(where, '', '', 1);
+
+            getVehicleDetail.id = await this.commonHelpers.encrypt(getVehicleDetail.id);
+            getVehicleDetail.vehicle_type_id = await this.commonHelpers.encrypt(getVehicleDetail.vehicle_type_id);
+            getVehicleDetail.colour_id = await this.commonHelpers.encrypt(getVehicleDetail.colour_id);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', getVehicleDetail)
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    async fetchBankInfo(req) {
+        try {
+            let userId = req.user.user_id,
+                bankInfo = await this.profileModel.fetchObjWithSingleRecord({ user_id: userId }, ["bank_name", "bank_account_no", "sort_code"], this.tableConstants.C2C_USER_BANK_DETAILS);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', bankInfo)
+
+        } catch (error) {
+            this.logger(error);
+        }
+    }
+
+    async updateBankInfo(req) {
+        try {
+            let userId = req.user.user_id,
+                updateObj = {
+                    bank_name: req.body.bank_name,
+                    bank_account_no: req.body.bank_account_no,
+                    sort_code: req.body.sort_code,
+                    updated_at: await this.DateTimeUtil.getCurrentTimeObjForDB()
+                };
+
+            await this.profileModel.updateObj(updateObj, { 'user_id': userId }, this.tableConstants.C2C_USER_BANK_DETAILS);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
+
+        } catch (error) {
+            await this.logger(error);
+        }
+    }
+
+    async updateDriverServiceStatus(req) {
+
+        let userId = req.user.user_id,
+            status_type = req.query.status_type;
+        if (status_type != this.commonConstants.SERVICE_TYPE.NO_HELP_REQUIRED && status_type != this.commonConstants.SERVICE_TYPE.PACKING && status_type != this.commonConstants.SERVICE_TYPE.DRIVER_HELPER && status_type != this.commonConstants.SERVICE_TYPE.DRIVER_ASSISTANCE && status_type != this.commonConstants.SERVICE_TYPE.DRIVER_2_HELPER) {
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "INVALID_DRIVER_SERVICE")
+        }
+
+        var statusData = await this.profileModel.fetchFirstObj({ 'driver_id': userId, 'service_type': status_type }, this.tableConstants.C2C_DRIVER_SERVICES);
+
+        if (!statusData) {
+            await this.profileModel.createObj({ 'driver_id': userId, 'service_type': status_type, 'service_enable': 0, 'created_at': await this.DateTimeUtil.getCurrentTimeObjForDB() }, this.tableConstants.C2C_DRIVER_SERVICES);
+
+            statusData = await this.profileModel.fetchFirstObj({ 'driver_id': userId, 'service_type': status_type }, this.tableConstants.C2C_DRIVER_SERVICES);
+        }
+
+        await this.profileModel.updateObj({ 'service_enable': statusData.service_enable == 1 ? 0 : 1, updated_at: await this.DateTimeUtil.getCurrentTimeObjForDB() }, { 'driver_id': userId, 'service_type': status_type }, this.tableConstants.C2C_DRIVER_SERVICES);
+
+        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
+
+    }
+
 }
 
 module.exports = profileService; // export module 

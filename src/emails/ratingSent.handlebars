@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{appName}}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Asap:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Asap', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            background-color: #fff;
+            box-shadow: 0px 3px 12px 0px #ccc;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .header,
+        .footer {
+            background-color: #0F7DFF;
+            color: #fff;
+            text-align: left;
+            padding: 20px 30px;
+        }
+
+        .header img {
+            width: 80px;
+        }
+
+        .body {
+            padding: 20px 30px;
+        }
+
+        .section {
+            background-color: #fff;
+            margin-bottom: 20px;
+            padding: 20px;
+            box-shadow: 0px 0px 6px 0 #e4e4e4;
+            border-radius: 8px;
+        }
+
+        .section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 0 12px 0;
+        }
+
+        .section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .section ul li {
+            font-size: 14px;
+        }
+
+        .section ul li img {
+            width: 25px;
+            height: 25px;
+            margin-right: 15px;
+        }
+
+        .section ul li p {
+            margin: 0;
+        }
+
+        .section ul li b {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .summary-table td {
+            padding: 10px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .summary-table td:last-child {
+            text-align: right;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="{{logo_img}}" alt="Logo">
+        </div>
+
+        <table width="100%" border="0" cellpadding="30" cellspacing="0" bgcolor="#fff">
+            <tr>
+                <td style="font-size: 15px; margin: 15px 0; text-align: left;">
+                    <p>Hi {{driverDetail.first_name}} {{driverDetail.last_name}},</p>
+                    <p>{{customerDetail.first_name}} {{customerDetail.last_name}} has given you review & rating for your
+                        recent job.</p>
+                    <p>Here is your the details,</p>
+                </td>
+            </tr>
+        </table>
+
+        <div class="body">
+            <div class="section">
+                <h3>Job review & rating</h3>
+                <ul>
+                    <li>
+                        <b>Review</b>
+                        <p>{{review}}</p>
+                    </li>
+                </ul>
+                <ul>
+                    <li>
+                        <b>Rating</b>
+                        <p>{{rating}}</p>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>Customer Info</h3>
+                <ul>
+                    <li></li>
+                    <li>
+                        <b>{{customerDetail.first_name}} {{customerDetail.last_name}}</b>
+                        <p style="color: #828282;">{{customerDetail.email}}</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Copyright © {{currentYear}} - {{nextYear}} {{appName}}. All Rights Reserved.</p>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -7,11 +7,11 @@ const schema = {
         driver_id: {
             type: "string",
             minLength: 5,
-            maxLength: 10,
+            maxLength: 100,
             errorMessage: {
                 type: 'The driver id field must be a string',
                 minLength: "Driver id should have minimum 5 characters.",
-                maxLength: "Driver id may have maximum 10 characters."
+                maxLength: "Driver id may have maximum 100 characters."
             },
         }
     },

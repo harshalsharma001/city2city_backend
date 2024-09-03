@@ -494,6 +494,20 @@
                             "lift_time"
                         ]
                     }
+                },
+                {
+                    "in": "query",
+                    "name": "option_name",
+                    "required": false,
+                    "description": "only required when type is 'page'",
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "about_us",
+                            "term_and_condition",
+                            "privacy_policy"
+                        ]
+                    }
                 }
             ],
             "responses": {
@@ -642,16 +656,12 @@
             "parameters": [
                 {
                     "in": "query",
-                    "name": "category_type",
+                    "name": "category_id",
                     "required": false,
-                    "description": "select one category",
+                    "description": "Give here category id in comma seperator",
                     "schema": {
                         "type": "string",
-                        "enum": [
-                            "Furniture & Other Items", 
-                            "Home Removal",
-                            "Business to Business"
-                        ]
+                        "example": "lejRej"
                     }
                 }
             ],
@@ -733,6 +743,232 @@
                                         "example": 102
                                     }
                                 }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "support-category-list": {
+            "summary": "Get support category list.",
+            "description": "Get support category list",
+            "tags": [
+                "Customer- MasterData"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "parent_id",
+                    "required": false,
+                    "description": "parent_id (encrypted) to fetch data according to parent category id",
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "is_level",
+                    "required": false,
+                    "description": "is_level true ( to fetch data with it's level or sub-category)",
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When support category list fetched successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "id": "nel5aK",
+                                                    "parent_id": "lejRej",
+                                                    "name": "child of l1",
+                                                    "created_at": "2024-05-06T15:30:22.000Z",
+                                                    "subcategory": [
+                                                        {
+                                                            "id": "vbmOeY",
+                                                            "parent_id": "nel5aK",
+                                                            "name": "child of 3",
+                                                            "description": "Test description",
+                                                            "created_at": "2024-05-06T15:30:22.000Z",
+                                                            "subcategory": []
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid Api Key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "A token is required for authentication",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api key is missing.",
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "faq-list": {
+            "summary": "Faq list data",
+            "description": "This API is used to display faq list data.",
+            "tags": [
+                "Customer- MasterData"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When rating list data displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": [
+                                                    {
+                                                        "id": "lejRej",
+                                                        "question": "How was driver's behaviour",
+                                                        "answer": "Ok",
+                                                        "created_at": "2024-06-19T19:05:48.000Z",
+                                                        "updated_at": "0000-00-00 00:00:00"
+                                                    },
+                                                    {
+                                                        "id": "mbk5ez",
+                                                        "question": "How are you doing",
+                                                        "answer": "I am good.",
+                                                        "created_at": "2024-06-19T19:03:48.000Z",
+                                                        "updated_at": "0000-00-00 00:00:00"
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "array",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
                             }
                         }
                     }
