@@ -14,7 +14,8 @@ const fs = require('fs'),
 var localStorage = new LocalStorage(path.join(process.cwd(), 'src/__test__/localStorage')),
     apiHeader = JSON.parse(localStorage.getItem('apiHeader')),
     normalUserDetail = JSON.parse(localStorage.getItem('userDetails')).normalUserDetail,
-    job_id;
+    job_id,
+    driver_id;
 
 describe('Customer job test cases', () => {
 
@@ -30,6 +31,19 @@ describe('Customer job test cases', () => {
         expect(resBody.code).toBe(200);
         apiHeader['access-token'] = response.body.data.token;
         localStorage.setItem('apiHeader', JSON.stringify(apiHeader));
+    });
+
+    /*****************************************************************************************/
+    test('test endpoint  /customer-api/v1/coupon-list when any header missing or entered wrong', async () => {
+        const response = await request(app).get(`/customer-api/v1/coupon-list`).set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint  /customer-api/v1/coupon-list when customer fetch drivers last location for job successfully', async () => {
+        const response = await request(app).get(`/customer-api/v1/coupon-list`).set(apiHeader)
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+
     });
 
     /*****************************************************************************************/
@@ -65,7 +79,7 @@ describe('Customer job test cases', () => {
         const response = await request(app).get(`/Customer-api/v1/job-details/${job_id}`).set(apiHeader)
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
-
+        driver_id = response.body.data.driver_id;
     });
 
     /*****************************************************************************************/
@@ -89,18 +103,18 @@ describe('Customer job test cases', () => {
 
     /*****************************************************************************************/
     test('test endpoint  /customer-api/v1/driver-last-location when any header missing or entered wrong', async () => {
-        const response = await request(app).get(` /customer-api/v1/driver-last-location`).set({});
+        const response = await request(app).get(`/customer-api/v1/driver-last-location`).set({});
         expect(response.body.code).toBe(100);
     });
 
     test('test endpoint  /customer-api/v1/driver-last-location when job id is invalid', async () => {
-        const response = await request(app).get(` /customer-api/v1/driver-last-location`).set(apiHeader).query({ 'job_id': job_id })
-        expect(response.body.code).toBe(187);
+        const response = await request(app).get(`/customer-api/v1/driver-last-location`).set(apiHeader).query({ 'driver_id': driver_id + 'a' })
+        expect(response.body.code).toBe(150);
 
     });
 
     test('test endpoint  /customer-api/v1/driver-last-location when customer fetch drivers last location for job successfully', async () => {
-        const response = await request(app).get(` /customer-api/v1/driver-last-location`).set(apiHeader).query({ 'job_id': job_id })
+        const response = await request(app).get(`/customer-api/v1/driver-last-location`).set(apiHeader).query({ 'driver_id': driver_id })
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty("data");
 
@@ -131,6 +145,39 @@ describe('Customer job test cases', () => {
         job_id = response.body.data.jobList[0].id;
         expect(response.body.code).toBe(200);
         expect(response.body).toHaveProperty('data');
+    });
+
+    /*****************************************************************************************/
+    test('test endpoint  /customer-api/v1/give-review-rating when any header missing or entered wrong', async () => {
+        const response = await request(app).post(`/customer-api/v1/give-review-rating`).set({});
+        expect(response.body.code).toBe(100);
+    });
+
+    test('test endpoint  /customer-api/v1/give-review-rating when all field are required for rating', async () => {
+        const response = await request(app).post(`/customer-api/v1/give-review-rating`).set(apiHeader).send({ 'job_id': job_id, 'rating': '4' })
+        expect(response.body.code).toBe(105);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    test('test endpoint  /customer-api/v1/give-review-rating when customer give review & rating for complete job successfully', async () => {
+        const response = await request(app).post(`/customer-api/v1/give-review-rating`).set(apiHeader).send({ 'job_id': job_id, 'rating': '4', 'review': 'Good work' })
+        expect(response.body.code).toBe(200);
+
+    });
+
+    test('test endpoint  /customer-api/v1/give-review-rating when customer already given review & rating for complete job', async () => {
+        const response = await request(app).post(`/customer-api/v1/give-review-rating`).set(apiHeader).send({ 'job_id': job_id, 'rating': '4', 'review': 'Good work' })
+        expect(response.body.code).toBe(217);
+        expect(response.body).toHaveProperty("data");
+
+    });
+
+    test('test endpoint /Customer-api/v1/job-details when job detail fetched successfully', async () => {
+        const response = await request(app).get(`/Customer-api/v1/job-details/${job_id}`).set(apiHeader)
+        expect(response.body.code).toBe(200);
+        expect(response.body).toHaveProperty("data");
+
     });
 
 });

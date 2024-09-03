@@ -53,7 +53,6 @@ describe('Admin coupon test cases', () => {
         let data = { ...addCouponData }
         const response = await request(app).post('/admin/add-coupon').set(apiHeader).send(data),
             resBody = response.body;
-        console.log(resBody);
 
         expect(response.body.code).toBe(225);
     });
