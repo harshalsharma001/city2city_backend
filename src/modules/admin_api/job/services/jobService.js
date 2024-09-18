@@ -397,7 +397,7 @@ class jobService {
    Function to update job amount
    @requestData request req body
   */
-    async updateJobAmount(reqParam, requestData) {
+    async updateJobAmount(reqParam, requestData, reqUser) {
         try {
 
             // Decrypt the job_id from the request parameters
@@ -409,7 +409,7 @@ class jobService {
             const where = { 'id': jobId };
 
             // Fetch job details from the database
-            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["id", "payment_summary", "job_status"], this.tableConstants.C2C_JOBS);
+            const jobData = await this.jobAdminModel.fetchObjWithSingleRecord(where, ["id", "payment_summary", "job_status", "driver_id"], this.tableConstants.C2C_JOBS);
 
             if (!jobData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
@@ -435,6 +435,24 @@ class jobService {
             }
 
             await this.jobAdminModel.createObj(insertData, this.tableConstants.C2C_JOB_HISTORY);
+
+            let userData = await this.jobAdminModel.fetchFirstObj({ id: reqUser.user_id }, this.tableConstants.C2C_ADMIN);
+
+            if (jobData.driver_id) {
+                const notificationDataForDriver = {
+                    "sender_id": userData.id,
+                    "receiver_id": jobData.driver_id,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                    "type_id": jobId,
+                    "title": "Job amount changed",
+                    "action": "job_amount_changed ",
+                    "description": `<strong>Admin</strong> ${localeService.translate("NOTIFY_JOB_AMOUNT_UPDATED")}`,
+                };
+
+                await this.commonHelpers.setNotification(notificationDataForDriver);
+            }
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
 
@@ -639,6 +657,22 @@ class jobService {
                 "description": `<strong>Admin</strong> ${localeService.translate("NOTIFY_JOB_RESCHEDULED")}`,
             };
 
+            if (jobData.driver_id) {
+
+                const notificationDataForDriver = {
+                    "sender_id": userData.id,
+                    "receiver_id": jobData.driver_id,
+                    "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                    "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                    "type": this.commonConstants.NOTIFICATION_TYPE.JOB,
+                    "type_id": jobId,
+                    "title": "Job rescheduled",
+                    "action": "job_rescheduled",
+                    "description": `<strong>Admin</strong> ${localeService.translate("NOTIFY_JOB_RESCHEDULED")}`,
+                };
+
+                await this.commonHelpers.setNotification(notificationDataForDriver);
+            }
             await this.commonHelpers.setNotification(notificationData);
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
