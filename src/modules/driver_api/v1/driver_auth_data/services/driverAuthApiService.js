@@ -480,7 +480,6 @@ class authApiService {
             };
 
             this.Email.sendEmail(mailOptions).then(async (emailReturn) => {
-                console.log('emailReturn', emailReturn);
                 if (emailReturn.emailReturn == true) {
 
                 }
