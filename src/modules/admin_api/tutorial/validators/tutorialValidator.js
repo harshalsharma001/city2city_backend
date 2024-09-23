@@ -18,11 +18,11 @@ const schema = {
         description: {
             type: "string",
             minLength: 2,
-            maxLength: 500,
+            maxLength: 10000,
             errorMessage: {
                 type: "The description field must be a string",
                 minLength: "Description should have minimum 2 characters.",
-                maxLength: "Description may have maximum 500 characters."
+                maxLength: "Description may have maximum 10000 characters."
             }
         },
         type: {
@@ -44,11 +44,11 @@ const updateSchema = {
         description: {
             type: "string",
             minLength: 2,
-            maxLength: 500,
+            maxLength: 10000,
             errorMessage: {
                 type: "The description field must be a string",
                 minLength: "Description should have minimum 2 characters.",
-                maxLength: "Description may have maximum 500 characters."
+                maxLength: "Description may have maximum 10000 characters."
             }
         },
         type: {
@@ -158,21 +158,21 @@ const deleteSchema = {
 // Update password field validation 
 export const tutorialValidator = function (req, res, next) {
     if (req.body.type == "update" && (!req.body.vid_id || req.body.vid_id == '')) {
-        
+
         const isValid = validateSchema(req, updateSchema);
         /** Check if isvalid status false return validation response */
-        
+
         if (!isValid.status) {
             /**  Return response */
             return res.status(isValid.status_code).json(isValid.error);
         }
         next();
     } else if (req.body.type == "update") {
-       
+
         // if (req.body.description == '') {
         //         delete updateSchema.properties.description;
         //   }
-        
+
         const isValid = validateSchema(req, updateVideoSchema);
         /** Check if isvalid status false return validation response */
 
@@ -182,7 +182,7 @@ export const tutorialValidator = function (req, res, next) {
         }
         next();
     } else if (req.body.type == "delete") {
-       
+
         const isValid = validateSchema(req, deleteSchema);
         /** Check if isvalid status false return validation response */
 
@@ -191,8 +191,8 @@ export const tutorialValidator = function (req, res, next) {
             return res.status(isValid.status_code).json(isValid.error);
         }
         next();
-    }else{
-        
+    } else {
+
         const isValid = validateSchema(req, schema);
         /** Check if isvalid status false return validation response */
 
@@ -203,5 +203,5 @@ export const tutorialValidator = function (req, res, next) {
         next();
     }
 
-    
+
 }
