@@ -22,7 +22,6 @@ class TestSequencer extends Sequencer {
       path.join(process.cwd(), 'src/__test__/module/customer_api/auth_data/authApi.test.js'),
       path.join(process.cwd(), 'src/__test__/module/customer_api/home/homeApi.test.js'),
       path.join(process.cwd(), 'src/__test__/module/customer_api/notification/notificationApi.test.js'),
-      path.join(process.cwd(), 'src/__test__/module/customer_api/setting/settingApi.test.js'),
       path.join(process.cwd(), 'src/__test__/module/admin_api/customer/customerAdmin.test.js'),
       path.join(process.cwd(), 'src/__test__/module/driver_api/master_data/masterApi.test.js'),
       path.join(process.cwd(), 'src/__test__/module/driver_api/auth_data/authApi.test.js'),
@@ -33,6 +32,9 @@ class TestSequencer extends Sequencer {
       path.join(process.cwd(), 'src/__test__/module/admin_api/notification/notificationAdmin.test.js'),
       path.join(process.cwd(), 'src/__test__/module/admin_api/job/jobAdmin.test.js'),
       path.join(process.cwd(), 'src/__test__/module/admin_api/support/supportAdmin.test.js'),
+      path.join(process.cwd(), 'src/__test__/module/driver_api/job/jobDriver.test.js'),
+      path.join(process.cwd(), 'src/__test__/module/customer_api/job/jobCustomer.test.js'),
+      path.join(process.cwd(), 'src/__test__/module/customer_api/setting/settingApi.test.js'),
 
     ];
 

@@ -137,12 +137,12 @@ describe('Customer setting api test cases', () => {
     });
 
     test('test endpoint /customer-api/v1/support when category id invalid/inactive', async () => {
-        const response = await request(app).post(`/customer-api/v1/support`).set(apiHeader).send({ 'title': "Driver issue", 'description': "Driver is rude", "support_category_id":"123456" });
+        const response = await request(app).post(`/customer-api/v1/support`).set(apiHeader).send({ 'title': "Driver issue", 'description': "Driver is rude", "support_category_id": "123456" });
         expect(response.body.code).toBe(148);
     }, 7000);
-    
+
     test('test endpoint /customer-api/v1/support for test success response', async () => {
-        const response = await request(app).post(`/customer-api/v1/support`).set(apiHeader).send({ 'title': "Driver issue", 'description': "Driver is rude", "support_category_id":support_category_id });
+        const response = await request(app).post(`/customer-api/v1/support`).set(apiHeader).send({ 'title': "Driver issue", 'description': "Driver is rude", "support_category_id": support_category_id });
         expect(response.body.code).toBe(200);
     }, 7000);
 

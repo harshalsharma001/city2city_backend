@@ -1122,7 +1122,7 @@ describe('Driver setting api test cases', () => {
             last_name: "dwivedi",
             dial_code: "+91",
             company_name: "Mindiii",
-            email: "mindiii@malinatoe.com",
+            email: "mindiii@malinator.com",
             phone_number: "9876543210",
             country_code: "IN",
             location: "Pipliyahana indore",

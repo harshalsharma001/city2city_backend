@@ -187,7 +187,7 @@ describe('Initial test configuration', () => {
           'title': 'Flat discount',
           'coupon_code': 'FLAT30',
           'value': '65',
-          'valid_date': '2024-08-23',
+          'valid_date': '2028-08-23',
           'coupon_id': '',
           'action': 1
 
