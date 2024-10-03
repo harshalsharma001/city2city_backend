@@ -17,8 +17,8 @@ const helpers = require('./helpers/helper');
 
 var dotenv = require('dotenv').config();
 const app = express(),
-APP_PORT = process.env.PORT || process.env.APP_PORT,
-APP_HOST = process.env.APP_HOST;
+    APP_PORT = process.env.PORT || process.env.APP_PORT,
+    APP_HOST = process.env.APP_HOST;
 app.set("port", APP_PORT);
 app.set("host", APP_HOST);
 helpers(app);
