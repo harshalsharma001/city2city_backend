@@ -13,10 +13,18 @@ import {
  */
 export const notFound = function (req, res) {
 
-    const responseObj = {
-        "message": getReasonPhrase(StatusCodes.NOT_FOUND),
+    // Check if the request URL matches and the method is not DELETE
+    if ((req.url === "/customer-api/v1/delete-account" || req.url === "/driver-api/v1/delete-account") && req.method !== "DELETE") {
+
+        const responseObj = {
+            message: getReasonPhrase(StatusCodes.METHOD_NOT_ALLOWED),
+        };
+        return res.status(StatusCodes.METHOD_NOT_ALLOWED).json(responseObj);
     }
+
+    // Default not found response
+    const responseObj = {
+        message: getReasonPhrase(StatusCodes.NOT_FOUND),
+    };
     return res.status(StatusCodes.NOT_FOUND).json(responseObj);
 };
-
-
