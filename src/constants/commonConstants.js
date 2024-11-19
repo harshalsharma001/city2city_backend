@@ -192,6 +192,13 @@ const commonConstants = {
         STATUS: {
             ACTIVE: 1,
             INACTIVE: 0
+        },
+        IS_VISIBLE: {
+            VISIBLE: 1,
+            INVISIBLE: 0
+        },
+        CATEGORY: {
+            WELCOME:"welcome"
         }
     },
     ADMIN: {
