@@ -17471,7 +17471,8 @@
                   "title",
                   "coupon_code",
                   "value",
-                  "valid_date"
+                  "valid_date",
+                  "is_visible"
                 ],
                 "properties": {
                   "value": {
@@ -17542,6 +17543,19 @@
                       "enum": "Action must be 1 or 2"
                     },
                     "description": "1:add coupon; 2: edit coupon"
+                  },
+                  "is_visible": {
+                    "type": "number",
+                    "example": 1,
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "errorMessage": {
+                      "type": "Is visible must be number",
+                      "enum": "Is visible must be 0 or 1"
+                    },
+                    "description": "0:Invisible; 1: Visible"
                   }
                 }
               }
@@ -17862,6 +17876,8 @@
                               "type": 2,
                               "value": 50,
                               "is_active": 1,
+                              "is_visible": 1,
+                              "coupon_category": null,
                               "expire_date": "02-04-2024",
                               "created_at": "2024-04-03T12:37:35.000Z",
                               "updated_at": "2024-04-03T07:13:40.000Z"
@@ -17873,6 +17889,21 @@
                               "type": 2,
                               "value": 50,
                               "is_active": 0,
+                              "is_visible": 0,
+                              "coupon_category": null,
+                              "expire_date": "02-04-2024",
+                              "created_at": "2024-04-03T12:42:18.000Z",
+                              "updated_at": "2024-04-03T09:24:53.000Z"
+                            },
+                            {
+                              "id": "mbk5ez",
+                              "coupon_code": "FLAT13598",
+                              "coupon_desc": "new coupon",
+                              "type": 2,
+                              "value": 50,
+                              "is_active": 1,
+                              "is_visible": 1,
+                              "coupon_category": "welcome",
                               "expire_date": "02-04-2024",
                               "created_at": "2024-04-03T12:42:18.000Z",
                               "updated_at": "2024-04-03T09:24:53.000Z"
