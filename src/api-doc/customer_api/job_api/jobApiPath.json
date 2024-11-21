@@ -3017,6 +3017,168 @@
 					}
 				}
 			}
+		},
+		"check-valid-coupon": {
+			"summary": "Check valid coupon.",
+			"description": "Check coupon valid or not",
+			"tags": [
+				"Customer- Jobs"
+			],
+			"consumes": [
+				"application/json"
+			],
+			"produces": [
+				"application/json"
+			],
+			"parameters": [
+				{
+					"in": "query",
+					"name": "coupon_code",
+					"description": "Please enter coupon code.",
+					"required": true,
+					"example": "New coupon",
+					"schema": {
+						"type": "string"
+					}
+				},
+				{
+					"in": "query",
+					"name": "user_id",
+					"description": "please enter encrypted user id(lejRej)",
+					"schema": {
+						"type": "string"
+					}
+				}
+			],
+			"responses": {
+				"200": {
+					"description": "When coupon details get successfully",
+					"content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "id": "xbojag",
+											"coupon_code": "FLAT1500",
+											"coupon_desc": "new coupon",
+											"type": 2,
+											"value": 10,
+											"is_active": 1,
+											"is_visible": 1,
+											"coupon_category": null,
+											"expire_date": "2024-12-18T00:00:00.000Z",
+											"created_at": "2024-09-23T11:21:26.000Z",
+											"updated_at": null
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+				},
+				"401": {
+					"description": "Invalid Api Key",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"description": "Invalid Api Key",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 102
+											}
+										}
+									},
+									{
+										"description": "Invalid token",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 104
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"403": {
+					"description": "A token is required for authentication",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"code": {
+										"type": "integer",
+										"example": 103
+									}
+								}
+							}
+						}
+					}
+				},
+				"400": {
+					"description": "Validation errors",
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 100
+											},
+											"errors": {
+												"type": "array",
+												"example": [
+													"api key is missing.",
+													"api access key is missing."
+												]
+											}
+										}
+									},
+									{
+										"description": "Invalid coupon code",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 228
+											},
+											"data": {}
+										}
+									},
+									{
+										"description": "Coupon code already used",
+										"type": "object",
+										"properties": {
+											"code": {
+												"type": "integer",
+												"example": 276
+											},
+											"data": {}
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 }

@@ -13,6 +13,10 @@
         {
             "url": "http://localhost:3500/",
             "description": "Local server"
+        },
+        {
+            "url": "http://192.168.1.133:3500",
+            "description": "Local server"
         }
     ],
     "security": [
@@ -209,6 +213,11 @@
         "/customer-api/v1/clear-all-notification/{id}": {
             "delete": {
                 "$ref": "././customer_api/notification/notificationPath.json#/components/clear-all-notification"
+            }
+        },
+        "/customer-api/v1/check-valid-coupon": {
+            "get": {
+                "$ref": "././customer_api/job_api/jobApiPath.json#/components/check-valid-coupon"
             }
         },
         "/driver-api/v1/vehicle-info-list": {

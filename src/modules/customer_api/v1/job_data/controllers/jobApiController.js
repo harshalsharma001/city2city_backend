@@ -80,6 +80,12 @@ class jobApiController {
         const returnData = await this.jobApiService.driverLastLocation(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
+
+    /** Check coupon valid or not  */
+    async checkCoupon(req, res, next) {
+        const returnData = await this.jobApiService.checkCoupon(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 }
 
 module.exports = jobApiController;

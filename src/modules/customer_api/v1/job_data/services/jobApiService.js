@@ -9,7 +9,7 @@ import {
 var localeService = new LocaleService(i18n);
 
 class jobApiService {
-    constructor({ BaseModel, jobApiModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService, StripeLib }) {
+    constructor({ BaseModel, jobApiModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, masterApiCommonService, StripeLib,commonJobModel }) {
         this.jobApiModel = jobApiModel;
         this.DateTimeUtil = DateTimeUtil;
         this.passwordHash = passwordHash;
@@ -24,6 +24,8 @@ class jobApiService {
         this.baseModel = BaseModel;
         this.masterApiCommonService = masterApiCommonService;
         this.StripeLib = StripeLib;
+        this.commonJobModel = commonJobModel;
+
     }
 
     /**
@@ -1051,6 +1053,42 @@ class jobApiService {
             let driverLocation = await this.jobApiModel.fetchObjWithSingleRecord({ 'user_id': driverId }, ["location", "latitude", "longitude"], this.tableConstants.C2C_USER_LOCATION);
 
             return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', driverLocation);
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    // Check coupon is valid or not 
+    async checkCoupon(req) {
+        try {
+            const couponCode = req.query.coupon_code,
+            userId = this.commonHelpers.decrypt(req.query.user_id),
+            date = new Date();
+
+            /** Check coupon code */
+            let checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": couponCode, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_COUPONS),
+            currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
+             
+            if (!checkCouponCode || (currentDate > await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD") && checkCouponCode.coupon_category != this.commonConstants.COUPON.CATEGORY.WELCOME)) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COUPON');
+            }
+            
+            if( userId ) {
+                // Check coupon code used or not 
+                const checkCouponCodeUsed = await this.commonJobModel.getUserJobData(userId, couponCode)
+              
+                if(checkCouponCodeUsed) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'COUPON_ALREADY_USED');
+                }
+            }
+           
+            checkCouponCode.id = await this.commonHelpers.encrypt(checkCouponCode.id)
+
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', checkCouponCode);
 
         } catch (error) {
             // Log any errors that occur

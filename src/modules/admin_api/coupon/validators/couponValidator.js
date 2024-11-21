@@ -45,10 +45,18 @@ const schema = {
                 minLength: "Coupon code should have minimum 3 characters.",
                 maxLength: "Coupon code may have maximum 100 characters."
             },
+        },
+        is_visible: {
+            type: "number",
+            enum: [0, 1],
+            errorMessage: {
+                type: 'The isVisible field must be a number',
+                enum: 'Is visible must be 0 or 1'
+            },
         }
     },
 
-    required: ["title", "coupon_code", "value", "valid_date"], /** Set required paramenter */
+    required: ["title", "coupon_code", "value", "valid_date", "is_visible"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true **/
 }
 
@@ -105,10 +113,18 @@ const editSchema = {
                 minLength: "Coupon id should have minimum 5 characters.",
                 maxLength: "Coupon id may have maximum 10 characters."
             },
+        },
+        is_visible: {
+            type: "number",
+            enum: [0, 1],
+            errorMessage: {
+                type: 'The isVisible field must be a number',
+                enum: 'Is visible must be 0 or 1'
+            },
         }
     },
 
-    required: ["title", "coupon_code", "value", "valid_date", "coupon_id"], /** Set required paramenter */
+    required: ["title", "coupon_code", "value", "valid_date", "coupon_id", "is_visible"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true **/
 }
 // Add/update coupon data field validation
