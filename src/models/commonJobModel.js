@@ -671,7 +671,6 @@ class jobModel extends BaseModel {
             })
             .andWhereRaw(`JSON_EXTRACT(payment_summary, '$[0].coupon_code') = ?`, [couponCode]);
             
-            console.log("res", res.toString());
             return res[0] || null;
     
         } catch (error) {
