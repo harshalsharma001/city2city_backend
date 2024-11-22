@@ -652,8 +652,10 @@ class jobModel extends BaseModel {
 
      //Get user job data
      async getUserJobData(userId, couponCode) {
-
         try {
+            const complete = this.commonConstants.JOB.JOB_STATUS.COMPLETE,
+            pending = this.commonConstants.JOB.JOB_STATUS.PENDING,
+            inprogress = this.commonConstants.JOB.JOB_STATUS.INPROGRESS
             // Define the columns to be selected
             const column = [
                 this.db.raw(`REPLACE(JSON_EXTRACT(payment_summary, '$[0].coupon_code'), '"', '') AS coupon_code`)
@@ -662,8 +664,14 @@ class jobModel extends BaseModel {
             const res = await this.db(`${tableConstants.C2C_JOBS} as job`)
             .select(column)
             .where({ "user_id": userId})
+            .andWhere(function () {
+                this.where('job_status', complete)
+                    .orWhere('job_status', pending)
+                    .orWhere('job_status', inprogress)
+            })
             .andWhereRaw(`JSON_EXTRACT(payment_summary, '$[0].coupon_code') = ?`, [couponCode]);
-
+            
+            console.log("res", res.toString());
             return res[0] || null;
     
         } catch (error) {
