@@ -98,4 +98,9 @@ job.patch('/cancel-job/:job_id', checkApiHeaders, jwtVerifyToken, verifyAccess, 
 */
 job.get('/driver-last-location', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { jobApiController.driverLastLocation(req, res, next); });
 
+/*
+*  Check coupon valid or not  
+*/
+job.get('/check-valid-coupon', checkApiHeaders, (req, res, next) => { jobApiController.checkCoupon(req, res, next); });
+
 export { job };
