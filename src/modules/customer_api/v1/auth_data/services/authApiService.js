@@ -255,7 +255,7 @@ class authApiService {
             const welcomeMailOptions = {
                 from: process.env.SMTP_FROM_MAIL, // sender address 
                 to: userData.email, // receiver email
-                subject: `Welcome to ${process.env.APP_NAME}`,
+                subject: `Welcome Coupon`,
                 template: 'welcomeCouponEmail', // the name of the template file i.e welcomeCouponEmail.handlebars
                 context: {
                     fullname: `${userData.first_name} ${userData.last_name}`,
