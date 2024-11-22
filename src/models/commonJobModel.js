@@ -661,7 +661,7 @@ class jobModel extends BaseModel {
 
             const res = await this.db(`${tableConstants.C2C_JOBS} as job`)
             .select(column)
-            .where({ "user_id": userId, "is_admin_created": this.commonConstants.STATUS.NO })
+            .where({ "user_id": userId})
             .andWhereRaw(`JSON_EXTRACT(payment_summary, '$[0].coupon_code') = ?`, [couponCode]);
 
             return res[0] || null;
