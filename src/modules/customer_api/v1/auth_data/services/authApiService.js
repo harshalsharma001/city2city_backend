@@ -247,6 +247,30 @@ class authApiService {
 
         await this.commonHelpers.setNotification(notificationData);
 
+        //Get welcome coupon code
+        let welcomeCoupon = await this.baseModel.fetchObjWithSingleRecord({ is_active: this.commonConstants.STATUS.YES, coupon_category: this.commonConstants.COUPON.CATEGORY.WELCOME }, ['coupon_code'],this.tableConstants.C2C_COUPONS);
+
+        if( welcomeCoupon != undefined ) {
+
+            const welcomeMailOptions = {
+                from: process.env.SMTP_FROM_MAIL, // sender address 
+                to: userData.email, // receiver email
+                subject: `Welcome to ${process.env.APP_NAME}`,
+                template: 'welcomeCouponEmail', // the name of the template file i.e welcomeCouponEmail.handlebars
+                context: {
+                    fullname: `${userData.first_name} ${userData.last_name}`,
+                    admin_base_url: process.env.ASSETS_URL_BASE,
+                    logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                    app_name: process.env.APP_NAME,
+                    currentYear: currentYear,
+                    nextYear: nextYear,
+                    welcomeCoupon: welcomeCoupon?.coupon_code  
+                }
+            };
+
+            await this.Email.sendEmail(welcomeMailOptions);
+        }
+       
         return {
             status_code: StatusCodes.OK,
             code: await this.commonHelpers.getResponseCode('SUCCESS'),

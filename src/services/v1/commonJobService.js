@@ -263,11 +263,20 @@ class commonJobService {
             }
 
             if (coupon_code) {
+                
                 /** Check coupon code */
                 const checkCouponCode = await this.baseModel.fetchFirstObj({ "coupon_code": coupon_code, 'is_active': this.commonConstants.STATUS.ACTIVE }, this.tableConstants.C2C_COUPONS),
                     currentDate = await this.DateTimeUtil.changeFormat(date, "YYYY-MM-DD");
-                if (!checkCouponCode || (currentDate > await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD"))) {
+                    
+                if (!checkCouponCode || (currentDate > await this.DateTimeUtil.changeFormat(checkCouponCode.expire_date, "YYYY-MM-DD") && checkCouponCode.coupon_category != this.commonConstants.COUPON.CATEGORY.WELCOME)) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COUPON');
+                }
+
+                // Check coupon code used or not 
+                const checkCouponCodeUsed = await this.commonJobModel.getUserJobData(userId, coupon_code)
+
+                if(checkCouponCodeUsed) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'COUPON_ALREADY_USED');
                 }
             }
 

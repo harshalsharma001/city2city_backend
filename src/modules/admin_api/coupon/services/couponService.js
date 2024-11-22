@@ -30,6 +30,7 @@ class couponService {
                 type = this.commonConstants.COUPON.DISCOUNT_TYPE_PERCENT,
                 discount = req.body.value,
                 valid_date = req.body.valid_date,
+                is_visible = req.body.is_visible,
                 coupon_id = await this.commonHelpers.decrypt(req.body.coupon_id),
                 currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
                 action = req.body.action != undefined ? req.body.action : this.commonConstants.COUPON.ADD_COUPON,
@@ -38,7 +39,8 @@ class couponService {
                     'coupon_desc': coupon_desc,
                     'type': type,
                     'value': discount,
-                    'expire_date': valid_date
+                    'expire_date': valid_date,
+                    'is_visible': is_visible
                 },
                 checkCouponExists = await this.couponModel.fetchFirstObj({ 'coupon_code': coupon_code }, this.tableConstants.C2C_COUPONS);
 
@@ -51,10 +53,14 @@ class couponService {
                 }
 
                 let couponIdCheck = await this.couponModel.fetchFirstObj({ 'id': coupon_id }, this.tableConstants.C2C_COUPONS);
-
+                
                 if (couponIdCheck == undefined) {
                     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "COUPON_ID_NOT_FOUND");
                 };
+
+                if(couponIdCheck.coupon_category == this.commonConstants.COUPON.CATEGORY.WELCOME) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "WELCOME_COUPON_NOT_EDITABLE");
+                }
 
                 couponData.updated_at = currentTime;
 
@@ -94,10 +100,14 @@ class couponService {
             // Decrypt the master_id from the request parameters
             const coupon_id = await this.commonHelpers.decrypt(req.query.coupon_id),
                 couponIdCheck = await this.couponModel.fetchFirstObj({ 'id': coupon_id }, this.tableConstants.C2C_COUPONS);
-
+           
             if (couponIdCheck == undefined) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "COUPON_ID_NOT_FOUND");
             };
+
+            if(couponIdCheck.coupon_category == this.commonConstants.COUPON.CATEGORY.WELCOME) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "WELCOME_COUPON_COULD_NOT_BE_DELETED");
+            }
 
             // Delete data from db
             const deleteCoupon = await this.couponModel.deleteObj({ 'id': coupon_id }, this.tableConstants.C2C_COUPONS);

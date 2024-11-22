@@ -25,6 +25,12 @@ class couponModel extends BaseModel {
             .select()
             .limit(limit)
             .offset(offset)
+            .orderByRaw(`
+                CASE 
+                    WHEN coupon_category = '${this.commonConstants.COUPON.CATEGORY.WELCOME}' THEN 1
+                    ELSE 2
+                END
+            `) 
             .orderBy('id','desc')
             .then((res) => {
                 return res;
