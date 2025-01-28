@@ -166,16 +166,24 @@ class jobModel extends BaseModel {
                             if (res[index].email != undefined && res[index].email != "") {
                                 const emailIndex = res[index].email.indexOf('@');
                                 if (emailIndex !== -1) {
-                                    const beforeText = res[index].email.slice(0, emailIndex);
-                                    const visibleText = beforeText.slice(0, 2);
-                                    const replacText = 'X'.repeat(beforeText.length - 2);
-                                    const domainPart = res[index].email.slice(emailIndex);
-                                    res[index].email = visibleText + replacText + domainPart;
+                                    const beforeText = res[index].email.slice(0, emailIndex); // Text before '@'
+                                    const visibleText = beforeText.slice(0, 2); // First 2 characters
+                                    const replacText = 'X'.repeat(beforeText.length - 2); // Replace the rest with 'X'
+
+                                    const domainPart = res[index].email.slice(emailIndex + 1); // Text after '@'
+                                    const lastDotIndex = domainPart.lastIndexOf('.'); // Find the last '.' in the domain
+
+                                    if (lastDotIndex !== -1) {
+                                        const hiddenDomain = 'X'.repeat(lastDotIndex); // Replace the domain with 'X'
+                                        const visibleDomainEnd = domainPart.slice(lastDotIndex); // Retain the last part (e.g., .in)
+                                        res[index].email = `${visibleText}${replacText}@${hiddenDomain}${visibleDomainEnd}`;
+                                    } else {
+                                        res[index].email = `${visibleText}${replacText}@XXXXXXXX`; // Fallback if no '.' in the domain
+                                    }
                                 } else {
                                     res[index].email = res[index].email; // Return the original email if '@' is not found
                                 }
                             }
-
 
                             //manage phone number like that xxxxxxx2134
                             if (res[index].phone_number != undefined && res[index].phone_number != "") {
@@ -650,29 +658,29 @@ class jobModel extends BaseModel {
 
     }
 
-     //Get user job data
-     async getUserJobData(userId, couponCode) {
+    //Get user job data
+    async getUserJobData(userId, couponCode) {
         try {
             const complete = this.commonConstants.JOB.JOB_STATUS.COMPLETE,
-            pending = this.commonConstants.JOB.JOB_STATUS.PENDING,
-            inprogress = this.commonConstants.JOB.JOB_STATUS.INPROGRESS
+                pending = this.commonConstants.JOB.JOB_STATUS.PENDING,
+                inprogress = this.commonConstants.JOB.JOB_STATUS.INPROGRESS
             // Define the columns to be selected
             const column = [
                 this.db.raw(`REPLACE(JSON_EXTRACT(payment_summary, '$[0].coupon_code'), '"', '') AS coupon_code`)
             ];
 
             const res = await this.db(`${tableConstants.C2C_JOBS} as job`)
-            .select(column)
-            .where({ "user_id": userId})
-            .andWhere(function () {
-                this.where('job_status', complete)
-                    .orWhere('job_status', pending)
-                    .orWhere('job_status', inprogress)
-            })
-            .andWhereRaw(`JSON_EXTRACT(payment_summary, '$[0].coupon_code') = ?`, [couponCode]);
-            
+                .select(column)
+                .where({ "user_id": userId })
+                .andWhere(function () {
+                    this.where('job_status', complete)
+                        .orWhere('job_status', pending)
+                        .orWhere('job_status', inprogress)
+                })
+                .andWhereRaw(`JSON_EXTRACT(payment_summary, '$[0].coupon_code') = ?`, [couponCode]);
+
             return res[0] || null;
-    
+
         } catch (error) {
             return error;
         }
