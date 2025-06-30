@@ -44,4 +44,8 @@ setting.put('/add-faq', checkApiHeaders, jwtVerifyToken, verifyAccess, addQuesti
 //  Create route to get faq list
 setting.delete('/delete-faq', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { settingController.deleteQuestion(req, res, next); });
 
+//  Create route to delete user account
+setting.delete('/delete-account/:userId', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { settingController.deleteAccount(req, res, next); });
+
+
 export { setting };

@@ -15,7 +15,7 @@
             "description": "Local server"
         },
         {
-            "url": "http://192.168.1.133:3500",
+            "url": "http://192.168.1.85:3500",
             "description": "Local server"
         }
     ],
@@ -691,6 +691,11 @@
         "/admin/rating-list": {
             "get": {
                 "$ref": "././admin_api/setting/settingPath.json#/components/rating-list"
+            }
+        },
+        "/admin/delete-account/{userId}": {
+            "delete": {
+                "$ref": "././admin_api/setting/settingPath.json#/components/delete-account"
             }
         },
         "/admin/driver-quotation-list": {

@@ -65,6 +65,12 @@ class settingController {
         const returnData = await this.masterApiCommonService.fetchCommission(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
+
+    // delete account controller
+    async deleteAccount(req, res, next) {
+        const returnData = await this.settingService.deleteAccount(req.params);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 }
 
 module.exports = settingController;
