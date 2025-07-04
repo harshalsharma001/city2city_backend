@@ -49,11 +49,11 @@ const schema = {
         },
         dial_code: {
             type: "string",
-            minLength: 2,
+            minLength: 1,
             maxLength: 5,
             errorMessage: {
                 type: 'The dial code field must be a string',
-                minLength: 'Dial code should have minimum 2 digits',
+                minLength: 'Dial code should have minimum 1 digits',
                 maxLength: 'Dial code may have maximum 5 digits.'
             },
         },
