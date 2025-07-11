@@ -15,5 +15,7 @@ cron.put("/cron-cancle-status", (req, res, next) => { cronController.automaticCa
 // Create routes for can job request status
 cron.put("/cron-send-job-reminder", jwtVerifyToken, (req, res, next) => { cronController.sendJobStartReminder(req, res, next); });
 
+cron.put("/cron-send-incomplete-profile", jwtVerifyToken, (req, res, next) => { cronController.checkProfile(req, res, next); });
+
 
 export { cron };

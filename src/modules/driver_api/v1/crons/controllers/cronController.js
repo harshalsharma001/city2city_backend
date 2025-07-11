@@ -17,6 +17,12 @@ class cronController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+     // save service data controller
+    async checkProfile(req, res, next) {
+        const returnData = await this.cronService.checkProfile();
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 }
 
 module.exports = cronController;
