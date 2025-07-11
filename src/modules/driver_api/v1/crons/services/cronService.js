@@ -7,6 +7,7 @@ import commonHelpers from '~/helpers/commonHelpers';
 import BaseModel from '~/models/BaseModel';
 import cronModel from '../models/cronModel';
 import i18n from "~/config/i18n.config";
+import email from "~/libraries/Email";
 import {
     LocaleService
 } from "~/utils/localeService";
@@ -16,6 +17,7 @@ var localeService = new LocaleService(i18n);
 const baseModelObj = new BaseModel();
 const cronModelObj = new cronModel();
 const dateTimeUtilObj = new DateTimeUtil();
+const emailObj = new email();
 class cronService {
 
     /*
@@ -110,6 +112,56 @@ class cronService {
     
                 }
 
+            }
+
+            // return success response
+            return await commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+
+        } catch (error) {
+            // Log any errors that occur
+            logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+
+     /*
+     * send job start reminder to driver
+    */
+    async checkProfile() {
+        try {
+            const whereUser = {
+                "d.user_role": commonConstants.USER_TYPE.DRIVER,
+                "d.is_deleted": commonConstants.STATUS.NOT_DELETED,
+                "d.is_active": commonConstants.STATUS.ACTIVE,
+                "d.is_block": commonConstants.STATUS.UNBLOCK,
+            }
+            const currentYear = dateTimeUtilObj.getCurrentYear(),
+            nextYear = dateTimeUtilObj.getNextYear();
+
+            // Fetch driver list
+            const driverList = await cronModelObj.getIncompleteProfileDrivers(whereUser, tableConstants.C2C_USERS);
+       
+            for (const driver of driverList) {
+                /** Code for email to driver */
+                const mailOptions = {
+                    from: process.env.SMTP_FROM_MAIL, // Sender address 
+                    to: driver.email, // Receiver email
+                    subject: 'Driver profile incomplete ' + process.env.APP_NAME,
+                    template: 'driverProfileIncomplete',
+                    context: {
+                        first_name: driver.first_name,
+                        last_name: driver.last_name,
+                        appName: process.env.APP_NAME,
+                        logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                        admin_base_url: process.env.ASSETS_URL_BASE,
+                        currentYear: currentYear,
+                        nextYear: nextYear
+                    }
+                };
+                const aa = await emailObj.sendEmail(mailOptions);
+               
             }
 
             // return success response

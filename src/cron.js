@@ -46,6 +46,24 @@ function cronRun() {
 
     });
 
+    // At 12 AM
+    cron.schedule('0 0 * * *', async function () {
+
+        const currentTime = DateTimeUtilObj.getCurrentTimeObjForDB();
+
+        await cronServiceObj.checkProfile();
+        
+        const cronRecord = {
+            'name': 'Notify to driver for profile incomplete',
+            'function': 'checkProfile',
+            'comment': 'Notify profile incomplete to driver.',
+            'created_at': currentTime
+        }
+
+        await baseModellObj.createObj(cronRecord, tableConstants.C2C_CRON_JOBS);
+
+    });
+
 }
 
 module.exports = {
