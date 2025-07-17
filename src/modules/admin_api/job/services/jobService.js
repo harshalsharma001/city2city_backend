@@ -767,6 +767,9 @@ class jobService {
                 currentYear = this.DateTimeUtil.getCurrentYear(),
                 nextYear = this.DateTimeUtil.getNextYear();
 
+            const amount = parseFloat(req.body.amount).toFixed(2),
+                commission = req.body.commission;
+
             if (!jobData) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_JOB_ID')
             }
@@ -790,11 +793,41 @@ class jobService {
             else if (jobDriverData.driver_id && jobDriverData.driver_id != driverId) {
                 return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'ANOTHER_DRIVER_ALREADY_ASSIGNED')
             }
+          
+            jobData.payment_summary = JSON.parse(jobData.payment_summary);
 
             var lastJobTrackData = await this.jobAdminModel.fetchLastObj({ 'job_id': jobId }, this.tableConstants.C2C_JOB_TRACKS);
 
             await this.jobAdminModel.updateObj({ 'job_track_id': !lastJobTrackData ? null : lastJobTrackData.id, 'driver_id': jobData.driver_id }, { 'job_id': jobId }, this.tableConstants.C2C_JOB_SHUFFLING);
-            await this.jobAdminModel.updateObj({ 'driver_id': driverId, 'new_location': jobDriverData.new_location, 'new_latitude': jobDriverData.new_latitude, 'new_longitude': jobDriverData.new_longitude }, { 'id': jobId }, this.tableConstants.C2C_JOBS);
+
+            let updateObj = {
+                driver_id: driverId,
+                new_location: jobDriverData.new_location,
+                new_latitude: jobDriverData.new_latitude,
+                new_longitude: jobDriverData.new_longitude
+            }
+
+            //case for update price
+            if( amount && commission ) {
+                var updateData = jobData.payment_summary;
+                updateData[0].admin_amount = amount;
+                updateData[0].new_admin_commission = commission;
+
+                updateObj.payment_summary =  JSON.stringify(updateData)
+
+                let insertData = {
+                    'job_id': jobId,
+                    'type': this.commonConstants.JOB_HISTORY_TYPE.PRICE_UPDATE,
+                    'amount': (!jobData.payment_summary[0].admin_amount) ? jobData.payment_summary[0].amount : jobData.payment_summary[0].admin_amount,
+                    'commission': (!jobData.payment_summary[0].new_admin_commission) ? jobData.payment_summary[0].admin_commission : jobData.payment_summary[0].new_admin_commission,
+                    'created_at': this.DateTimeUtil.getCurrentTimeObjForDB()
+                }
+
+                await this.jobAdminModel.createObj(insertData, this.tableConstants.C2C_JOB_HISTORY);
+            }
+
+          
+            await this.jobAdminModel.updateObj(updateObj, { 'id': jobId }, this.tableConstants.C2C_JOBS);
 
             await this.jobAdminModel.deleteObj({ 'type_id': jobId, 'type': this.commonConstants.NOTIFICATION_TYPE.JOB }, this.tableConstants.C2C_NOTIFICATIONS);
 
@@ -856,7 +889,7 @@ class jobService {
 
             var driver_image = driverData.image == null ? `${this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE}` : `${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/${driverData.image}`,
                 customer_image = customerData.image == null ? `${this.folderConstants.DEFAULT.USERS_DEFAULT_IMAGE}` : `${process.env.S3_BASE_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/${customerData.image}`;
-            jobData.payment_summary = JSON.parse(jobData.payment_summary);
+           
             /** Code for email **/
             const mailOptions = {
                 from: process.env.SMTP_FROM_MAIL, // Sender address 
