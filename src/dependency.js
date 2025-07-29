@@ -76,7 +76,9 @@ container.register({
 container.register({
   adminProfileController: asClass(require('./modules/admin_api/profile/controllers/profileController')).singleton(),
   adminProfileService: asClass(require('./modules/admin_api/profile/services/profileService')).singleton(),
-  adminProfileModel: asClass(require('./modules/admin_api/profile/models/profileModel')).singleton()
+  adminProfileModel: asClass(require('./modules/admin_api/profile/models/profileModel')).singleton(),
+  adminCustomerController: asClass(require('./modules/admin_api/customer/controllers/adminCustomerController')).singleton(),
+  customerProfileModel: asClass(require('./modules/admin_api/customer/models/profileModal')).singleton(),
 });
 
 // Job api related classes 

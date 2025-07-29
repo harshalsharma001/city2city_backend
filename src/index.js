@@ -67,6 +67,13 @@ app.use("/customer-api", customerV1ApiRoutes);
 app.use("/driver-api", driverV1ApiRoutes);
 app.use("/admin", adminApiRoutes);
 
+// const bcrypt = require('bcryptjs');
+
+// const plainPassword = 'Admin@123';
+// const hashedPassword = bcrypt.hashSync(plainPassword, 10);
+
+// console.log('Hashed password:', hashedPassword);
+
 /*set error middleware*/
 app.use(notFound); //return default error message not found
 
