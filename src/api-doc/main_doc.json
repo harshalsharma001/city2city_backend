@@ -558,6 +558,11 @@
                 "$ref": "././admin_api/customer/customerPath.json#/components/customer-details"
             }
         },
+        "/admin/customer-profile/{customer_id}": {
+             "put": {
+                "$ref": "././admin_api/customer/customerPath.json#/components/update-customer-profile"
+            }
+        },
         "/admin/create-guest-customer": {
             "post": {
                 "$ref": "././admin_api/customer/customerPath.json#/components/create-guest-customer"
