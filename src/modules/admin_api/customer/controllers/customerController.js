@@ -1,8 +1,9 @@
 class customerController {
 
-    constructor({ customerService, responseHandler }) {
+    constructor({ customerService, responseHandler, adminCustomerProfileService }) {
         this.customerService = customerService;
         this.responseHandler = responseHandler;
+        this.adminCustomerProfileService = adminCustomerProfileService;
     }
 
     //Customer List controller
@@ -23,6 +24,11 @@ class customerController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    //Update Customer Profile controller
+    async updateCustomerProfile(req, res, next) {
+        const returnData = await this.adminCustomerProfileService.updateProfile(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
 }
 
 module.exports = customerController;

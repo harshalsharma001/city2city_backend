@@ -9,7 +9,6 @@ const customer = new Router();
 // Import the container
 const container = require('~/dependency'),
     customerController = container.resolve("customerController"),
-    adminCustomerController = container.resolve("adminCustomerController"),
     checkApiHeaders = container.resolve("checkApiHeaders"),
     verifyAccess = container.resolve("verifyAccess"),
     jwtVerifyToken = container.resolve("jwtVerifyToken");
@@ -24,8 +23,8 @@ customer.post("/customer-details", checkApiHeaders, jwtVerifyToken, verifyAccess
 customer.post("/create-guest-customer", checkApiHeaders, jwtVerifyToken, verifyAccess, guestCustomerValidator, (req, res, next) => { customerController.createGuestCustomer(req, res, next); });
 
 // Create routes for update customer profile in customerController
-customer.put('/customer-profile/:customerId', checkApiHeaders, jwtVerifyToken, updateProfileValidator, (req, res, next) => {
-    adminCustomerController.updateCustomerProfile(req, res, next);
+customer.put('/customer-profile/:customer_id', checkApiHeaders, jwtVerifyToken, updateProfileValidator, (req, res, next) => {
+    customerController.updateCustomerProfile(req, res, next);
 });
 
 export { customer };
