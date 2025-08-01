@@ -27,14 +27,27 @@ app.set('view engine', 'ejs');
 app.use(fileUpload());
 app.use('/api-doc', swaggerUI.serve, swaggerUI.setup(swaggerDefination));
 
-// parse application/x-www-form-urlencoded
-app.use(bodyParser.urlencoded({ extended: false }));
+
 //parse application/json
-app.use(bodyParser.json());
+// app.use(bodyParser.json());
+
+
+
 app.use('/inventory', express.static('uploads/inventory'));
 app.use('/profile/signature', express.static('uploads/profile/signature'));
 // set path for public folder
 app.use(express.static(Path.join(__dirname, 'public')));
+
+app.use(express.json({ verify: (req, res, buf) => {
+    
+    if (req.originalUrl.startsWith('/driver-api/v1/webhook')) {
+        
+        req.rawBody = buf.toString();
+    }
+} }));
+
+// parse application/x-www-form-urlencoded
+app.use(bodyParser.urlencoded({ extended: false }));
 
 //To allow multiple domain
 
