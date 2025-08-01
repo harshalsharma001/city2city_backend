@@ -3,6 +3,8 @@ const cronService = require("./modules/driver_api/v1/crons/services/cronService"
 import BaseModel from '~/models/BaseModel';
 const { default: tableConstants } = require("./constants/tableConstants");
 import DateTimeUtil from "./utils/DateTimeUtil";
+const container = require('~/dependency'),
+driverPaymentService = container.resolve("driverPaymentService");
 
 const cronServiceObj = new cronService(),
     baseModellObj = new BaseModel(),
@@ -59,8 +61,16 @@ function cronRun() {
             'comment': 'Notify profile incomplete to driver.',
             'created_at': currentTime
         }
-
+        // cron for driver payment
         await baseModellObj.createObj(cronRecord, tableConstants.C2C_CRON_JOBS);
+            const jobs = await baseModellObj.fetchCompletedUnreleasedJobs(tableConstants.C2C_JOBS);
+            if (jobs?.length) {
+                const encryptedJobIds = jobs.map(job => commonHelpers.encrypt(job.id));
+                const jobIdList = encryptedJobIds.join(',');
+                await driverPaymentService.getDriverPendingPayments(jobIdList);
+            }
+
+        
 
     });
 
