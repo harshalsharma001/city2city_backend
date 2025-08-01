@@ -18,6 +18,10 @@ const baseModelObj = new BaseModel()
 const hashidObj = new Hashids("", 6),
     util = require('util')
 // Get a encrypted string.
+
+
+
+    
 const encrypt = function (text) {
     return hashidObj.encode(text);
 }
@@ -85,6 +89,31 @@ function generateUniqueID() {
 // get response code
 function getResponseCode(key) {
     return responseCodeConstant[key];
+}
+
+ // prepare payout response message
+async function preparePayoutServiceResponse(responseData){
+    let responseMessage = '';
+    if (responseData) {
+        switch (responseData.code) {
+            case responseCodeConstant.PAYOUT_NOT_ENABLED:
+                responseMessage = 'Payout not enabled.';
+                break;
+
+            case responseCodeConstant.PAYOUT_UPDATION_FAILED:
+                responseMessage = 'Payout updation falied.';
+                break;
+
+            case responseCodeConstant.INTERNAL_SERVER_ERROR:
+                responseMessage = 'Internal server error.';
+                break;
+
+            default:
+                responseMessage = 'Payout status updated successfully.';
+                break;
+        }
+    }
+    return responseMessage;
 }
 
 
@@ -257,7 +286,12 @@ async function generateRandomNumericStringFromTime(length, prefix = "") {
     } else {
         return await uniqueId;
     }
+
+   
 }
+
+
+
 
 const commonHelpers = {
     getOtp,
@@ -271,7 +305,9 @@ const commonHelpers = {
     isValidJson,
     getRandomString,
     setNotification,
-    generateRandomNumericStringFromTime
+    generateRandomNumericStringFromTime,
+    preparePayoutServiceResponse
+    
 }
 
 export default commonHelpers

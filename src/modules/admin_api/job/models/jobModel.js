@@ -9,7 +9,7 @@ class jobModel extends BaseModel {
         this.tableConstants = tableConstants;
     }
 
-    fetchJobList(driver_id, customer_id, list_for, filter_by_start_date, filter_by_end_date, filter_by_job_status, filter_by_category, filter_by_track_job, search, limit, offset, tableName = this.table, count) {
+    fetchJobList(driver_id, customer_id, list_for, filter_by_start_date, filter_by_end_date, filter_by_job_status,payment_release="", filter_by_category, filter_by_track_job, search, limit, offset, tableName = this.table, count) {
 
         var result = this.db(tableName)
         var self = this;
@@ -136,7 +136,20 @@ class jobModel extends BaseModel {
         if (filter_by_job_status) {
             result.where(`${tableName}.job_status`, filter_by_job_status);
         }
-
+       
+        if (filter_by_job_status === this.commonConstants.JOB.PAYMENT_STATUS.COMPLETE) {
+            if (payment_release) {
+                if (payment_release === this.commonConstants.JOB.PAYMENT_STATUS.RELEASE_PAYMENT) {
+                    result.where(`${tableName}.payment_release`, this.commonConstants.JOB.PAYMENT_STATUS.RELEASE_PAYMENT);
+                } else if (payment_release === this.commonConstants.JOB.PAYMENT_STATUS.PENDING) {
+                    result.where((builder) => {
+                        builder
+                            .where(`${tableName}.payment_release`, this.commonConstants.JOB.PAYMENT_STATUS.REQUEST_PAYMENT)
+                            .orWhereNull(`${tableName}.payment_release`);
+                    });
+                }
+            }
+        }
         return result.then((res) => {
             if (count === 1) {
                 return res.length == 0 ? 0 : res.length
