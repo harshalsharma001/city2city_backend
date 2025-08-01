@@ -162,6 +162,7 @@ class profileService {
                     'latitude',
                     'unique_id',
                     'email',
+                    'is_payout_enable',
                     'country_code',
                     (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', image), image) AS profile_image`),
                     'notification_enable',

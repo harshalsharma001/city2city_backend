@@ -78,6 +78,7 @@ class driverPaymentService {
                     jobData.stripe_connected_id,
                     jobData.amount
                 );
+               
 
                 if (!payout.status) {
                     result.code = this.commonHelpers.getResponseCode('FAILED_TO_PAYOUT_AMOUNT');
@@ -86,9 +87,15 @@ class driverPaymentService {
                     continue;
                 }
 
+                const payout_id = payout.data.id;
+                const payout_status = payout.data.status;
+
+               
 
                 await this.baseModel.updateObj(
-                  {payment_release:this.commonConstants.JOB.PAYMENT_STATUS.RELEASE_PAYMENT,},{ id: jobId },this.tableConstants.C2C_JOBS);
+                    {payment_release: this.commonConstants.JOB.PAYMENT_STATUS.RELEASE_PAYMENT,payout_id: payout_id,payout_status: payout_status},{ id: jobId },
+                    this.tableConstants.C2C_JOBS
+                );
 
 
                 // For success, you may want to include details too
