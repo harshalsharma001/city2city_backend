@@ -446,18 +446,18 @@ class authApiService {
 
                 var userID = await this.baseModel.createObj(deviceDataInsert, this.tableConstants.C2C_USER_DEVICES);
 
-                /**  Bank detail for insert  */
-                var userBankDetails = {
+                // /**  Bank detail for insert  */
+                // var userBankDetails = {
 
-                    'user_id': userId[0],
-                    'bank_name': bank_name,
-                    'bank_account_no': bank_account_no,
-                    'sort_code': sort_code,
-                    'created_at': currentTime,
+                //     'user_id': userId[0],
+                //     'bank_name': bank_name,
+                //     'bank_account_no': bank_account_no,
+                //     'sort_code': sort_code,
+                //     'created_at': currentTime,
 
-                };
+                // };
 
-                await this.baseModel.createObj(userBankDetails, this.tableConstants.C2C_USER_BANK_DETAILS);
+                // await this.baseModel.createObj(userBankDetails, this.tableConstants.C2C_USER_BANK_DETAILS);
 
             }
 

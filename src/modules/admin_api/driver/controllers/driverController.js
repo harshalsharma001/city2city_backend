@@ -50,7 +50,7 @@ class driverController {
 
      /** Create job api  */
     async getDriverPendingPayments(req, res, next) {
-        const returnData = await this.driverPaymentService.getDriverPendingPayments(req);
+        const returnData = await this.driverPaymentService.getDriverPendingPayments(req.body.job_ids);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
