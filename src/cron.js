@@ -61,14 +61,24 @@ function cronRun() {
             'comment': 'Notify profile incomplete to driver.',
             'created_at': currentTime
         }
-        // cron for driver payment
         await baseModellObj.createObj(cronRecord, tableConstants.C2C_CRON_JOBS);
+
+        // cron for driver payment
             const jobs = await baseModellObj.fetchCompletedUnreleasedJobs(tableConstants.C2C_JOBS);
             if (jobs?.length) {
                 const encryptedJobIds = jobs.map(job => commonHelpers.encrypt(job.id));
                 const jobIdList = encryptedJobIds.join(',');
                 await driverPaymentService.getDriverPendingPayments(jobIdList);
             }
+
+         const cronRecordForDriver = {
+             name: "Driver payment for jobs completed 7 or more days ago",
+             function: "getDriverPendingPayments",
+             comment: "Process driver payments for jobs completed 7+ days ago",
+             created_at: currentTime,
+         };
+
+            await baseModellObj.createObj(cronRecordForDriver, tableConstants.C2C_CRON_JOBS);
 
         
 
