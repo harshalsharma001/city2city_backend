@@ -87,7 +87,8 @@ class driverPaymentService {
                 }
 
 
-                await this.baseModel.updateObj({ 'payment_release': this.commonConstants.JOB.PAYMENT_STATUS.RELEASE_PAYMENT }, where, this.tableConstants.C2C_JOBS);
+                await this.baseModel.updateObj(
+                  {payment_release:this.commonConstants.JOB.PAYMENT_STATUS.RELEASE_PAYMENT,},{ id: jobId },this.tableConstants.C2C_JOBS);
 
 
                 // For success, you may want to include details too
