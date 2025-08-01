@@ -132,6 +132,7 @@ class jobModel extends BaseModel {
 
             prepareQuery.where(query)
             prepareQuery.andWhere({ "days": currentDayName })
+            prepareQuery.andWhere({ "is_payout_enable": this.commonConstants.PAYOUT_ENABLE.TRUE })
 
             if (for_admin === 1) {
                 prepareQuery.select(this.db.raw('CASE WHEN job_assign.driver_id = users.id THEN 1 ELSE 0 END AS assigned_driver'))

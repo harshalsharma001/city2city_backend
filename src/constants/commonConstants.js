@@ -330,7 +330,12 @@ const commonConstants = {
         DRIVER_ASSISTANCE: "driver_assistance",
         DRIVER_2_HELPER: "driver_2_helper",
         PACKING: "packing"
-    }
+    },
+
+    PAYOUT_ENABLE: {
+        TRUE: 1,
+        FALSE: 0,
+    },
 
 };
 

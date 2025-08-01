@@ -20,10 +20,10 @@ class driverPaymentService {
  * Function to process pending payments for given job IDs.
  * @param {Object} req - Request containing job_ids in body
  */
-  async getDriverPendingPayments(req) {
+  async getDriverPendingPayments(job_ids) {
+    
     try {
-        let { job_ids } = req.body;
-
+    
         if (typeof job_ids === 'string') {
             job_ids = job_ids.split(',').map(id => id.trim());
         }
