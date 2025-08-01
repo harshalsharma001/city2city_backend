@@ -23,7 +23,8 @@ class driverPaymentService {
   async getDriverPendingPayments(job_ids) {
     
     try {
-    
+        
+
         if (typeof job_ids === 'string') {
             job_ids = job_ids.split(',').map(id => id.trim());
         }
@@ -112,8 +113,8 @@ class driverPaymentService {
         }
 
         const responseMessage = failed.length > 0
-            ? 'Some jobs failed to process. Check the failed list.'
-            : 'All jobs processed successfully.';
+            ? 'Payment for a few jobs was not successful. Please try again..'
+            : 'All job payments were completed successfully';
 
         if (failed.length === 0) {
             // All jobs succeeded

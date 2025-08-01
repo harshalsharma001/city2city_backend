@@ -694,10 +694,10 @@ class StripeLib {
 
     // transfer money from stripe's plateform to connected account
     async transferMoneyToConnectedAccount(connectedAccountId, amount) {
-      console.log('connectedAccountId', connectedAccountId);
         return await this.stripe.transfers.create({
             amount: Math.round(amount * 100),  // Amount in cents (e.g., $10.00 = 1000)
-            currency: "usd",
+            currency: commonConstants.CURRENCY.CODE,
+
             destination: connectedAccountId, // User's Connected Stripe Account ID
         }).then((result) => {
             return {
@@ -718,7 +718,7 @@ class StripeLib {
     async payoutMoneyToExternalAccount(connectedAccountId, amount) {
         return await this.stripe.payouts.create({
             amount: Math.round(amount * 100),  // Amount in cents (e.g., $10.00 = 1000)
-            currency: "usd",
+            currency: commonConstants.CURRENCY.CODE,
             method: "standard", // or "instant" if available
         }, {
             stripeAccount: connectedAccountId, // Connected Stripe Account ID
