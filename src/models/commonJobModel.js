@@ -687,6 +687,50 @@ class jobModel extends BaseModel {
 
     }
 
+    
+    async fetchPendingJobsByDriver(job_id) {
+
+    
+        try {
+            const complete = this.commonConstants.JOB.JOB_STATUS.COMPLETE;
+            const unpaid = this.commonConstants.JOB.PAYMENT_STATUS.PENDING;
+
+            const result = await this.db(`${tableConstants.C2C_JOBS} as job`)
+                .select(
+                    'job.id as job_id',
+                    'job.driver_id',
+                    'job.amount',
+                    'job.job_status',
+                    'job.payment_status',
+                    'user.stripe_connected_id',
+                    'user.is_payout_enable',
+                    'job.source_location',
+                    'job.destination_location',
+                    'job.destination_location',
+                    'job.created_at',
+                    this.db.raw("CONCAT(user.first_name, ' ', user.last_name) as driver_name"),
+
+                    
+                    
+                )
+                .innerJoin(`${tableConstants.C2C_USERS} as user`, 'user.id', 'job.driver_id')
+                .where('job.id', job_id)
+                .andWhere(function () {
+                    this.where('job.job_status', complete)
+                        .andWhere('job.payment_status', unpaid);
+                });
+            return result[0];
+
+        } catch (error) {
+            console.log('Error' , error);
+            this.logger.error(error);
+            throw error;
+        }
+    }
+
+
+
 }
+
 
 export default jobModel;

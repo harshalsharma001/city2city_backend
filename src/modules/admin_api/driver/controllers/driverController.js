@@ -1,8 +1,9 @@
 class driverController {
 
-    constructor({ driverService, responseHandler }) {
+    constructor({ driverService, responseHandler, driverPaymentService }) {
         this.driverService = driverService;
         this.responseHandler = responseHandler;
+        this.driverPaymentService = driverPaymentService;
     }
 
     //Driver List controller
@@ -44,6 +45,12 @@ class driverController {
     //Driver review list controller
     async driverReviewList(req, res, next) {
         const returnData = await this.driverService.driverReviewList(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+     /** Create job api  */
+    async getDriverPendingPayments(req, res, next) {
+        const returnData = await this.driverPaymentService.getDriverPendingPayments(req);
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 

@@ -177,6 +177,14 @@ container.register({
   cronModel: asClass(require('./modules/driver_api/v1/crons/models/cronModel')).singleton()
 });
 
+
+// driver payment module related classes
+container.register({
+  paymentController: asClass(require('./modules/driver_api/v1/driver_payment/controllers/paymentController')).singleton(),
+  paymentService: asClass(require('./modules/driver_api/v1/driver_payment/services/paymentService')).singleton(),
+  PaymentModel: asClass(require('./modules/driver_api/v1/driver_payment/models/paymentModel')).singleton()
+});
+
 // Notification api related classes 
 container.register({
   driverNotificationController: asClass(require('./modules/driver_api/v1/notification/controllers/notificationController')).singleton()
@@ -207,6 +215,7 @@ container.register({
   notificationService: asClass(require('~/services/v1/notificationService').default), // notificationService
   userLocationService: asClass(require('~/services/v1/userLocationService').default), // userLocationService
   commonJobService: asClass(require('~/services/v1/commonJobService').default), // add jobService
+  driverPaymentService: asClass(require('~/services/v1/driverPaymentService').default), // add DriverPaymentService
   commonJobModel: asClass(require('~/models/commonJobModel').default), // add jobModel
 
 });

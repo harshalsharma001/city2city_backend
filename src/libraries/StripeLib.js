@@ -1,6 +1,7 @@
 import logger from "~/utils/logger";
 import Stripe from 'stripe';
 import commonConstants from "../constants/commonConstants";
+import { log } from "winston";
 /**
  *  Stripe Payment Gateway Library
  */
@@ -180,14 +181,33 @@ class StripeLib {
   }
   // create account link for connect account
 
-  async createAccountLink(account_id) {
+  // async createAccountLink(account_id) {
+  //   return this.stripe.accountLinks
+  //     .create({
+  //       account: account_id,
+  //       failure_url: "https://koobi.co.uk/",
+  //       success_url: "https://koobi.co.uk/",
+  //       type: "custom_account_verification",
+  //       collect: "currently_due",
+  //     })
+  //     .then((customer) => {
+  //       return customer;
+  //     })
+  //     .catch((error) => {
+  //       logger.error(error);
+  //       return error;
+  //     });
+  // }
+
+
+   // create account link for connect account
+  async createAccountLink(accountId) {
     return this.stripe.accountLinks
       .create({
-        account: account_id,
-        failure_url: "https://koobi.co.uk/",
-        success_url: "https://koobi.co.uk/",
-        type: "custom_account_verification",
-        collect: "currently_due",
+        account: accountId,
+        refresh_url: `${process.env.ASSETS_URL_BASE}/driver-api/v1/refresh/${accountId}`,
+        return_url: `${process.env.ASSETS_URL_BASE}/driver-api/v1/return/${accountId}`,
+        type: 'account_onboarding'
       })
       .then((customer) => {
         return customer;
@@ -570,6 +590,152 @@ class StripeLib {
       };
     }
   }
+    // create account connected
+  async createConnectedAccount(customerEmailAddress) {
+    try {
+        // Create a connected account (or use an existing account ID)
+        return await this.stripe.accounts.create({
+          type: 'express', // 'custom', 'express', or 'standard' based on your use case
+          email: customerEmailAddress,
+          // country: 'US', // Set this based on the user's location
+          capabilities: {
+              card_payments: { requested: true },
+              transfers: { requested: true },
+          },
+      })
+      .then((account) => {
+        return account;
+      })
+      .catch((error) => {
+        console.error('Error creating account:', error);
+        logger.error('Error during create account connected:',error);
+        return error;
+      });
+
+    } catch (error) {
+        console.error('Error creating account link:', error.message);
+        res.status(500).json({ error: error.message });
+    }
+}
+
+
+  // fetch account details
+  async retrieveAccountDetails(accountId) {
+    return this.stripe.accounts.retrieve(accountId)
+      .then((retriveAccount) => {
+        return {
+          status: true,
+          data: retriveAccount
+        }
+      })
+      .catch((error) => {
+        return {
+          status: false,
+          data: error
+        }
+      });
+
+  }
+
+    async verifyWebhookReq(payload, sig) {
+        try {
+            // Construct the Stripe event with the raw payload
+            const event = await this.stripe.webhooks.constructEvent(payload, sig, process.env.STRIPE_WEBHOOK_SECRET);
+            console.log('event');
+            const response = {}
+            // Handle specific events
+            const account = event.data.object;
+            switch (event.type) {
+                case 'account.updated':
+                    response.accountId = account.id;
+                    response.payouts_enabled = account.payouts_enabled;
+                    break;
+                case 'account.external_account.created':
+                case 'account.external_account.deleted':
+                case 'account.external_account.updated':
+                    response.accountId = account.account;
+                    break;
+
+                case "payout.paid":
+                    response.payout_id = account.id;
+                    response.status = account.status;
+                    response.amount = account.amount;
+                    break;
+
+                case "payout.failed":
+                    response.payout_id = account.id;
+                    response.status = account.status;
+                    response.amount = account.amount;
+                    response.failure_code = account.failure_code;
+                    response.failure_message = account.failure_message;
+                    break;
+
+                case "payout.canceled":
+                    response.payout_id = account.id;
+                    response.status = account.status;
+                    response.amount = account.amount;
+                    break;
+
+                default:
+                    logger.error(`Unhandled event type: ${event.type}`);
+            }
+            return {
+                status: true,
+                data: response
+            }
+        } catch (err) {
+            ;
+            return {
+                status: false,
+                data: err.message
+            }
+        }
+    }
+
+    // transfer money from stripe's plateform to connected account
+    async transferMoneyToConnectedAccount(connectedAccountId, amount) {
+      console.log('connectedAccountId', connectedAccountId);
+        return await this.stripe.transfers.create({
+            amount: Math.round(amount * 100),  // Amount in cents (e.g., $10.00 = 1000)
+            currency: "usd",
+            destination: connectedAccountId, // User's Connected Stripe Account ID
+        }).then((result) => {
+            return {
+                status: true,
+                data: result
+            }
+        })
+            .catch((error) => {
+                return {
+                    status: false,
+                    data: error
+                }
+            });
+
+    }
+
+    // payout money from connected account to external account
+    async payoutMoneyToExternalAccount(connectedAccountId, amount) {
+        return await this.stripe.payouts.create({
+            amount: Math.round(amount * 100),  // Amount in cents (e.g., $10.00 = 1000)
+            currency: "usd",
+            method: "standard", // or "instant" if available
+        }, {
+            stripeAccount: connectedAccountId, // Connected Stripe Account ID
+        }).then((result) => {
+            return {
+                status: true,
+                data: result
+            }
+        })
+            .catch((error) => {
+                return {
+                    status: false,
+                    data: error
+                }
+            });
+
+    }
 
 }
 

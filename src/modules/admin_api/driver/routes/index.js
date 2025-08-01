@@ -4,6 +4,7 @@ import { changeDriverDocStatusValidator, chnageDriverDocStatusValidator } from "
 import { userIdValidator } from "../validators/userIdValidator";
 import { changeDriverServiceStatusValidator } from "../validators/changeDriverServiceStatusValidator";
 import { changeDriverVehicleStatusValidator } from "../validators/changeDriverVehicleStatusValidator";
+import { driverPaymentValidators } from "../validators/driverPaymentValidators";
 
 // create object for driver controller routes
 const driver = new Router();
@@ -35,5 +36,8 @@ driver.patch("/change-driver-vehicle-status", checkApiHeaders, jwtVerifyToken, v
 
 // Create routes for driver review list service method in driverController
 driver.get("/driver-review-list", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { driverController.driverReviewList(req, res, next); });
+
+// Create routes for driver payment
+driver.put("/driver-payment", checkApiHeaders, jwtVerifyToken, verifyAccess,driverPaymentValidators, (req, res, next) => { driverController.getDriverPendingPayments(req, res, next); });
 
 export { driver };
