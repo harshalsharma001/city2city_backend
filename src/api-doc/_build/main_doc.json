@@ -15,7 +15,7 @@
       "description": "Local server"
     },
     {
-      "url": "http://192.168.1.76:3500/",
+      "url": "http://192.168.1.82:3500",
       "description": "Local server"
     }
   ],
@@ -41,15 +41,9 @@
       "get": {
         "summary": "Rating list data",
         "description": "This API is used to display rating list data.",
-        "tags": [
-          "Customer- home"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- home"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When rating list data displayed successfully.",
@@ -119,9 +113,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -137,15 +129,9 @@
       "get": {
         "summary": "Get support category list.",
         "description": "Get support category list",
-        "tags": [
-          "Customer- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -286,15 +272,9 @@
       "get": {
         "summary": "Vehicle category/type list",
         "description": "This API used to display vehicle category/type list.",
-        "tags": [
-          "Customer- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When vehicle category/type list displayed successfully.",
@@ -362,9 +342,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -396,15 +374,9 @@
       "get": {
         "summary": "Setting data",
         "description": "This API is used to fetch lift time & page data.",
-        "tags": [
-          "Customer- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -413,10 +385,7 @@
             "description": "type",
             "schema": {
               "type": "string",
-              "enum": [
-                "page",
-                "lift_time"
-              ]
+              "enum": ["page", "lift_time"]
             }
           },
           {
@@ -426,11 +395,7 @@
             "description": "only required when type is 'page'",
             "schema": {
               "type": "string",
-              "enum": [
-                "about_us",
-                "term_and_condition",
-                "privacy_policy"
-              ]
+              "enum": ["about_us", "term_and_condition", "privacy_policy"]
             }
           }
         ],
@@ -570,15 +535,9 @@
       "get": {
         "summary": "Tutorial list data",
         "description": "This API used to display tutorial list",
-        "tags": [
-          "Customer- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -646,9 +605,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -680,15 +637,9 @@
       "get": {
         "summary": "Category data list",
         "description": "This API used to display category data list.",
-        "tags": [
-          "Customer- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -804,9 +755,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -825,9 +774,7 @@
                           "type": "object",
                           "example": {
                             "fields": {
-                              "": [
-                                "Must have required property 'ref_key'"
-                              ]
+                              "": ["Must have required property 'ref_key'"]
                             }
                           }
                         }
@@ -861,15 +808,9 @@
       "get": {
         "summary": "Master data list",
         "description": "This API used to display master data list.",
-        "tags": [
-          "Customer- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -988,9 +929,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -1009,9 +948,7 @@
                           "type": "object",
                           "example": {
                             "fields": {
-                              "": [
-                                "Must have required property 'ref_key'"
-                              ]
+                              "": ["Must have required property 'ref_key'"]
                             }
                           }
                         }
@@ -1045,15 +982,9 @@
       "get": {
         "summary": "Faq list data",
         "description": "This API is used to display faq list data.",
-        "tags": [
-          "Customer- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When rating list data displayed successfully.",
@@ -1108,9 +1039,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -1126,15 +1055,9 @@
       "post": {
         "summary": "Signup API.",
         "description": "Register a user and returns an access token",
-        "tags": [
-          "Customer- Auth"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Auth"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -1152,10 +1075,7 @@
                 "properties": {
                   "signup_type": {
                     "type": "enum",
-                    "enum": [
-                      "normal",
-                      "social"
-                    ],
+                    "enum": ["normal", "social"],
                     "description": "Enter signup type (normal, social)",
                     "example": "normal",
                     "minLength": 2,
@@ -1292,10 +1212,7 @@
                 "properties": {
                   "signup_type": {
                     "type": "enum",
-                    "enum": [
-                      "social",
-                      "normal"
-                    ],
+                    "enum": ["social", "normal"],
                     "description": "Enter signup type (normal, social)",
                     "example": "social",
                     "minLength": 2,
@@ -1395,11 +1312,7 @@
                   "social_type": {
                     "type": "enum",
                     "description": "Enter social type (google, facebook, apple)",
-                    "enum": [
-                      "google",
-                      "facebook",
-                      "apple"
-                    ],
+                    "enum": ["google", "facebook", "apple"],
                     "example": "google",
                     "minLength": 2,
                     "maxLength": 50,
@@ -1504,21 +1417,11 @@
                           "type": "object",
                           "example": {
                             "fields": {
-                              "email": [
-                                "Invalid email format."
-                              ],
-                              "dialcd": [
-                                "undefined"
-                              ],
-                              "phn": [
-                                "undefined"
-                              ],
-                              "password": [
-                                "undefined"
-                              ],
-                              "cnfpassword": [
-                                "undefined"
-                              ]
+                              "email": ["Invalid email format."],
+                              "dialcd": ["undefined"],
+                              "phn": ["undefined"],
+                              "password": ["undefined"],
+                              "cnfpassword": ["undefined"]
                             }
                           }
                         }
@@ -1563,32 +1466,19 @@
       "post": {
         "summary": "Login API.",
         "description": "Authenticates a user and returns an access token",
-        "tags": [
-          "Customer- Auth"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Auth"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "email",
-                  "password",
-                  "signup_type"
-                ],
+                "required": ["email", "password", "signup_type"],
                 "properties": {
                   "signup_type": {
                     "type": "enum",
-                    "enum": [
-                      "normal",
-                      "social"
-                    ],
+                    "enum": ["normal", "social"],
                     "description": "Enter signup type (normal, social)",
                     "example": "normal",
                     "minLength": 2,
@@ -1615,17 +1505,11 @@
             "application/x-www-form-urlencoded": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "signup_type",
-                  "social_id"
-                ],
+                "required": ["signup_type", "social_id"],
                 "properties": {
                   "signup_type": {
                     "type": "enum",
-                    "enum": [
-                      "social",
-                      "normal"
-                    ],
+                    "enum": ["social", "normal"],
                     "description": "Enter signup type (normal, social)",
                     "example": "social",
                     "minLength": 2,
@@ -1744,9 +1628,7 @@
                           "type": "object",
                           "example": {
                             "fields": {
-                              "email": [
-                                "Invalid email format."
-                              ]
+                              "email": ["Invalid email format."]
                             }
                           }
                         }
@@ -1813,23 +1695,15 @@
       "patch": {
         "summary": "Forgot password API.",
         "description": "User will get code on her/his email to forgot password ",
-        "tags": [
-          "Customer- Auth"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Auth"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "email"
-                ],
+                "required": ["email"],
                 "properties": {
                   "email": {
                     "type": "string",
@@ -1899,9 +1773,7 @@
                           "type": "object",
                           "example": {
                             "fields": {
-                              "email": [
-                                "Invalid email format."
-                              ]
+                              "email": ["Invalid email format."]
                             }
                           }
                         }
@@ -1957,26 +1829,15 @@
       "patch": {
         "summary": "Update password API.",
         "description": "User update password ",
-        "tags": [
-          "Customer- Auth"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Auth"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "email",
-                  "code",
-                  "password",
-                  "cnf_password"
-                ],
+                "required": ["email", "code", "password", "cnf_password"],
                 "properties": {
                   "email": {
                     "type": "string",
@@ -2092,9 +1953,7 @@
                           "type": "object",
                           "example": {
                             "fields": {
-                              "email": [
-                                "Invalid email format."
-                              ]
+                              "email": ["Invalid email format."]
                             }
                           }
                         }
@@ -2150,15 +2009,9 @@
       "post": {
         "summary": "Driver quotation list.",
         "description": "This api is used to get driver list with amount",
-        "tags": [
-          "Customer- Jobs"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Jobs"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -2562,117 +2415,47 @@
                         },
                         "data": {
                           "fields": {
-                            "": [
-                              "Must have required property 'helper_id'"
-                            ],
-                            "category_type_id": [
-                              "undefined"
-                            ],
-                            "source_location": [
-                              "undefined"
-                            ],
-                            "source_latitude": [
-                              "undefined"
-                            ],
-                            "source_longitude": [
-                              "undefined"
-                            ],
-                            "source_floor_id": [
-                              "undefined"
-                            ],
-                            "is_source_lift": [
-                              "undefined"
-                            ],
-                            "destination_location": [
-                              "undefined"
-                            ],
-                            "destination_latitude": [
-                              "undefined"
-                            ],
-                            "destination_longitude": [
-                              "undefined"
-                            ],
-                            "destination_floor_id": [
-                              "undefined"
-                            ],
-                            "is_destination_lift": [
-                              "undefined"
-                            ],
-                            "category_json/0/category_id": [
-                              "undefined"
-                            ],
-                            "category_json/0/item_id": [
-                              "undefined"
-                            ],
-                            "category_json/0/quantity": [
-                              "undefined"
-                            ],
-                            "category_json/0/width": [
-                              "undefined"
-                            ],
-                            "category_json/0/height": [
-                              "undefined"
-                            ],
-                            "category_json/0/depth": [
-                              "undefined"
-                            ],
-                            "category_json/0/unit_id": [
-                              "undefined"
-                            ],
-                            "category_json/0/estimated_weight": [
-                              "undefined"
-                            ],
+                            "": ["Must have required property 'helper_id'"],
+                            "category_type_id": ["undefined"],
+                            "source_location": ["undefined"],
+                            "source_latitude": ["undefined"],
+                            "source_longitude": ["undefined"],
+                            "source_floor_id": ["undefined"],
+                            "is_source_lift": ["undefined"],
+                            "destination_location": ["undefined"],
+                            "destination_latitude": ["undefined"],
+                            "destination_longitude": ["undefined"],
+                            "destination_floor_id": ["undefined"],
+                            "is_destination_lift": ["undefined"],
+                            "category_json/0/category_id": ["undefined"],
+                            "category_json/0/item_id": ["undefined"],
+                            "category_json/0/quantity": ["undefined"],
+                            "category_json/0/width": ["undefined"],
+                            "category_json/0/height": ["undefined"],
+                            "category_json/0/depth": ["undefined"],
+                            "category_json/0/unit_id": ["undefined"],
+                            "category_json/0/estimated_weight": ["undefined"],
                             "category_json/0/estimated_weight_unit_id": [
                               "undefined"
                             ],
-                            "category_json/1/category_id": [
-                              "undefined"
-                            ],
-                            "category_json/1/item_id": [
-                              "undefined"
-                            ],
-                            "category_json/1/quantity": [
-                              "undefined"
-                            ],
-                            "category_json/1/width": [
-                              "undefined"
-                            ],
-                            "category_json/1/height": [
-                              "undefined"
-                            ],
-                            "category_json/1/depth": [
-                              "undefined"
-                            ],
-                            "category_json/1/unit_id": [
-                              "undefined"
-                            ],
-                            "category_json/1/estimated_weight": [
-                              "undefined"
-                            ],
+                            "category_json/1/category_id": ["undefined"],
+                            "category_json/1/item_id": ["undefined"],
+                            "category_json/1/quantity": ["undefined"],
+                            "category_json/1/width": ["undefined"],
+                            "category_json/1/height": ["undefined"],
+                            "category_json/1/depth": ["undefined"],
+                            "category_json/1/unit_id": ["undefined"],
+                            "category_json/1/estimated_weight": ["undefined"],
                             "category_json/1/estimated_weight_unit_id": [
                               "undefined"
                             ],
-                            "category_json": [
-                              "undefined"
-                            ],
-                            "vehicle_type_id": [
-                              "undefined"
-                            ],
-                            "availability_date": [
-                              "undefined"
-                            ],
-                            "availability_time": [
-                              "undefined"
-                            ],
-                            "estimated_time": [
-                              "undefined"
-                            ],
-                            "is_packing": [
-                              "undefined"
-                            ],
-                            "driver_id": [
-                              "undefined"
-                            ]
+                            "category_json": ["undefined"],
+                            "vehicle_type_id": ["undefined"],
+                            "availability_date": ["undefined"],
+                            "availability_time": ["undefined"],
+                            "estimated_time": ["undefined"],
+                            "is_packing": ["undefined"],
+                            "driver_id": ["undefined"]
                           }
                         }
                       }
@@ -2705,15 +2488,9 @@
       "post": {
         "summary": "Create Job API.",
         "description": "Create job",
-        "tags": [
-          "Customer- Jobs"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Jobs"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -3074,117 +2851,47 @@
                         },
                         "data": {
                           "fields": {
-                            "": [
-                              "Must have required property 'helper_id'"
-                            ],
-                            "category_type_id": [
-                              "undefined"
-                            ],
-                            "source_location": [
-                              "undefined"
-                            ],
-                            "source_latitude": [
-                              "undefined"
-                            ],
-                            "source_longitude": [
-                              "undefined"
-                            ],
-                            "source_floor_id": [
-                              "undefined"
-                            ],
-                            "is_source_lift": [
-                              "undefined"
-                            ],
-                            "destination_location": [
-                              "undefined"
-                            ],
-                            "destination_latitude": [
-                              "undefined"
-                            ],
-                            "destination_longitude": [
-                              "undefined"
-                            ],
-                            "destination_floor_id": [
-                              "undefined"
-                            ],
-                            "is_destination_lift": [
-                              "undefined"
-                            ],
-                            "category_json/0/category_id": [
-                              "undefined"
-                            ],
-                            "category_json/0/item_id": [
-                              "undefined"
-                            ],
-                            "category_json/0/quantity": [
-                              "undefined"
-                            ],
-                            "category_json/0/width": [
-                              "undefined"
-                            ],
-                            "category_json/0/height": [
-                              "undefined"
-                            ],
-                            "category_json/0/depth": [
-                              "undefined"
-                            ],
-                            "category_json/0/unit_id": [
-                              "undefined"
-                            ],
-                            "category_json/0/estimated_weight": [
-                              "undefined"
-                            ],
+                            "": ["Must have required property 'helper_id'"],
+                            "category_type_id": ["undefined"],
+                            "source_location": ["undefined"],
+                            "source_latitude": ["undefined"],
+                            "source_longitude": ["undefined"],
+                            "source_floor_id": ["undefined"],
+                            "is_source_lift": ["undefined"],
+                            "destination_location": ["undefined"],
+                            "destination_latitude": ["undefined"],
+                            "destination_longitude": ["undefined"],
+                            "destination_floor_id": ["undefined"],
+                            "is_destination_lift": ["undefined"],
+                            "category_json/0/category_id": ["undefined"],
+                            "category_json/0/item_id": ["undefined"],
+                            "category_json/0/quantity": ["undefined"],
+                            "category_json/0/width": ["undefined"],
+                            "category_json/0/height": ["undefined"],
+                            "category_json/0/depth": ["undefined"],
+                            "category_json/0/unit_id": ["undefined"],
+                            "category_json/0/estimated_weight": ["undefined"],
                             "category_json/0/estimated_weight_unit_id": [
                               "undefined"
                             ],
-                            "category_json/1/category_id": [
-                              "undefined"
-                            ],
-                            "category_json/1/item_id": [
-                              "undefined"
-                            ],
-                            "category_json/1/quantity": [
-                              "undefined"
-                            ],
-                            "category_json/1/width": [
-                              "undefined"
-                            ],
-                            "category_json/1/height": [
-                              "undefined"
-                            ],
-                            "category_json/1/depth": [
-                              "undefined"
-                            ],
-                            "category_json/1/unit_id": [
-                              "undefined"
-                            ],
-                            "category_json/1/estimated_weight": [
-                              "undefined"
-                            ],
+                            "category_json/1/category_id": ["undefined"],
+                            "category_json/1/item_id": ["undefined"],
+                            "category_json/1/quantity": ["undefined"],
+                            "category_json/1/width": ["undefined"],
+                            "category_json/1/height": ["undefined"],
+                            "category_json/1/depth": ["undefined"],
+                            "category_json/1/unit_id": ["undefined"],
+                            "category_json/1/estimated_weight": ["undefined"],
                             "category_json/1/estimated_weight_unit_id": [
                               "undefined"
                             ],
-                            "category_json": [
-                              "undefined"
-                            ],
-                            "vehicle_type_id": [
-                              "undefined"
-                            ],
-                            "availability_date": [
-                              "undefined"
-                            ],
-                            "availability_time": [
-                              "undefined"
-                            ],
-                            "estimated_time": [
-                              "undefined"
-                            ],
-                            "is_packing": [
-                              "undefined"
-                            ],
-                            "driver_id": [
-                              "undefined"
-                            ]
+                            "category_json": ["undefined"],
+                            "vehicle_type_id": ["undefined"],
+                            "availability_date": ["undefined"],
+                            "availability_time": ["undefined"],
+                            "estimated_time": ["undefined"],
+                            "is_packing": ["undefined"],
+                            "driver_id": ["undefined"]
                           }
                         }
                       }
@@ -3217,15 +2924,9 @@
       "get": {
         "summary": "Get payment summary",
         "description": "Get payment summary according to payment type",
-        "tags": [
-          "Customer- Jobs"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Jobs"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -3234,10 +2935,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "enum": [
-                "1",
-                "2"
-              ]
+              "enum": ["1", "2"]
             }
           },
           {
@@ -3370,24 +3068,15 @@
       "post": {
         "summary": "Create payment intent API.",
         "description": "Create payment intent",
-        "tags": [
-          "Customer- Jobs"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Jobs"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "job_id",
-                  "payment_card_id"
-                ],
+                "required": ["job_id", "payment_card_id"],
                 "properties": {
                   "job_id": {
                     "type": "string",
@@ -3461,9 +3150,7 @@
                         },
                         "data": {
                           "fields": {
-                            "": [
-                              "Must have required property 'job_id'"
-                            ]
+                            "": ["Must have required property 'job_id'"]
                           }
                         }
                       }
@@ -3496,24 +3183,15 @@
       "post": {
         "summary": "Save job API.",
         "description": "Save job",
-        "tags": [
-          "Customer- Jobs"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Jobs"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "temp_id",
-                  "payment_intent_id"
-                ],
+                "required": ["temp_id", "payment_intent_id"],
                 "properties": {
                   "temp_id": {
                     "type": "string",
@@ -3592,9 +3270,7 @@
                         },
                         "data": {
                           "fields": {
-                            "": [
-                              "Must have required property 'temp_id'"
-                            ]
+                            "": ["Must have required property 'temp_id'"]
                           }
                         }
                       }
@@ -3627,15 +3303,9 @@
       "get": {
         "summary": "Get job list.",
         "description": "Get job list",
-        "tags": [
-          "Customer- Jobs"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Jobs"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -3644,11 +3314,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "enum": [
-                "pending",
-                "current",
-                "all"
-              ]
+              "enum": ["pending", "current", "all"]
             }
           },
           {
@@ -3955,15 +3621,9 @@
       "get": {
         "summary": "Get job details.",
         "description": "Get job details",
-        "tags": [
-          "Customer- Jobs"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Jobs"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -4182,15 +3842,9 @@
       "post": {
         "summary": "Save b2b enquiry data.",
         "description": "Save b2b enquiry data",
-        "tags": [
-          "Customer- Jobs"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Jobs"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -4390,15 +4044,9 @@
       "get": {
         "summary": "Track job list.",
         "description": "Track job list",
-        "tags": [
-          "Customer- Jobs"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Jobs"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -4569,25 +4217,15 @@
       "post": {
         "summary": "Give review rating to driver for job.",
         "description": "Give review rating to driver for job",
-        "tags": [
-          "Customer- Jobs"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Jobs"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "job_id",
-                  "review",
-                  "rating"
-                ],
+                "required": ["job_id", "review", "rating"],
                 "properties": {
                   "job_id": {
                     "type": "string",
@@ -4742,12 +4380,8 @@
       "patch": {
         "summary": "Cancel job",
         "description": "This API used to cancel job.",
-        "tags": [
-          "Customer- Jobs"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Jobs"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -4791,9 +4425,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -4878,15 +4510,9 @@
       "get": {
         "summary": "Driver last location.",
         "description": "Driver last location",
-        "tags": [
-          "Customer- Jobs"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Jobs"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -5048,15 +4674,9 @@
       "get": {
         "summary": "Get coupon list.",
         "description": "Get coupon list",
-        "tags": [
-          "Customer- Jobs"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Jobs"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When coupon list fetched successfully",
@@ -5194,15 +4814,9 @@
       "delete": {
         "summary": "Delete user account.",
         "description": "Delete user account",
-        "tags": [
-          "Customer- customerSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- customerSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When customer account deleted successfully",
@@ -5311,15 +4925,9 @@
       "put": {
         "summary": "Logout user account.",
         "description": "Logout user account",
-        "tags": [
-          "Customer- customerSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- customerSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When customer account Logout successfully",
@@ -5417,25 +5025,15 @@
       "put": {
         "summary": "Change Password",
         "description": "This API is used for change password",
-        "tags": [
-          "Customer- customerSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- customerSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "old_password",
-                  "new_password",
-                  "conf_password"
-                ],
+                "required": ["old_password", "new_password", "conf_password"],
                 "properties": {
                   "old_password": {
                     "type": "string",
@@ -5604,15 +5202,9 @@
       "put": {
         "summary": "Update user profile data.",
         "description": "Update user profile data",
-        "tags": [
-          "Customer- customerSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- customerSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -5851,15 +5443,9 @@
       "get": {
         "summary": "Get customer profile data.",
         "description": "Get customer profile data",
-        "tags": [
-          "Customer- customerSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- customerSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When customer data get successfully",
@@ -5970,30 +5556,19 @@
       "put": {
         "summary": "Update notification status enable/disable.",
         "description": "Update notification status",
-        "tags": [
-          "Customer- customerSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- customerSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "status"
-                ],
+                "required": ["status"],
                 "properties": {
                   "status": {
                     "type": "number",
-                    "enum": [
-                      0,
-                      1
-                    ],
+                    "enum": [0, 1],
                     "description": "Select 1 for enable and  0 for disable"
                   }
                 }
@@ -6110,24 +5685,15 @@
       "post": {
         "summary": "Save customer support data.",
         "description": "Save customer support data",
-        "tags": [
-          "Customer- customerSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- customerSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "title",
-                  "description"
-                ],
+                "required": ["title", "description"],
                 "properties": {
                   "support_category_id": {
                     "type": "string",
@@ -6275,25 +5841,15 @@
       "post": {
         "summary": "Save customer location data.",
         "description": "Save customer location data",
-        "tags": [
-          "Customer- customerSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- customerSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "location",
-                  "latitude",
-                  "longitude"
-                ],
+                "required": ["location", "latitude", "longitude"],
                 "properties": {
                   "location": {
                     "type": "string",
@@ -6426,15 +5982,9 @@
       "get": {
         "summary": "Customer notifications",
         "description": "By using this API displayed notification list.",
-        "tags": [
-          "Customer- Notification"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Notification"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -6556,15 +6106,9 @@
       "get": {
         "summary": "Customer read notifications",
         "description": "By using this API change Customer notification read status.",
-        "tags": [
-          "Customer- Notification"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Notification"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -6669,15 +6213,9 @@
       "delete": {
         "summary": "Customer clear all notifications",
         "description": "By using this API user clear all notification.",
-        "tags": [
-          "Customer- Notification"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Notification"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -6781,15 +6319,9 @@
       "get": {
         "summary": "Check valid coupon.",
         "description": "Check coupon valid or not",
-        "tags": [
-          "Customer- Jobs"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Customer- Jobs"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -6945,15 +6477,9 @@
       "get": {
         "summary": "Vehicle category/type list",
         "description": "This API used to display vehicle category/type list.",
-        "tags": [
-          "Driver- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When vehicle category/type list displayed successfully.",
@@ -7021,9 +6547,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -7055,15 +6579,9 @@
       "get": {
         "summary": "Setting data",
         "description": "This API is used to fetch lift time & page data.",
-        "tags": [
-          "Driver- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -7072,10 +6590,7 @@
             "description": "type",
             "schema": {
               "type": "string",
-              "enum": [
-                "page",
-                "lift_time"
-              ]
+              "enum": ["page", "lift_time"]
             }
           },
           {
@@ -7085,11 +6600,7 @@
             "description": "only required when type is 'page'",
             "schema": {
               "type": "string",
-              "enum": [
-                "about_us",
-                "term_and_condition",
-                "privacy_policy"
-              ]
+              "enum": ["about_us", "term_and_condition", "privacy_policy"]
             }
           }
         ],
@@ -7229,15 +6740,9 @@
       "get": {
         "summary": "Tutorial list data",
         "description": "This API used to display tutorial list",
-        "tags": [
-          "Driver- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -7305,9 +6810,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -7339,15 +6842,9 @@
       "get": {
         "summary": "Category data list",
         "description": "This API used to display category data list.",
-        "tags": [
-          "Driver- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -7465,9 +6962,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -7486,9 +6981,7 @@
                           "type": "object",
                           "example": {
                             "fields": {
-                              "": [
-                                "Must have required property 'ref_key'"
-                              ]
+                              "": ["Must have required property 'ref_key'"]
                             }
                           }
                         }
@@ -7522,15 +7015,9 @@
       "get": {
         "summary": "Master data list",
         "description": "This API used to display master data list.",
-        "tags": [
-          "Driver- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -7649,9 +7136,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -7670,9 +7155,7 @@
                           "type": "object",
                           "example": {
                             "fields": {
-                              "": [
-                                "Must have required property 'ref_key'"
-                              ]
+                              "": ["Must have required property 'ref_key'"]
                             }
                           }
                         }
@@ -7706,15 +7189,9 @@
       "get": {
         "summary": "Faq list data",
         "description": "This API is used to display faq list data.",
-        "tags": [
-          "Driver- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When rating list data displayed successfully.",
@@ -7769,9 +7246,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -7787,30 +7262,19 @@
       "post": {
         "summary": "App phone number and email existance",
         "description": "By using this API phone number and email existance.",
-        "tags": [
-          "Driver- Auth"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- Auth"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "check_type"
-                ],
+                "required": ["check_type"],
                 "properties": {
                   "check_type": {
                     "type": "string",
-                    "enum": [
-                      "email",
-                      "phone_number"
-                    ],
+                    "enum": ["email", "phone_number"],
                     "description": "Select check type (email, phone_number)",
                     "errorMessage": {
                       "type": "The check type field must be an string",
@@ -7970,15 +7434,9 @@
       "post": {
         "summary": "Signup API.",
         "description": "Register a user and returns an access token",
-        "tags": [
-          "Driver- Auth"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- Auth"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -8012,10 +7470,7 @@
                 "properties": {
                   "signup_type": {
                     "type": "enum",
-                    "enum": [
-                      "normal",
-                      "social"
-                    ],
+                    "enum": ["normal", "social"],
                     "description": "Enter signup type (normal, social)",
                     "example": "normal",
                     "minLength": 2,
@@ -8040,11 +7495,7 @@
                   },
                   "social_type": {
                     "type": "string",
-                    "enum": [
-                      "google",
-                      "facebook",
-                      "apple"
-                    ],
+                    "enum": ["google", "facebook", "apple"],
                     "description": "(normal- Not required, social- required)",
                     "errorMessage": {
                       "type": "The social type field must be an string",
@@ -8417,21 +7868,11 @@
                           "type": "object",
                           "example": {
                             "fields": {
-                              "email": [
-                                "Invalid email format."
-                              ],
-                              "dialcd": [
-                                "undefined"
-                              ],
-                              "phn": [
-                                "undefined"
-                              ],
-                              "password": [
-                                "undefined"
-                              ],
-                              "cnfpassword": [
-                                "undefined"
-                              ]
+                              "email": ["Invalid email format."],
+                              "dialcd": ["undefined"],
+                              "phn": ["undefined"],
+                              "password": ["undefined"],
+                              "cnfpassword": ["undefined"]
                             }
                           }
                         }
@@ -8476,32 +7917,19 @@
       "post": {
         "summary": "Login API.",
         "description": "Authenticates a user and returns an access token",
-        "tags": [
-          "Driver- Auth"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- Auth"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "email",
-                  "password",
-                  "signup_type"
-                ],
+                "required": ["email", "password", "signup_type"],
                 "properties": {
                   "signup_type": {
                     "type": "enum",
-                    "enum": [
-                      "normal",
-                      "social"
-                    ],
+                    "enum": ["normal", "social"],
                     "description": "Enter signup type (normal, social)",
                     "example": "normal",
                     "minLength": 2,
@@ -8528,17 +7956,11 @@
             "application/x-www-form-urlencoded": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "signup_type",
-                  "social_id"
-                ],
+                "required": ["signup_type", "social_id"],
                 "properties": {
                   "signup_type": {
                     "type": "enum",
-                    "enum": [
-                      "social",
-                      "normal"
-                    ],
+                    "enum": ["social", "normal"],
                     "description": "Enter signup type (normal, social)",
                     "example": "social",
                     "minLength": 2,
@@ -8657,9 +8079,7 @@
                           "type": "object",
                           "example": {
                             "fields": {
-                              "email": [
-                                "Invalid email format."
-                              ]
+                              "email": ["Invalid email format."]
                             }
                           }
                         }
@@ -8726,23 +8146,15 @@
       "patch": {
         "summary": "Forgot password API.",
         "description": "User will get code on her/his email to forgot password ",
-        "tags": [
-          "Driver- Auth"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- Auth"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "email"
-                ],
+                "required": ["email"],
                 "properties": {
                   "email": {
                     "type": "string",
@@ -8812,9 +8224,7 @@
                           "type": "object",
                           "example": {
                             "fields": {
-                              "email": [
-                                "Invalid email format."
-                              ]
+                              "email": ["Invalid email format."]
                             }
                           }
                         }
@@ -8870,26 +8280,15 @@
       "patch": {
         "summary": "Update password API.",
         "description": "User update password ",
-        "tags": [
-          "Driver- Auth"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- Auth"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "email",
-                  "code",
-                  "password",
-                  "cnf_password"
-                ],
+                "required": ["email", "code", "password", "cnf_password"],
                 "properties": {
                   "email": {
                     "type": "string",
@@ -9005,9 +8404,7 @@
                           "type": "object",
                           "example": {
                             "fields": {
-                              "email": [
-                                "Invalid email format."
-                              ]
+                              "email": ["Invalid email format."]
                             }
                           }
                         }
@@ -9063,15 +8460,9 @@
       "delete": {
         "summary": "Delete user account.",
         "description": "Delete user account",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When driver account deleted successfully",
@@ -9180,15 +8571,9 @@
       "put": {
         "summary": "Logout user account.",
         "description": "Logout user account",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When driver account Logout successfully",
@@ -9286,25 +8671,15 @@
       "put": {
         "summary": "Change Password",
         "description": "This API is used for change password",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "old_password",
-                  "new_password",
-                  "conf_password"
-                ],
+                "required": ["old_password", "new_password", "conf_password"],
                 "properties": {
                   "old_password": {
                     "type": "string",
@@ -9473,23 +8848,15 @@
       "post": {
         "summary": "Save/update schedule data.",
         "description": "Save/update schedule data",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "availability_json"
-                ],
+                "required": ["availability_json"],
                 "properties": {
                   "availability_json": {
                     "type": "object",
@@ -9722,24 +9089,15 @@
       "post": {
         "summary": "Contact support for driver",
         "description": "Update user profile data",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "description",
-                  "support_category_id"
-                ],
+                "required": ["description", "support_category_id"],
                 "properties": {
                   "support_category_id": {
                     "type": "string",
@@ -9890,15 +9248,9 @@
       "get": {
         "summary": "Get schedule data list.",
         "description": "Get schedule data list",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When schedule data list get successfully",
@@ -10112,15 +9464,9 @@
       "get": {
         "summary": "Get support category list.",
         "description": "Get support category list",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -10261,24 +9607,15 @@
       "post": {
         "summary": "Save/update price setting data.",
         "description": "Save/update price setting data",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "price_setting",
-                  "vehicle_type_id"
-                ],
+                "required": ["price_setting", "vehicle_type_id"],
                 "properties": {
                   "price_setting": {
                     "type": "object",
@@ -10465,15 +9802,9 @@
       "get": {
         "summary": "Get price setting list.",
         "description": "Get price setting list",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -10645,23 +9976,15 @@
       "post": {
         "summary": "Save/update driver service data.",
         "description": "Save/update driver service data",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "category_ids"
-                ],
+                "required": ["category_ids"],
                 "properties": {
                   "category_ids": {
                     "type": "string",
@@ -10785,15 +10108,9 @@
       "get": {
         "summary": "Get driver service list.",
         "description": "Get driver service list",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -10938,23 +10255,15 @@
       "put": {
         "summary": "Save/update driver radius data.",
         "description": "Save/update driver radius data",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "radius"
-                ],
+                "required": ["radius"],
                 "properties": {
                   "radius": {
                     "type": "number",
@@ -11074,15 +10383,9 @@
       "get": {
         "summary": "Get driver radius data.",
         "description": "Get driver radius data",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When driver radius data get successfully",
@@ -11197,15 +10500,9 @@
       "post": {
         "summary": "Save/update driver vehicle data.",
         "description": "Save/update driver vehicle data",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -11474,15 +10771,9 @@
       "get": {
         "summary": "Get driver vehicle list.",
         "description": "Get driver vehicle list",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -11652,15 +10943,9 @@
       "get": {
         "summary": "Get driver vehicle detail.",
         "description": "Get driver vehicle detail",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -11808,15 +11093,9 @@
       "get": {
         "summary": "Fetch bank info data.",
         "description": "Fetch bank info data",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When driver bank info fetched successfully",
@@ -11919,25 +11198,15 @@
       "patch": {
         "summary": "Update bank info for driver",
         "description": "Update bank info for driver",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "bank_name",
-                  "bank_account_no",
-                  "sort_code"
-                ],
+                "required": ["bank_name", "bank_account_no", "sort_code"],
                 "properties": {
                   "bank_name": {
                     "type": "string",
@@ -12081,15 +11350,9 @@
       "put": {
         "summary": "Update driver service status.",
         "description": "Update driver service status",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -12213,15 +11476,9 @@
       "delete": {
         "summary": "Delete driver vehicle data.",
         "description": "Delete driver vehicle data",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -12265,9 +11522,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -12352,15 +11607,9 @@
       "put": {
         "summary": "Update user profile data.",
         "description": "Update user profile data",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -12655,15 +11904,9 @@
       "get": {
         "summary": "Get driver profile data.",
         "description": "Get driver profile data",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When driver data get successfully",
@@ -12775,30 +12018,19 @@
       "put": {
         "summary": "Update notification status enable/disable.",
         "description": "Update notification status",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "status"
-                ],
+                "required": ["status"],
                 "properties": {
                   "status": {
                     "type": "number",
-                    "enum": [
-                      0,
-                      1
-                    ],
+                    "enum": [0, 1],
                     "description": "Select 1 for enable and  0 for disable"
                   }
                 }
@@ -12915,25 +12147,15 @@
       "post": {
         "summary": "Save/update driver document.",
         "description": "Save/update driver document",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "document_file",
-                  "document_type",
-                  "expiry_date"
-                ],
+                "required": ["document_file", "document_type", "expiry_date"],
                 "properties": {
                   "document_type": {
                     "type": "string",
@@ -13123,15 +12345,9 @@
       "get": {
         "summary": "Get driver document list.",
         "description": "Get driver document list",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When driver document list get successfully",
@@ -13272,25 +12488,15 @@
       "post": {
         "summary": "Save driver location data.",
         "description": "Save driver location data",
-        "tags": [
-          "Driver- driverSetting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- driverSetting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "location",
-                  "latitude",
-                  "longitude"
-                ],
+                "required": ["location", "latitude", "longitude"],
                 "properties": {
                   "location": {
                     "type": "string",
@@ -13423,15 +12629,9 @@
       "get": {
         "summary": "Get job list.",
         "description": "Get job list",
-        "tags": [
-          "Driver- Jobs"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- Jobs"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -13440,11 +12640,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "enum": [
-                "pending",
-                "current",
-                "all"
-              ]
+              "enum": ["pending", "current", "all"]
             }
           },
           {
@@ -13748,15 +12944,9 @@
       "get": {
         "summary": "Get job details.",
         "description": "Get job details",
-        "tags": [
-          "Driver- Jobs"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- Jobs"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -13972,12 +13162,8 @@
       "put": {
         "summary": "Change request status accpet/reject",
         "description": "This API used to change request status accpet/reject.",
-        "tags": [
-          "Driver- Jobs"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- Jobs"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -13995,16 +13181,11 @@
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "request_status"
-                ],
+                "required": ["request_status"],
                 "properties": {
                   "request_status": {
                     "type": "string",
-                    "enum": [
-                      "accept",
-                      "reject_driver"
-                    ],
+                    "enum": ["accept", "reject_driver"],
                     "description": "Select accpet or reject status"
                   }
                 }
@@ -14044,9 +13225,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -14142,12 +13321,8 @@
       "patch": {
         "summary": "Request for payout",
         "description": "This API used to request for payout to admin.",
-        "tags": [
-          "Driver- Jobs"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- Jobs"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -14191,9 +13366,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -14289,20 +13462,14 @@
       "patch": {
         "summary": "Track job status",
         "description": "This API used to Track job status.",
-        "tags": [
-          "Driver- Jobs"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- Jobs"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "action"
-                ],
+                "required": ["action"],
                 "properties": {
                   "job_id": {
                     "type": "string",
@@ -14366,9 +13533,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -14464,12 +13629,8 @@
       "patch": {
         "summary": "Cancel job",
         "description": "This API used to cancel job.",
-        "tags": [
-          "Driver- Jobs"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- Jobs"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -14487,9 +13648,7 @@
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "reason"
-                ],
+                "required": ["reason"],
                 "properties": {
                   "reason": {
                     "type": "string",
@@ -14533,9 +13692,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -14620,15 +13777,9 @@
       "get": {
         "summary": "Driver notifications",
         "description": "By using this API displayed notification list.",
-        "tags": [
-          "Driver- Notification"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- Notification"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -14750,15 +13901,9 @@
       "get": {
         "summary": "Driver read notifications",
         "description": "By using this API change Driver notification read status.",
-        "tags": [
-          "Driver- Notification"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- Notification"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -14863,15 +14008,9 @@
       "delete": {
         "summary": "Driver clear all notifications",
         "description": "By using this API user clear all notification.",
-        "tags": [
-          "Driver- Notification"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- Notification"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -14975,15 +14114,9 @@
       "get": {
         "summary": "Get monthly job list dates.",
         "description": "Get monthly job list dates",
-        "tags": [
-          "Driver- Jobs"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Driver- Jobs"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -15031,10 +14164,7 @@
                         "data": {
                           "type": "object",
                           "example": {
-                            "jobDates": [
-                              "2024-05-29",
-                              "2024-05-30"
-                            ]
+                            "jobDates": ["2024-05-29", "2024-05-30"]
                           }
                         }
                       }
@@ -15150,24 +14280,15 @@
       "post": {
         "summary": "Login API.",
         "description": "Authenticates a admin and returns an access token",
-        "tags": [
-          "Admin- Auth"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Auth"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "email",
-                  "password"
-                ],
+                "required": ["email", "password"],
                 "properties": {
                   "email": {
                     "type": "string",
@@ -15258,9 +14379,7 @@
                           "type": "object",
                           "example": {
                             "fields": {
-                              "email": [
-                                "Invalid email format."
-                              ]
+                              "email": ["Invalid email format."]
                             }
                           }
                         }
@@ -15316,23 +14435,15 @@
       "post": {
         "summary": "Forgot password API.",
         "description": "Admin will get code on her/his email to forgot password ",
-        "tags": [
-          "Admin- Auth"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Auth"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "email"
-                ],
+                "required": ["email"],
                 "properties": {
                   "email": {
                     "type": "string",
@@ -15402,9 +14513,7 @@
                           "type": "object",
                           "example": {
                             "fields": {
-                              "email": [
-                                "Invalid email format."
-                              ]
+                              "email": ["Invalid email format."]
                             }
                           }
                         }
@@ -15449,26 +14558,15 @@
       "put": {
         "summary": "Reset password API.",
         "description": "Admin reset password ",
-        "tags": [
-          "Admin- Auth"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Auth"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "email",
-                  "code",
-                  "password",
-                  "cnf_password"
-                ],
+                "required": ["email", "code", "password", "cnf_password"],
                 "properties": {
                   "email": {
                     "type": "string",
@@ -15584,9 +14682,7 @@
                           "type": "object",
                           "example": {
                             "fields": {
-                              "email": [
-                                "Invalid email format."
-                              ]
+                              "email": ["Invalid email format."]
                             }
                           }
                         }
@@ -15631,15 +14727,9 @@
       "post": {
         "summary": "Save/update vehicle type data.",
         "description": "Save/update vehicle type data",
-        "tags": [
-          "Admin- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -15695,13 +14785,7 @@
                   },
                   "size": {
                     "type": "string",
-                    "enum": [
-                      "1",
-                      "2",
-                      "3",
-                      "4",
-                      "5"
-                    ],
+                    "enum": ["1", "2", "3", "4", "5"],
                     "errorMessage": {
                       "type": "The status field must be a string",
                       "enum": "Size must be 1, 2, 3, 4 or 5"
@@ -15886,15 +14970,9 @@
       "get": {
         "summary": "Get vehicle category/type list.",
         "description": "Get vehicle category/type list",
-        "tags": [
-          "Admin- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -16061,15 +15139,9 @@
       "delete": {
         "summary": "Delete vehicle type data.",
         "description": "Delete vehicle type data",
-        "tags": [
-          "Admin- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -16113,9 +15185,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -16211,12 +15281,8 @@
       "put": {
         "summary": "Change vehicle type status",
         "description": "This API used to change vehicle type status.",
-        "tags": [
-          "Admin- MasterData"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- MasterData"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -16234,16 +15300,11 @@
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "status"
-                ],
+                "required": ["status"],
                 "properties": {
                   "status": {
                     "type": "number",
-                    "enum": [
-                      1,
-                      0
-                    ],
+                    "enum": [1, 0],
                     "description": "Select 1 for Active, 0 for Inactive"
                   }
                 }
@@ -16283,9 +15344,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -16381,24 +15440,15 @@
       "post": {
         "summary": "Save/update master data.",
         "description": "Save/update master data",
-        "tags": [
-          "Admin- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "keyName",
-                  "name"
-                ],
+                "required": ["keyName", "name"],
                 "properties": {
                   "master_id": {
                     "type": "string",
@@ -16590,15 +15640,9 @@
       "get": {
         "summary": "Master data list",
         "description": "This API used to display master data list.",
-        "tags": [
-          "Admin- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -16757,15 +15801,9 @@
       "delete": {
         "summary": "Delete master data.",
         "description": "Delete master data",
-        "tags": [
-          "Admin- MasterData"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- MasterData"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -16809,9 +15847,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -16907,12 +15943,8 @@
       "put": {
         "summary": "Change master data status",
         "description": "This API used to change master data status.",
-        "tags": [
-          "Admin- MasterData"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- MasterData"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -16930,16 +15962,11 @@
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "status"
-                ],
+                "required": ["status"],
                 "properties": {
                   "status": {
                     "type": "number",
-                    "enum": [
-                      1,
-                      0
-                    ],
+                    "enum": [1, 0],
                     "description": "Select 1 for Active, 0 for Inactive"
                   }
                 }
@@ -16979,9 +16006,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -17077,15 +16102,9 @@
       "get": {
         "summary": "Category data list",
         "description": "This API used to display category data list.",
-        "tags": [
-          "Admin- Category"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Category"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -17215,9 +16234,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -17249,23 +16266,15 @@
       "post": {
         "summary": "Add category data.",
         "description": "Add category data",
-        "tags": [
-          "Admin- Category"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Category"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "category_name"
-                ],
+                "required": ["category_name"],
                 "properties": {
                   "category_id": {
                     "type": "string",
@@ -17482,15 +16491,9 @@
       "delete": {
         "summary": "Delete category.",
         "description": "Delete category",
-        "tags": [
-          "Admin- Category"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Category"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -17534,9 +16537,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -17621,15 +16622,9 @@
       "post": {
         "summary": "Add coupon data.",
         "description": "Add coupon offer",
-        "tags": [
-          "Admin- Coupon"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Coupon"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -17702,10 +16697,7 @@
                   "action": {
                     "type": "number",
                     "example": 1,
-                    "enum": [
-                      1,
-                      2
-                    ],
+                    "enum": [1, 2],
                     "errorMessage": {
                       "type": "Action must be number",
                       "enum": "Action must be 1 or 2"
@@ -17715,10 +16707,7 @@
                   "is_visible": {
                     "type": "number",
                     "example": 1,
-                    "enum": [
-                      0,
-                      1
-                    ],
+                    "enum": [0, 1],
                     "errorMessage": {
                       "type": "Is visible must be number",
                       "enum": "Is visible must be 0 or 1"
@@ -17863,15 +16852,9 @@
       "delete": {
         "summary": "Delete coupon.",
         "description": "Delete coupon",
-        "tags": [
-          "Admin- Coupon"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Coupon"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -17915,9 +16898,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -17991,15 +16972,9 @@
       "get": {
         "summary": "Coupon data list",
         "description": "This API used to display coupon data list.",
-        "tags": [
-          "Admin- Coupon"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Coupon"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -18112,9 +17087,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -18157,23 +17130,15 @@
       "patch": {
         "summary": "Change coupon status",
         "description": "Change coupon status",
-        "tags": [
-          "Admin- Coupon"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Coupon"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "coupon_id"
-                ],
+                "required": ["coupon_id"],
                 "properties": {
                   "coupon_id": {
                     "type": "string",
@@ -18303,15 +17268,9 @@
       "get": {
         "summary": "Driver data list",
         "description": "This API used to display driver data list.",
-        "tags": [
-          "Admin- Driver"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Driver"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -18339,11 +17298,7 @@
             "required": false,
             "schema": {
               "type": "enum",
-              "enum": [
-                "approved",
-                "pending",
-                "rejected"
-              ]
+              "enum": ["approved", "pending", "rejected"]
             }
           },
           {
@@ -18473,9 +17428,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -18507,23 +17460,15 @@
       "post": {
         "summary": "Driver details data.",
         "description": "driver details data",
-        "tags": [
-          "Admin- Driver"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Driver"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "driver_id"
-                ],
+                "required": ["driver_id"],
                 "properties": {
                   "driver_id": {
                     "type": "string",
@@ -18675,15 +17620,9 @@
       "get": {
         "summary": "Driver review list",
         "description": "This API used to display driver review list.",
-        "tags": [
-          "Admin- Driver"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Driver"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -18773,9 +17712,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -18807,15 +17744,9 @@
       "get": {
         "summary": "Customer data list",
         "description": "This API used to display customer data list.",
-        "tags": [
-          "Admin- Customer"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Customer"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -18915,9 +17846,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -18949,23 +17878,15 @@
       "post": {
         "summary": "Customer details data.",
         "description": "Customer details data",
-        "tags": [
-          "Admin- Customer"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Customer"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "customer_id"
-                ],
+                "required": ["customer_id"],
                 "properties": {
                   "customer_id": {
                     "type": "string",
@@ -19090,15 +18011,9 @@
       "put": {
         "summary": "Update customer profile data.",
         "description": "Update customer profile data.",
-        "tags": [
-          "Admin- Customer"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Customer"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -19351,15 +18266,9 @@
       "post": {
         "summary": "Create guest customer API.",
         "description": "Create guest customer",
-        "tags": [
-          "Admin- Customer"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Customer"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -19518,15 +18427,9 @@
                           "type": "object",
                           "example": {
                             "fields": {
-                              "email": [
-                                "Invalid email format."
-                              ],
-                              "dialcd": [
-                                "undefined"
-                              ],
-                              "phn": [
-                                "undefined"
-                              ]
+                              "email": ["Invalid email format."],
+                              "dialcd": ["undefined"],
+                              "phn": ["undefined"]
                             }
                           }
                         }
@@ -19571,24 +18474,15 @@
       "patch": {
         "summary": "Change driver document status.",
         "description": "Change driver document status",
-        "tags": [
-          "Admin- Driver"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Driver"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "doc_id",
-                  "status"
-                ],
+                "required": ["doc_id", "status"],
                 "properties": {
                   "doc_id": {
                     "type": "string",
@@ -19597,10 +18491,7 @@
                   },
                   "status": {
                     "type": "string",
-                    "enum": [
-                      "approved",
-                      "rejected"
-                    ],
+                    "enum": ["approved", "rejected"],
                     "description": "Please select status",
                     "example": "approved"
                   }
@@ -19741,23 +18632,15 @@
       "patch": {
         "summary": "Change user status.",
         "description": "Change user status",
-        "tags": [
-          "Admin- Driver"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Driver"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "user_id"
-                ],
+                "required": ["user_id"],
                 "properties": {
                   "user_id": {
                     "type": "string",
@@ -19879,24 +18762,15 @@
       "patch": {
         "summary": "Change driver service status.",
         "description": "Change driver service status",
-        "tags": [
-          "Admin- Driver"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Driver"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "id",
-                  "status"
-                ],
+                "required": ["id", "status"],
                 "properties": {
                   "id": {
                     "type": "string",
@@ -19905,10 +18779,7 @@
                   },
                   "status": {
                     "type": "string",
-                    "enum": [
-                      "approved",
-                      "rejected"
-                    ],
+                    "enum": ["approved", "rejected"],
                     "description": "Please select status",
                     "example": "approved"
                   }
@@ -20049,24 +18920,15 @@
       "patch": {
         "summary": "Change driver vehicle status.",
         "description": "Change driver vehicle status",
-        "tags": [
-          "Admin- Driver"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Driver"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "id",
-                  "status"
-                ],
+                "required": ["id", "status"],
                 "properties": {
                   "id": {
                     "type": "string",
@@ -20075,10 +18937,7 @@
                   },
                   "status": {
                     "type": "string",
-                    "enum": [
-                      "approved",
-                      "rejected"
-                    ],
+                    "enum": ["approved", "rejected"],
                     "description": "Please select status",
                     "example": "approved"
                   }
@@ -20219,15 +19078,9 @@
       "get": {
         "summary": "B2b Enquiry list",
         "description": "This API used to display B2b Enquiry list.",
-        "tags": [
-          "Admin- B2BEnquiry"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- B2BEnquiry"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -20318,9 +19171,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -20352,12 +19203,8 @@
       "delete": {
         "summary": "Delete b2bEnquiry",
         "description": "This API used to Delete b2bEnquiry by admin.",
-        "tags": [
-          "Admin- B2BEnquiry"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- B2BEnquiry"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -20401,9 +19248,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -20477,24 +19322,15 @@
       "post": {
         "summary": "Reply enquiry",
         "description": "Reply enquiry API",
-        "tags": [
-          "Admin- Customer"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Customer"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "reply",
-                  "enquiry_id"
-                ],
+                "required": ["reply", "enquiry_id"],
                 "properties": {
                   "reply": {
                     "type": "string",
@@ -20631,15 +19467,9 @@
       "get": {
         "summary": "Dashboard data",
         "description": "This API used to display dashboard data.",
-        "tags": [
-          "Admin- Setting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Setting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When dashboard data displayed successfully.",
@@ -20696,9 +19526,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -20730,15 +19558,9 @@
       "get": {
         "summary": "Setting data",
         "description": "This API is used to fetch commission ,lift_time or page data.",
-        "tags": [
-          "Admin- Setting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Setting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -20747,11 +19569,7 @@
             "description": "type",
             "schema": {
               "type": "string",
-              "enum": [
-                "page",
-                "commission",
-                "lift_time"
-              ]
+              "enum": ["page", "commission", "lift_time"]
             }
           },
           {
@@ -20761,11 +19579,7 @@
             "description": "only required when type is 'page'",
             "schema": {
               "type": "string",
-              "enum": [
-                "about_us",
-                "term_and_condition",
-                "privacy_policy"
-              ]
+              "enum": ["about_us", "term_and_condition", "privacy_policy"]
             }
           }
         ],
@@ -20927,15 +19741,9 @@
       "get": {
         "summary": "Faq list data",
         "description": "This API is used to display faq list data.",
-        "tags": [
-          "Admin- Setting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Setting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When rating list data displayed successfully.",
@@ -20990,9 +19798,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -21008,24 +19814,15 @@
       "put": {
         "summary": "Update static rating",
         "description": "Update static rating data by admin",
-        "tags": [
-          "Admin- Setting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Setting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "question",
-                  "answer"
-                ],
+                "required": ["question", "answer"],
                 "properties": {
                   "question": {
                     "type": "string",
@@ -21163,15 +19960,9 @@
       "delete": {
         "summary": "Delete question.",
         "description": "Delete question",
-        "tags": [
-          "Admin- Setting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Setting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -21215,9 +20006,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -21291,15 +20080,9 @@
       "get": {
         "summary": "Get support category list.",
         "description": "Get support category list",
-        "tags": [
-          "Admin- Support"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Support"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -21440,24 +20223,15 @@
       "post": {
         "summary": "Reply support",
         "description": "Reply support API",
-        "tags": [
-          "Admin- Support"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Support"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "reply",
-                  "support_id"
-                ],
+                "required": ["reply", "support_id"],
                 "properties": {
                   "reply": {
                     "type": "string",
@@ -21593,15 +20367,9 @@
       "delete": {
         "summary": "Delete support.",
         "description": "Delete support",
-        "tags": [
-          "Admin- Support"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Support"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -21645,9 +20413,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -21721,15 +20487,9 @@
       "get": {
         "summary": "Support list data",
         "description": "This API is used to display support list data.",
-        "tags": [
-          "Admin- Support"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Support"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -21738,10 +20498,7 @@
             "description": "Choose type of list",
             "schema": {
               "type": "string",
-              "enum": [
-                "customer",
-                "driver"
-              ]
+              "enum": ["customer", "driver"]
             }
           },
           {
@@ -21838,9 +20595,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -21856,15 +20611,9 @@
       "get": {
         "summary": "Fetch admin profile data",
         "description": "This API is used to fetch admin profile data",
-        "tags": [
-          "Admin- Profile"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Profile"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When admin profile data fetched successfully",
@@ -21919,9 +20668,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -21937,25 +20684,15 @@
       "patch": {
         "summary": "Change password",
         "description": "Change password by admin",
-        "tags": [
-          "Admin- Profile"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Profile"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "password",
-                  "confirm_password",
-                  "old_password"
-                ],
+                "required": ["password", "confirm_password", "old_password"],
                 "properties": {
                   "old_password": {
                     "type": "string",
@@ -22121,23 +20858,15 @@
       "post": {
         "summary": "Update admin profile",
         "description": "Update profile by admin",
-        "tags": [
-          "Admin- Profile"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Profile"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "full_name"
-                ],
+                "required": ["full_name"],
                 "properties": {
                   "full_name": {
                     "type": "string",
@@ -22285,15 +21014,9 @@
       "get": {
         "summary": "Tutorial list data",
         "description": "This API used to display tutorial list",
-        "tags": [
-          "Admin- Tutorial"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Tutorial"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -22361,9 +21084,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -22395,15 +21116,9 @@
       "post": {
         "summary": "Update tutorial",
         "description": "Add, update or delete tutorial",
-        "tags": [
-          "Admin- Tutorial"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Tutorial"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -22440,11 +21155,7 @@
                     "example": "Test description"
                   },
                   "type": {
-                    "enum": [
-                      "add",
-                      "update",
-                      "delete"
-                    ],
+                    "enum": ["add", "update", "delete"],
                     "errorMessage": {
                       "enum": "Type must be equal to one of the allowed values (add, update, delete)"
                     }
@@ -22653,15 +21364,9 @@
       "get": {
         "summary": "Service charge data",
         "description": "This API used to display Service charge data.",
-        "tags": [
-          "Admin- Setting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Setting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When service charge data displayed successfully.",
@@ -22731,9 +21436,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -22765,26 +21468,15 @@
       "patch": {
         "summary": "Update service charge data.",
         "description": "Update service charge data",
-        "tags": [
-          "Admin- Setting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Setting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "id",
-                  "status",
-                  "flat_value",
-                  "percent_value"
-                ],
+                "required": ["id", "status", "flat_value", "percent_value"],
                 "properties": {
                   "id": {
                     "type": "string",
@@ -22793,10 +21485,7 @@
                   },
                   "status": {
                     "type": "number",
-                    "enum": [
-                      1,
-                      0
-                    ],
+                    "enum": [1, 0],
                     "example": "1",
                     "description": "Select 1 for Active, 0 for Inactive"
                   },
@@ -22930,25 +21619,15 @@
       "patch": {
         "summary": "Update setting",
         "description": "Update commission ,page or lift time",
-        "tags": [
-          "Admin- Setting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Setting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "option_name",
-                  "option_value",
-                  "option_type"
-                ],
+                "required": ["option_name", "option_value", "option_type"],
                 "properties": {
                   "option_name": {
                     "type": "string",
@@ -22973,11 +21652,7 @@
                     "description": "When option_type is 'commission' type then give 1 to 99 or when option_type is 'lift_time' then estimated time (in minutes) else give page content(Min:3, Max:20000) "
                   },
                   "option_type": {
-                    "enum": [
-                      "commission",
-                      "page",
-                      "lift_time"
-                    ],
+                    "enum": ["commission", "page", "lift_time"],
                     "errorMessage": {
                       "enum": "Option type must be equal to one of the allowed values (commission ,lift_time or page)."
                     }
@@ -23096,15 +21771,9 @@
       "post": {
         "summary": "Update static rating",
         "description": "Update static rating data by admin",
-        "tags": [
-          "Admin- Setting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Setting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -23279,15 +21948,9 @@
       "get": {
         "summary": "Rating list data",
         "description": "This API is used to display rating list data.",
-        "tags": [
-          "Admin- Setting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Setting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When rating list data displayed successfully.",
@@ -23357,9 +22020,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -23375,15 +22036,9 @@
       "delete": {
         "summary": "Delete user account.",
         "description": "Delete user account",
-        "tags": [
-          "Admin- Setting"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Setting"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -23515,15 +22170,9 @@
       "post": {
         "summary": "Driver quotation list.",
         "description": "This api is used to get driver list with amount",
-        "tags": [
-          "Admin- Job"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Job"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -23946,117 +22595,47 @@
                         },
                         "data": {
                           "fields": {
-                            "": [
-                              "Must have required property 'helper_id'"
-                            ],
-                            "category_type_id": [
-                              "undefined"
-                            ],
-                            "source_location": [
-                              "undefined"
-                            ],
-                            "source_latitude": [
-                              "undefined"
-                            ],
-                            "source_longitude": [
-                              "undefined"
-                            ],
-                            "source_floor_id": [
-                              "undefined"
-                            ],
-                            "is_source_lift": [
-                              "undefined"
-                            ],
-                            "destination_location": [
-                              "undefined"
-                            ],
-                            "destination_latitude": [
-                              "undefined"
-                            ],
-                            "destination_longitude": [
-                              "undefined"
-                            ],
-                            "destination_floor_id": [
-                              "undefined"
-                            ],
-                            "is_destination_lift": [
-                              "undefined"
-                            ],
-                            "category_json/0/category_id": [
-                              "undefined"
-                            ],
-                            "category_json/0/item_id": [
-                              "undefined"
-                            ],
-                            "category_json/0/quantity": [
-                              "undefined"
-                            ],
-                            "category_json/0/width": [
-                              "undefined"
-                            ],
-                            "category_json/0/height": [
-                              "undefined"
-                            ],
-                            "category_json/0/depth": [
-                              "undefined"
-                            ],
-                            "category_json/0/unit_id": [
-                              "undefined"
-                            ],
-                            "category_json/0/estimated_weight": [
-                              "undefined"
-                            ],
+                            "": ["Must have required property 'helper_id'"],
+                            "category_type_id": ["undefined"],
+                            "source_location": ["undefined"],
+                            "source_latitude": ["undefined"],
+                            "source_longitude": ["undefined"],
+                            "source_floor_id": ["undefined"],
+                            "is_source_lift": ["undefined"],
+                            "destination_location": ["undefined"],
+                            "destination_latitude": ["undefined"],
+                            "destination_longitude": ["undefined"],
+                            "destination_floor_id": ["undefined"],
+                            "is_destination_lift": ["undefined"],
+                            "category_json/0/category_id": ["undefined"],
+                            "category_json/0/item_id": ["undefined"],
+                            "category_json/0/quantity": ["undefined"],
+                            "category_json/0/width": ["undefined"],
+                            "category_json/0/height": ["undefined"],
+                            "category_json/0/depth": ["undefined"],
+                            "category_json/0/unit_id": ["undefined"],
+                            "category_json/0/estimated_weight": ["undefined"],
                             "category_json/0/estimated_weight_unit_id": [
                               "undefined"
                             ],
-                            "category_json/1/category_id": [
-                              "undefined"
-                            ],
-                            "category_json/1/item_id": [
-                              "undefined"
-                            ],
-                            "category_json/1/quantity": [
-                              "undefined"
-                            ],
-                            "category_json/1/width": [
-                              "undefined"
-                            ],
-                            "category_json/1/height": [
-                              "undefined"
-                            ],
-                            "category_json/1/depth": [
-                              "undefined"
-                            ],
-                            "category_json/1/unit_id": [
-                              "undefined"
-                            ],
-                            "category_json/1/estimated_weight": [
-                              "undefined"
-                            ],
+                            "category_json/1/category_id": ["undefined"],
+                            "category_json/1/item_id": ["undefined"],
+                            "category_json/1/quantity": ["undefined"],
+                            "category_json/1/width": ["undefined"],
+                            "category_json/1/height": ["undefined"],
+                            "category_json/1/depth": ["undefined"],
+                            "category_json/1/unit_id": ["undefined"],
+                            "category_json/1/estimated_weight": ["undefined"],
                             "category_json/1/estimated_weight_unit_id": [
                               "undefined"
                             ],
-                            "category_json": [
-                              "undefined"
-                            ],
-                            "vehicle_type_id": [
-                              "undefined"
-                            ],
-                            "availability_date": [
-                              "undefined"
-                            ],
-                            "availability_time": [
-                              "undefined"
-                            ],
-                            "estimated_time": [
-                              "undefined"
-                            ],
-                            "is_packing": [
-                              "undefined"
-                            ],
-                            "driver_id": [
-                              "undefined"
-                            ]
+                            "category_json": ["undefined"],
+                            "vehicle_type_id": ["undefined"],
+                            "availability_date": ["undefined"],
+                            "availability_time": ["undefined"],
+                            "estimated_time": ["undefined"],
+                            "is_packing": ["undefined"],
+                            "driver_id": ["undefined"]
                           }
                         }
                       }
@@ -24089,15 +22668,9 @@
       "post": {
         "summary": "Create Job API.",
         "description": "Create job",
-        "tags": [
-          "Admin- Job"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Job"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -24481,117 +23054,47 @@
                         },
                         "data": {
                           "fields": {
-                            "": [
-                              "Must have required property 'helper_id'"
-                            ],
-                            "category_type_id": [
-                              "undefined"
-                            ],
-                            "source_location": [
-                              "undefined"
-                            ],
-                            "source_latitude": [
-                              "undefined"
-                            ],
-                            "source_longitude": [
-                              "undefined"
-                            ],
-                            "source_floor_id": [
-                              "undefined"
-                            ],
-                            "is_source_lift": [
-                              "undefined"
-                            ],
-                            "destination_location": [
-                              "undefined"
-                            ],
-                            "destination_latitude": [
-                              "undefined"
-                            ],
-                            "destination_longitude": [
-                              "undefined"
-                            ],
-                            "destination_floor_id": [
-                              "undefined"
-                            ],
-                            "is_destination_lift": [
-                              "undefined"
-                            ],
-                            "category_json/0/category_id": [
-                              "undefined"
-                            ],
-                            "category_json/0/item_id": [
-                              "undefined"
-                            ],
-                            "category_json/0/quantity": [
-                              "undefined"
-                            ],
-                            "category_json/0/width": [
-                              "undefined"
-                            ],
-                            "category_json/0/height": [
-                              "undefined"
-                            ],
-                            "category_json/0/depth": [
-                              "undefined"
-                            ],
-                            "category_json/0/unit_id": [
-                              "undefined"
-                            ],
-                            "category_json/0/estimated_weight": [
-                              "undefined"
-                            ],
+                            "": ["Must have required property 'helper_id'"],
+                            "category_type_id": ["undefined"],
+                            "source_location": ["undefined"],
+                            "source_latitude": ["undefined"],
+                            "source_longitude": ["undefined"],
+                            "source_floor_id": ["undefined"],
+                            "is_source_lift": ["undefined"],
+                            "destination_location": ["undefined"],
+                            "destination_latitude": ["undefined"],
+                            "destination_longitude": ["undefined"],
+                            "destination_floor_id": ["undefined"],
+                            "is_destination_lift": ["undefined"],
+                            "category_json/0/category_id": ["undefined"],
+                            "category_json/0/item_id": ["undefined"],
+                            "category_json/0/quantity": ["undefined"],
+                            "category_json/0/width": ["undefined"],
+                            "category_json/0/height": ["undefined"],
+                            "category_json/0/depth": ["undefined"],
+                            "category_json/0/unit_id": ["undefined"],
+                            "category_json/0/estimated_weight": ["undefined"],
                             "category_json/0/estimated_weight_unit_id": [
                               "undefined"
                             ],
-                            "category_json/1/category_id": [
-                              "undefined"
-                            ],
-                            "category_json/1/item_id": [
-                              "undefined"
-                            ],
-                            "category_json/1/quantity": [
-                              "undefined"
-                            ],
-                            "category_json/1/width": [
-                              "undefined"
-                            ],
-                            "category_json/1/height": [
-                              "undefined"
-                            ],
-                            "category_json/1/depth": [
-                              "undefined"
-                            ],
-                            "category_json/1/unit_id": [
-                              "undefined"
-                            ],
-                            "category_json/1/estimated_weight": [
-                              "undefined"
-                            ],
+                            "category_json/1/category_id": ["undefined"],
+                            "category_json/1/item_id": ["undefined"],
+                            "category_json/1/quantity": ["undefined"],
+                            "category_json/1/width": ["undefined"],
+                            "category_json/1/height": ["undefined"],
+                            "category_json/1/depth": ["undefined"],
+                            "category_json/1/unit_id": ["undefined"],
+                            "category_json/1/estimated_weight": ["undefined"],
                             "category_json/1/estimated_weight_unit_id": [
                               "undefined"
                             ],
-                            "category_json": [
-                              "undefined"
-                            ],
-                            "vehicle_type_id": [
-                              "undefined"
-                            ],
-                            "availability_date": [
-                              "undefined"
-                            ],
-                            "availability_time": [
-                              "undefined"
-                            ],
-                            "estimated_time": [
-                              "undefined"
-                            ],
-                            "is_packing": [
-                              "undefined"
-                            ],
-                            "driver_id": [
-                              "undefined"
-                            ]
+                            "category_json": ["undefined"],
+                            "vehicle_type_id": ["undefined"],
+                            "availability_date": ["undefined"],
+                            "availability_time": ["undefined"],
+                            "estimated_time": ["undefined"],
+                            "is_packing": ["undefined"],
+                            "driver_id": ["undefined"]
                           }
                         }
                       }
@@ -24624,15 +23127,9 @@
       "get": {
         "summary": "Job list",
         "description": "This API used to display job list.",
-        "tags": [
-          "Admin- Job"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Job"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -24660,10 +23157,7 @@
             "required": false,
             "schema": {
               "type": "enum",
-              "enum": [
-                "1",
-                "2"
-              ]
+              "enum": ["1", "2"]
             }
           },
           {
@@ -24735,13 +23229,7 @@
             "required": false,
             "schema": {
               "type": "enum",
-              "enum": [
-                "start",
-                "pickup",
-                "on-the-way",
-                "reached",
-                "delivered"
-              ]
+              "enum": ["start", "pickup", "on-the-way", "reached", "delivered"]
             }
           }
         ],
@@ -24834,9 +23322,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     }
@@ -24868,23 +23354,15 @@
       "post": {
         "summary": "Job details data.",
         "description": "Job details data",
-        "tags": [
-          "Admin- Job"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Job"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "job_id"
-                ],
+                "required": ["job_id"],
                 "properties": {
                   "job_id": {
                     "type": "string",
@@ -25086,20 +23564,14 @@
       "post": {
         "summary": "Assign driver list",
         "description": "This API used to get driver list.",
-        "tags": [
-          "Admin- Job"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Job"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "job_id"
-                ],
+                "required": ["job_id"],
                 "properties": {
                   "job_id": {
                     "type": "string",
@@ -25166,9 +23638,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -25242,12 +23712,8 @@
       "put": {
         "summary": "Assign job to driver",
         "description": "This API used to assign job to driver.",
-        "tags": [
-          "Admin- Job"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Job"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -25265,9 +23731,7 @@
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "driver_id"
-                ],
+                "required": ["driver_id"],
                 "properties": {
                   "driver_id": {
                     "type": "string",
@@ -25311,9 +23775,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -25387,12 +23849,8 @@
       "patch": {
         "summary": "Cancel job",
         "description": "This API used to cancel job.",
-        "tags": [
-          "Admin- Job"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Job"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -25436,9 +23894,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -25534,12 +23990,8 @@
       "patch": {
         "summary": "Update job amount",
         "description": "This API used to update job amount.",
-        "tags": [
-          "Admin- Job"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Job"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -25557,10 +24009,7 @@
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "amount",
-                  "commission"
-                ],
+                "required": ["amount", "commission"],
                 "properties": {
                   "amount": {
                     "type": "number",
@@ -25613,9 +24062,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -25689,12 +24136,8 @@
       "delete": {
         "summary": "Remove assigned user",
         "description": "This API used to remove assigned user.",
-        "tags": [
-          "Admin- Job"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Job"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -25738,9 +24181,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -25814,20 +24255,14 @@
       "patch": {
         "summary": "Release payment",
         "description": "This API used to Release payment.",
-        "tags": [
-          "Admin- Job"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Job"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "job_id"
-                ],
+                "required": ["job_id"],
                 "properties": {
                   "job_id": {
                     "type": "string",
@@ -25871,9 +24306,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -25969,12 +24402,8 @@
       "patch": {
         "summary": "Unassign job",
         "description": "This API used to unassign job to driver.",
-        "tags": [
-          "Admin- Job"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Job"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -26018,9 +24447,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -26105,12 +24532,8 @@
       "patch": {
         "summary": "Refund job amount",
         "description": "This API used to refund job amount to customer.",
-        "tags": [
-          "Admin- Job"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Job"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -26154,9 +24577,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -26241,12 +24662,8 @@
       "patch": {
         "summary": "reschedule job",
         "description": "This API used to reschedule job.",
-        "tags": [
-          "Admin- Job"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Job"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -26264,10 +24681,7 @@
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "availability_date",
-                  "availability_time"
-                ],
+                "required": ["availability_date", "availability_time"],
                 "properties": {
                   "availability_date": {
                     "type": "string",
@@ -26326,9 +24740,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -26413,12 +24825,8 @@
       "post": {
         "summary": "Driver shuffling list",
         "description": "This API used to get driver shuffling list.",
-        "tags": [
-          "Admin- Job"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Job"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -26436,11 +24844,7 @@
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "new_location",
-                  "new_latitude",
-                  "new_longitude"
-                ],
+                "required": ["new_location", "new_latitude", "new_longitude"],
                 "properties": {
                   "new_location": {
                     "type": "string",
@@ -26535,9 +24939,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -26611,12 +25013,8 @@
       "post": {
         "summary": "Driver shuffling process",
         "description": "This API used to get driver shuffling process.",
-        "tags": [
-          "Admin- Job"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Job"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -26634,9 +25032,7 @@
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "driver_id"
-                ],
+                "required": ["driver_id"],
                 "properties": {
                   "driver_id": {
                     "type": "string",
@@ -26680,9 +25076,7 @@
                         },
                         "errors": {
                           "type": "array",
-                          "example": [
-                            "api access key is missing."
-                          ]
+                          "example": ["api access key is missing."]
                         }
                       }
                     },
@@ -26767,15 +25161,9 @@
       "get": {
         "summary": "Admin notifications",
         "description": "By using this API displayed notification list.",
-        "tags": [
-          "Admin- Notification"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Notification"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -26897,15 +25285,9 @@
       "get": {
         "summary": "Broadcase user list",
         "description": "By using this API displayed broadcast user list.",
-        "tags": [
-          "Admin- Notification"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Notification"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -26925,10 +25307,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "customer",
-                "driver"
-              ]
+              "enum": ["customer", "driver"]
             }
           },
           {
@@ -27060,24 +25439,15 @@
       "post": {
         "summary": "Send broadcast notification",
         "description": "Send broadcast notification API",
-        "tags": [
-          "Admin- Notification"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Notification"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "title",
-                  "description"
-                ],
+                "required": ["title", "description"],
                 "properties": {
                   "title": {
                     "type": "string",
@@ -27107,10 +25477,7 @@
                   },
                   "user_type": {
                     "type": "string",
-                    "enum": [
-                      "cumtomer",
-                      "driver"
-                    ],
+                    "enum": ["cumtomer", "driver"],
                     "description": "Select user type customer, driver or '' for all"
                   }
                 }
@@ -27220,15 +25587,9 @@
       "delete": {
         "summary": "Admin clear all notifications",
         "description": "By using this API admin clear all notification.",
-        "tags": [
-          "Admin- Notification"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Notification"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "responses": {
           "200": {
             "description": "When all notifications cleared successfully.",
@@ -27320,15 +25681,9 @@
       "get": {
         "summary": "Broadcase notification list",
         "description": "By using this API displayed broadcast notification list.",
-        "tags": [
-          "Admin- Notification"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Notification"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
@@ -27443,15 +25798,9 @@
       "delete": {
         "summary": "Delete broadcast notification",
         "description": "By using this API admin delete broadcast notification.",
-        "tags": [
-          "Admin- Notification"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Notification"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "path",
@@ -27555,15 +25904,9 @@
       "get": {
         "summary": "Admin read notifications",
         "description": "By using this API change admin notification read status.",
-        "tags": [
-          "Admin- Notification"
-        ],
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "application/json"
-        ],
+        "tags": ["Admin- Notification"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
         "parameters": [
           {
             "in": "query",
