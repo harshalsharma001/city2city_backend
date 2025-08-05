@@ -718,7 +718,6 @@ class jobModel extends BaseModel {
                 .where('job.id', job_id)
                 .andWhere(function () {
                     this.where('job.job_status', complete)
-                        .andWhere('job.payment_status', unpaid);
                 });
             return result[0];
 
