@@ -5,6 +5,7 @@ import { userIdValidator } from "../validators/userIdValidator";
 import { changeDriverServiceStatusValidator } from "../validators/changeDriverServiceStatusValidator";
 import { changeDriverVehicleStatusValidator } from "../validators/changeDriverVehicleStatusValidator";
 import { driverPaymentValidators } from "../validators/driverPaymentValidators";
+import { driverCommissionValidators } from "../validators/driverCommissionValidators";
 
 // create object for driver controller routes
 const driver = new Router();
@@ -39,5 +40,11 @@ driver.get("/driver-review-list", checkApiHeaders, jwtVerifyToken, verifyAccess,
 
 // Create routes for driver payment
 driver.put("/driver-payment", checkApiHeaders, jwtVerifyToken, verifyAccess,driverPaymentValidators, (req, res, next) => { driverController.getDriverPendingPayments(req, res, next); });
+
+// Create routes for driver update commission
+driver.put("/driver-commission/:driver_id", checkApiHeaders, jwtVerifyToken, verifyAccess,driverCommissionValidators, (req, res, next) => { driverController.updateDriverCommission(req, res, next); });
+
+// Create routes for get driver commission
+driver.get("/driver-commission/:driver_id", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { driverController.getDriverCommission(req, res, next); });
 
 export { driver };
