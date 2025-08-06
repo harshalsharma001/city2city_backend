@@ -24,6 +24,12 @@ const container = require('~/dependency'),
         paymentController.payoutEnable(req, res);
     });
 
+
+      // stripe return url
+    payment.get('/return', checkApiHeaders, jwtVerifyToken, (req, res) => {
+        paymentController.payoutEnableForWebSite(req, res);
+    });
+
     // webhook url
     payment.post('/webhook', (req, res) => {
         paymentController.payoutEnableFromWebhook(req, res);

@@ -13,11 +13,12 @@ class PaymentService {
 
  
     // create connected account
-    async createConnectedAccount(requestUser) {
+    async createConnectedAccount(requestUser, requestData) {
         try {
             // fetch customer details
             const condition = { "id": requestUser.user_id };
             const fetchColumn = ["email, stripe_connected_id"];
+
             
             const userDetails = await this.PaymentModel.fetchObjWithSingleRecord(condition, fetchColumn, this.tableConstants.C2C_USERS);
             
@@ -31,8 +32,12 @@ class PaymentService {
                 await this.PaymentModel.updateObj({ "stripe_connected_id": custStripeAccountId }, condition, this.tableConstants.C2C_USERS);
             }
 
+            const return_url = requestData.return_url ?? `${process.env.ASSETS_URL_BASE}/driver-api/v1/return/${custStripeAccountId}`;
+            const refresh_url = requestData.refresh_url ?? `${process.env.ASSETS_URL_BASE}/driver-api/v1/refresh/${custStripeAccountId}`;
+
+
             // create link to connect account
-            const stripeResponse = await this.StripeLib.createAccountLink(custStripeAccountId);
+            const stripeResponse = await this.StripeLib.createAccountLink(custStripeAccountId,return_url,refresh_url);
             if (!stripeResponse.url) {
                 return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_CREATE_ACCOUNT_LINK');
             }
@@ -69,6 +74,35 @@ class PaymentService {
             }
         } catch (error) {
             this.logger.error('Error to update payout status:', error);
+            return this.commonHelpers.prepareResponse(StatusCodes.INTERNAL_SERVER_ERROR, 'INTERNAL_SERVER_ERROR');
+        }
+    }
+
+    // function to check is payout status enabled for website
+    async payoutEnableForWebSite(requestUser) {
+        try {
+            const condition = { id: requestUser.user_id };
+            const fetchColumn = ["stripe_connected_id"];
+
+            const userDetails = await this.PaymentModel.fetchObjWithSingleRecord(condition, fetchColumn, this.tableConstants.C2C_USERS);
+
+            if (!userDetails?.stripe_connected_id) {
+                return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'STRIPE_ACCOUNT_NOT_LINKED');
+            }
+            const accountId = userDetails.stripe_connected_id;
+
+            const accountDetails = await this.StripeLib.retrieveAccountDetails(accountId);
+
+            if (!accountDetails) {
+                return this.commonHelpers.prepareResponse(StatusCodes.NOT_FOUND,'STRIPE_ACCOUNT_DETAILS_NOT_FOUND');
+            }
+
+            await this.updatePayoutStatus(accountId,  accountDetails.data.payouts_enabled);
+
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { payouts_enabled: accountDetails.data.payouts_enabled });
+
+        } catch (error) {
+            this.logger.error('Error updating payout via return_url:', error);
             return this.commonHelpers.prepareResponse(StatusCodes.INTERNAL_SERVER_ERROR, 'INTERNAL_SERVER_ERROR');
         }
     }
@@ -129,6 +163,9 @@ class PaymentService {
             const userDetails = await this.PaymentModel.fetchObjWithSingleRecord(condition, fetchColumn, this.tableConstants.C2C_USERS);
             
             const response = {};
+                if (!userDetails?.stripe_connected_id) {
+                    return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'NO_CONNECTED_ACCOUNT')
+                }
             
                 const stripeResponse = await this.StripeLib.retrieveAccountDetails(userDetails.stripe_connected_id);
                 if (!stripeResponse.status) {

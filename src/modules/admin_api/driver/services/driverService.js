@@ -413,6 +413,58 @@ class driverService {
         }
     }
 
+
+      // retrieve commission
+    async getDriverCommission(requestData) {
+        try {
+
+            const driver_id = this.commonHelpers.decrypt(requestData.driver_id);
+            // fetch customer details
+            const condition = { "id": driver_id };
+            const fetchColumn = ["commission"];
+            
+            const userDetails = await this.driverModel.fetchObjWithSingleRecord(condition, fetchColumn, this.tableConstants.C2C_USERS);
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', userDetails);
+        } catch (error) {
+            this.logger.error('Error to  customer details: ', error);
+            return this.commonHelpers.prepareResponse(StatusCodes.INTERNAL_SERVER_ERROR, 'INTERNAL_SERVER_ERROR');
+        }
+    }
+
+
+    //  Update Driver Commission Service
+    async updateDriverCommission(requestData, requestBody) {
+
+        try {
+
+            const driver_id = this.commonHelpers.decrypt(requestData.driver_id);
+
+            const { commission } = requestBody; // Commission from request body
+            const commissionValue = parseFloat(commission);
+           // Prepare update data
+            const updateData = {
+                commission: commissionValue,
+                updated_at: this.DateTimeUtil.getCurrentTimeObjForDB(),
+            };
+
+            let updateResult = await this.driverModel.updateObj(updateData, { "id": driver_id }, this.tableConstants.C2C_USERS);
+
+            if (updateResult) {
+                return await this.commonHelpers.prepareResponse(
+                    StatusCodes.OK,
+                    "SUCCESS"
+                );
+            }
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.INTERNAL_SERVER_ERROR,"UPDATE_FAILED"
+            );
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+    }
+
+
 }
 
 module.exports = driverService;
