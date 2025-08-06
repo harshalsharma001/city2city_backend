@@ -175,6 +175,67 @@ class cronService {
         }
     }
 
+
+     async sendExpiryReminderToUsers() {
+    try {
+      // Step 1: Fetch expiring documents
+      const expiringDocs = await cronModelObj.getDocumentsExpiringSoon(
+        tableConstants.C2C_USERS,
+        tableConstants.C2C_USER_DOCUMENTS,
+        commonConstants.NOTIFICATION_EXPIRE_TIME
+      );
+
+      // Step 2: Fetch the first admin from c2c_admin
+      const adminData = await baseModelObj.fetchObj(
+        {},
+        tableConstants.C2C_ADMIN
+      );
+      if (!adminData?.length) {
+        throw new Error("No admin user found in the system");
+      }
+      const sender_id = adminData[0].id;
+
+      // Step 3: Send notification for each expiring document
+      for (const doc of expiringDocs) {
+        const { user_id, first_name, last_name, document_type, expiry_date } =
+          doc;
+
+        const formattedDate = new Date(expiry_date).toLocaleDateString(
+          "en-US",
+          {
+            day: "2-digit",
+            month: "long",
+            year: "numeric",
+          }
+        );
+
+        const message = `Hello ${first_name} ${last_name}, our system shows that your ${document_type.replaceAll(
+          "_",
+          " "
+        )} will expire on ${formattedDate}. To ensure you continue receiving jobs, please upload your renewed document. If you've already updated it, you may disregard this message.`;
+
+        const notificationData = {
+          sender_id, // fetched dynamically
+          receiver_id: user_id,
+          sender_type: commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+          receiver_type: commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+          type: commonConstants.NOTIFICATION_TYPE.DOCUMENT,
+          type_id: null,
+          title: "Document Expiry Reminder",
+          action: "document_expiry",
+          description: message,
+        };
+
+        await commonHelpers.setNotification(notificationData);
+      }
+
+      return expiringDocs;
+    } catch (error) {
+      logger.error("🔴 Error in sendExpiryReminderToUsers:", error);
+      return error;
+    }
+  }
+
 }
 
 module.exports = cronService; // export module 

@@ -84,6 +84,22 @@ function cronRun() {
 
     });
 
+     // Every day at 24hour
+  cron.schedule("0 0 * * *", async function () {
+    const currentTime = DateTimeUtilObj.getCurrentTimeObjForDB();
+
+    await cronServiceObj.sendExpiryReminderToUsers(); // just call it
+
+    const cronRecord = {
+      name: "Notify users for expiring documents",
+      function: "sendExpiryReminderToUsers",
+      comment: "Send reminder 7 days before document expiry",
+      created_at: currentTime,
+    };
+
+    await baseModellObj.createObj(cronRecord, tableConstants.C2C_CRON_JOBS);
+  });
+
 }
 
 module.exports = {

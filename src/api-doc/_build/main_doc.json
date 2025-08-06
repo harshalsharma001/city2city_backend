@@ -15,7 +15,7 @@
       "description": "Local server"
     },
     {
-      "url": "http://192.168.1.76:3500/",
+      "url": "http://192.168.1.82:3500/",
       "description": "Local server"
     }
   ],

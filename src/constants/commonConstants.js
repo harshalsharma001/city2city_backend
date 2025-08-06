@@ -307,7 +307,8 @@ const commonConstants = {
         OTHER: 6,
         ACTION_BROADCAST: "broadcast_notification",
         READ: 1,
-        UNREAD: 0
+        UNREAD: 0,
+         DOCUMENT:7
     },
     COUPON_TYPE_FLAT: 1,
     COUPON_TYPE_PERCENT: 2,
@@ -336,6 +337,10 @@ const commonConstants = {
         TRUE: 1,
         FALSE: 0,
     },
+
+      NOTIFICATION_EXPIRE_TIME: 7,
+
+      STATUS_LIST: ["approved", "pending"],
 
 };
 
