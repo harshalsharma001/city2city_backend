@@ -201,12 +201,12 @@ class StripeLib {
 
 
    // create account link for connect account
-  async createAccountLink(accountId) {
+  async createAccountLink(accountId,return_url,refresh_url) {
     return this.stripe.accountLinks
       .create({
         account: accountId,
-        refresh_url: `${process.env.ASSETS_URL_BASE}/driver-api/v1/refresh/${accountId}`,
-        return_url: `${process.env.ASSETS_URL_BASE}/driver-api/v1/return/${accountId}`,
+        refresh_url: refresh_url,
+        return_url: return_url,
         type: 'account_onboarding'
       })
       .then((customer) => {
