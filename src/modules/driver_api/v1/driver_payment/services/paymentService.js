@@ -81,7 +81,6 @@ class PaymentService {
     // function to check is payout status enabled for website
     async payoutEnableForWebSite(requestUser) {
         try {
-
             const condition = { id: requestUser.user_id };
             const fetchColumn = ["stripe_connected_id"];
 
@@ -90,18 +89,17 @@ class PaymentService {
             if (!userDetails?.stripe_connected_id) {
                 return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'STRIPE_ACCOUNT_NOT_LINKED');
             }
-
             const accountId = userDetails.stripe_connected_id;
+
             const accountDetails = await this.StripeLib.retrieveAccountDetails(accountId);
 
             if (!accountDetails) {
                 return this.commonHelpers.prepareResponse(StatusCodes.NOT_FOUND,'STRIPE_ACCOUNT_DETAILS_NOT_FOUND');
             }
 
-            const payoutsEnabled = !!accountDetails.payouts_enabled;
-            await this.updatePayoutStatus(accountId, payoutsEnabled);
+            await this.updatePayoutStatus(accountId,  accountDetails.data.payouts_enabled);
 
-            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { payouts_enabled: payoutsEnabled });
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { payouts_enabled: accountDetails.data.payouts_enabled });
 
         } catch (error) {
             this.logger.error('Error updating payout via return_url:', error);
