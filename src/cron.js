@@ -83,7 +83,7 @@ function cronRun() {
     await baseModellObj.createObj(cronRecord, tableConstants.C2C_CRON_JOBS);
   });
 
-  // Every day at hour
+  // Every day at 24hour
   cron.schedule("0 0 * * *", async function () {
     const currentTime = DateTimeUtilObj.getCurrentTimeObjForDB();
 
