@@ -209,7 +209,7 @@ class cronService {
           }
         );
 
-        const message = `Hello ${first_name} ${last_name}, our system shows that your ${document_type.replaceAll(
+        const message = `Our system shows that your ${document_type.replaceAll(
           "_",
           " "
         )} will expire on ${formattedDate}. To ensure you continue receiving jobs, please upload your renewed document. If you've already updated it, you may disregard this message.`;
