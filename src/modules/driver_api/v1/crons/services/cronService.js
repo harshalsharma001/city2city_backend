@@ -182,7 +182,7 @@ class cronService {
       const expiringDocs = await cronModelObj.getDocumentsExpiringSoon(
         tableConstants.C2C_USERS,
         tableConstants.C2C_USER_DOCUMENTS,
-        commonConstants.NOTIFICATION_EXPIRE_TIME
+        commonConstants.DRIVER_DOC_EXPIRE_NOTIFY.BEFORE_DAYS
       );
 
       // Step 2: Fetch the first admin from c2c_admin
@@ -231,7 +231,7 @@ class cronService {
 
       return expiringDocs;
     } catch (error) {
-      logger.error("🔴 Error in sendExpiryReminderToUsers:", error);
+      logger.error("Error in sendExpiryReminderToUsers:", error);
       return error;
     }
   }

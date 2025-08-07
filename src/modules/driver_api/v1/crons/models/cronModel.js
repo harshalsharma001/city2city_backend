@@ -82,7 +82,7 @@ class cronModel {
       .andWhere("u.is_active", 1)
       .andWhere("u.is_deleted", 0)
       .andWhere("u.is_block", 0)
-      .whereIn("d.status", commonConstants.STATUS_LIST);
+      .whereIn("d.status", commonConstants.DRIVER_DOC_EXPIRE_NOTIFY.FETCH_DOC_WITH_STATUS);
 
      
 

@@ -339,9 +339,11 @@ const commonConstants = {
         FALSE: 0,
     },
 
-      NOTIFICATION_EXPIRE_TIME: 7,
+    DRIVER_DOC_EXPIRE_NOTIFY:{
+    BEFORE_DAYS: 7,
+    FETCH_DOC_WITH_STATUS: ["approved", "pending"]
+    },
 
-      STATUS_LIST: ["approved", "pending"],
 
 };
 
