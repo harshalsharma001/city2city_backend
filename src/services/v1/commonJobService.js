@@ -515,10 +515,16 @@ class commonJobService {
                         coupon_code_value: ""
                     }];
 
-                    var adminCommissionData = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
+                    if(customerData.commission != 0){
+                        jsonObject[0].admin_commission = customerData.commission;
+                        jsonObject[0].admin_commission_amount = parseFloat((amount * customerData.commission) / 100).toFixed(2);
+                    }else{
+                        var adminCommissionData = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
 
-                    jsonObject[0].admin_commission = adminCommissionData.option_value;
-                    jsonObject[0].admin_commission_amount = parseFloat((amount * adminCommissionData.option_value) / 100).toFixed(2);
+                        jsonObject[0].admin_commission = adminCommissionData.option_value;
+                        jsonObject[0].admin_commission_amount = parseFloat((amount * adminCommissionData.option_value) / 100).toFixed(2);
+                    }
+                    
 
                     let subAmount = Number(jsonObject[0].amount) + Number(jsonObject[0].admin_commission_amount);
                     jsonObject[0].sub_amount = subAmount.toFixed(2);
@@ -643,12 +649,21 @@ class commonJobService {
                     if (custom_job == 'true' || custom_job === true) {
                         jsonObjectForAdmin[0].admin_commission = commission;
                     } else {
+
+
+                    if(customerData.commission != 0){
+                        jsonObjectForAdmin[0].admin_commission = customerData.commission;
+                    }else{
                         const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
 
                         jsonObjectForAdmin[0].admin_commission = admin_commission.option_value;
-                    }
 
+                         
+                    }
                     jsonObjectForAdmin[0].admin_commission_amount = parseFloat((jsonObjectForAdmin[0].amount * jsonObjectForAdmin[0].admin_commission) / 100).toFixed(2);
+                  
+                    }
+                       
 
                     if (custom_job == 'true' || custom_job === true) {
                         jsonObjectForAdmin[0].amount = Number(jsonObjectForAdmin[0].amount) - Number(jsonObjectForAdmin[0].admin_commission_amount);
@@ -851,9 +866,14 @@ class commonJobService {
                     if (custom_job == 'true' || custom_job === true) {
                         jsonObjectForAdmin[0].admin_commission = commission;
                     } else {
-                        const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
+                        if(customerData.commission != 0){
+                            jsonObjectForAdmin[0].admin_commission = customerData.commission;
+                        }else{
+                            const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
 
-                        jsonObjectForAdmin[0].admin_commission = admin_commission.option_value;
+                            jsonObjectForAdmin[0].admin_commission = admin_commission.option_value;
+                        }
+                       
                     }
 
                     jsonObjectForAdmin[0].admin_commission_amount = parseFloat((jsonObjectForAdmin[0].amount * jsonObjectForAdmin[0].admin_commission) / 100).toFixed(2);
