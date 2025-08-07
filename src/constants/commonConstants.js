@@ -307,7 +307,8 @@ const commonConstants = {
         OTHER: 6,
         ACTION_BROADCAST: "broadcast_notification",
         READ: 1,
-        UNREAD: 0
+        UNREAD: 0,
+         DOCUMENT:7
     },
     COMMISSION : 0,
     COUPON_TYPE_FLAT: 1,
@@ -337,6 +338,12 @@ const commonConstants = {
         TRUE: 1,
         FALSE: 0,
     },
+
+    DRIVER_DOC_EXPIRE_NOTIFY:{
+    BEFORE_DAYS: 7,
+    FETCH_DOC_WITH_STATUS: ["approved", "pending"]
+    },
+
 
 };
 
