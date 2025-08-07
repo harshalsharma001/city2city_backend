@@ -310,7 +310,7 @@ const commonConstants = {
         UNREAD: 0,
          DOCUMENT:7
     },
-    COMMISSION : 0,
+    COMMISSION_VALUE : 0,
     COUPON_TYPE_FLAT: 1,
     COUPON_TYPE_PERCENT: 2,
     COMMISSION: "commission",
