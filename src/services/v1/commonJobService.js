@@ -515,9 +515,11 @@ class commonJobService {
                         coupon_code_value: ""
                     }];
 
-                    if(customerData.commission != this.commonConstants.COMMISSION){
-                        jsonObject[0].admin_commission = customerData.commission;
-                        jsonObject[0].admin_commission_amount = parseFloat((amount * customerData.commission) / 100).toFixed(2);
+                    const driverData = await this.baseModel.fetchFirstObj({ 'id': driver_id }, this.tableConstants.C2C_USERS);
+
+                    if(driverData.commission != this.commonConstants.COMMISSION_VALUE){
+                        jsonObject[0].admin_commission = driverData.commission;
+                        jsonObject[0].admin_commission_amount = parseFloat((amount * driverData.commission) / 100).toFixed(2);
                     }else{
                         var adminCommissionData = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
 
@@ -625,6 +627,8 @@ class commonJobService {
 
                     const customerData = await this.baseModel.fetchFirstObj({ 'id': customer_id }, this.tableConstants.C2C_USERS);
 
+                    const driverData = await this.baseModel.fetchFirstObj({ 'id': driver_id }, this.tableConstants.C2C_USERS);
+
                     if (!customerData) {
                         /** Error response */
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CUSTOMER_ID_INVALID')
@@ -650,10 +654,10 @@ class commonJobService {
                         jsonObjectForAdmin[0].admin_commission = commission;
                     } else {
 
-
-                    if(customerData.commission != this.commonConstants.COMMISSION){
-                        jsonObjectForAdmin[0].admin_commission = customerData.commission;
+                    if(driverData.commission != this.commonConstants.COMMISSION_VALUE){
+                        jsonObjectForAdmin[0].admin_commission = driverData.commission;
                     }else{
+
                         const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
 
                         jsonObjectForAdmin[0].admin_commission = admin_commission.option_value;
@@ -843,6 +847,9 @@ class commonJobService {
 
                     const customerData = await this.baseModel.fetchFirstObj({ 'id': customer_id }, this.tableConstants.C2C_USERS);
 
+                    const driverData = await this.baseModel.fetchFirstObj({ 'id': driver_id }, this.tableConstants.C2C_USERS);
+
+
                     if (!customerData) {
                         /** Error response */
                         return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'CUSTOMER_ID_INVALID')
@@ -866,8 +873,8 @@ class commonJobService {
                     if (custom_job == 'true' || custom_job === true) {
                         jsonObjectForAdmin[0].admin_commission = commission;
                     } else {
-                        if(customerData.commission != this.commonConstants.COMMISSION){
-                            jsonObjectForAdmin[0].admin_commission = customerData.commission;
+                        if(driverData.commission != this.commonConstants.COMMISSION_VALUE){
+                            jsonObjectForAdmin[0].admin_commission = driverData.commission;
                         }else{
                             const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
 
