@@ -515,7 +515,7 @@ class commonJobService {
                         coupon_code_value: ""
                     }];
 
-                    if(customerData.commission != 0){
+                    if(customerData.commission != this.commonConstants.COMMISSION){
                         jsonObject[0].admin_commission = customerData.commission;
                         jsonObject[0].admin_commission_amount = parseFloat((amount * customerData.commission) / 100).toFixed(2);
                     }else{
@@ -651,7 +651,7 @@ class commonJobService {
                     } else {
 
 
-                    if(customerData.commission != 0){
+                    if(customerData.commission != this.commonConstants.COMMISSION){
                         jsonObjectForAdmin[0].admin_commission = customerData.commission;
                     }else{
                         const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
@@ -866,7 +866,7 @@ class commonJobService {
                     if (custom_job == 'true' || custom_job === true) {
                         jsonObjectForAdmin[0].admin_commission = commission;
                     } else {
-                        if(customerData.commission != 0){
+                        if(customerData.commission != this.commonConstants.COMMISSION){
                             jsonObjectForAdmin[0].admin_commission = customerData.commission;
                         }else{
                             const admin_commission = await this.baseModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
