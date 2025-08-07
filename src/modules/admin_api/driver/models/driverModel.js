@@ -25,6 +25,7 @@ class driverModel extends BaseModel {
                             `${tableName}.last_name`,
                             `${tableName}.email`,
                             `${tableName}.phone_number`,
+                            `${tableName}.commission`,
                             self.db.raw(`CalculateUserRating(${tableName}.id) as rating`))
                         .from(`${tableName}`)
                         .leftJoin('c2c_user_documents AS user_doc', 'user_doc.user_id', `${tableName}.id`)
@@ -62,6 +63,7 @@ class driverModel extends BaseModel {
                 this.db.raw(`CASE WHEN ${tableName}.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS profile_image`),
                 `${tableName}.country_code`,
                 `${tableName}.phone_number`,
+                `${tableName}.commission`,
                 `${tableName}.unique_id`,
                 `${tableName}.is_active`,
                 this.db.raw(`(
@@ -125,6 +127,7 @@ class driverModel extends BaseModel {
             this.db.raw(`CASE WHEN ${tableName}.image != "" THEN CONCAT('${process.env.S3_BASE_PATH}${folderPath}/',image) ELSE '${process.env.S3_BASE_PATH}${folderPathDefault}/user_placeholder.jpg' END AS profile_image`),
             `${tableName}.country_code`,
             `${tableName}.phone_number`,
+            `${tableName}.commission`,
             'location',
             'company_name',
             'unique_id',

@@ -26,7 +26,7 @@ const container = require('~/dependency'),
 
 
       // stripe return url
-    payment.get('/return', checkApiHeaders, jwtVerifyToken, (req, res) => {
+    payment.get('/updatePayoutStatus', checkApiHeaders, jwtVerifyToken, (req, res) => {
         paymentController.payoutEnableForWebSite(req, res);
     });
 
