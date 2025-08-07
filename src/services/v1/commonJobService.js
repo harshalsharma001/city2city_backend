@@ -515,6 +515,8 @@ class commonJobService {
                         coupon_code_value: ""
                     }];
 
+                    const driverData = await this.baseModel.fetchFirstObj({ 'id': driver_id }, this.tableConstants.C2C_USERS);
+
                     if(driverData.commission != this.commonConstants.COMMISSION_VALUE){
                         jsonObject[0].admin_commission = driverData.commission;
                         jsonObject[0].admin_commission_amount = parseFloat((amount * driverData.commission) / 100).toFixed(2);
