@@ -47,4 +47,7 @@ driver.put("/driver-commission/:driver_id", checkApiHeaders, jwtVerifyToken, ver
 // Create routes for get driver commission
 driver.get("/driver-commission/:driver_id", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { driverController.getDriverCommission(req, res, next); });
 
+//routes for driver last location
+driver.get('/driver-last-location', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { driverController.driverLastLocation(req, res, next); });
+
 export { driver };

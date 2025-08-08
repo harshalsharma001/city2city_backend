@@ -64,6 +64,14 @@ class driverController {
     const returnData = await this.driverService.getDriverCommission(req.params,req.body);
     await this.responseHandler.handleServiceResponse(req, res, returnData);
   }
+
+  /** Driver last location api  */
+  async driverLastLocation(req, res, next) {
+    const returnData = await this.driverService.driverLastLocation(req);
+    await this.responseHandler.handleServiceResponse(req, res, returnData);
+  }
+
+
 }
 
 module.exports = driverController;

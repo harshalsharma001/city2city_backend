@@ -465,6 +465,33 @@ class driverService {
     }
 
 
+      async driverLastLocation(req) {
+        try {
+            let driverId = req.query.driver_id;
+
+            if (!driverId) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVER_ID_NOT_FOUND')
+            }
+
+            let driverData = await this.driverModel.fetchObjWithSingleRecord({ id: driverId, user_role: 'driver' }, ["id"], this.tableConstants.C2C_USERS);
+
+            if (!driverData) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DRIVER_ID_NOT_FOUND')
+            }
+
+            let driverLocation = await this.driverModel.fetchObjWithSingleRecord({ 'user_id': driverId }, ["location", "latitude", "longitude"], this.tableConstants.C2C_USER_LOCATION);
+
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', driverLocation);
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+
 }
 
 module.exports = driverService;
