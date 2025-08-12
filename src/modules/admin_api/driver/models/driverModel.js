@@ -129,6 +129,8 @@ class driverModel extends BaseModel {
             `${tableName}.phone_number`,
             `${tableName}.commission`,
             'location',
+            'latitude',
+            'longitude',
             'company_name',
             'unique_id',
             'radius',

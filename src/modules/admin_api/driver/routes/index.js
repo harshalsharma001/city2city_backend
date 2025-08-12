@@ -6,6 +6,8 @@ import { changeDriverServiceStatusValidator } from "../validators/changeDriverSe
 import { changeDriverVehicleStatusValidator } from "../validators/changeDriverVehicleStatusValidator";
 import { driverPaymentValidators } from "../validators/driverPaymentValidators";
 import { driverCommissionValidators } from "../validators/driverCommissionValidators";
+import { updateProfileValidator } from "../validators/updateProfileValidator";
+import { documentValidator } from "../validators/documentValidator";
 
 // create object for driver controller routes
 const driver = new Router();
@@ -50,4 +52,7 @@ driver.get("/driver-commission/:driver_id", checkApiHeaders, jwtVerifyToken, ver
 //routes for driver last location
 driver.get('/driver-last-location', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { driverController.driverLastLocation(req, res, next); });
 
+driver.put('/profile/:driver_id', checkApiHeaders, jwtVerifyToken, verifyAccess, updateProfileValidator, (req, res, next) => { driverController.updateProfile(req, res, next); });
 export { driver };
+
+driver.post("/document/:driver_id", checkApiHeaders, jwtVerifyToken, verifyAccess, documentValidator, (req, res, next) => { driverController.saveDocument(req, res, next); });

@@ -71,7 +71,16 @@ class driverController {
     await this.responseHandler.handleServiceResponse(req, res, returnData);
   }
 
-
+	// save document data controller
+	async saveDocument(req, res, next) {
+		const returnData = await this.driverService.saveDocument(req.body, req.files, req.params);
+		await this.responseHandler.handleServiceResponse(req, res, returnData);
+	}
+	// update profile controller
+	async updateProfile(req, res, next) {
+		const returnData = await this.driverService.updateProfile(req);
+		await this.responseHandler.handleServiceResponse(req, res, returnData);
+	}
 }
 
 module.exports = driverController;
