@@ -1,5 +1,7 @@
 import { StatusCodes } from "http-status-codes";
 import i18n from "~/config/i18n.config";
+import Path from "path";
+
 import {
     LocaleService
 } from "~/utils/localeService";
@@ -482,6 +484,321 @@ class driverService {
             let driverLocation = await this.driverModel.fetchObjWithSingleRecord({ 'user_id': driverId }, ["location", "latitude", "longitude"], this.tableConstants.C2C_USER_LOCATION);
 
             return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', driverLocation);
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    /*
+        Function to update profile
+        @requestData request body data
+      */
+    async updateProfile(request) {
+        try {
+            // Get user id
+            const requestData = request.body,
+                requestFiles = request.files,
+                userId = this.commonHelpers.decrypt(request.params.driver_id),
+               
+                currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
+                folderPath = this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH;
+            // Define query conditions
+            const where = { id: userId };
+            let uploadProfileImage;
+
+            /** Data for update  **/
+            let userDataObj = {
+                'first_name': requestData.first_name,
+                'last_name': requestData.last_name,
+                'dial_code': requestData.dial_code,
+                'company_name': !requestData.company_name ? null : requestData.company_name,
+                'phone_number': requestData.phone_number,
+                'country_code': requestData.country_code,
+                'location': requestData.location,
+                'longitude': requestData.longitude,
+                'latitude': requestData.latitude,
+                'email': requestData.email,
+                'updated_at': currentTime
+            };
+
+            if (!requestData.location) {
+                delete userDataObj.location;
+            }
+            if (!requestData.latitude) {
+                delete userDataObj.latitude;
+            }
+            if (!requestData.longitude) {
+                delete userDataObj.longitude;
+            }
+
+            // Get user data 
+            const userDetail = await this.driverModel.fetchObjWithSingleRecord(where, ['id', 'image'], this.tableConstants.C2C_USERS);
+
+            // user not found response
+            if (!userDetail) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "USER_NOT_FOUND")
+            }
+
+            const emailCheck = await this.driverModel.fetchObjWithSingleRecord({ 'email': requestData.email }, ['id', 'is_deleted'], this.tableConstants.C2C_USERS);
+
+            // Email already exist
+            if (emailCheck && emailCheck.id != userId && emailCheck.is_deleted == this.commonConstants.STATUS.NO) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, "EMAIL_EXIST")
+            }
+
+            // Check file is empty or not 
+            if (requestFiles) {
+
+                // Handle file uploading
+                const profileImage = requestFiles?.profile_image;
+
+                //Checking image size 
+                if (Math.round(profileImage.size) >= this.commonConstants.USER_PROFILE.MAX_ALLOW_SIZE) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PROFILE_PICTURE_SIZE_LIMIT')
+                }
+
+                /** Checking extension for vehicle image */
+                const extensionName = Path.extname(profileImage.name).toLowerCase(),
+                    allowedExtention = this.commonConstants.USER_PROFILE.ALLOW_EXTENSIONS;
+
+                if (!allowedExtention.includes(extensionName)) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'PROFILE_INVALID_EXTENTION')
+                }
+                /** Upload profile image **/
+                uploadProfileImage = await this.FileUpload.uploadToS3(profileImage, this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH);
+
+                if (userDetail.image) {
+                    await this.FileUpload.deleteFile(`${this.commonConstants.UPLOAD_PATH}${this.commonConstants.USER_PROFILE.FILE_UPLOAD_PATH}/${userDetail.image}`);
+                }
+
+                /** If profile image not uploded then return error **/
+                if (!uploadProfileImage) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
+                }
+
+                userDataObj.image = uploadProfileImage
+
+            }
+
+            //Update data of in user table
+            const userResult = await this.driverModel.updateObj(userDataObj, where, this.tableConstants.C2C_USERS);
+
+            //select cloumns
+            const selectColumn = [
+                'first_name',
+                'last_name',
+                'dial_code',
+                'phone_number',
+                'location',
+                'longitude',
+                'latitude',
+                'unique_id',
+                'email',
+                'company_name',
+                'country_code',
+                (`IF(image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', image), image) AS profile_image`)
+            ]
+
+            // Get user data 
+            const userInfo = await this.driverModel.fetchObjWithSelectedFieldsRow(where, selectColumn, this.tableConstants.C2C_USERS);
+
+            if (userResult) {
+                // return login success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', userInfo)
+            }
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+    async saveDocument(requestData, requestFiles, requsetParams) {
+        try {
+
+            const currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
+                userId = this.commonHelpers.decrypt(requsetParams.driver_id),
+                folderPath = this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH,
+                currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear();
+
+
+            // Check file is empty or not 
+            if (!requestFiles) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DOCUMENT_IMAGE_REQUIRED')
+            }
+
+            // Handle file uploading
+            const document_image = requestFiles?.document_file;
+
+            //Checking image size 
+            if (Math.round(document_image.size) >= this.commonConstants.DOCUMENTS.MAX_ALLOW_SIZE) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DOCUMENT_PICTURE_SIZE_LIMIT')
+            }
+
+            /** Checking extension for vehicle image */
+
+            const extensionName = Path.extname(document_image.name).toLowerCase(),
+                allowedExtention = this.commonConstants.DOCUMENTS.ALLOW_EXTENSIONS;
+
+            if (!allowedExtention.includes(extensionName)) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DOCUMENT_INVALID_EXTENTION')
+            }
+
+            const allowedDocName = this.commonConstants.DOCUMENTS.ALLOW_FILES;
+
+            // If any unexpected keys are present, return an error
+            if (!allowedDocName.includes(requestData.document_type)) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'DOCUMENT_INVALID')
+            }
+
+            /** Upload document image **/
+            const uploadDocumentImage = await this.FileUpload.uploadToS3(document_image, this.commonConstants.DOCUMENTS.FILE_UPLOAD_PATH);
+
+            /** If document image not uploded then return error **/
+            if (!uploadDocumentImage) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
+            }
+
+            //Prepare query
+            const where = { document_type: requestData.document_type, user_id: userId }
+            // Fetch document details from the database
+            const driverDocument = await this.driverModel.fetchObjWithSelectedFields(where, ['id'], this.tableConstants.C2C_USER_DOCUMENTS);
+
+            /** Data for insert  **/
+            let documentDataObj = {
+                'user_id': userId,
+                'ducument': uploadDocumentImage,
+                'expiry_date': requestData.expiry_date,
+                'document_type': requestData.document_type,
+            };
+
+            /** If data is present then update */
+            if (driverDocument.length > 0) {
+                try {
+                    //Assing updated_at and status in documentDataObj
+                    documentDataObj.updated_at = currentTime;
+                    documentDataObj.status = this.commonConstants.DOCUMENTS.STATUS.APPROVED;
+
+                    //Update driver document data
+                    let updateResult = await this.driverModel.updateObj(documentDataObj, where, this.tableConstants.C2C_USER_DOCUMENTS);
+
+                    //Fetch document image
+                    const document = await this.driverModel.fetchObjWithSelectedFieldsRow(where, [`IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', ducument), ducument) AS document_image`], this.tableConstants.C2C_USER_DOCUMENTS);
+
+                    if (updateResult) {
+
+                        let driverData = await this.driverModel.fetchFirstObj({ 'id': userId }, this.tableConstants.C2C_USERS),
+                            adminData = await this.driverModel.fetchFirstObj({ 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+                        /** Code for email to driver */
+                        const mailOptions = {
+                            from: process.env.SMTP_FROM_MAIL, // Sender address 
+                            to: adminData.email, // Receiver email
+                            subject: 'Driver document updated ' + process.env.APP_NAME,
+                            template: 'driverDocumentsUpdated', // The name of the template file i.e driverDocumentsUpdated.handlebars
+                            context: {
+                                first_name: driverData.first_name,
+                                last_name: driverData.last_name,
+                                document_type: requestData.document_type.replace(/_/g, " "),
+                                appName: process.env.APP_NAME,
+                                logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                                admin_base_url: process.env.ASSETS_URL_BASE,
+                                currentYear: currentYear,
+                                nextYear: nextYear
+                            }
+                        };
+
+                        await this.Email.sendEmail(mailOptions);
+
+                        var notificationData = {
+                            "sender_id": adminData.id,
+                            "receiver_id": userId,
+                            "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                            "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                            "type": this.commonConstants.NOTIFICATION_TYPE.USER,
+                            "type_id": adminData.id,
+                            "title": "Documents updated",
+                            "action": "document_updated",
+                            "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_DOCUMENT_UPDATION")}`,
+                        }
+
+                        await this.commonHelpers.setNotification(notificationData);
+
+                        // return success response
+                        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { document_image: document[0].document_image })
+                    }
+                } catch (error) {
+                    // Log any errors that occur
+                    this.logger.error(error);
+                    // Return the error object
+                    return error;
+
+                }
+            }
+            try { // Save document 
+
+                //Assing created_at in documentDataObj
+                documentDataObj.created_at = currentTime;
+
+                // Insert documeny data
+                const documentData = await this.driverModel.createObj(documentDataObj, this.tableConstants.C2C_USER_DOCUMENTS);
+
+                //Fetch document image
+                const document = await this.driverModel.fetchObjWithSelectedFieldsRow({ id: documentData[0] }, [`IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', ducument), ducument) AS document_image`], this.tableConstants.C2C_USER_DOCUMENTS);
+
+                if (documentData) {
+
+                    let driverData = await this.driverModel.fetchFirstObj({ 'id': userId }, this.tableConstants.C2C_USERS),
+                        adminData = await this.driverModel.fetchFirstObj({ 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+                    /** Code for email to driver */
+                    const mailOptions = {
+                        from: process.env.SMTP_FROM_MAIL, // Sender address 
+                        to: adminData.email, // Receiver email
+                        subject: 'Driver document updated ' + process.env.APP_NAME,
+                        template: 'driverDocumentsUpdated', // The name of the template file i.e driverDocumentsUpdated.handlebars
+                        context: {
+                            first_name: driverData.first_name,
+                            last_name: driverData.last_name,
+                            document_type: requestData.document_type.replace(/_/g, " "),
+                            appName: process.env.APP_NAME,
+                            logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                            currentYear: currentYear,
+                            nextYear: nextYear
+                        }
+                    };
+
+                    await this.Email.sendEmail(mailOptions);
+
+                    var notificationData = {
+                        "sender_id": userId,
+                        "receiver_id": adminData.id,
+                        "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                        "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                        "type": this.commonConstants.NOTIFICATION_TYPE.USER,
+                        "type_id": userId,
+                        "title": "Documents updated",
+                        "action": "document_updated",
+                        "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_DOCUMENT_UPDATION")}`,
+                    }
+
+                    await this.commonHelpers.setNotification(notificationData);
+
+                    // return success response
+                    return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { document_image: document[0].document_image })
+                }
+            } catch (error) {
+                // Log any errors that occur
+                this.logger.error(error);
+                // Return the error object
+                return error;
+            }
 
         } catch (error) {
             // Log any errors that occur
