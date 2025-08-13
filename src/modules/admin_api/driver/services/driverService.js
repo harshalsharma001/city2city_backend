@@ -895,7 +895,10 @@ class driverService {
                 'vehicle_type_id': vehicle_type_id,
                 'colour_id': vehicle_colour_id,
                 'year': vehicle_year,
-                'vehicle_description': vehicle_description
+                'vehicle_description': vehicle_description,
+                'status':this.commonConstants.DOCUMENTS.STATUS.APPROVED
+
+                
             };
             if (requestFiles) {
                 // Handle file uploading
