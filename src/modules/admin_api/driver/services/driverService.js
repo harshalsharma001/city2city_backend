@@ -87,15 +87,34 @@ class driverService {
             let driverData = await this.driverModel.fetchDriverDetails(driver_id, this.tableConstants.C2C_USERS);
             driverData.rating = JSON.parse(driverData.rating);
 
-            [driverData.user_doc, driverData.user_services, driverData.user_vehicle, driverData.priceSettingList, driverData.scheduleList, driverData.bankInfo, driverData.driverServiceStatus] = await Promise.all([
+            [driverData.user_doc, driverData.user_services, driverData.user_vehicle, driverData.colour_info,driverData.priceSettingList, driverData.scheduleList, driverData.bankInfo, driverData.driverServiceStatus] = await Promise.all([
 
                 this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['id', 'document_type', 'expiry_date', `IF(ducument != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathDoc}/', ducument), ducument) AS document_image`, 'status'], this.tableConstants.C2C_USER_DOCUMENTS),
 
                 this.driverModel.fetchJoinObjWithSelectedFields({ 'driver_id': driver_id, 'service_type': this.commonConstants.SERVICE_TYPE.CATEGORY }, [`${this.tableConstants.C2C_DRIVER_SERVICES}.id`, 'name', 'status'], 'id', this.tableConstants.C2C_CATEGORIES, 'category_id', this.tableConstants.C2C_DRIVER_SERVICES),
 
+          
+
                 // this.driverModel.fetchObjWithSelectedFieldsRow({ 'user_id': driver_id }, ['id', 'licence_plate_number', 'vehicle_description', `IF(vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathVeh}/', vehicle_image), vehicle_image) AS vehicle_image`, 'status', 'is_active', 'is_deleted'], this.tableConstants.C2C_USER_VEHICLES, 'id', 'desc'),
 
-                this.driverModel.fetchJoinObjWithSelectedFields({ 'user_id': driver_id, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED }, [`${this.tableConstants.C2C_USER_VEHICLES}.id`, 'licence_plate_number', `${this.tableConstants.C2C_USER_VEHICLES}.vehicle_description`, `IF(${this.tableConstants.C2C_USER_VEHICLES}.vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathVeh}/', ${this.tableConstants.C2C_USER_VEHICLES}.vehicle_image), ${this.tableConstants.C2C_USER_VEHICLES}.vehicle_image) AS vehicle_image`, 'vehicle_name as vehicle_type_name', `IF(${this.tableConstants.C2C_VEHICLE_INFOS}.vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathVehType}/', ${this.tableConstants.C2C_VEHICLE_INFOS}.vehicle_image), ${this.tableConstants.C2C_VEHICLE_INFOS}.vehicle_image) AS vehicle_type_image`, 'status', `${this.tableConstants.C2C_USER_VEHICLES}.is_active`, 'is_deleted'], 'id', this.tableConstants.C2C_VEHICLE_INFOS, 'vehicle_type_id', this.tableConstants.C2C_USER_VEHICLES),
+                this.driverModel.fetchJoinObjWithSelectedFields({ 'user_id': driver_id, 'is_deleted': this.commonConstants.STATUS.NOT_DELETED }, [`${this.tableConstants.C2C_USER_VEHICLES}.id`, 'licence_plate_number', `${this.tableConstants.C2C_USER_VEHICLES}.vehicle_description`, `IF(${this.tableConstants.C2C_USER_VEHICLES}.vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathVeh}/', ${this.tableConstants.C2C_USER_VEHICLES}.vehicle_image), ${this.tableConstants.C2C_USER_VEHICLES}.vehicle_image) AS vehicle_image`,'year as vehicle_year','vehicle_name as vehicle_type_name','vehicle_type_id','colour_id', `IF(${this.tableConstants.C2C_VEHICLE_INFOS}.vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPathVehType}/', ${this.tableConstants.C2C_VEHICLE_INFOS}.vehicle_image), ${this.tableConstants.C2C_VEHICLE_INFOS}.vehicle_image) AS vehicle_type_image`, 'status', `${this.tableConstants.C2C_USER_VEHICLES}.is_active`, 'is_deleted'], 'id', this.tableConstants.C2C_VEHICLE_INFOS, 'vehicle_type_id', this.tableConstants.C2C_USER_VEHICLES),
+
+             
+                this.driverModel.fetchJoinObjWithSelectedFields(
+                    { 
+                        'user_id': driver_id,
+                        'is_deleted': this.commonConstants.STATUS.NOT_DELETED,
+                    },
+                    [
+                        `${this.tableConstants.C2C_MASTER_DATA}.id AS colour_id`,
+                        `${this.tableConstants.C2C_MASTER_DATA}.value_name AS colour_name`
+                    ],
+                    'colour_id',
+                    this.tableConstants.C2C_USER_VEHICLES,
+                    'id',
+                    this.tableConstants.C2C_MASTER_DATA
+                ),
+
 
                 // Fetch price setting list based on the query conditions
                 this.driverModel.fetchJoinObjWithSelectedFields({ 'driver_id': driver_id }, ['vehicle_type_id', 'vehicle_name', 'price_type', 'price_value'], 'id', this.tableConstants.C2C_VEHICLE_INFOS, 'vehicle_type_id', this.tableConstants.C2C_DRIVER_PRICE_SETTING),
@@ -114,12 +133,30 @@ class driverService {
             driverData.user_vehicle.forEach(element => {
                 element.id = this.commonHelpers.encrypt(element.id)
             });
+          
+            // First encrypt IDs as before
+            driverData.user_vehicle.forEach(vehicle => {
+                vehicle.id = this.commonHelpers.encrypt(vehicle.id);
+                vehicle.vehicle_type_id = this.commonHelpers.encrypt(vehicle.vehicle_type_id);
+
+                // Find matching colour from colour_info
+                const matchedColour = driverData.colour_info.find(colour => colour.colour_id === vehicle.colour_id);
+
+                // Add colour name if found
+                if (matchedColour) {
+                    vehicle.colour_name = matchedColour.colour_name;
+                }
+                vehicle.colour_id = this.commonHelpers.encrypt(vehicle.colour_id);
+
+            });
+
             driverData.priceSettingList.forEach(element => {
                 element.vehicle_type_id = this.commonHelpers.encrypt(element.vehicle_type_id)
             });
             driverData.user_services.forEach(element => {
                 element.id = this.commonHelpers.encrypt(element.id)
             });
+            delete driverData.colour_info;
 
             return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { driverData })
 
@@ -807,6 +844,239 @@ class driverService {
             return error;
         }
     }
+
+
+    /*
+     Function to save driver vehicle data
+     @requestData requestFiles userData data
+   */
+
+    async saveVehicleData(requestData, requestFiles, requsetParams) {``
+        try {
+
+            const currentTime = this.DateTimeUtil.getCurrentTimeObjForDB(),
+                userId = this.commonHelpers.decrypt(requsetParams.driver_id),
+                licence_plate_number = requestData.licence_plate_number,
+                vehicle_type_id = await this.commonHelpers.decrypt(requestData.vehicle_type_id),
+                vehicle_colour_id = await this.commonHelpers.decrypt(requestData.vehicle_colour_id),
+                vehicle_year = requestData.vehicle_year,
+                vehicle_description = requestData.vehicle_description,
+                currentYear = this.DateTimeUtil.getCurrentYear(),
+                nextYear = this.DateTimeUtil.getNextYear();
+
+
+            if (!requestData.driver_vehicle_id) {
+                // Check file is empty or not 
+                if (!requestFiles) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_IMAGE_REQUIRED')
+                }
+            }
+
+            /** Vehicle check id */
+            const vehicleCheck = await this.driverModel.fetchFirstObj({ 'id': vehicle_type_id, 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_VEHICLE_INFOS);
+
+            /** If vehice id not found then return error */
+            if (!vehicleCheck) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_VEHICLE_ID')
+            }
+
+            /** Check color id exist or not */
+            const vehColourIdCheck = await this.driverModel.fetchFirstObj({ 'id': vehicle_colour_id, 'is_active': this.commonConstants.STATUS.YES, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.COLOURS }, this.tableConstants.C2C_MASTER_DATA);
+
+            /** If vehice color id not found then return error */
+            if (!vehColourIdCheck) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COLOUR_ID')
+            }
+
+            /** Data for insert  **/
+            var vehicleDataObj = {
+                'user_id': userId,
+                'licence_plate_number': licence_plate_number,
+                'vehicle_type_id': vehicle_type_id,
+                'colour_id': vehicle_colour_id,
+                'year': vehicle_year,
+                'vehicle_description': vehicle_description
+            };
+            if (requestFiles) {
+                // Handle file uploading
+                const vehicle_image = requestFiles?.vehicle_image;
+
+                //Checking image size 
+                if (Math.round(vehicle_image.size) >= this.commonConstants.VEHICLE.MAX_ALLOW_SIZE) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_PICTURE_SIZE_LIMIT')
+                }
+
+                /** Checking extension for vehicle image */
+                const extensionName = Path.extname(vehicle_image.name).toLowerCase(),
+                    allowedExtention = this.commonConstants.VEHICLE.ALLOW_EXTENSIONS;
+
+                if (!allowedExtention.includes(extensionName)) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'VEHICLE_INVALID_EXTENTION')
+                }
+
+                /** Upload vehicle image **/
+                const uploadVehicleImage = await this.FileUpload.uploadToS3(vehicle_image, this.commonConstants.VEHICLE.FILE_UPLOAD_PATH);
+
+                /** If vehicle image not uploded then return error **/
+                if (!uploadVehicleImage) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_UPLOAD_IMAGE');
+                }
+                vehicleDataObj.vehicle_image = uploadVehicleImage
+            }
+
+            //Update vehicle data
+            if (requestData.driver_vehicle_id) {
+                try {
+                    const decodedVehicleId = this.commonHelpers.decrypt(requestData.driver_vehicle_id),
+                        //Prepare query
+                        whereNot = { id: decodedVehicleId },
+                        where = { licence_plate_number: licence_plate_number };
+
+                    if (!decodedVehicleId) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_VEHICLE_ID')
+                    }
+
+                    //Check driver vehicle exits in db or not
+                    const driverVehicleData = await this.driverModel.fetchFirstObj(where, this.tableConstants.C2C_USER_VEHICLES, {}, whereNot);
+
+                    if (driverVehicleData) {
+                        return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'ALREADY_EXISTS_LICENCE_NUMBER')
+                    }
+
+                    //Assing updated_at in emailDataObj
+                    vehicleDataObj.updated_at = currentTime;
+
+                    //Update driver vehicle data
+                    let updateResult = await this.driverModel.updateObj(vehicleDataObj, { id: decodedVehicleId }, this.tableConstants.C2C_USER_VEHICLES);
+
+                    if (updateResult) {
+                        // return success response
+                        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                    } else {
+                        // return success response
+                        return await this.commonHelpers.prepareResponse();
+                    }
+                } catch (error) {
+                    this.logger.error(error);
+                    return error
+                }
+            }
+
+            try { // Save vehicle 
+
+                //Check licence_plate_number is unique or not
+                const checkVehicleData = await this.driverModel.fetchObjWithSingleRecord({ "licence_plate_number": licence_plate_number }, ["id"], this.tableConstants.C2C_USER_VEHICLES);
+
+                if (checkVehicleData) {
+                    return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'ALREADY_EXISTS_LICENCE_NUMBER')
+                }
+
+                //Assing created_at in vehicleDataObj
+                vehicleDataObj.created_at = currentTime;
+                // Insert vehicle data
+                var vehicleData = await this.driverModel.createObj(vehicleDataObj, this.tableConstants.C2C_USER_VEHICLES);
+
+                if (vehicleData) {
+
+                    let driverData = await this.driverModel.fetchFirstObj({ 'id': userId }, this.tableConstants.C2C_USERS),
+                        vehicleDetail = await this.driverModel.fetchFirstObj({ 'id': vehicleData[0] }, this.tableConstants.C2C_USER_VEHICLES),
+                        adminData = await this.driverModel.fetchFirstObj({ 'is_active': this.commonConstants.STATUS.YES }, this.tableConstants.C2C_ADMIN);
+
+                    /** Code for email to driver */
+                    const mailOptions = {
+                        from: process.env.SMTP_FROM_MAIL, // Sender address 
+                        to: adminData.email, // Receiver email
+                        subject: 'Driver vehicle updated ' + process.env.APP_NAME,
+                        template: 'driverVehicleUpdated', // The name of the template file i.e driverVehicleUpdated.handlebars
+                        context: {
+                            first_name: driverData.first_name,
+                            last_name: driverData.last_name,
+                            licence_plate_number: vehicleDetail.licence_plate_number,
+                            appName: process.env.APP_NAME,
+                            logo_img: `${process.env.ASSETS_URL_BASE}/image/logo.png`,
+                            admin_base_url: process.env.ASSETS_URL_BASE,
+                            currentYear: currentYear,
+                            nextYear: nextYear
+                        }
+                    };
+
+                    await this.Email.sendEmail(mailOptions);
+
+                    var notificationData = {
+                        "sender_id": userId,
+                        "receiver_id": adminData.id,
+                        "sender_type": this.commonConstants.NOTIFICATION_USER_TYPE.DRIVER,
+                        "receiver_type": this.commonConstants.NOTIFICATION_USER_TYPE.ADMIN,
+                        "type": this.commonConstants.NOTIFICATION_TYPE.USER,
+                        "type_id": userId,
+                        "title": "Driver vehicle updated",
+                        "action": "driver_vehicle_updated",
+                        "description": `<strong>${driverData.first_name} ${driverData.last_name}</strong> ${localeService.translate("NOTIFY_VEHICLE_UPDATION")}`,
+                    }
+
+                    await this.commonHelpers.setNotification(notificationData);
+
+                    // return success response
+                    return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+                }
+                else {
+                    // error response
+                    return await this.commonHelpers.prepareResponse()
+                }
+            } catch (error) {
+                // Log any errors that occur
+                this.logger.error(error);
+                // Return the error object
+                return error;
+            }
+
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+    /*
+      Function to delete driver vehicle
+      @requestData request userData
+      @requestData request reqParam
+  */
+    async deleteVehicle(userData, reqParam) {
+        try {
+
+            // Decrypt the driver_vehicle_id from the request parameters
+            const driverVehicleId = this.commonHelpers.decrypt(reqParam.driver_vehicle_id);
+
+            // Define conditions for fetching driver vehicle details
+            const where = { id: driverVehicleId };
+
+            // Fetch vehicle details from the database
+            const vehicleData = await this.driverModel.fetchObj(where, this.tableConstants.C2C_USER_VEHICLES);
+
+            if (vehicleData.length <= 0) {
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_VEHICLE_ID')
+            }
+
+            // update data from db
+            const deleteDriverVehicle = await this.driverModel.updateObj({ is_deleted: this.commonConstants.STATUS.DELETED }, where, this.tableConstants.C2C_USER_VEHICLES);
+
+            if (deleteDriverVehicle) {
+                // return success response
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS')
+            } else {
+                // error response
+                return await this.commonHelpers.prepareResponse()
+            }
+        } catch (error) {
+            // Log any errors that occur
+            this.logger.error(error);
+            // Return the error object
+            return error;
+        }
+    }
+
+
 
 
 }

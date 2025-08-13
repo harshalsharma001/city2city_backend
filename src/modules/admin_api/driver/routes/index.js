@@ -8,6 +8,7 @@ import { driverPaymentValidators } from "../validators/driverPaymentValidators";
 import { driverCommissionValidators } from "../validators/driverCommissionValidators";
 import { updateProfileValidator } from "../validators/updateProfileValidator";
 import { documentValidator } from "../validators/documentValidator";
+import { vehicleValidator } from "../validators/vehicleValidator";
 
 // create object for driver controller routes
 const driver = new Router();
@@ -56,3 +57,9 @@ driver.put('/profile/:driver_id', checkApiHeaders, jwtVerifyToken, verifyAccess,
 export { driver };
 
 driver.post("/document/:driver_id", checkApiHeaders, jwtVerifyToken, verifyAccess, documentValidator, (req, res, next) => { driverController.saveDocument(req, res, next); });
+
+// routes for save vehicle 
+driver.post("/vehicle/:driver_id", checkApiHeaders, jwtVerifyToken, verifyAccess, vehicleValidator, (req, res, next) => { driverController.saveVehicleData(req, res, next); });
+
+// routes for delete vehicle 
+driver.delete("/vehicle/:driver_vehicle_id", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { driverController.deleteVehicle(req, res, next); });
