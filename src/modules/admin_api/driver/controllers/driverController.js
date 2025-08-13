@@ -81,6 +81,19 @@ class driverController {
 		const returnData = await this.driverService.updateProfile(req);
 		await this.responseHandler.handleServiceResponse(req, res, returnData);
 	}
+
+  // save vehicle data controller
+  async saveVehicleData(req, res, next) {
+    const returnData = await this.driverService.saveVehicleData(req.body, req.files, req.params);
+    await this.responseHandler.handleServiceResponse(req, res, returnData);
+  }
+
+  // delete vehicle data controller
+  async deleteVehicle(req, res, next) {
+    const returnData = await this.driverService.deleteVehicle(req.user, req.params);
+    await this.responseHandler.handleServiceResponse(req, res, returnData);
+  }
+
 }
 
 module.exports = driverController;
