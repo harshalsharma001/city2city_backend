@@ -136,7 +136,7 @@ class driverService {
           
             // First encrypt IDs as before
             driverData.user_vehicle.forEach(vehicle => {
-                vehicle.id = this.commonHelpers.encrypt(vehicle.id);
+                // vehicle.id = this.commonHelpers.encrypt(vehicle.id);
                 vehicle.vehicle_type_id = this.commonHelpers.encrypt(vehicle.vehicle_type_id);
 
                 // Find matching colour from colour_info
