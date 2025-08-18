@@ -46,4 +46,8 @@ master.delete("/master-data/:master_id", checkApiHeaders, jwtVerifyToken, verify
 // Create routes for master data status change method in masterDataController
 master.put("/master-data/:master_id/changeStatus", checkApiHeaders, jwtVerifyToken, verifyAccess, changeStatusValidator, (req, res, next) => { masterDataController.changeMasterDataStatus(req, res, next); });
 
+
+
+master.get("/vehicle-detail/:registration_number", checkApiHeaders, (req, res, next) => { masterDataController.getVehicleInfo(req, res, next); });
+
 export { master };

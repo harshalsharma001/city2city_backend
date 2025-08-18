@@ -4,7 +4,7 @@ import { StatusCodes } from "http-status-codes";
 //masterData service
 class masterDataService {
 
-    constructor({ masterDataModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants }) {
+    constructor({ masterDataModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, VehicleInfoLib }) {
         this.masterDataModel = masterDataModel;
         this.DateTimeUtil = DateTimeUtil;
         this.passwordHash = passwordHash;
@@ -16,6 +16,7 @@ class masterDataService {
         this.commonConstants = commonConstants;
         this.folderConstants = folderConstants;
         this.tableConstants = tableConstants;
+        this.VehicleInfoLib = VehicleInfoLib;
 
     }
 
@@ -602,6 +603,31 @@ class masterDataService {
             this.logger.error(error);
             // Return the error object
             return error;
+        }
+    }
+
+      async getVehicleInfo(requestData) {
+        try {
+            const registrationNumber = requestData.params.registration_number;
+            const vehicle_info = await this.VehicleInfoLib.getVehicleDetails(registrationNumber);
+
+            if (vehicle_info.status) {
+                // ✅ success
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', vehicle_info.data
+                );
+            } else {
+                // ❌ failed (API error or invalid registration number)
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED', vehicle_info.data
+                );
+            }
+
+        } catch (error) {
+            this.logger.error(error);
+            return await this.commonHelpers.prepareResponse(
+                StatusCodes.INTERNAL_SERVER_ERROR,
+                'ERROR',
+                error.message
+            );
         }
     }
 

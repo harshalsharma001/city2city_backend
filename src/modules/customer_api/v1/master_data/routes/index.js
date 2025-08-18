@@ -26,4 +26,6 @@ master.get("/fetch-tutorial", checkApiHeaders, (req, res, next) => { masterApiCo
 
 master.get("/faq-list", checkApiHeaders, (req, res, next) => { masterApiController.faqList(req, res, next); });
 
+master.get("/vehicle-detail/:registration_number", checkApiHeaders, (req, res, next) => { masterApiController.getVehicleInfo(req, res, next); });
+
 export { master };

@@ -203,6 +203,7 @@ container.register({
   Email: asClass(require('~/libraries/Email')).singleton(),
   FileUpload: asClass(require('~/libraries/FileUpload')).singleton(),
   StripeLib: asClass(require('~/libraries/StripeLib')).singleton(),
+  VehicleInfoLib: asClass(require('~/libraries/VehicleInfoLib')).singleton(),
   commonHelpers: asValue(require("~/helpers/commonHelpers").default),
   verifyAccess: asValue(require("~/middlewares/verifyAccess")),
   commonConstants: asValue(require('./constants/commonConstants').default),

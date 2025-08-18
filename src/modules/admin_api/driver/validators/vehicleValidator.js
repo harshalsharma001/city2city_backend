@@ -26,16 +26,16 @@ const schema = {
                 type: 'The vehicle colour should be an string',
             },
         },
-        vehicle_year: {
-            "type": "integer",
-            "minimum": 1000,
-            "maximum": 9999,
-            "errorMessage": {
-                "type": "Vehicle year should be an integer",
-                "minimum": "Vehicle year should be greater than or equal to 1000",
-                "maximum": "Vehicle year should be less than or equal to 9999"
-            }
-        },
+        // vehicle_year: {
+        //     "type": "integer",
+        //     "minimum": 1000,
+        //     "maximum": 9999,
+        //     "errorMessage": {
+        //         "type": "Vehicle year should be an integer",
+        //         "minimum": "Vehicle year should be greater than or equal to 1000",
+        //         "maximum": "Vehicle year should be less than or equal to 9999"
+        //     }
+        // },
         vehicle_description: {
             type: "string",
             minLength: 2,
@@ -48,7 +48,7 @@ const schema = {
         },
     },
 
-    required: ["licence_plate_number","vehicle_type_id","vehicle_colour_id","vehicle_year","vehicle_description"], /** Set required paramenter */
+    required: ["licence_plate_number","vehicle_type_id","vehicle_description"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true **/
 }
 

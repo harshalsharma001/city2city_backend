@@ -61,6 +61,14 @@ class masterDataController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    // changeStatus controller
+    async getVehicleInfo(req, res, next) {
+        const returnData = await this.masterDataService.getVehicleInfo(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+   
+
 }
 
 module.exports = masterDataController;

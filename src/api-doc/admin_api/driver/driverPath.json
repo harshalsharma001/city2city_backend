@@ -1,1142 +1,1200 @@
 {
     "components": {
-        "driver-list": {
-            "summary": "Driver data list",
-            "description": "This API used to display driver data list.",
-            "tags": [
-                "Admin- Driver"
-            ],
-            "consumes": [
-                "application/json"
-            ],
-            "produces": [
-                "application/json"
-            ],
-            "parameters": [
-                {
-                    "in": "query",
-                    "name": "page_no",
-                    "required": false,
-                    "description": "Page no",
-                    "schema": {
-                        "type": "integer",
-                        "example": "1"
-                    }
-                },
-                {
-                    "in": "query",
-                    "name": "search",
-                    "required": false,
-                    "description": "Enter search value",
-                    "schema": {
-                        "type": "string"
-                    }
-                },
-                {
-                    "in": "query",
-                    "name": "filter_by_doc",
-                    "description": "Enter filter type (approved,pending, rejected)",
-                    "required": false,
-                    "schema": {
-                        "type": "enum",
-                        "enum": [
-                            "approved",
-                            "pending",
-                            "rejected"
-                        ]
-                    }
-                },
-                {
-                    "in": "query",
-                    "name": "rating_from",
-                    "required": false,
-                    "description": "Minimum rating value",
-                    "schema": {
-                        "type": "integer"
-                    }
-                },
-                {
-                    "in": "query",
-                    "name": "list_type",
-                    "required": false,
-                    "description": "To get deleted account give here 'deleted_account' any other value or empty would be considered normal account",
-                    "schema": {
-                        "type": "string"
-                    }
-                }
-            ],
-            "responses": {
-                "200": {
-                    "description": "When driver list displayed successfully.",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "oneOf": [
-                                    {
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 200
-                                            },
-                                            "data": {
-                                                "type": "object",
-                                                "example": {
-                                                    "driverList": [
-                                                        {
-                                                            "id": "xbojag",
-                                                            "first_name": "Neha",
-                                                            "last_name": "sharma",
-                                                            "email": "neha@mailinator.com",
-                                                            "dial_code": "+91",
-                                                            "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
-                                                            "country_code": "IN",
-                                                            "phone_number": "997702134",
-                                                            "is_active": 1,
-                                                            "user_doc_status": "pending",
-                                                            "jobs_count": 0,
-                                                            "rating": {
-                                                                "average_rating": "0",
-                                                                "rating_count": "0"
-                                                            }
-                                                        },
-                                                        {
-                                                            "id": "mbk5ez",
-                                                            "first_name": "shivay",
-                                                            "last_name": "test",
-                                                            "email": "shivay@mailinator.com",
-                                                            "dial_code": "+91",
-                                                            "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
-                                                            "country_code": "IN",
-                                                            "phone_number": "4454545454",
-                                                            "is_active": 1,
-                                                            "user_doc_status": "pending",
-                                                            "jobs_count": 0,
-                                                            "rating": {
-                                                                "average_rating": "0",
-                                                                "rating_count": "0"
-                                                            }
-                                                        },
-                                                        {
-                                                            "id": "lejRej",
-                                                            "first_name": "Jack",
-                                                            "last_name": "sharma",
-                                                            "email": "joy@mailinator.com",
-                                                            "dial_code": "+91",
-                                                            "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/jhrOgcwDyd.webp",
-                                                            "country_code": "in",
-                                                            "phone_number": "7854122211",
-                                                            "is_active": 1,
-                                                            "user_doc_status": "approved",
-                                                            "jobs_count": 0,
-                                                            "rating": {
-                                                                "average_rating": "0",
-                                                                "rating_count": "0"
-                                                            }
-                                                        }
-                                                    ],
-                                                    "loadMore": false,
-                                                    "driverCount": 3
-                                                }
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 200
-                                            },
-                                            "data": {
-                                                "type": "object",
-                                                "example": {}
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                },
-                "400": {
-                    "description": "Validation errors.",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "oneOf": [
-                                    {
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 100
-                                            },
-                                            "errors": {
-                                                "type": "array",
-                                                "example": [
-                                                    "api access key is missing."
-                                                ]
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                },
-                "401": {
-                    "description": "Invalid Api Key",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "code": {
-                                        "type": "integer",
-                                        "example": 102
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+      "driver-list": {
+        "summary": "Driver data list",
+        "description": "This API used to display driver data list.",
+        "tags": ["Admin- Driver"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page_no",
+            "required": false,
+            "description": "Page no",
+            "schema": {
+              "type": "integer",
+              "example": "1"
             }
-        },
-        "driver-details": {
-            "summary": "Driver details data.",
-            "description": "driver details data",
-            "tags": [
-                "Admin- Driver"
-            ],
-            "consumes": [
-                "application/json"
-            ],
-            "produces": [
-                "application/json"
-            ],
-            "requestBody": {
-                "content": {
-                    "multipart/form-data": {
-                        "schema": {
-                            "type": "object",
-                            "required": [
-                                "driver_id"
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "description": "Enter search value",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "filter_by_doc",
+            "description": "Enter filter type (approved,pending, rejected)",
+            "required": false,
+            "schema": {
+              "type": "enum",
+              "enum": ["approved", "pending", "rejected"]
+            }
+          },
+          {
+            "in": "query",
+            "name": "rating_from",
+            "required": false,
+            "description": "Minimum rating value",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "list_type",
+            "required": false,
+            "description": "To get deleted account give here 'deleted_account' any other value or empty would be considered normal account",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When driver list displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "driverList": [
+                              {
+                                "id": "xbojag",
+                                "first_name": "Neha",
+                                "last_name": "sharma",
+                                "email": "neha@mailinator.com",
+                                "dial_code": "+91",
+                                "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
+                                "country_code": "IN",
+                                "phone_number": "997702134",
+                                "is_active": 1,
+                                "user_doc_status": "pending",
+                                "jobs_count": 0,
+                                "rating": {
+                                  "average_rating": "0",
+                                  "rating_count": "0"
+                                }
+                              },
+                              {
+                                "id": "mbk5ez",
+                                "first_name": "shivay",
+                                "last_name": "test",
+                                "email": "shivay@mailinator.com",
+                                "dial_code": "+91",
+                                "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/user_placeholder/user_placeholder.jpg",
+                                "country_code": "IN",
+                                "phone_number": "4454545454",
+                                "is_active": 1,
+                                "user_doc_status": "pending",
+                                "jobs_count": 0,
+                                "rating": {
+                                  "average_rating": "0",
+                                  "rating_count": "0"
+                                }
+                              },
+                              {
+                                "id": "lejRej",
+                                "first_name": "Jack",
+                                "last_name": "sharma",
+                                "email": "joy@mailinator.com",
+                                "dial_code": "+91",
+                                "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/jhrOgcwDyd.webp",
+                                "country_code": "in",
+                                "phone_number": "7854122211",
+                                "is_active": 1,
+                                "user_doc_status": "approved",
+                                "jobs_count": 0,
+                                "rating": {
+                                  "average_rating": "0",
+                                  "rating_count": "0"
+                                }
+                              }
                             ],
-                            "properties": {
-                                "driver_id": {
-                                    "type": "string",
-                                    "description": "Enter encrypted driver id",
-                                    "example": "lejRej"
-                                }
-                            }
+                            "loadMore": false,
+                            "driverCount": 3
+                          }
                         }
-                    }
-                },
-                "required": true
-            },
-            "responses": {
-                "200": {
-                    "description": "When driver data displayed successfully",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "code": {
-                                        "type": "integer",
-                                        "example": 200
-                                    },
-                                    "data": {
-                                        "type": "object",
-                                        "example": {
-                                            "driverData": {
-                                                "first_name": "Jack",
-                                                "last_name": "sharma",
-                                                "email": "joy@mailinator.com",
-                                                "dial_code": "+91",
-                                                "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/jhrOgcwDyd.webp",
-                                                "country_code": "in",
-                                                "phone_number": "7854122211",
-                                                "is_active": 1,
-                                                "user_doc_status": "approved",
-                                                "rating": {
-                                                    "average_rating": "0",
-                                                    "rating_count": "0"
-                                                },
-                                                "categories": null,
-                                                "user_doc": [
-                                                    {
-                                                        "document_type": "goods_in_transit_insurance",
-                                                        "document_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/documents/v4BBLELjcG.webp",
-                                                        "status": "approved"
-                                                    },
-                                                    {
-                                                        "document_type": "driving_lincence",
-                                                        "document_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/documents/SVOpcRfoKg.webp",
-                                                        "status": "approved"
-                                                    }
-                                                ],
-                                                "user_vehicle": [
-                                                    {
-                                                        "licence_plate_number": "MP09 TY145454",
-                                                        "vehicle_description": "This is my van",
-                                                        "vehicle_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/vehicle/QBFQ6mRlKu.webp",
-                                                        "is_active": 1,
-                                                        "is_deleted": 0
-                                                    }
-                                                ]
-                                            }
-                                        }
-                                    }
-                                }
-                            }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {}
                         }
+                      }
                     }
-                },
-                "401": {
-                    "description": "Invalid Api Key",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "oneOf": [
-                                    {
-                                        "description": "Invalid Api Key",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 102
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "description": "Invalid token",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 104
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                },
-                "403": {
-                    "description": "A token is required for authentication",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "code": {
-                                        "type": "integer",
-                                        "example": 103
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "400": {
-                    "description": "Validation errors",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "oneOf": [
-                                    {
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 100
-                                            },
-                                            "errors": {
-                                                "type": "array",
-                                                "example": [
-                                                    "api key is missing.",
-                                                    "api access key is missing."
-                                                ]
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
+                  ]
                 }
+              }
             }
-        },
-        "change-driver-document-status": {
-            "summary": "Change driver document status.",
-            "description": "Change driver document status",
-            "tags": [
-                "Admin- Driver"
-            ],
-            "consumes": [
-                "application/json"
-            ],
-            "produces": [
-                "application/json"
-            ],
-            "requestBody": {
-                "content": {
-                    "multipart/form-data": {
-                        "schema": {
-                            "type": "object",
-                            "required": [
-                                "doc_id",
-                                "status"
-                            ],
-                            "properties": {
-                                "doc_id": {
-                                    "type": "string",
-                                    "description": "Enter encrypted doc id",
-                                    "example": "lejRej"
-                                },
-                                "status": {
-                                    "type": "string",
-                                    "enum": [
-                                        "approved",
-                                        "rejected"
-                                    ],
-                                    "description": "Please select status",
-                                    "example": "approved"
-                                }
-                            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": ["api access key is missing."]
                         }
+                      }
                     }
-                },
-                "required": true
-            },
-            "responses": {
-                "200": {
-                    "description": "When driver document status updated successfully",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "code": {
-                                        "type": "integer",
-                                        "example": 200
-                                    },
-                                    "data": {}
-                                }
-                            }
-                        }
-                    }
-                },
-                "401": {
-                    "description": "Invalid Api Key",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "oneOf": [
-                                    {
-                                        "description": "Invalid Api Key",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 102
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "description": "Invalid token",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 104
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                },
-                "403": {
-                    "description": "A token is required for authentication",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "code": {
-                                        "type": "integer",
-                                        "example": 103
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "400": {
-                    "description": "Validation errors",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "oneOf": [
-                                    {
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 100
-                                            },
-                                            "errors": {
-                                                "type": "array",
-                                                "example": [
-                                                    "api key is missing.",
-                                                    "api access key is missing."
-                                                ]
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "description": "Driver document already rejected",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 212
-                                            },
-                                            "data": {}
-                                        }
-                                    },
-                                    {
-                                        "description": "Driver document already approved",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 213
-                                            },
-                                            "data": {}
-                                        }
-                                    },
-                                    {
-                                        "description": "Driver document id invalid",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 214
-                                            },
-                                            "data": {}
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
+                  ]
                 }
+              }
             }
-        },
-        "change-user-status": {
-            "summary": "Change user status.",
-            "description": "Change user status",
-            "tags": [
-                "Admin- Driver"
-            ],
-            "consumes": [
-                "application/json"
-            ],
-            "produces": [
-                "application/json"
-            ],
-            "requestBody": {
-                "content": {
-                    "multipart/form-data": {
-                        "schema": {
-                            "type": "object",
-                            "required": [
-                                "user_id"
-                            ],
-                            "properties": {
-                                "user_id": {
-                                    "type": "string",
-                                    "description": "Enter encrypted user id",
-                                    "example": "lejRej"
-                                }
-                            }
-                        }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
                     }
-                },
-                "required": true
-            },
-            "responses": {
-                "200": {
-                    "description": "When user status updated successfully",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "code": {
-                                        "type": "integer",
-                                        "example": 200
-                                    },
-                                    "data": {}
-                                }
-                            }
-                        }
-                    }
-                },
-                "401": {
-                    "description": "Invalid Api Key",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "oneOf": [
-                                    {
-                                        "description": "Invalid Api Key",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 102
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "description": "Invalid token",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 104
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                },
-                "403": {
-                    "description": "A token is required for authentication",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "code": {
-                                        "type": "integer",
-                                        "example": 103
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "400": {
-                    "description": "Validation errors",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "oneOf": [
-                                    {
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 100
-                                            },
-                                            "errors": {
-                                                "type": "array",
-                                                "example": [
-                                                    "api key is missing.",
-                                                    "api access key is missing."
-                                                ]
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "description": "User id is invalid",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 107
-                                            },
-                                            "data": {}
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
+                  }
                 }
+              }
             }
-        },
-        "change-driver-service-status": {
-            "summary": "Change driver service status.",
-            "description": "Change driver service status",
-            "tags": [
-                "Admin- Driver"
-            ],
-            "consumes": [
-                "application/json"
-            ],
-            "produces": [
-                "application/json"
-            ],
-            "requestBody": {
-                "content": {
-                    "multipart/form-data": {
-                        "schema": {
-                            "type": "object",
-                            "required": [
-                                "id",
-                                "status"
-                            ],
-                            "properties": {
-                                "id": {
-                                    "type": "string",
-                                    "description": "Enter encrypted id",
-                                    "example": "lejRej"
-                                },
-                                "status": {
-                                    "type": "string",
-                                    "enum": [
-                                        "approved",
-                                        "rejected"
-                                    ],
-                                    "description": "Please select status",
-                                    "example": "approved"
-                                }
-                            }
-                        }
-                    }
-                },
-                "required": true
-            },
-            "responses": {
-                "200": {
-                    "description": "When driver service status updated successfully",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "code": {
-                                        "type": "integer",
-                                        "example": 200
-                                    },
-                                    "data": {}
-                                }
-                            }
-                        }
-                    }
-                },
-                "401": {
-                    "description": "Invalid Api Key",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "oneOf": [
-                                    {
-                                        "description": "Invalid Api Key",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 102
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "description": "Invalid token",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 104
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                },
-                "403": {
-                    "description": "A token is required for authentication",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "code": {
-                                        "type": "integer",
-                                        "example": 103
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "400": {
-                    "description": "Validation errors",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "oneOf": [
-                                    {
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 100
-                                            },
-                                            "errors": {
-                                                "type": "array",
-                                                "example": [
-                                                    "api key is missing.",
-                                                    "api access key is missing."
-                                                ]
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "description": "Driver service already rejected",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 232
-                                            },
-                                            "data": {}
-                                        }
-                                    },
-                                    {
-                                        "description": "Driver service already approved",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 233
-                                            },
-                                            "data": {}
-                                        }
-                                    },
-                                    {
-                                        "description": "Driver service id invalid",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 231
-                                            },
-                                            "data": {}
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "change-driver-vehicle-status": {
-            "summary": "Change driver vehicle status.",
-            "description": "Change driver vehicle status",
-            "tags": [
-                "Admin- Driver"
-            ],
-            "consumes": [
-                "application/json"
-            ],
-            "produces": [
-                "application/json"
-            ],
-            "requestBody": {
-                "content": {
-                    "multipart/form-data": {
-                        "schema": {
-                            "type": "object",
-                            "required": [
-                                "id",
-                                "status"
-                            ],
-                            "properties": {
-                                "id": {
-                                    "type": "string",
-                                    "description": "Enter encrypted id",
-                                    "example": "lejRej"
-                                },
-                                "status": {
-                                    "type": "string",
-                                    "enum": [
-                                        "approved",
-                                        "rejected"
-                                    ],
-                                    "description": "Please select status",
-                                    "example": "approved"
-                                }
-                            }
-                        }
-                    }
-                },
-                "required": true
-            },
-            "responses": {
-                "200": {
-                    "description": "When driver vehicle status updated successfully",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "code": {
-                                        "type": "integer",
-                                        "example": 200
-                                    },
-                                    "data": {}
-                                }
-                            }
-                        }
-                    }
-                },
-                "401": {
-                    "description": "Invalid Api Key",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "oneOf": [
-                                    {
-                                        "description": "Invalid Api Key",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 102
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "description": "Invalid token",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 104
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                },
-                "403": {
-                    "description": "A token is required for authentication",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "code": {
-                                        "type": "integer",
-                                        "example": 103
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "400": {
-                    "description": "Validation errors",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "oneOf": [
-                                    {
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 100
-                                            },
-                                            "errors": {
-                                                "type": "array",
-                                                "example": [
-                                                    "api key is missing.",
-                                                    "api access key is missing."
-                                                ]
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "description": "Driver service already rejected",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 235
-                                            },
-                                            "data": {}
-                                        }
-                                    },
-                                    {
-                                        "description": "Driver service already approved",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 236
-                                            },
-                                            "data": {}
-                                        }
-                                    },
-                                    {
-                                        "description": "Driver service id invalid",
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 234
-                                            },
-                                            "data": {}
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "driver-review-list": {
-            "summary": "Driver review list",
-            "description": "This API used to display driver review list.",
-            "tags": [
-                "Admin- Driver"
-            ],
-            "consumes": [
-                "application/json"
-            ],
-            "produces": [
-                "application/json"
-            ],
-            "parameters": [
-                {
-                    "in": "query",
-                    "name": "page_no",
-                    "required": false,
-                    "description": "Page no",
-                    "schema": {
-                        "type": "integer",
-                        "example": "1"
-                    }
-                },
-                {
-                    "in": "query",
-                    "name": "driver_id",
-                    "required": false,
-                    "description": "Enter driver id value(Encrypted)",
-                    "schema": {
-                        "type": "string"
-                    }
-                }
-            ],
-            "responses": {
-                "200": {
-                    "description": "When driver review list displayed successfully.",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "oneOf": [
-                                    {
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 200
-                                            },
-                                            "data": {
-                                                "type": "object",
-                                                "example": {
-                                                    "reviewList": [
-                                                        {
-                                                            "id": "mbk5ez",
-                                                            "review": "Good",
-                                                            "rating": 3.5,
-                                                            "created_at": "2024-03-22T08:49:45.000Z",
-                                                            "customer_id": "9avmeG",
-                                                            "first_name": "vaishali",
-                                                            "last_name": "rathore",
-                                                            "email": "vaishali@mailinator.com",
-                                                            "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/DbRWkRNDa9.webp"
-                                                        }
-                                                    ],
-                                                    "loadMore": false,
-                                                    "reviewCount": 1
-                                                }
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "type": "object",
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 200
-                                            },
-                                            "data": {
-                                                "type": "object",
-                                                "example": {}
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                },
-                "400": {
-                    "description": "Validation errors.",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "oneOf": [
-                                    {
-                                        "properties": {
-                                            "code": {
-                                                "type": "integer",
-                                                "example": 100
-                                            },
-                                            "errors": {
-                                                "type": "array",
-                                                "example": [
-                                                    "api access key is missing."
-                                                ]
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                },
-                "401": {
-                    "description": "Invalid Api Key",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "code": {
-                                        "type": "integer",
-                                        "example": 102
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+          }
         }
+      },
+      "driver-details": {
+        "summary": "Driver details data.",
+        "description": "driver details data",
+        "tags": ["Admin- Driver"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["driver_id"],
+                "properties": {
+                  "driver_id": {
+                    "type": "string",
+                    "description": "Enter encrypted driver id",
+                    "example": "lejRej"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When driver data displayed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "type": "object",
+                      "example": {
+                        "driverData": {
+                          "first_name": "Jack",
+                          "last_name": "sharma",
+                          "email": "joy@mailinator.com",
+                          "dial_code": "+91",
+                          "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/jhrOgcwDyd.webp",
+                          "country_code": "in",
+                          "phone_number": "7854122211",
+                          "is_active": 1,
+                          "user_doc_status": "approved",
+                          "rating": {
+                            "average_rating": "0",
+                            "rating_count": "0"
+                          },
+                          "categories": null,
+                          "user_doc": [
+                            {
+                              "document_type": "goods_in_transit_insurance",
+                              "document_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/documents/v4BBLELjcG.webp",
+                              "status": "approved"
+                            },
+                            {
+                              "document_type": "driving_lincence",
+                              "document_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/documents/SVOpcRfoKg.webp",
+                              "status": "approved"
+                            }
+                          ],
+                          "user_vehicle": [
+                            {
+                              "licence_plate_number": "MP09 TY145454",
+                              "vehicle_description": "This is my van",
+                              "vehicle_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/vehicle/QBFQ6mRlKu.webp",
+                              "is_active": 1,
+                              "is_deleted": 0
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "change-driver-document-status": {
+        "summary": "Change driver document status.",
+        "description": "Change driver document status",
+        "tags": ["Admin- Driver"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["doc_id", "status"],
+                "properties": {
+                  "doc_id": {
+                    "type": "string",
+                    "description": "Enter encrypted doc id",
+                    "example": "lejRej"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": ["approved", "rejected"],
+                    "description": "Please select status",
+                    "example": "approved"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When driver document status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {}
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Driver document already rejected",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 212
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Driver document already approved",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 213
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Driver document id invalid",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 214
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "change-user-status": {
+        "summary": "Change user status.",
+        "description": "Change user status",
+        "tags": ["Admin- Driver"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["user_id"],
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "Enter encrypted user id",
+                    "example": "lejRej"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When user status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {}
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "User id is invalid",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 107
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "change-driver-service-status": {
+        "summary": "Change driver service status.",
+        "description": "Change driver service status",
+        "tags": ["Admin- Driver"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["id", "status"],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Enter encrypted id",
+                    "example": "lejRej"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": ["approved", "rejected"],
+                    "description": "Please select status",
+                    "example": "approved"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When driver service status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {}
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Driver service already rejected",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 232
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Driver service already approved",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 233
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Driver service id invalid",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 231
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "change-driver-vehicle-status": {
+        "summary": "Change driver vehicle status.",
+        "description": "Change driver vehicle status",
+        "tags": ["Admin- Driver"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["id", "status"],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Enter encrypted id",
+                    "example": "lejRej"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": ["approved", "rejected"],
+                    "description": "Please select status",
+                    "example": "approved"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "When driver vehicle status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {}
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": [
+                            "api key is missing.",
+                            "api access key is missing."
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Driver service already rejected",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 235
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Driver service already approved",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 236
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Driver service id invalid",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 234
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "driver-review-list": {
+        "summary": "Driver review list",
+        "description": "This API used to display driver review list.",
+        "tags": ["Admin- Driver"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page_no",
+            "required": false,
+            "description": "Page no",
+            "schema": {
+              "type": "integer",
+              "example": "1"
+            }
+          },
+          {
+            "in": "query",
+            "name": "driver_id",
+            "required": false,
+            "description": "Enter driver id value(Encrypted)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When driver review list displayed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "reviewList": [
+                              {
+                                "id": "mbk5ez",
+                                "review": "Good",
+                                "rating": 3.5,
+                                "created_at": "2024-03-22T08:49:45.000Z",
+                                "customer_id": "9avmeG",
+                                "first_name": "vaishali",
+                                "last_name": "rathore",
+                                "email": "vaishali@mailinator.com",
+                                "profile_image": "https://swiftvan.s3.us-east-2.amazonaws.com/uploads/profile/DbRWkRNDa9.webp"
+                              }
+                            ],
+                            "loadMore": false,
+                            "reviewCount": 1
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 200
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {}
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": ["api access key is missing."]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 102
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+
+      "delete-vehicle": {
+        "summary": "Admin-Delete driver vehicle data.",
+        "description": "Delete driver vehicle data",
+        "tags": ["Admin- Driver-profile"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "driver_vehicle_id",
+            "required": true,
+            "description": "driver_vehicle_id (encrypted)",
+            "schema": {
+              "type": "string",
+              "example": "lejRej"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "When driver vehicle data deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 200
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid Api Key or token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "description": "Invalid Api Key",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 102
+                        }
+                      }
+                    },
+                    {
+                      "description": "Invalid token",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 104
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A token is required for authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 103
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 100
+                        },
+                        "errors": {
+                          "type": "array",
+                          "example": ["api access key is missing."]
+                        }
+                      }
+                    },
+                    {
+                      "description": "Customer does not have permission",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 152
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "description": "Invalid vehicle id",
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "example": 131
+                        },
+                        "data": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
     }
 }

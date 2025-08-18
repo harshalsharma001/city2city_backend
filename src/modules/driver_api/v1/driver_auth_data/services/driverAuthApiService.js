@@ -52,9 +52,10 @@ class authApiService {
                 /** Vehicle data */
                 licence_plate_number = req.body.licence_plate_number,
                 vehicle_type_id = await this.commonHelpers.decrypt(req.body.vehicle_type_id),
-                vehicle_colour_id = await this.commonHelpers.decrypt(req.body.vehicle_colour_id),
-                vehicle_year = req.body.vehicle_year,
+                vehicle_colour_id = req.body.vehicle_colour_id ? await this.commonHelpers.decrypt(req.body.vehicle_colour_id) : null,              
+                vehicle_year = req.body.vehicle_year || null,
                 vehicle_description = req.body.vehicle_description,
+                vehicle_infos_json = req.body.vehicle_infos_json,
                 bank_name = req.body.bank_name,
                 bank_account_no = req.body.bank_account_no,
                 sort_code = req.body.sort_code;
@@ -245,7 +246,6 @@ class authApiService {
             }
 
 
-
             /** If phone _number not empty then check phone number */
             if (phone_num && dial_code) {
                 var fetchExistingUserByPhoneNum = await this.baseModel.fetchFirstObj({ "dial_code": dial_code, "phone_number": phone_num, "is_deleted": this.commonConstants.STATUS.NOT_DELETED }, this.tableConstants.C2C_USERS);
@@ -272,10 +272,10 @@ class authApiService {
             var vehColourIdCheck = await this.baseModel.fetchFirstObj({ 'id': vehicle_colour_id, 'is_active': this.commonConstants.STATUS.YES, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.COLOURS }, this.tableConstants.C2C_MASTER_DATA);
 
 
-            if (vehColourIdCheck == undefined) { /** If vehice color id not found then return error */
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COLOUR_ID')
+            // if (vehColourIdCheck == undefined) { /** If vehice color id not found then return error */
+            //     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COLOUR_ID')
 
-            }
+            // }
 
             /** Data for insert  */
             var insertData = {
@@ -332,6 +332,7 @@ class authApiService {
                     'colour_id': vehicle_colour_id,
                     'year': vehicle_year,
                     'vehicle_image': uploadedVehImage,
+                    'vehicle_infos_json': vehicle_infos_json,
                     'vehicle_description': vehicle_description,
                     'created_at': currentTime,
 

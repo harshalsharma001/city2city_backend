@@ -6,7 +6,7 @@ const db = knexConfig;
 //masterData service
 class masterApiService {
 
-    constructor({ BaseModel, masterApiModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants }) {
+    constructor({ BaseModel, masterApiModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, VehicleInfoLib }) {
         this.masterApiModel = masterApiModel;
         this.DateTimeUtil = DateTimeUtil;
         this.passwordHash = passwordHash;
@@ -19,6 +19,7 @@ class masterApiService {
         this.folderConstants = folderConstants;
         this.tableConstants = tableConstants;
         this.baseModel = BaseModel;
+        this.VehicleInfoLib = VehicleInfoLib;
 
     }
 
@@ -365,7 +366,36 @@ class masterApiService {
             return error;
         }
     }
+
+
+    async getVehicleInfo(requestData) {
+        try {
+            const registrationNumber = requestData.params.registration_number;
+            const vehicle_info = await this.VehicleInfoLib.getVehicleDetails(registrationNumber);
+
+            if (vehicle_info.status) {
+                // ✅ success
+                return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', vehicle_info.data
+                );
+            } else {
+                // ❌ failed (API error or invalid registration number)
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED', vehicle_info.data
+                );
+            }
+
+        } catch (error) {
+            this.logger.error(error);
+            return await this.commonHelpers.prepareResponse(
+                StatusCodes.INTERNAL_SERVER_ERROR,
+                'ERROR',
+                error.message
+            );
+        }
+    }
+
 }
+
+
 
 export default masterApiService;
 
