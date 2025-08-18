@@ -37,777 +37,784 @@
         }
     ],
     "paths": {
-        "/customer-api/v1/rating-list": {
-            "get": {
-                "$ref": "././customer_api/home_api/homeApiPath.json#/components/rating-list"
-            }
-        },
-        "/customer-api/v1/support-category-list": {
-            "get": {
-                "$ref": "././customer_api/master_api/masterApiPath.json#/components/support-category-list"
-            }
-        },
-        "/customer-api/v1/vehicle-info-list": {
-            "get": {
-                "$ref": "././customer_api/master_api/masterApiPath.json#/components/vehicle-info-list"
-            }
-        },
-        "/customer-api/v1/setting-options": {
-            "get": {
-                "$ref": "././customer_api/master_api/masterApiPath.json#/components/setting-options"
-            }
-        },
-        "/customer-api/v1/fetch-tutorial": {
-            "get": {
-                "$ref": "././customer_api/master_api/masterApiPath.json#/components/fetch-tutorial"
-            }
-        },
-        "/customer-api/v1/category-list": {
-            "get": {
-                "$ref": "././customer_api/master_api/masterApiPath.json#/components/category-list"
-            }
-        },
-        "/customer-api/v1/master-data-list": {
-            "get": {
-                "$ref": "././customer_api/master_api/masterApiPath.json#/components/master-data-list"
-            }
-        },
-        "/customer-api/v1/faq-list": {
-            "get": {
-                "$ref": "././customer_api/master_api/masterApiPath.json#/components/faq-list"
-            }
-        },
-        "/customer-api/v1/signup": {
-            "post": {
-                "$ref": "././customer_api/auth_api/authApiPath.json#/components/signup"
-            }
-        },
-        "/customer-api/v1/login": {
-            "post": {
-                "$ref": "././customer_api/auth_api/authApiPath.json#/components/login"
-            }
-        },
-        "/customer-api/v1/forgot-password": {
-            "patch": {
-                "$ref": "././customer_api/auth_api/authApiPath.json#/components/forgot-password"
-            }
-        },
-        "/customer-api/v1/update-password": {
-            "patch": {
-                "$ref": "././customer_api/auth_api/authApiPath.json#/components/update-password"
-            }
-        },
-        "/customer-api/v1/driver-list": {
-            "post": {
-                "$ref": "././customer_api/job_api/jobApiPath.json#/components/driver-list"
-            }
-        },
-        "/customer-api/v1/accept-job": {
-            "post": {
-                "$ref": "././customer_api/job_api/jobApiPath.json#/components/create-job"
-            }
-        },
-        "/customer-api/v1/payment-summary": {
-            "get": {
-                "$ref": "././customer_api/job_api/jobApiPath.json#/components/get-payment-summary"
-            }
-        },
-        "/customer-api/v1/create-payment-intent": {
-            "post": {
-                "$ref": "././customer_api/job_api/jobApiPath.json#/components/create-payment-intent"
-            }
-        },
-        "/customer-api/v1/save-job": {
-            "post": {
-                "$ref": "././customer_api/job_api/jobApiPath.json#/components/save-job"
-            }
-        },
-        "/customer-api/v1/job-list": {
-            "get": {
-                "$ref": "././customer_api/job_api/jobApiPath.json#/components/get-job-list"
-            }
-        },
-        "/customer-api/v1/job-details/{job_id}": {
-            "get": {
-                "$ref": "././customer_api/job_api/jobApiPath.json#/components/get-job-details"
-            }
-        },
-        "/customer-api/v1/save-b2b-enquiry": {
-            "post": {
-                "$ref": "././customer_api/job_api/jobApiPath.json#/components/save-b2b-enquiry"
-            }
-        },
-        "/customer-api/v1/track-job": {
-            "get": {
-                "$ref": "././customer_api/job_api/jobApiPath.json#/components/track-job"
-            }
-        },
-        "/customer-api/v1/give-review-rating": {
-            "post": {
-                "$ref": "././customer_api/job_api/jobApiPath.json#/components/give-review-rating"
-            }
-        },
-        "/customer-api/v1/cancel-job/{job_id}": {
-            "patch": {
-                "$ref": "././customer_api/job_api/jobApiPath.json#/components/cancel-job"
-            }
-        },
-        "/driver-last-location": {
-            "get": {
-                "$ref": "././customer_api/job_api/jobApiPath.json#/components/driver-last-location"
-            }
-        },
-        "/customer-api/v1/coupon-list": {
-            "get": {
-                "$ref": "././customer_api/job_api/jobApiPath.json#/components/coupon-list"
-            }
-        },
-        "/customer-api/v1/delete-account": {
-            "delete": {
-                "$ref": "././customer_api/profile_api/profileApiPath.json#/components/delete-account"
-            }
-        },
-        "/customer-api/v1/logout-account": {
-            "put": {
-                "$ref": "././customer_api/profile_api/profileApiPath.json#/components/logout-account"
-            }
-        },
-        "/customer-api/v1/change-password": {
-            "put": {
-                "$ref": "././customer_api/profile_api/profileApiPath.json#/components/change-password"
-            }
-        },
-        "/customer-api/v1/profile": {
-            "put": {
-                "$ref": "././customer_api/profile_api/profileApiPath.json#/components/update-profile"
-            },
-            "get": {
-                "$ref": "././customer_api/profile_api/profileApiPath.json#/components/get-profile"
-            }
-        },
-        "/customer-api/v1/change-notifiaction-status": {
-            "put": {
-                "$ref": "././customer_api/profile_api/profileApiPath.json#/components/change-status"
-            }
-        },
-        "/customer-api/v1/support": {
-            "post": {
-                "$ref": "././customer_api/profile_api/profileApiPath.json#/components/save-support"
-            }
-        },
-        "/customer-api/v1/location": {
-            "post": {
-                "$ref": "././customer_api/profile_api/profileApiPath.json#/components/save-location"
-            }
-        },
-        "/customer-api/v1/notification-list": {
-            "get": {
-                "$ref": "././customer_api/notification/notificationPath.json#/components/notification-list"
-            }
-        },
-        "/customer-api/v1/read-notification": {
-            "get": {
-                "$ref": "././customer_api/notification/notificationPath.json#/components/read-notification"
-            }
-        },
-        "/customer-api/v1/clear-all-notification/{id}": {
-            "delete": {
-                "$ref": "././customer_api/notification/notificationPath.json#/components/clear-all-notification"
-            }
-        },
-        "/customer-api/v1/check-valid-coupon": {
-            "get": {
-                "$ref": "././customer_api/job_api/jobApiPath.json#/components/check-valid-coupon"
-            }
-        },
-        "/driver-api/v1/vehicle-info-list": {
-            "get": {
-                "$ref": "././driver_api/master_api/masterApiPath.json#/components/vehicle-info-list"
-            }
-        },
-        "/driver-api/v1/setting-options": {
-            "get": {
-                "$ref": "././driver_api/master_api/masterApiPath.json#/components/setting-options"
-            }
-        },
-        "/driver-api/v1/fetch-tutorial": {
-            "get": {
-                "$ref": "././driver_api/master_api/masterApiPath.json#/components/fetch-tutorial"
-            }
-        },
-        "/driver-api/v1/category-list": {
-            "get": {
-                "$ref": "././driver_api/master_api/masterApiPath.json#/components/category-list"
-            }
-        },
-        "/driver-api/v1/master-data-list": {
-            "get": {
-                "$ref": "././driver_api/master_api/masterApiPath.json#/components/master-data-list"
-            }
-        },
-        "/driver-api/v1/faq-list": {
-            "get": {
-                "$ref": "././driver_api/master_api/masterApiPath.json#/components/faq-list"
-            }
-        },
-        "/driver-api/v1/phone-number-email-existance": {
-            "post": {
-                "$ref": "././driver_api/auth_api/authApiPath.json#/components/phone-number-email-existance"
-            }
-        },
-        "/driver-api/v1/signup": {
-            "post": {
-                "$ref": "././driver_api/auth_api/authApiPath.json#/components/signup"
-            }
-        },
-        "/driver-api/v1/login": {
-            "post": {
-                "$ref": "././driver_api/auth_api/authApiPath.json#/components/login"
-            }
-        },
-        "/driver-api/v1/forgot-password": {
-            "patch": {
-                "$ref": "././driver_api/auth_api/authApiPath.json#/components/forgot-password"
-            }
-        },
-        "/driver-api/v1/update-password": {
-            "patch": {
-                "$ref": "././driver_api/auth_api/authApiPath.json#/components/update-password"
-            }
-        },
-        "/driver-api/v1/delete-account": {
-            "delete": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/delete-account"
-            }
-        },
-        "/driver-api/v1/logout-account": {
-            "put": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/logout-account"
-            }
-        },
-        "/driver-api/v1/change-password": {
-            "put": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/change-password"
-            }
-        },
-        "/driver-api/v1/save-schedule": {
-            "post": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-schedule-data"
-            }
-        },
-        "/driver-api/v1/save-contact-support": {
-            "post": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-contact-support"
-            }
-        },
-        "/driver-api/v1/schedule-list": {
-            "get": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-schedule-list"
-            }
-        },
-        "/driver-api/v1/support-category-list": {
-            "get": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/support-category-list"
-            }
-        },
-        "/driver-api/v1/save-price": {
-            "post": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-price-setting-data"
-            }
-        },
-        "/driver-api/v1/price-setting-list": {
-            "get": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-price-setting-list"
-            }
-        },
-        "/driver-api/v1/service": {
-            "post": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-service-data"
-            },
-            "get": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-service-list"
-            }
-        },
-        "/driver-api/v1/radius": {
-            "put": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-radius-data"
-            },
-            "get": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-radius-data"
-            }
-        },
-        "/driver-api/v1/vehicle": {
-            "post": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-vehicle-data"
-            },
-            "get": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-vehicle-list"
-            }
-        },
-        "/driver-api/v1/vehicle-detail": {
-            "get": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/vehicle-detail"
-            }
-        },
-        "/driver-api/v1/fetch-bank-info": {
-            "get": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/fetch-bank-info"
-            }
-        },
-        "/driver-api/v1/update-bank-info": {
-            "patch": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/update-bank-info"
-            }
-        },
-        "/driver-api/v1/update-driver-service-status": {
-            "put": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/update-driver-service-status"
-            }
-        },
-        "/driver-api/v1/vehicle/{driver_vehicle_id}": {
-            "delete": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/delete-vehicle"
-            }
-        },
-        "/driver-api/v1/profile": {
-            "put": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/update-profile"
-            },
-            "get": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-profile"
-            }
-        },
-        "/driver-api/v1/change-notifiaction-status": {
-            "put": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/change-status"
-            }
-        },
-        "/driver-api/v1/document": {
-            "post": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/upload-document"
-            },
-            "get": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-document-list"
-            }
-        },
-        "/driver-api/v1/location": {
-            "post": {
-                "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-location"
-            }
-        },
-        "/driver-api/v1/job-list": {
-            "get": {
-                "$ref": "././driver_api/job_api/jobApiPath.json#/components/get-job-list"
-            }
-        },
-        "/driver-api/v1/job-details/{job_id}": {
-            "get": {
-                "$ref": "././driver_api/job_api/jobApiPath.json#/components/get-job-details"
-            }
-        },
-        "/driver-api/v1/job-request-status/{job_id}": {
-            "put": {
-                "$ref": "././driver_api/job_api/jobApiPath.json#/components/change-job-request-status"
-            }
-        },
-        "/driver-api/v1/request-for-payout/{job_id}": {
-            "patch": {
-                "$ref": "././driver_api/job_api/jobApiPath.json#/components/request-for-payout"
-            }
-        },
-        "/driver-api/v1/track-job-status": {
-            "patch": {
-                "$ref": "././driver_api/job_api/jobApiPath.json#/components/track-job-status"
-            }
-        },
-        "/driver-api/v1/cancel-job/{job_id}": {
-            "patch": {
-                "$ref": "././driver_api/job_api/jobApiPath.json#/components/cancel-job"
-            }
-        },
-        "/driver-api/v1/notification-list": {
-            "get": {
-                "$ref": "././driver_api/notification/notificationPath.json#/components/notification-list"
-            }
-        },
-        "/driver-api/v1/read-notification": {
-            "get": {
-                "$ref": "././driver_api/notification/notificationPath.json#/components/read-notification"
-            }
-        },
-        "/driver-api/v1/clear-all-notification/{job_id}": {
-            "delete": {
-                "$ref": "././driver_api/notification/notificationPath.json#/components/clear-all-notification"
-            }
-        },
-        "/driver-api/v1/monthly-jobs-date": {
-            "get": {
-                "$ref": "././driver_api/job_api/jobApiPath.json#/components/get-monthly-jobs-date"
-            }
-        },
-        "/admin/login": {
-            "post": {
-                "$ref": "././admin_api/auth_api/authApiPath.json#/components/login"
-            }
-        },
-        "/admin/forgot-password": {
-            "post": {
-                "$ref": "././admin_api/auth_api/authApiPath.json#/components/forgot-password"
-            }
-        },
-        "/admin/reset-password": {
-            "put": {
-                "$ref": "././admin_api/auth_api/authApiPath.json#/components/reset-password"
-            }
-        },
-        "/admin/vehicle-type": {
-            "post": {
-                "$ref": "././admin_api/master_data/masterDataPath.json#/components/save-vehicle-type"
-            },
-            "get": {
-                "$ref": "././admin_api/master_data/masterDataPath.json#/components/vehicle-list"
-            }
-        },
-        "/admin/vehicle-type/{vehicle_id}": {
-            "delete": {
-                "$ref": "././admin_api/master_data/masterDataPath.json#/components/delete-vehicle"
-            }
-        },
-        "/admin/vehicle-type/{vehicle_id}/changeStatus": {
-            "put": {
-                "$ref": "././admin_api/master_data/masterDataPath.json#/components/change-vehicle-type-status"
-            }
-        },
-        "/admin/save-master-data": {
-            "post": {
-                "$ref": "././admin_api/master_data/masterDataPath.json#/components/save-master-data"
-            }
-        },
-        "/admin/master-data-list": {
-            "get": {
-                "$ref": "././admin_api/master_data/masterDataPath.json#/components/master-data-list"
-            }
-        },
-        "/admin/master-data/{master_id}": {
-            "delete": {
-                "$ref": "././admin_api/master_data/masterDataPath.json#/components/delete-master-data"
-            }
-        },
-        "/admin/master-data/{master_id}/changeStatus": {
-            "put": {
-                "$ref": "././admin_api/master_data/masterDataPath.json#/components/change-master-data-status"
-            }
-        },
-        "/admin/category-list": {
-            "get": {
-                "$ref": "././admin_api/category/categoryPath.json#/components/category-list"
-            }
-        },
-        "/admin/add-category": {
-            "post": {
-                "$ref": "././admin_api/category/categoryPath.json#/components/add-category"
-            }
-        },
-        "/admin/delete-category/{category_id}": {
-            "delete": {
-                "$ref": "././admin_api/category/categoryPath.json#/components/delete-category"
-            }
-        },
-        "/admin/add-coupon": {
-            "post": {
-                "$ref": "././admin_api/coupon/couponPath.json#/components/add-coupon"
-            }
-        },
-        "/admin/delete-coupon": {
-            "delete": {
-                "$ref": "././admin_api/coupon/couponPath.json#/components/delete-coupon"
-            }
-        },
-        "/admin/coupon-list": {
-            "get": {
-                "$ref": "././admin_api/coupon/couponPath.json#/components/coupon-list"
-            }
-        },
-        "/admin/change-coupon-status": {
-            "patch": {
-                "$ref": "././admin_api/coupon/couponPath.json#/components/change-coupon-status"
-            }
-        },
-        "/admin/driver-list": {
-            "get": {
-                "$ref": "././admin_api/driver/driverPath.json#/components/driver-list"
-            }
-        },
-        "/admin/driver-details": {
-            "post": {
-                "$ref": "././admin_api/driver/driverPath.json#/components/driver-details"
-            }
-        },
-        "/admin/driver-review-list": {
-            "get": {
-                "$ref": "././admin_api/driver/driverPath.json#/components/driver-review-list"
-            }
-        },
-        "/admin/customer-list": {
-            "get": {
-                "$ref": "././admin_api/customer/customerPath.json#/components/customer-list"
-            }
-        },
-        "/admin/customer-details": {
-            "post": {
-                "$ref": "././admin_api/customer/customerPath.json#/components/customer-details"
-            }
-        },
-        "/admin/create-guest-customer": {
-            "post": {
-                "$ref": "././admin_api/customer/customerPath.json#/components/create-guest-customer"
-            }
-        },
-        "/admin/change-driver-document-status": {
-            "patch": {
-                "$ref": "././admin_api/driver/driverPath.json#/components/change-driver-document-status"
-            }
-        },
-        "/admin/change-user-status": {
-            "patch": {
-                "$ref": "././admin_api/driver/driverPath.json#/components/change-user-status"
-            }
-        },
-        "/admin/change-driver-service-status": {
-            "patch": {
-                "$ref": "././admin_api/driver/driverPath.json#/components/change-driver-service-status"
-            }
-        },
-        "/admin/change-driver-vehicle-status": {
-            "patch": {
-                "$ref": "././admin_api/driver/driverPath.json#/components/change-driver-vehicle-status"
-            }
-        },
-        "/admin/b2bEnquiry-list": {
-            "get": {
-                "$ref": "././admin_api/customer/customerPath.json#/components/b2bEnquiry-list"
-            }
-        },
-        "/admin/delete-b2bEnquiry/{id}": {
-            "delete": {
-                "$ref": "././admin_api/customer/customerPath.json#/components/delete-b2bEnquiry"
-            }
-        },
-        "/admin/reply-enquiry": {
-            "post": {
-                "$ref": "././admin_api/customer/customerPath.json#/components/reply-enquiry"
-            }
-        },
-        "/admin/dashboard-data": {
-            "get": {
-                "$ref": "././admin_api/setting/settingPath.json#/components/dashboard-data"
-            }
-        },
-        "/admin/setting-options": {
-            "get": {
-                "$ref": "././admin_api/setting/settingPath.json#/components/setting-options"
-            }
-        },
-        "/admin/faq-list": {
-            "get": {
-                "$ref": "././admin_api/setting/settingPath.json#/components/faq-list"
-            }
-        },
-        "/admin/add-faq": {
-            "put": {
-                "$ref": "././admin_api/setting/settingPath.json#/components/add-faq"
-            }
-        },
-        "/admin/delete-faq": {
-            "delete": {
-                "$ref": "././admin_api/setting/settingPath.json#/components/delete-faq"
-            }
-        },
-        "/admin/support-category-list": {
-            "get": {
-                "$ref": "././admin_api/support/supportPath.json#/components/support-category-list"
-            }
-        },
-        "/admin/reply-support": {
-            "post": {
-                "$ref": "././admin_api/support/supportPath.json#/components/reply-support"
-            }
-        },
-        "/admin/delete-support-data": {
-            "delete": {
-                "$ref": "././admin_api/support/supportPath.json#/components/delete-support-data"
-            }
-        },
-        "/admin/support-list": {
-            "get": {
-                "$ref": "././admin_api/support/supportPath.json#/components/support-list"
-            }
-        },
-        "/admin/fetch-admin-profile": {
-            "get": {
-                "$ref": "././admin_api/profile/profilePath.json#/components/fetch-admin-profile"
-            }
-        },
-        "/admin/change-password": {
-            "patch": {
-                "$ref": "././admin_api/profile/profilePath.json#/components/change-password"
-            }
-        },
-        "/admin/update-profile": {
-            "post": {
-                "$ref": "././admin_api/profile/profilePath.json#/components/update-profile"
-            }
-        },
-        "/admin/fetch-tutorial": {
-            "get": {
-                "$ref": "././admin_api/tutorial/tutorialPath.json#/components/fetch-tutorial"
-            }
-        },
-        "/admin/update-tutorial": {
-            "post": {
-                "$ref": "././admin_api/tutorial/tutorialPath.json#/components/update-tutorial"
-            }
-        },
-        "/admin/service-charge-data": {
-            "get": {
-                "$ref": "././admin_api/setting/settingPath.json#/components/service-charge-data"
-            }
-        },
-        "/admin/update-service-charge-data": {
-            "patch": {
-                "$ref": "././admin_api/setting/settingPath.json#/components/update-service-charge-data"
-            }
-        },
-        "/admin/update-setting-option": {
-            "patch": {
-                "$ref": "././admin_api/setting/settingPath.json#/components/update-setting-option"
-            }
-        },
-        "/admin/update-rating": {
-            "post": {
-                "$ref": "././admin_api/setting/settingPath.json#/components/update-rating"
-            }
-        },
-        "/admin/rating-list": {
-            "get": {
-                "$ref": "././admin_api/setting/settingPath.json#/components/rating-list"
-            }
-        },
-        "/admin/delete-account/{userId}": {
-            "delete": {
-                "$ref": "././admin_api/setting/settingPath.json#/components/delete-account"
-            }
-        },
-        "/admin/driver-quotation-list": {
-            "post": {
-                "$ref": "././admin_api/job/jobPath.json#/components/driver-list"
-            }
-        },
-        "/admin/create-job": {
-            "post": {
-                "$ref": "././admin_api/job/jobPath.json#/components/create-job"
-            }
-        },
-        "/admin/job-list": {
-            "get": {
-                "$ref": "././admin_api/job/jobPath.json#/components/job-list"
-            }
-        },
-        "/admin/job-detail": {
-            "post": {
-                "$ref": "././admin_api/job/jobPath.json#/components/job-detail"
-            }
-        },
-        "/admin/assign-driver-list": {
-            "post": {
-                "$ref": "././admin_api/job/jobPath.json#/components/assign-driver-list"
-            }
-        },
-        "/admin/assign-job/{job_id}": {
-            "put": {
-                "$ref": "././admin_api/job/jobPath.json#/components/assign-job"
-            }
-        },
-        "/admin/cancel-job/{job_id}": {
-            "patch": {
-                "$ref": "././admin_api/job/jobPath.json#/components/cancel-job"
-            }
-        },
-        "/admin/update-job-amount/{job_id}": {
-            "patch": {
-                "$ref": "././admin_api/job/jobPath.json#/components/update-job-amount"
-            }
-        },
-        "/admin/remove-assigned-user/{id}": {
-            "delete": {
-                "$ref": "././admin_api/job/jobPath.json#/components/remove-assigned-user"
-            }
-        },
-        "/admin/payment-release": {
-            "patch": {
-                "$ref": "././admin_api/job/jobPath.json#/components/payment-release"
-            }
-        },
-        "/admin/unassign-job/{job_id}": {
-            "patch": {
-                "$ref": "././admin_api/job/jobPath.json#/components/unassign-job"
-            }
-        },
-        "/admin/refund-job-amount/{job_id}": {
-            "patch": {
-                "$ref": "././admin_api/job/jobPath.json#/components/refund-job-amount"
-            }
-        },
-        "/admin/reschedule-job/{job_id}": {
-            "patch": {
-                "$ref": "././admin_api/job/jobPath.json#/components/reschedule-job"
-            }
-        },
-        "/admin/driver-shuffling-list/{job_id}": {
-            "post": {
-                "$ref": "././admin_api/job/jobPath.json#/components/driver-shuffling-list"
-            }
-        },
-        "/admin/driver-shuffling-process/{job_id}": {
-            "post": {
-                "$ref": "././admin_api/job/jobPath.json#/components/driver-shuffling-process"
-            }
-        },
-        "/admin/notification-list": {
-            "get": {
-                "$ref": "././admin_api/notification/notificationPath.json#/components/notification-list"
-            }
-        },
-        "/admin/broadcast-user-list": {
-            "get": {
-                "$ref": "././admin_api/notification/notificationPath.json#/components/broadcast-user-list"
-            }
-        },
-        "/admin/send-broadcast-notification": {
-            "post": {
-                "$ref": "././admin_api/notification/notificationPath.json#/components/send-broadcast-notification"
-            }
-        },
-        "/admin/clear-all-notification": {
-            "delete": {
-                "$ref": "././admin_api/notification/notificationPath.json#/components/clear-all-notification"
-            }
-        },
-        "/admin/broadcast-notification-list": {
-            "get": {
-                "$ref": "././admin_api/notification/notificationPath.json#/components/broadcast-notification-list"
-            }
-        },
-        "/admin/broadcast-notification/{id}": {
-            "delete": {
-                "$ref": "././admin_api/notification/notificationPath.json#/components/broadcast-notification"
-            }
-        },
-        "/admin/v1/read-notification": {
-            "get": {
-                "$ref": "././admin_api/notification/notificationPath.json#/components/read-notification"
-            }
+      "/customer-api/v1/rating-list": {
+        "get": {
+          "$ref": "././customer_api/home_api/homeApiPath.json#/components/rating-list"
         }
+      },
+      "/customer-api/v1/support-category-list": {
+        "get": {
+          "$ref": "././customer_api/master_api/masterApiPath.json#/components/support-category-list"
+        }
+      },
+      "/customer-api/v1/vehicle-info-list": {
+        "get": {
+          "$ref": "././customer_api/master_api/masterApiPath.json#/components/vehicle-info-list"
+        }
+      },
+      "/customer-api/v1/setting-options": {
+        "get": {
+          "$ref": "././customer_api/master_api/masterApiPath.json#/components/setting-options"
+        }
+      },
+      "/customer-api/v1/fetch-tutorial": {
+        "get": {
+          "$ref": "././customer_api/master_api/masterApiPath.json#/components/fetch-tutorial"
+        }
+      },
+      "/customer-api/v1/category-list": {
+        "get": {
+          "$ref": "././customer_api/master_api/masterApiPath.json#/components/category-list"
+        }
+      },
+      "/customer-api/v1/master-data-list": {
+        "get": {
+          "$ref": "././customer_api/master_api/masterApiPath.json#/components/master-data-list"
+        }
+      },
+      "/customer-api/v1/faq-list": {
+        "get": {
+          "$ref": "././customer_api/master_api/masterApiPath.json#/components/faq-list"
+        }
+      },
+      "/customer-api/v1/signup": {
+        "post": {
+          "$ref": "././customer_api/auth_api/authApiPath.json#/components/signup"
+        }
+      },
+      "/customer-api/v1/login": {
+        "post": {
+          "$ref": "././customer_api/auth_api/authApiPath.json#/components/login"
+        }
+      },
+      "/customer-api/v1/forgot-password": {
+        "patch": {
+          "$ref": "././customer_api/auth_api/authApiPath.json#/components/forgot-password"
+        }
+      },
+      "/customer-api/v1/update-password": {
+        "patch": {
+          "$ref": "././customer_api/auth_api/authApiPath.json#/components/update-password"
+        }
+      },
+      "/customer-api/v1/driver-list": {
+        "post": {
+          "$ref": "././customer_api/job_api/jobApiPath.json#/components/driver-list"
+        }
+      },
+      "/customer-api/v1/accept-job": {
+        "post": {
+          "$ref": "././customer_api/job_api/jobApiPath.json#/components/create-job"
+        }
+      },
+      "/customer-api/v1/payment-summary": {
+        "get": {
+          "$ref": "././customer_api/job_api/jobApiPath.json#/components/get-payment-summary"
+        }
+      },
+      "/customer-api/v1/create-payment-intent": {
+        "post": {
+          "$ref": "././customer_api/job_api/jobApiPath.json#/components/create-payment-intent"
+        }
+      },
+      "/customer-api/v1/save-job": {
+        "post": {
+          "$ref": "././customer_api/job_api/jobApiPath.json#/components/save-job"
+        }
+      },
+      "/customer-api/v1/job-list": {
+        "get": {
+          "$ref": "././customer_api/job_api/jobApiPath.json#/components/get-job-list"
+        }
+      },
+      "/customer-api/v1/job-details/{job_id}": {
+        "get": {
+          "$ref": "././customer_api/job_api/jobApiPath.json#/components/get-job-details"
+        }
+      },
+      "/customer-api/v1/save-b2b-enquiry": {
+        "post": {
+          "$ref": "././customer_api/job_api/jobApiPath.json#/components/save-b2b-enquiry"
+        }
+      },
+      "/customer-api/v1/track-job": {
+        "get": {
+          "$ref": "././customer_api/job_api/jobApiPath.json#/components/track-job"
+        }
+      },
+      "/customer-api/v1/give-review-rating": {
+        "post": {
+          "$ref": "././customer_api/job_api/jobApiPath.json#/components/give-review-rating"
+        }
+      },
+      "/customer-api/v1/cancel-job/{job_id}": {
+        "patch": {
+          "$ref": "././customer_api/job_api/jobApiPath.json#/components/cancel-job"
+        }
+      },
+      "/driver-last-location": {
+        "get": {
+          "$ref": "././customer_api/job_api/jobApiPath.json#/components/driver-last-location"
+        }
+      },
+      "/customer-api/v1/coupon-list": {
+        "get": {
+          "$ref": "././customer_api/job_api/jobApiPath.json#/components/coupon-list"
+        }
+      },
+      "/customer-api/v1/delete-account": {
+        "delete": {
+          "$ref": "././customer_api/profile_api/profileApiPath.json#/components/delete-account"
+        }
+      },
+      "/customer-api/v1/logout-account": {
+        "put": {
+          "$ref": "././customer_api/profile_api/profileApiPath.json#/components/logout-account"
+        }
+      },
+      "/customer-api/v1/change-password": {
+        "put": {
+          "$ref": "././customer_api/profile_api/profileApiPath.json#/components/change-password"
+        }
+      },
+      "/customer-api/v1/profile": {
+        "put": {
+          "$ref": "././customer_api/profile_api/profileApiPath.json#/components/update-profile"
+        },
+        "get": {
+          "$ref": "././customer_api/profile_api/profileApiPath.json#/components/get-profile"
+        }
+      },
+      "/customer-api/v1/change-notifiaction-status": {
+        "put": {
+          "$ref": "././customer_api/profile_api/profileApiPath.json#/components/change-status"
+        }
+      },
+      "/customer-api/v1/support": {
+        "post": {
+          "$ref": "././customer_api/profile_api/profileApiPath.json#/components/save-support"
+        }
+      },
+      "/customer-api/v1/location": {
+        "post": {
+          "$ref": "././customer_api/profile_api/profileApiPath.json#/components/save-location"
+        }
+      },
+      "/customer-api/v1/notification-list": {
+        "get": {
+          "$ref": "././customer_api/notification/notificationPath.json#/components/notification-list"
+        }
+      },
+      "/customer-api/v1/read-notification": {
+        "get": {
+          "$ref": "././customer_api/notification/notificationPath.json#/components/read-notification"
+        }
+      },
+      "/customer-api/v1/clear-all-notification/{id}": {
+        "delete": {
+          "$ref": "././customer_api/notification/notificationPath.json#/components/clear-all-notification"
+        }
+      },
+      "/customer-api/v1/check-valid-coupon": {
+        "get": {
+          "$ref": "././customer_api/job_api/jobApiPath.json#/components/check-valid-coupon"
+        }
+      },
+      "/driver-api/v1/vehicle-info-list": {
+        "get": {
+          "$ref": "././driver_api/master_api/masterApiPath.json#/components/vehicle-info-list"
+        }
+      },
+      "/driver-api/v1/setting-options": {
+        "get": {
+          "$ref": "././driver_api/master_api/masterApiPath.json#/components/setting-options"
+        }
+      },
+      "/driver-api/v1/fetch-tutorial": {
+        "get": {
+          "$ref": "././driver_api/master_api/masterApiPath.json#/components/fetch-tutorial"
+        }
+      },
+      "/driver-api/v1/category-list": {
+        "get": {
+          "$ref": "././driver_api/master_api/masterApiPath.json#/components/category-list"
+        }
+      },
+      "/driver-api/v1/master-data-list": {
+        "get": {
+          "$ref": "././driver_api/master_api/masterApiPath.json#/components/master-data-list"
+        }
+      },
+      "/driver-api/v1/faq-list": {
+        "get": {
+          "$ref": "././driver_api/master_api/masterApiPath.json#/components/faq-list"
+        }
+      },
+      "/driver-api/v1/phone-number-email-existance": {
+        "post": {
+          "$ref": "././driver_api/auth_api/authApiPath.json#/components/phone-number-email-existance"
+        }
+      },
+      "/driver-api/v1/signup": {
+        "post": {
+          "$ref": "././driver_api/auth_api/authApiPath.json#/components/signup"
+        }
+      },
+      "/driver-api/v1/login": {
+        "post": {
+          "$ref": "././driver_api/auth_api/authApiPath.json#/components/login"
+        }
+      },
+      "/driver-api/v1/forgot-password": {
+        "patch": {
+          "$ref": "././driver_api/auth_api/authApiPath.json#/components/forgot-password"
+        }
+      },
+      "/driver-api/v1/update-password": {
+        "patch": {
+          "$ref": "././driver_api/auth_api/authApiPath.json#/components/update-password"
+        }
+      },
+      "/driver-api/v1/delete-account": {
+        "delete": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/delete-account"
+        }
+      },
+      "/driver-api/v1/logout-account": {
+        "put": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/logout-account"
+        }
+      },
+      "/driver-api/v1/change-password": {
+        "put": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/change-password"
+        }
+      },
+      "/driver-api/v1/save-schedule": {
+        "post": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-schedule-data"
+        }
+      },
+      "/driver-api/v1/save-contact-support": {
+        "post": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-contact-support"
+        }
+      },
+      "/driver-api/v1/schedule-list": {
+        "get": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-schedule-list"
+        }
+      },
+      "/driver-api/v1/support-category-list": {
+        "get": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/support-category-list"
+        }
+      },
+      "/driver-api/v1/save-price": {
+        "post": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-price-setting-data"
+        }
+      },
+      "/driver-api/v1/price-setting-list": {
+        "get": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-price-setting-list"
+        }
+      },
+      "/driver-api/v1/service": {
+        "post": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-service-data"
+        },
+        "get": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-service-list"
+        }
+      },
+      "/driver-api/v1/radius": {
+        "put": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-radius-data"
+        },
+        "get": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-radius-data"
+        }
+      },
+      "/driver-api/v1/vehicle": {
+        "post": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-vehicle-data"
+        },
+        "get": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-vehicle-list"
+        }
+      },
+      "/driver-api/v1/vehicle-detail": {
+        "get": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/vehicle-detail"
+        }
+      },
+      "/driver-api/v1/fetch-bank-info": {
+        "get": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/fetch-bank-info"
+        }
+      },
+      "/driver-api/v1/update-bank-info": {
+        "patch": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/update-bank-info"
+        }
+      },
+      "/driver-api/v1/update-driver-service-status": {
+        "put": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/update-driver-service-status"
+        }
+      },
+      "/driver-api/v1/vehicle/{driver_vehicle_id}": {
+        "delete": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/delete-vehicle"
+        }
+      },
+      "/driver-api/v1/profile": {
+        "put": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/update-profile"
+        },
+        "get": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-profile"
+        }
+      },
+      "/driver-api/v1/change-notifiaction-status": {
+        "put": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/change-status"
+        }
+      },
+      "/driver-api/v1/document": {
+        "post": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/upload-document"
+        },
+        "get": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/get-document-list"
+        }
+      },
+      "/driver-api/v1/location": {
+        "post": {
+          "$ref": "././driver_api/profile_api/profileApiPath.json#/components/save-location"
+        }
+      },
+      "/driver-api/v1/job-list": {
+        "get": {
+          "$ref": "././driver_api/job_api/jobApiPath.json#/components/get-job-list"
+        }
+      },
+      "/driver-api/v1/job-details/{job_id}": {
+        "get": {
+          "$ref": "././driver_api/job_api/jobApiPath.json#/components/get-job-details"
+        }
+      },
+      "/driver-api/v1/job-request-status/{job_id}": {
+        "put": {
+          "$ref": "././driver_api/job_api/jobApiPath.json#/components/change-job-request-status"
+        }
+      },
+      "/driver-api/v1/request-for-payout/{job_id}": {
+        "patch": {
+          "$ref": "././driver_api/job_api/jobApiPath.json#/components/request-for-payout"
+        }
+      },
+      "/driver-api/v1/track-job-status": {
+        "patch": {
+          "$ref": "././driver_api/job_api/jobApiPath.json#/components/track-job-status"
+        }
+      },
+      "/driver-api/v1/cancel-job/{job_id}": {
+        "patch": {
+          "$ref": "././driver_api/job_api/jobApiPath.json#/components/cancel-job"
+        }
+      },
+      "/driver-api/v1/notification-list": {
+        "get": {
+          "$ref": "././driver_api/notification/notificationPath.json#/components/notification-list"
+        }
+      },
+      "/driver-api/v1/read-notification": {
+        "get": {
+          "$ref": "././driver_api/notification/notificationPath.json#/components/read-notification"
+        }
+      },
+      "/driver-api/v1/clear-all-notification/{job_id}": {
+        "delete": {
+          "$ref": "././driver_api/notification/notificationPath.json#/components/clear-all-notification"
+        }
+      },
+      "/driver-api/v1/monthly-jobs-date": {
+        "get": {
+          "$ref": "././driver_api/job_api/jobApiPath.json#/components/get-monthly-jobs-date"
+        }
+      },
+      "/admin/login": {
+        "post": {
+          "$ref": "././admin_api/auth_api/authApiPath.json#/components/login"
+        }
+      },
+      "/admin/forgot-password": {
+        "post": {
+          "$ref": "././admin_api/auth_api/authApiPath.json#/components/forgot-password"
+        }
+      },
+      "/admin/reset-password": {
+        "put": {
+          "$ref": "././admin_api/auth_api/authApiPath.json#/components/reset-password"
+        }
+      },
+      "/admin/vehicle-type": {
+        "post": {
+          "$ref": "././admin_api/master_data/masterDataPath.json#/components/save-vehicle-type"
+        },
+        "get": {
+          "$ref": "././admin_api/master_data/masterDataPath.json#/components/vehicle-list"
+        }
+      },
+      "/admin/vehicle-type/{vehicle_id}": {
+        "delete": {
+          "$ref": "././admin_api/master_data/masterDataPath.json#/components/delete-vehicle"
+        }
+      },
+      "/admin/vehicle-type/{vehicle_id}/changeStatus": {
+        "put": {
+          "$ref": "././admin_api/master_data/masterDataPath.json#/components/change-vehicle-type-status"
+        }
+      },
+      "/admin/save-master-data": {
+        "post": {
+          "$ref": "././admin_api/master_data/masterDataPath.json#/components/save-master-data"
+        }
+      },
+      "/admin/master-data-list": {
+        "get": {
+          "$ref": "././admin_api/master_data/masterDataPath.json#/components/master-data-list"
+        }
+      },
+      "/admin/master-data/{master_id}": {
+        "delete": {
+          "$ref": "././admin_api/master_data/masterDataPath.json#/components/delete-master-data"
+        }
+      },
+      "/admin/master-data/{master_id}/changeStatus": {
+        "put": {
+          "$ref": "././admin_api/master_data/masterDataPath.json#/components/change-master-data-status"
+        }
+      },
+      "/admin/category-list": {
+        "get": {
+          "$ref": "././admin_api/category/categoryPath.json#/components/category-list"
+        }
+      },
+      "/admin/add-category": {
+        "post": {
+          "$ref": "././admin_api/category/categoryPath.json#/components/add-category"
+        }
+      },
+      "/admin/delete-category/{category_id}": {
+        "delete": {
+          "$ref": "././admin_api/category/categoryPath.json#/components/delete-category"
+        }
+      },
+      "/admin/add-coupon": {
+        "post": {
+          "$ref": "././admin_api/coupon/couponPath.json#/components/add-coupon"
+        }
+      },
+      "/admin/delete-coupon": {
+        "delete": {
+          "$ref": "././admin_api/coupon/couponPath.json#/components/delete-coupon"
+        }
+      },
+      "/admin/coupon-list": {
+        "get": {
+          "$ref": "././admin_api/coupon/couponPath.json#/components/coupon-list"
+        }
+      },
+      "/admin/change-coupon-status": {
+        "patch": {
+          "$ref": "././admin_api/coupon/couponPath.json#/components/change-coupon-status"
+        }
+      },
+      "/admin/driver-list": {
+        "get": {
+          "$ref": "././admin_api/driver/driverPath.json#/components/driver-list"
+        }
+      },
+      "/admin/driver-details": {
+        "post": {
+          "$ref": "././admin_api/driver/driverPath.json#/components/driver-details"
+        }
+      },
+      "/admin/driver-review-list": {
+        "get": {
+          "$ref": "././admin_api/driver/driverPath.json#/components/driver-review-list"
+        }
+      },
+      "/admin/customer-list": {
+        "get": {
+          "$ref": "././admin_api/customer/customerPath.json#/components/customer-list"
+        }
+      },
+      "/admin/customer-details": {
+        "post": {
+          "$ref": "././admin_api/customer/customerPath.json#/components/customer-details"
+        }
+      },
+      "/admin/create-guest-customer": {
+        "post": {
+          "$ref": "././admin_api/customer/customerPath.json#/components/create-guest-customer"
+        }
+      },
+      "/admin/change-driver-document-status": {
+        "patch": {
+          "$ref": "././admin_api/driver/driverPath.json#/components/change-driver-document-status"
+        }
+      },
+      "/admin/change-user-status": {
+        "patch": {
+          "$ref": "././admin_api/driver/driverPath.json#/components/change-user-status"
+        }
+      },
+      "/admin/change-driver-service-status": {
+        "patch": {
+          "$ref": "././admin_api/driver/driverPath.json#/components/change-driver-service-status"
+        }
+      },
+      "/admin/change-driver-vehicle-status": {
+        "patch": {
+          "$ref": "././admin_api/driver/driverPath.json#/components/change-driver-vehicle-status"
+        }
+      },
+      "/admin/b2bEnquiry-list": {
+        "get": {
+          "$ref": "././admin_api/customer/customerPath.json#/components/b2bEnquiry-list"
+        }
+      },
+      "/admin/delete-b2bEnquiry/{id}": {
+        "delete": {
+          "$ref": "././admin_api/customer/customerPath.json#/components/delete-b2bEnquiry"
+        }
+      },
+      "/admin/reply-enquiry": {
+        "post": {
+          "$ref": "././admin_api/customer/customerPath.json#/components/reply-enquiry"
+        }
+      },
+      "/admin/dashboard-data": {
+        "get": {
+          "$ref": "././admin_api/setting/settingPath.json#/components/dashboard-data"
+        }
+      },
+      "/admin/setting-options": {
+        "get": {
+          "$ref": "././admin_api/setting/settingPath.json#/components/setting-options"
+        }
+      },
+      "/admin/faq-list": {
+        "get": {
+          "$ref": "././admin_api/setting/settingPath.json#/components/faq-list"
+        }
+      },
+      "/admin/add-faq": {
+        "put": {
+          "$ref": "././admin_api/setting/settingPath.json#/components/add-faq"
+        }
+      },
+      "/admin/delete-faq": {
+        "delete": {
+          "$ref": "././admin_api/setting/settingPath.json#/components/delete-faq"
+        }
+      },
+      "/admin/support-category-list": {
+        "get": {
+          "$ref": "././admin_api/support/supportPath.json#/components/support-category-list"
+        }
+      },
+      "/admin/reply-support": {
+        "post": {
+          "$ref": "././admin_api/support/supportPath.json#/components/reply-support"
+        }
+      },
+      "/admin/delete-support-data": {
+        "delete": {
+          "$ref": "././admin_api/support/supportPath.json#/components/delete-support-data"
+        }
+      },
+      "/admin/support-list": {
+        "get": {
+          "$ref": "././admin_api/support/supportPath.json#/components/support-list"
+        }
+      },
+      "/admin/fetch-admin-profile": {
+        "get": {
+          "$ref": "././admin_api/profile/profilePath.json#/components/fetch-admin-profile"
+        }
+      },
+      "/admin/change-password": {
+        "patch": {
+          "$ref": "././admin_api/profile/profilePath.json#/components/change-password"
+        }
+      },
+      "/admin/update-profile": {
+        "post": {
+          "$ref": "././admin_api/profile/profilePath.json#/components/update-profile"
+        }
+      },
+      "/admin/fetch-tutorial": {
+        "get": {
+          "$ref": "././admin_api/tutorial/tutorialPath.json#/components/fetch-tutorial"
+        }
+      },
+      "/admin/update-tutorial": {
+        "post": {
+          "$ref": "././admin_api/tutorial/tutorialPath.json#/components/update-tutorial"
+        }
+      },
+      "/admin/service-charge-data": {
+        "get": {
+          "$ref": "././admin_api/setting/settingPath.json#/components/service-charge-data"
+        }
+      },
+      "/admin/update-service-charge-data": {
+        "patch": {
+          "$ref": "././admin_api/setting/settingPath.json#/components/update-service-charge-data"
+        }
+      },
+      "/admin/update-setting-option": {
+        "patch": {
+          "$ref": "././admin_api/setting/settingPath.json#/components/update-setting-option"
+        }
+      },
+      "/admin/update-rating": {
+        "post": {
+          "$ref": "././admin_api/setting/settingPath.json#/components/update-rating"
+        }
+      },
+      "/admin/rating-list": {
+        "get": {
+          "$ref": "././admin_api/setting/settingPath.json#/components/rating-list"
+        }
+      },
+      "/admin/delete-account/{userId}": {
+        "delete": {
+          "$ref": "././admin_api/setting/settingPath.json#/components/delete-account"
+        }
+      },
+      "/admin/driver-quotation-list": {
+        "post": {
+          "$ref": "././admin_api/job/jobPath.json#/components/driver-list"
+        }
+      },
+      "/admin/create-job": {
+        "post": {
+          "$ref": "././admin_api/job/jobPath.json#/components/create-job"
+        }
+      },
+      "/admin/job-list": {
+        "get": {
+          "$ref": "././admin_api/job/jobPath.json#/components/job-list"
+        }
+      },
+      "/admin/job-detail": {
+        "post": {
+          "$ref": "././admin_api/job/jobPath.json#/components/job-detail"
+        }
+      },
+      "/admin/assign-driver-list": {
+        "post": {
+          "$ref": "././admin_api/job/jobPath.json#/components/assign-driver-list"
+        }
+      },
+      "/admin/assign-job/{job_id}": {
+        "put": {
+          "$ref": "././admin_api/job/jobPath.json#/components/assign-job"
+        }
+      },
+      "/admin/cancel-job/{job_id}": {
+        "patch": {
+          "$ref": "././admin_api/job/jobPath.json#/components/cancel-job"
+        }
+      },
+      "/admin/update-job-amount/{job_id}": {
+        "patch": {
+          "$ref": "././admin_api/job/jobPath.json#/components/update-job-amount"
+        }
+      },
+      "/admin/remove-assigned-user/{id}": {
+        "delete": {
+          "$ref": "././admin_api/job/jobPath.json#/components/remove-assigned-user"
+        }
+      },
+      "/admin/payment-release": {
+        "patch": {
+          "$ref": "././admin_api/job/jobPath.json#/components/payment-release"
+        }
+      },
+      "/admin/unassign-job/{job_id}": {
+        "patch": {
+          "$ref": "././admin_api/job/jobPath.json#/components/unassign-job"
+        }
+      },
+      "/admin/refund-job-amount/{job_id}": {
+        "patch": {
+          "$ref": "././admin_api/job/jobPath.json#/components/refund-job-amount"
+        }
+      },
+      "/admin/reschedule-job/{job_id}": {
+        "patch": {
+          "$ref": "././admin_api/job/jobPath.json#/components/reschedule-job"
+        }
+      },
+      "/admin/driver-shuffling-list/{job_id}": {
+        "post": {
+          "$ref": "././admin_api/job/jobPath.json#/components/driver-shuffling-list"
+        }
+      },
+      "/admin/driver-shuffling-process/{job_id}": {
+        "post": {
+          "$ref": "././admin_api/job/jobPath.json#/components/driver-shuffling-process"
+        }
+      },
+      "/admin/notification-list": {
+        "get": {
+          "$ref": "././admin_api/notification/notificationPath.json#/components/notification-list"
+        }
+      },
+      "/admin/broadcast-user-list": {
+        "get": {
+          "$ref": "././admin_api/notification/notificationPath.json#/components/broadcast-user-list"
+        }
+      },
+      "/admin/send-broadcast-notification": {
+        "post": {
+          "$ref": "././admin_api/notification/notificationPath.json#/components/send-broadcast-notification"
+        }
+      },
+      "/admin/clear-all-notification": {
+        "delete": {
+          "$ref": "././admin_api/notification/notificationPath.json#/components/clear-all-notification"
+        }
+      },
+      "/admin/broadcast-notification-list": {
+        "get": {
+          "$ref": "././admin_api/notification/notificationPath.json#/components/broadcast-notification-list"
+        }
+      },
+      "/admin/broadcast-notification/{id}": {
+        "delete": {
+          "$ref": "././admin_api/notification/notificationPath.json#/components/broadcast-notification"
+        }
+      },
+      "/admin/v1/read-notification": {
+        "get": {
+          "$ref": "././admin_api/notification/notificationPath.json#/components/read-notification"
+        }
+      },
+
+      "/admin/vehicle/{driver_vehicle_id}": {
+        "delete": {
+          "$ref": "././admin_api/driver/driverPath.json#/components/delete-vehicle"
+        }
+      }
+
     },
     "tags": {
         "$ref": "././global_common_components.json"

@@ -84,11 +84,12 @@ class profileModel extends BaseModel {
             "uv.id",
             "uv.licence_plate_number",
             "uv.year",
+            "uv.vehicle_infos_json",
             "uv.vehicle_description",
             "uv.vehicle_type_id",
             "uv.colour_id",
             "uv.status",
-            "md.value_name",
+            // "md.value_name",
             "v.vehicle_name",
             this.db.raw(`IF(uv.vehicle_image != "", CONCAT('${process.env.S3_BASE_PATH}${folderPath}/', uv.vehicle_image), uv.vehicle_image) AS vehicle_image`)
         ];
@@ -96,7 +97,7 @@ class profileModel extends BaseModel {
         const res = this.db(`${tableConstants.C2C_USER_VEHICLES} as uv`)
             .select(column)
             .innerJoin(`${tableConstants.C2C_VEHICLE_INFOS} as v`, "v.id", "uv.vehicle_type_id")
-            .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md`, "md.id", "uv.colour_id")
+            // .innerJoin(`${tableConstants.C2C_MASTER_DATA} as md`, "md.id", "uv.colour_id")
             .where(query)
         if (detail == 0) {
 
