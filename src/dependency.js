@@ -203,6 +203,7 @@ container.register({
   Email: asClass(require('~/libraries/Email')).singleton(),
   FileUpload: asClass(require('~/libraries/FileUpload')).singleton(),
   StripeLib: asClass(require('~/libraries/StripeLib')).singleton(),
+  Twilio: asClass(require('~/libraries/Twilio')).singleton(),
   VehicleInfoLib: asClass(require('~/libraries/VehicleInfoLib')).singleton(),
   commonHelpers: asValue(require("~/helpers/commonHelpers").default),
   verifyAccess: asValue(require("~/middlewares/verifyAccess")),
@@ -213,6 +214,7 @@ container.register({
   masterApiCommonService: asClass(require('~/services/v1/masterApiService').default), // add masterApiCommonService
   deleteUserService: asClass(require('~/services/v1/deleteUserService').default), // deleteUserService 
   logoutUserService: asClass(require('~/services/v1/logoutUserService').default), // logoutUserService 
+  phoneVerifyService: asClass(require('~/services/v1/phoneVerifyService').default), // phoneVerifyService 
   profileService: asClass(require('~/services/v1/profileService').default), // profileService
   notificationService: asClass(require('~/services/v1/notificationService').default), // notificationService
   userLocationService: asClass(require('~/services/v1/userLocationService').default), // userLocationService

@@ -58,6 +58,7 @@
     "supertest": "^6.3.3",
     "swagger-cli": "^4.0.4",
     "swagger-ui-express": "^5.0.0",
+    "twilio": "^5.8.0",
     "uniqid": "^5.4.0",
     "uuid": "^9.0.1",
     "winston": "^3.11.0",
