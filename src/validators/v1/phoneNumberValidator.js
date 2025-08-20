@@ -6,7 +6,7 @@ import commonConstants from '~/constants/commonConstants';
 
 
 
-// validation for normal signup
+// validation schema for phone number validator
 const schema = {
     type: 'object',
     properties: {
@@ -43,7 +43,7 @@ const schema = {
 
 
 
-// Customer signup field validation 
+//  validation 
 export const phoneNumberValidator = function (req, res, next) {
 
     const isValid = validateSchema(req, schema);
