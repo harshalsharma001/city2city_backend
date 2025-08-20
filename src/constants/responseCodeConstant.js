@@ -186,6 +186,7 @@ const responseCodeConstant = {
 	"STRIPE_ACCOUNT_DETAILS_NOT_FOUND": 286,
 	"NO_CONNECTED_ACCOUNT": 287,
 	"FAILED": 288,
+	"NOT_VERIFY": 289,
 
 }
 
