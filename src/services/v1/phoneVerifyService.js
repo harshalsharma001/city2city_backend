@@ -29,7 +29,7 @@ class phoneVerifyService {
             });
 
             if (!result.response.valid) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED');
+                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'NOT_VERIFY');
             }
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
