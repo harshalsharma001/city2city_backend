@@ -52,18 +52,27 @@ class driverService {
                 where.is_deleted = this.commonConstants.STATUS.DELETED
             }
 
-            const [driverList, driverCount] = await Promise.all([
-                this.driverModel.fetchDriverList(where, filter_by_doc, rating_from, rating_to, search, limit, offset, this.tableConstants.C2C_USERS),
-                this.driverModel.fetchDriverList(where, filter_by_doc, rating_from, rating_to, search, limit, offset, this.tableConstants.C2C_USERS, 1)
-            ]);
+    let isRemovePagination = req.query.isRemovePagination == 1;
+
+    let driverList, driverCount;
+
+    if (isRemovePagination) {
+      driverList = await this.driverModel.fetchDriverList(where, filter_by_doc, rating_from, rating_to, search, null, null, this.tableConstants.C2C_USERS);
+    } else {
+      [driverList, driverCount] = await Promise.all([
+        this.driverModel.fetchDriverList(where, filter_by_doc, rating_from, rating_to, search, limit, offset, this.tableConstants.C2C_USERS),
+        this.driverModel.fetchDriverList(where, filter_by_doc, rating_from, rating_to, search, limit, offset, this.tableConstants.C2C_USERS, 1)
+      ]);
+    }
+
 
             driverList.forEach(element => {
                 element.id = this.commonHelpers.encrypt(element.id)
                 element.rating = JSON.parse(element.rating)
             });
 
-            if (totalData < driverCount) {
-                loadMore = true;
+            if (!isRemovePagination && totalData < driverCount) {
+              loadMore = true;
             }
 
             return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { driverList, loadMore, driverCount })
