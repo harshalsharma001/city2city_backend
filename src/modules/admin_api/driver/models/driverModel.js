@@ -81,8 +81,10 @@ class driverModel extends BaseModel {
                 .where(query)
                 .groupBy(`${tableName}.id`)
                 .orderBy(`${tableName}.id`, 'desc')
-                .limit(limit)
-                .offset(offset);
+
+            if (limit && offset >= 0) {
+              result.limit(limit).offset(offset);
+            }
 
             if (filter_by_doc) {
                 result.havingRaw('user_doc_status = ?', [filter_by_doc]);
