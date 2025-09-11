@@ -94,6 +94,11 @@ class driverController {
     await this.responseHandler.handleServiceResponse(req, res, returnData);
   }
 
+  // Get stripe connected account details
+  async connectedAccountDetails(req, res) {
+    const returnData = await this.driverService.connectedAccountDetails(req);
+    await this.responseHandler.handleServiceResponse(req, res, returnData);
+  }
 }
 
 module.exports = driverController;
