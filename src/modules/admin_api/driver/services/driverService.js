@@ -11,7 +11,7 @@ var localeService = new LocaleService(i18n);
 //Driver service
 class driverService {
 
-    constructor({ jobAdminService, driverModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, db }) {
+    constructor({ jobAdminService, driverModel, DateTimeUtil, passwordHash, logger, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, folderConstants, tableConstants, db, PaymentModel, StripeLib }) {
         this.driverModel = driverModel;
         this.jobAdminService = jobAdminService;
         this.DateTimeUtil = DateTimeUtil;
@@ -25,6 +25,9 @@ class driverService {
         this.folderConstants = folderConstants;
         this.tableConstants = tableConstants;
         this.db = db;
+        this.PaymentModel = PaymentModel;
+        this.StripeLib = StripeLib;
+
     }
 
     async driverList(req) {
@@ -1092,6 +1095,38 @@ class driverService {
     }
 
 
+      async connectedAccountDetails(req) {
+        let driver_id = this.commonHelpers.decrypt(req.params.driver_id)
+        try {
+            
+            // fetch user details
+            const condition = { "id": driver_id };
+            const fetchColumn = ["email, stripe_connected_id"];
+            
+            const userDetails = await this.PaymentModel.fetchObjWithSingleRecord(condition, fetchColumn, this.tableConstants.C2C_USERS);
+            
+            const response = {};
+                if (!userDetails?.stripe_connected_id) {
+                    return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'NO_CONNECTED_ACCOUNT')
+                }
+            
+                const stripeResponse = await this.StripeLib.retrieveAccountDetails(userDetails.stripe_connected_id);
+                if (!stripeResponse.status) {
+                    return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'FAILED_TO_RETRIVE_ACCOUNT');
+                }
+                
+                response.account = {
+                    payouts_enabled: stripeResponse?.data.payouts_enabled,
+                    external_accounts: stripeResponse?.data.external_accounts.data
+                };
+          
+
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', response);
+        } catch (error) {
+            this.logger.error('Error to retrieve connected account details: ', error);
+            return this.commonHelpers.prepareResponse(StatusCodes.INTERNAL_SERVER_ERROR, 'INTERNAL_SERVER_ERROR');
+        }
+    }
 
 
 }

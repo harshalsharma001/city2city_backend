@@ -63,3 +63,6 @@ driver.post("/vehicle/:driver_id", checkApiHeaders, jwtVerifyToken, verifyAccess
 
 // routes for delete vehicle 
 driver.delete("/vehicle/:driver_vehicle_id", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { driverController.deleteVehicle(req, res, next); });
+
+// Get stripe connected account details
+driver.get("/driver/:driver_id/connectedAccount", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res) => { driverController.connectedAccountDetails(req, res); });
