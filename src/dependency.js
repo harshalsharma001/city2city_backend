@@ -76,7 +76,8 @@ container.register({
 container.register({
   adminProfileController: asClass(require('./modules/admin_api/profile/controllers/profileController')).singleton(),
   adminProfileService: asClass(require('./modules/admin_api/profile/services/profileService')).singleton(),
-  adminProfileModel: asClass(require('./modules/admin_api/profile/models/profileModel')).singleton()
+  adminProfileModel: asClass(require('./modules/admin_api/profile/models/profileModel')).singleton(),
+  adminCustomerProfileService: asClass(require('./modules/admin_api/customer/services/adminCustomerProfileService')).singleton(),
 });
 
 // Job api related classes 
@@ -177,6 +178,14 @@ container.register({
   cronModel: asClass(require('./modules/driver_api/v1/crons/models/cronModel')).singleton()
 });
 
+
+// driver payment module related classes
+container.register({
+  paymentController: asClass(require('./modules/driver_api/v1/driver_payment/controllers/paymentController')).singleton(),
+  paymentService: asClass(require('./modules/driver_api/v1/driver_payment/services/paymentService')).singleton(),
+  PaymentModel: asClass(require('./modules/driver_api/v1/driver_payment/models/paymentModel')).singleton()
+});
+
 // Notification api related classes 
 container.register({
   driverNotificationController: asClass(require('./modules/driver_api/v1/notification/controllers/notificationController')).singleton()
@@ -194,6 +203,8 @@ container.register({
   Email: asClass(require('~/libraries/Email')).singleton(),
   FileUpload: asClass(require('~/libraries/FileUpload')).singleton(),
   StripeLib: asClass(require('~/libraries/StripeLib')).singleton(),
+  Twilio: asClass(require('~/libraries/Twilio')).singleton(),
+  VehicleInfoLib: asClass(require('~/libraries/VehicleInfoLib')).singleton(),
   commonHelpers: asValue(require("~/helpers/commonHelpers").default),
   verifyAccess: asValue(require("~/middlewares/verifyAccess")),
   commonConstants: asValue(require('./constants/commonConstants').default),
@@ -203,10 +214,12 @@ container.register({
   masterApiCommonService: asClass(require('~/services/v1/masterApiService').default), // add masterApiCommonService
   deleteUserService: asClass(require('~/services/v1/deleteUserService').default), // deleteUserService 
   logoutUserService: asClass(require('~/services/v1/logoutUserService').default), // logoutUserService 
+  phoneVerifyService: asClass(require('~/services/v1/phoneVerifyService').default), // phoneVerifyService 
   profileService: asClass(require('~/services/v1/profileService').default), // profileService
   notificationService: asClass(require('~/services/v1/notificationService').default), // notificationService
   userLocationService: asClass(require('~/services/v1/userLocationService').default), // userLocationService
   commonJobService: asClass(require('~/services/v1/commonJobService').default), // add jobService
+  driverPaymentService: asClass(require('~/services/v1/driverPaymentService').default), // add DriverPaymentService
   commonJobModel: asClass(require('~/models/commonJobModel').default), // add jobModel
 
 });

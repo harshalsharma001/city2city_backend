@@ -307,8 +307,10 @@ const commonConstants = {
         OTHER: 6,
         ACTION_BROADCAST: "broadcast_notification",
         READ: 1,
-        UNREAD: 0
+        UNREAD: 0,
+         DOCUMENT:7
     },
+    COMMISSION_VALUE : 0,
     COUPON_TYPE_FLAT: 1,
     COUPON_TYPE_PERCENT: 2,
     COMMISSION: "commission",
@@ -330,7 +332,18 @@ const commonConstants = {
         DRIVER_ASSISTANCE: "driver_assistance",
         DRIVER_2_HELPER: "driver_2_helper",
         PACKING: "packing"
-    }
+    },
+
+    PAYOUT_ENABLE: {
+        TRUE: 1,
+        FALSE: 0,
+    },
+
+    DRIVER_DOC_EXPIRE_NOTIFY:{
+    BEFORE_DAYS: 7,
+    FETCH_DOC_WITH_STATUS: ["approved", "pending"]
+    },
+
 
 };
 

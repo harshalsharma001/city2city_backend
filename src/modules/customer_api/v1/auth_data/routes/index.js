@@ -3,6 +3,8 @@ import { signupValidator } from "../validators/signupValidator";
 import { loginValidator } from "../validators/loginValidator";
 import { forgotPasswordValidator } from "../validators/forgotPasswordValidator";
 import { updatePasswordValidator } from "../validators/updatePasswordValidator";
+import { phoneNumberValidator } from "~/validators/v1/phoneNumberValidator";
+
 
 
 // create object for auth controller routes
@@ -36,6 +38,8 @@ auth.patch('/forgot-password', checkApiHeaders, forgotPasswordValidator, (req, r
  * Create route for send forgot password mail method in authController
  */
 auth.patch('/update-password', checkApiHeaders, updatePasswordValidator, (req, res, next) => { authApiController.updatePassword(req, res, next); });
+
+auth.post('/phone-verify', checkApiHeaders, phoneNumberValidator, (req, res, next) => { authApiController.phoneVerify(req, res, next); });
 
 
 export { auth };

@@ -605,6 +605,16 @@ class BaseModel {
         });
     }
 
+
+    fetchCompletedUnreleasedJobs(tableName) {
+        return db(tableName)
+            .select('id')
+            .where('job_status', 'complete')
+            .where(builder => {
+                builder.whereNull('payment_release').orWhere('payment_release', '');
+            })
+            .whereRaw('updated_at < NOW() - INTERVAL 7 DAY');
+    }
 }
 export default BaseModel;
 // module.exports = BaseModel

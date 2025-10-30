@@ -232,16 +232,16 @@ const signupDriverVehicle = {
             },
         },
 
-        vehicle_year: {
-            "type": "integer",
-            "minimum": 1000,
-            "maximum": 9999,
-            "errorMessage": {
-                "type": "Vehicle year should be an integer",
-                "minimum": "Vehicle year should be greater than or equal to 1000",
-                "maximum": "Vehicle year should be less than or equal to 9999"
-            }
-        },
+        // vehicle_year: {
+        //     "type": "integer",
+        //     "minimum": 1000,
+        //     "maximum": 9999,
+        //     "errorMessage": {
+        //         "type": "Vehicle year should be an integer",
+        //         "minimum": "Vehicle year should be greater than or equal to 1000",
+        //         "maximum": "Vehicle year should be less than or equal to 9999"
+        //     }
+        // },
 
         vehicle_description: {
             type: "string",
@@ -253,39 +253,39 @@ const signupDriverVehicle = {
                 maxLength: 'Description may have maximum 300 characters.'
             }
         },
-        bank_name: {
-            type: "string",
-            minLength: 3,
-            maxLength: 100,
-            errorMessage: {
-                type: 'The Bank name type field must be a string',
-                minLength: 'Bank name should have minimum 3 characters',
-                maxLength: 'Bank name may have maximum 100 characters.'
-            },
-        },
-        bank_account_no: {
-            type: "string",
-            minLength: 2,
-            maxLength: 25,
-            errorMessage: {
-                type: 'The Bank account number type field must be a string',
-                minLength: 'Bank account number should have minimum 2 characters',
-                maxLength: 'Bank account number may have maximum 25 characters.'
-            },
-        },
-        sort_code: {
-            type: "string",
-            minLength: 2,
-            maxLength: 25,
-            errorMessage: {
-                type: 'The sort code type field must be a string',
-                minLength: 'sort code should have minimum 2 characters',
-                maxLength: 'sort code may have maximum 25 characters.'
-            },
-        },
+        // bank_name: {
+        //     type: "string",
+        //     minLength: 3,
+        //     maxLength: 100,
+        //     errorMessage: {
+        //         type: 'The Bank name type field must be a string',
+        //         minLength: 'Bank name should have minimum 3 characters',
+        //         maxLength: 'Bank name may have maximum 100 characters.'
+        //     },
+        // },
+        // bank_account_no: {
+        //     type: "string",
+        //     minLength: 2,
+        //     maxLength: 25,
+        //     errorMessage: {
+        //         type: 'The Bank account number type field must be a string',
+        //         minLength: 'Bank account number should have minimum 2 characters',
+        //         maxLength: 'Bank account number may have maximum 25 characters.'
+        //     },
+        // },
+        // sort_code: {
+        //     type: "string",
+        //     minLength: 2,
+        //     maxLength: 25,
+        //     errorMessage: {
+        //         type: 'The sort code type field must be a string',
+        //         minLength: 'sort code should have minimum 2 characters',
+        //         maxLength: 'sort code may have maximum 25 characters.'
+        //     },
+        // },
     },
 
-    required: ["licence_plate_number", "vehicle_type_id", "vehicle_colour_id", "vehicle_year", "vehicle_description", "bank_name", "bank_account_no", "sort_code"], /** Set required paramenter */
+    required: ["licence_plate_number", "vehicle_type_id", "vehicle_description"], /** Set required paramenter */
     additionalProperties: true, /** Make addition parameter allow in request body by makeing additionalProperties =true **/
 }
 

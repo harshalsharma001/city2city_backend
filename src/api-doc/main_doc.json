@@ -15,7 +15,7 @@
             "description": "Local server"
         },
         {
-            "url": "http://192.168.1.85:3500",
+            "url": "http://192.168.1.82:3500/",
             "description": "Local server"
         }
     ],
@@ -556,6 +556,11 @@
         "/admin/customer-details": {
             "post": {
                 "$ref": "././admin_api/customer/customerPath.json#/components/customer-details"
+            }
+        },
+        "/admin/customer-profile/{customer_id}": {
+             "put": {
+                "$ref": "././admin_api/customer/customerPath.json#/components/update-customer-profile"
             }
         },
         "/admin/create-guest-customer": {

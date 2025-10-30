@@ -2,6 +2,8 @@ import { Router } from "express";
 import { loginValidator } from "../validators/loginValidator";
 import { forgotPasswordValidator } from "../validators/forgotPasswordValidator";
 import { resetPasswordValidator } from "../validators/resetPasswordValidator";
+import { phoneNumberValidator } from "~/validators/v1/phoneNumberValidator";
+
 
 // create object for auth controller routes
 const adminAuth = new Router();
@@ -28,5 +30,7 @@ adminAuth.post('/forgot-password', checkApiHeaders, forgotPasswordValidator, (re
 */
 
 adminAuth.put('/reset-password', checkApiHeaders, resetPasswordValidator, (req, res, next) => { authController.resetPassword(req, res, next); })
+
+adminAuth.post('/phone-verify', checkApiHeaders,phoneNumberValidator, (req, res, next) => { authController.phoneVerify(req, res, next); })
 
 export { adminAuth };

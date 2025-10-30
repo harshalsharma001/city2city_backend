@@ -537,8 +537,9 @@ class profileService {
                 userId = userData.user_id,
                 licence_plate_number = requestData.licence_plate_number,
                 vehicle_type_id = await this.commonHelpers.decrypt(requestData.vehicle_type_id),
-                vehicle_colour_id = await this.commonHelpers.decrypt(requestData.vehicle_colour_id),
-                vehicle_year = requestData.vehicle_year,
+                vehicle_colour_id = requestData.vehicle_colour_id? await this.commonHelpers.decrypt(requestData.vehicle_colour_id): null,
+                vehicle_year = requestData.vehicle_year ? requestData.vehicle_year : null,
+                vehicle_infos_json = requestData.vehicle_infos_json,
                 vehicle_description = requestData.vehicle_description,
                 currentYear = this.DateTimeUtil.getCurrentYear(),
                 nextYear = this.DateTimeUtil.getNextYear();
@@ -566,10 +567,10 @@ class profileService {
             /** Check color id exist or not */
             const vehColourIdCheck = await this.profileModel.fetchFirstObj({ 'id': vehicle_colour_id, 'is_active': this.commonConstants.STATUS.YES, 'data_ref_key': this.commonConstants.MASTER_DATA_TYPE.COLOURS }, this.tableConstants.C2C_MASTER_DATA);
 
-            /** If vehice color id not found then return error */
-            if (!vehColourIdCheck) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COLOUR_ID')
-            }
+            // /** If vehice color id not found then return error */
+            // if (!vehColourIdCheck) {
+            //     return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_COLOUR_ID')
+            // }
 
             /** Data for insert  **/
             var vehicleDataObj = {
@@ -578,6 +579,7 @@ class profileService {
                 'vehicle_type_id': vehicle_type_id,
                 'colour_id': vehicle_colour_id,
                 'year': vehicle_year,
+                'vehicle_infos_json': vehicle_infos_json,
                 'vehicle_description': vehicle_description
             };
             if (requestFiles) {

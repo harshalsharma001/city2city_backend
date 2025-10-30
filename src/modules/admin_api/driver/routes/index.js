@@ -4,6 +4,11 @@ import { changeDriverDocStatusValidator, chnageDriverDocStatusValidator } from "
 import { userIdValidator } from "../validators/userIdValidator";
 import { changeDriverServiceStatusValidator } from "../validators/changeDriverServiceStatusValidator";
 import { changeDriverVehicleStatusValidator } from "../validators/changeDriverVehicleStatusValidator";
+import { driverPaymentValidators } from "../validators/driverPaymentValidators";
+import { driverCommissionValidators } from "../validators/driverCommissionValidators";
+import { updateProfileValidator } from "../validators/updateProfileValidator";
+import { documentValidator } from "../validators/documentValidator";
+import { vehicleValidator } from "../validators/vehicleValidator";
 
 // create object for driver controller routes
 const driver = new Router();
@@ -36,4 +41,28 @@ driver.patch("/change-driver-vehicle-status", checkApiHeaders, jwtVerifyToken, v
 // Create routes for driver review list service method in driverController
 driver.get("/driver-review-list", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { driverController.driverReviewList(req, res, next); });
 
+// Create routes for driver payment
+driver.put("/driver-payment", checkApiHeaders, jwtVerifyToken, verifyAccess,driverPaymentValidators, (req, res, next) => { driverController.getDriverPendingPayments(req, res, next); });
+
+// Create routes for driver update commission
+driver.put("/driver-commission/:driver_id", checkApiHeaders, jwtVerifyToken, verifyAccess,driverCommissionValidators, (req, res, next) => { driverController.updateDriverCommission(req, res, next); });
+
+// Create routes for get driver commission
+driver.get("/driver-commission/:driver_id", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { driverController.getDriverCommission(req, res, next); });
+
+//routes for driver last location
+driver.get('/driver-last-location', checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { driverController.driverLastLocation(req, res, next); });
+
+driver.put('/profile/:driver_id', checkApiHeaders, jwtVerifyToken, verifyAccess, updateProfileValidator, (req, res, next) => { driverController.updateProfile(req, res, next); });
 export { driver };
+
+driver.post("/document/:driver_id", checkApiHeaders, jwtVerifyToken, verifyAccess, documentValidator, (req, res, next) => { driverController.saveDocument(req, res, next); });
+
+// routes for save vehicle 
+driver.post("/vehicle/:driver_id", checkApiHeaders, jwtVerifyToken, verifyAccess, vehicleValidator, (req, res, next) => { driverController.saveVehicleData(req, res, next); });
+
+// routes for delete vehicle 
+driver.delete("/vehicle/:driver_vehicle_id", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res, next) => { driverController.deleteVehicle(req, res, next); });
+
+// Get stripe connected account details
+driver.get("/driver/:driver_id/connectedAccount", checkApiHeaders, jwtVerifyToken, verifyAccess, (req, res) => { driverController.connectedAccountDetails(req, res); });
