@@ -79,8 +79,9 @@ class driverService {
             if (!isRemovePagination && totalData < driverCount) {
               loadMore = true;
             }
+        var globalCommission = await this.driverModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
 
-            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { driverList, loadMore, driverCount })
+            return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { driverList, loadMore, driverCount, globalCommission: globalCommission.option_value })
 
         } catch (error) {
             this.logger.error(error); // error case 
@@ -169,6 +170,10 @@ class driverService {
                 element.id = this.commonHelpers.encrypt(element.id)
             });
             delete driverData.colour_info;
+            
+            var globalCommission = await this.driverModel.fetchObjWithSingleRecord({ 'option_name': 'commission', 'option_type': 'commission', }, ['option_value'], this.tableConstants.C2C_OPTIONS);
+
+            driverData.globalCommission = globalCommission.option_value
 
             return this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { driverData })
 

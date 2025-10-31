@@ -62,11 +62,13 @@ class jobModel extends BaseModel {
                 `driver.last_name as driver_last_name`,
                 `${tableName}.amount`,
                 `job_track.action as track_status`,
+                `job_track.created_at as job_complete_date`,
                 `payment_release`,
                 `payment_summary`,
                 `request_status`,
                 `is_admin_created`,
                 `is_admin_assign`,
+                `paid_date`
             )
                 .leftJoin(`${this.tableConstants.C2C_CATEGORIES} as ct`, `ct.id`, `${tableName}.category_id`)
                 .leftJoin(`${this.tableConstants.C2C_USERS} as driver`, `driver.id`, `${tableName}.driver_id`)
