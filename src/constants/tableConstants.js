@@ -40,7 +40,8 @@ const tableConstants = {
     C2C_JOB_HISTORY: "c2c_job_history",
     C2C_REPLIES: "c2c_replies",
     C2C_USER_BANK_DETAILS: "c2c_user_bank_details",
-    C2C_JOB_SHUFFLING: "c2c_job_shuffling"
+    C2C_JOB_SHUFFLING: "c2c_job_shuffling",
+    C2C_OTP_COUNTER: "c2c_otp_counter"
 
 };
 export default tableConstants;

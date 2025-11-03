@@ -187,6 +187,7 @@ const responseCodeConstant = {
 	"NO_CONNECTED_ACCOUNT": 287,
 	"FAILED": 288,
 	"NOT_VERIFY": 289,
+	"MAX_CALL_OTP_LIMIT": 290,
 
 }
 
