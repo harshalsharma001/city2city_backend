@@ -12,10 +12,10 @@ const schema = {
       },
     },
     otp: {
-      type: "string",
+      type: "integer",
       pattern: "^[0-9]{4}$", // allows only 4 digits
       errorMessage: {
-        type: "The otp field must be a string",
+        type: "The otp field must be a integer",
         pattern: "OTP must be exactly 4 digits.",
       },
     },

@@ -6,7 +6,7 @@ import { driverUpdatePasswordValidator } from "../validators/driverUpdatePasswor
 import { userLocationValidator } from "~/validators/v1/userLocationValidator";
 import { validEmailPhoneValidator } from "../validators/validEmailPhoneValidator";
 import { phoneNumberValidator } from "~/validators/v1/phoneNumberValidator";
-import { verifyOtpValidator } from "~/validators/v1/phoneOtpValidator";
+import { verifyOtpValidator } from "~/validators/v1/verifyOtpValidator";
 
 /** Create object for auth controller routes */
 const driverAuth = new Router();

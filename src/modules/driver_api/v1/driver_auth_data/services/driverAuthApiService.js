@@ -837,7 +837,7 @@ class authApiService {
         try {
             decoded = Jwt.verify(tokenData, secretKey);
         } catch {
-            return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_OTP');
+            return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'OTP_TOKEN_EXPIRE');
         }
 
         const decryptedOtp = this.commonHelpers.decrypt(decoded.otp);
@@ -867,7 +867,7 @@ class authApiService {
         if (existingRecord) {
             if (existingRecord.count >= process.env.MAX_OTP_ATTEMPTS) {
                 return await this.commonHelpers.prepareResponse(
-                    StatusCodes.OK,
+                    StatusCodes.BAD_REQUEST,
                     'MAX_CALL_OTP_LIMIT'
                 );
             }
@@ -879,13 +879,13 @@ class authApiService {
             const result = await this.Twilio.sendTextMessage({body: `${this.commonConstants.PHONE_VERIFICATION} ${otp}`, dial_code: dialCode, phone_number: phoneNumber})
 
             if (!result.status) {
-                return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'OTP_NOT_SENT', err.message);
+                return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'OTP_NOT_SENT');
             }
 
             if (existingRecord) {
              await this.baseModel.updateObj(
                 { count: existingRecord.count + 1 },
-                { dial_code: dialCode, phone_number: phoneNumber },
+                { id: existingRecord.id },
                 this.tableConstants.C2C_OTP_COUNTER
             );
             

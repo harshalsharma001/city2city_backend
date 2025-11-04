@@ -190,6 +190,7 @@ const responseCodeConstant = {
 	"MAX_CALL_OTP_LIMIT": 290,
 	"INVALID_OTP": 291,
 	"OTP_NOT_SENT": 292,
+	"OTP_TOKEN_EXPIRE": 293,
 }
 
 export default responseCodeConstant;
