@@ -8,7 +8,7 @@ class JwtAuthSecurity {
      * @param {object} user  param
      * @returns {string} jwt token
      */
-    generateJwtToken(user, expiry_time ="90d") {
+    generateJwtToken(user, expiry_time) {
         try {
             /* Get JWT expiration time from the environment variable */
             const expiresIn =  expiry_time || process.env.JWT_EXPIRE_TIME;

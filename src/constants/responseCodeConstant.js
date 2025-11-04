@@ -188,7 +188,8 @@ const responseCodeConstant = {
 	"FAILED": 288,
 	"NOT_VERIFY": 289,
 	"MAX_CALL_OTP_LIMIT": 290,
-
+	"INVALID_OTP": 291,
+	"OTP_NOT_SENT": 292,
 }
 
 export default responseCodeConstant;

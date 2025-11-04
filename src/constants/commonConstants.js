@@ -343,6 +343,7 @@ const commonConstants = {
     BEFORE_DAYS: 7,
     FETCH_DOC_WITH_STATUS: ["approved", "pending"]
     },
+    PHONE_VERIFICATION: "Your phone number verification code is",
 
 
 };

@@ -6,6 +6,7 @@ import { driverUpdatePasswordValidator } from "../validators/driverUpdatePasswor
 import { userLocationValidator } from "~/validators/v1/userLocationValidator";
 import { validEmailPhoneValidator } from "../validators/validEmailPhoneValidator";
 import { phoneNumberValidator } from "~/validators/v1/phoneNumberValidator";
+import { verifyOtpValidator } from "~/validators/v1/phoneOtpValidator";
 
 /** Create object for auth controller routes */
 const driverAuth = new Router();
@@ -55,7 +56,7 @@ driverAuth.post('/send-otp', checkApiHeaders, phoneNumberValidator, (req, res, n
  });
 
 //  Verify otp for driver
-driverAuth.post('/verify-otp', checkApiHeaders, phoneNumberValidator, (req, res, next) => {     
+driverAuth.post('/verify-otp', checkApiHeaders, verifyOtpValidator, (req, res, next) => {     
     driverAuthApiController.verifyOtp(req, res, next);
  });
 

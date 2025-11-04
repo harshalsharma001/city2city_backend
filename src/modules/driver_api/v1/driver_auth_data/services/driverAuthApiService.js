@@ -829,53 +829,38 @@ class authApiService {
         }
     }
 
-  async verifyOtp(req, res, next) {
-    console.log("inside verifyOtp fn", req.body);
+    async verifyOtp(req) {
     try {
-        const { dial_code: dialCode, phone_number: phoneNumber, tokenData, otp } = req.body;
-
-        const decodedToken = await JwtAuthSecurityObj.verifyJwtToken(tokenData);
-
-        if (!decodedToken) {
-            return await this.commonHelpers.prepareResponse(
-                StatusCodes.UNAUTHORIZED,
-                'INVALID_OR_EXPIRED_TOKEN'
-            );
+        const { tokenData, otp } = req.body;
+        const secretKey = process.env.JWT_SECRET_KEY;
+        let decoded;
+        try {
+            decoded = Jwt.verify(tokenData, secretKey);
+        } catch {
+            return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_OTP');
         }
 
-        const decryptedOtp = await this.commonHelpers.decrypt(decodedToken.otp);
+        const decryptedOtp = this.commonHelpers.decrypt(decoded.otp);
 
-        if (decryptedOtp !== otp) {
-            return await this.commonHelpers.prepareResponse(
-                StatusCodes.BAD_REQUEST,
-                'INVALID_OTP'
-            );
+        if (decryptedOtp != otp){
+            return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_OTP');
         }
-
-        return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS');
-
-    } catch (error) {
-        this.logger.error(error);
-        return await this.commonHelpers.prepareResponse(
-            StatusCodes.INTERNAL_SERVER_ERROR,
-            'SERVER_ERROR',
-            error.message
-        );
+        return this.commonHelpers.prepareResponse(StatusCodes.OK,'SUCCESS');
+    } catch (err) {
+        this.logger.error(err);
+        return this.commonHelpers.prepareResponse(StatusCodes.INTERNAL_SERVER_ERROR, 'SERVER_ERROR', err.message);
     }
-}
+    }
 
 
-    async sendOtp(req, res, next) {
+    async sendOtp(req) {
         try {
             const dialCode = req.body.dial_code,
                 phoneNumber = req.body.phone_number;
 
-            // Call Twilio service
-
-            const otp = await this.commonHelpers.getOtp();
-
+    //   checking existing record
             const existingRecord = await this.baseModel.fetchFirstObj(
-            { dial_code: dialCode, phone_number: phoneNumber },
+            { dial_code: dialCode, phone_number: phoneNumber , date: this.DateTimeUtil.getCurrentDate()},
             this.tableConstants.C2C_OTP_COUNTER
         );
 
@@ -888,13 +873,13 @@ class authApiService {
             }
             
         } 
+            const otp = await this.commonHelpers.getOtp();
       
 
-            const result = await this.Twilio.sendTextMessage({body: `Your phone number verification code is ${otp}`, dial_code: dialCode, phone_number: phoneNumber})
-            console.log(result,"Checking result from Twilio");
+            const result = await this.Twilio.sendTextMessage({body: `${this.commonConstants.PHONE_VERIFICATION} ${otp}`, dial_code: dialCode, phone_number: phoneNumber})
 
             if (!result.status) {
-                return await this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'NOT_VERIFY');
+                return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'OTP_NOT_SENT', err.message);
             }
 
             if (existingRecord) {
@@ -906,21 +891,19 @@ class authApiService {
             
         } else {
             await this.baseModel.createObj(
-                { dial_code: dialCode, phone_number: phoneNumber, count: 1 },
+                { dial_code: dialCode, phone_number: phoneNumber, count: 1, date: this.DateTimeUtil.getCurrentTimeObjForDB() },
                 this.tableConstants.C2C_OTP_COUNTER
             );
         }
-
 
             let tokenData = {
                 dial_code: dialCode,
                 phone_number: phoneNumber,
                 otp: await this.commonHelpers.encrypt(otp),
             };
-            let otp_expiry_time= '5m';
+            let otp_expiry_time = process.env.OTP_EXPIRE_TIME;
 
             let jwtToken = await JwtAuthSecurityObj.generateJwtToken(tokenData, otp_expiry_time);
-            console.log(jwtToken,"jwtToken");
 
             return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { tokenData: jwtToken});
 
