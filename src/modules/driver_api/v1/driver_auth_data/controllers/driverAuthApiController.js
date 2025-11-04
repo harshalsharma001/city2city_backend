@@ -39,6 +39,18 @@ class driverAuthApiController {
         await this.responseHandler.handleServiceResponse(req, res, returnData);
     }
 
+    //  send otp controller 
+    async sendOtp(req, res, next) {
+        const returnData = await this.driverAuthApiService.sendOtp(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
+    //  verify otp controller 
+    async verifyOtp(req, res, next) {
+        const returnData = await this.driverAuthApiService.verifyOtp(req);
+        await this.responseHandler.handleServiceResponse(req, res, returnData);
+    }
+
 }
 
 module.exports = driverAuthApiController;
