@@ -8,7 +8,7 @@ exports.up = function (knex) {
     table.string("dial_code", 10);
     table.string("phone_number", 20);
     table.integer("count").defaultTo(0); // OTP attempt count
-    table.date("date").defaultTo(knex.fn.now()); // Datetime field
+    table.date("date"); // Datetime field
   });
 };
 
