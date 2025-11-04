@@ -1,15 +1,21 @@
 import Path from "path";
 import { StatusCodes } from "http-status-codes";
 import i18n from "~/config/i18n.config";
+import JwtAuthSecurity from "~/libraries/JwtAuthSecurity";
+import Jwt from "jsonwebtoken";
+
 import {
     LocaleService
 } from "~/utils/localeService";
+
+const JwtAuthSecurityObj = new JwtAuthSecurity()
+
 
 var localeService = new LocaleService(i18n);
 
 //masterData service
 class authApiService {
-    constructor({ BaseModel, logger, DateTimeUtil, passwordHash, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, tableConstants }) {
+    constructor({ BaseModel, logger, DateTimeUtil, passwordHash, Email, JwtAuthSecurity, FileUpload, commonHelpers, commonConstants, tableConstants,Twilio }) {
         this.DateTimeUtil = DateTimeUtil;
         this.logger = logger;
         this.passwordHash = passwordHash;
@@ -20,6 +26,7 @@ class authApiService {
         this.commonConstants = commonConstants;
         this.tableConstants = tableConstants;
         this.baseModel = BaseModel;
+        this.Twilio = Twilio;
 
     }
 
@@ -822,6 +829,92 @@ class authApiService {
         }
     }
 
+    async verifyOtp(req) {
+    try {
+        const { tokenData, otp } = req.body;
+        const secretKey = process.env.JWT_SECRET_KEY;
+        let decoded;
+        try {
+            decoded = Jwt.verify(tokenData, secretKey);
+        } catch {
+            return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'OTP_TOKEN_EXPIRE');
+        }
+
+        const decryptedOtp = this.commonHelpers.decrypt(decoded.otp);
+
+        if (decryptedOtp != otp){
+            return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'INVALID_OTP');
+        }
+        return this.commonHelpers.prepareResponse(StatusCodes.OK,'SUCCESS');
+    } catch (err) {
+        this.logger.error(err);
+        return this.commonHelpers.prepareResponse(StatusCodes.INTERNAL_SERVER_ERROR, 'SERVER_ERROR', err.message);
+    }
+    }
+
+
+    async sendOtp(req) {
+        try {
+            const dialCode = req.body.dial_code,
+                phoneNumber = req.body.phone_number;
+
+    //   checking existing record
+            const existingRecord = await this.baseModel.fetchFirstObj(
+            { dial_code: dialCode, phone_number: phoneNumber , date: this.DateTimeUtil.getCurrentDate()},
+            this.tableConstants.C2C_OTP_COUNTER
+        );
+
+        if (existingRecord) {
+            if (existingRecord.count >= process.env.MAX_OTP_ATTEMPTS) {
+                return await this.commonHelpers.prepareResponse(
+                    StatusCodes.BAD_REQUEST,
+                    'MAX_CALL_OTP_LIMIT'
+                );
+            }
+            
+        } 
+            const otp = await this.commonHelpers.getOtp();
+      
+
+            const result = await this.Twilio.sendTextMessage({body: `${this.commonConstants.PHONE_VERIFICATION} ${otp}`, dial_code: dialCode, phone_number: phoneNumber})
+
+            if (!result.status) {
+                return this.commonHelpers.prepareResponse(StatusCodes.BAD_REQUEST, 'OTP_NOT_SENT');
+            }
+
+            if (existingRecord) {
+             await this.baseModel.updateObj(
+                { count: existingRecord.count + 1 },
+                { id: existingRecord.id },
+                this.tableConstants.C2C_OTP_COUNTER
+            );
+            
+        } else {
+            await this.baseModel.createObj(
+                { dial_code: dialCode, phone_number: phoneNumber, count: 1, date: this.DateTimeUtil.getCurrentTimeObjForDB() },
+                this.tableConstants.C2C_OTP_COUNTER
+            );
+        }
+
+            let tokenData = {
+                dial_code: dialCode,
+                phone_number: phoneNumber,
+                otp: await this.commonHelpers.encrypt(otp),
+            };
+            let otp_expiry_time = process.env.OTP_EXPIRE_TIME;
+
+            let jwtToken = await JwtAuthSecurityObj.generateJwtToken(tokenData, otp_expiry_time);
+
+            return await this.commonHelpers.prepareResponse(StatusCodes.OK, 'SUCCESS', { tokenData: jwtToken});
+
+        } catch (error) {
+            this.logger.error(error);
+            return error;
+        }
+    }
+
 }
+
+
 
 module.exports = authApiService; // Export module 

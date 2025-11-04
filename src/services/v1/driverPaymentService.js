@@ -94,7 +94,7 @@ class driverPaymentService {
                
 
                 await this.baseModel.updateObj(
-                    {payment_release: this.commonConstants.JOB.PAYMENT_STATUS.RELEASE_PAYMENT,payout_id: payout_id,payout_status: payout_status},{ id: jobId },
+                    {payment_release: this.commonConstants.JOB.PAYMENT_STATUS.RELEASE_PAYMENT,payout_id: payout_id,payout_status: payout_status,paid_date : this.DateTimeUtil.getCurrentTimeObjForDB()},{ id: jobId },
                     this.tableConstants.C2C_JOBS
                 );
 
